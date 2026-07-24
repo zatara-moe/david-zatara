@@ -17,24 +17,24 @@ const facts = [
 
 const principles = [
 	{
-		title: 'I look for the shape before the domain',
-		body: 'A stockout, a claim denial, and a stalled onboarding queue are frequently the same structural failure in different vocabulary. I start by asking which known shape this is, which is usually faster than learning the industry first.',
+		title: 'I check whether I have seen this before',
+		body: 'Stockouts, claim denials, and stalled onboarding are often one problem: two teams each assuming the other owns a step. Checking against problems I have already worked through is usually quicker than learning a new industry from scratch, though it does mean I sometimes guess wrong for the first week.',
 	},
 	{
-		title: 'I locate the problem before building reporting',
-		body: 'Operational problems usually concentrate in one narrow place. Finding that place is most of the work. Building better dashboards around an unlocated problem does not help.',
+		title: 'I find where the problem lives before building anything',
+		body: 'Operational problems tend to concentrate in one narrow place, and finding it is most of the work. A dashboard built before you know where to look mostly produces prettier versions of the same confusion.',
 	},
 	{
-		title: 'I return findings you can act on',
-		body: 'Three findings that change a decision are more useful than thirty that do not. I do not pad an analysis to look thorough.',
+		title: 'I keep the output short',
+		body: 'A long deck signals effort. It rarely signals that anything will change on Monday. I would rather hand over three things someone can act on this week.',
 	},
 	{
-		title: 'I state what the data cannot tell you',
-		body: 'Every dataset has gaps. Every method has limits. I write these down. A confident answer that turns out to be wrong is worse than a qualified one.',
+		title: 'I write down what the data cannot answer',
+		body: 'Most datasets have gaps that matter, and it is worth knowing which questions yours cannot settle before you make a decision on it. I put those limits in the report rather than in a footnote.',
 	},
 	{
-		title: 'I use the simplest tool that works',
-		body: 'Requests for complex analysis often turn out to be one number nobody is tracking properly. When that is the case, I say so rather than building something more complicated than the question requires.',
+		title: 'I try the boring solution first',
+		body: 'A request for a forecasting model often turns out to be one number nobody has been tracking. When that happens I say so, even though it makes for a shorter project.',
 	},
 ];
 
@@ -106,7 +106,7 @@ const sectors = [
 			</div>
 
 			<section class="prose-block">
-				<h2>How I work</h2>
+				<h2><span class="numeral">I</span>How I work</h2>
 				<div class="principles">
 					{principles.map((p) => (
 						<div class="principle">
@@ -118,10 +118,10 @@ const sectors = [
 			</section>
 
 			<section class="prose-block">
-				<h2>Publishing standard</h2>
+				<h2><span class="numeral">II</span>Publishing standard</h2>
 				<p>
-					Every study on this site states three things: where the data came from,
-					what method was used, and what the data cannot tell you.
+					Every study here states where the data came from, what was done to it, and
+					which questions it cannot answer.
 				</p>
 				<p>
 					Each piece carries a label showing whether its figures come from public
@@ -131,24 +131,24 @@ const sectors = [
 			</section>
 
 			<section class="prose-block">
-				<h2>How I think</h2>
+				<h2><span class="numeral">III</span>How I think</h2>
 				<p>
-					I hold a lot of unrelated systems in my head at once and notice when two of
-					them are shaped the same way. That is the actual skill. It is why I can walk
-					into an unfamiliar industry and find the bottleneck before I could pass a
-					quiz on the domain.
+					I keep a lot of unrelated systems in my head at once, and I notice when a new
+					one behaves like something I have already taken apart. In practice that means
+					I can often find where a process is losing time or money well before I could
+					pass a basic quiz on the industry it belongs to.
 				</p>
 				<p>
-					The trade-off is real and worth stating. I am not the person to hire for deep
-					vertical specialism. Someone who has spent fifteen years in oncology billing
-					knows things I do not. I am useful when the problem is structural, when it
-					crosses functions, or when the in-house experts are too close to it to see the
-					shape.
+					The obvious limit: I am not a specialist. Someone who has spent fifteen years
+					in oncology billing will beat me on any question specific to oncology billing,
+					and there is no version of this where that is not true. What I am good at is
+					the problem two departments are arguing about, or the one everybody has looked
+					at so many times they have stopped seeing it.
 				</p>
 			</section>
 
 			<section class="prose-block">
-				<h2>Background</h2>
+				<h2><span class="numeral">IV</span>Background</h2>
 				<p>
 					My route into analytics ran through operations and marketing rather than a
 					technical track. Before analysis was the job, I ran the processes that
@@ -165,7 +165,7 @@ const sectors = [
 			</section>
 
 			<section class="cta">
-				<h2>What I am looking for</h2>
+				<h2><span class="numeral">V</span>What I am looking for</h2>
 				<p>
 					Problems where the data already exists but nobody has arranged it the right
 					way yet. Industry matters less than whether the problem is real. Recent focus
@@ -175,8 +175,6 @@ const sectors = [
 				</p>
 				<ul class="contact-list">
 					<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
-					<li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-					<li><a href="https://github.com/">GitHub</a></li>
 				</ul>
 				<a href={url('/work')} class="btn">See the work</a>
 			</section>
@@ -184,7 +182,7 @@ const sectors = [
 		<Footer />
 
 		<style>
-			main { max-width: 780px; margin: 0 auto; padding: 0 1rem 4rem; }
+			main { max-width: 860px; margin: 0 auto; padding: 0 1rem 4rem; }
 
 			.eyebrow {
 				margin: 0 0 0.85rem;
@@ -207,8 +205,7 @@ const sectors = [
 				margin: 2.5rem 0 0;
 				padding: 1.5rem;
 				border: 1px solid var(--color-border);
-				border-radius: 12px;
-				background: var(--color-bg-offset);
+				background: var(--color-paper);
 			}
 			.facts {
 				display: grid;
@@ -220,7 +217,6 @@ const sectors = [
 				display: block;
 				width: 180px;
 				height: 180px;
-				border-radius: 12px;
 				object-fit: cover;
 				border: 1px solid var(--color-border);
 			}
@@ -247,6 +243,20 @@ const sectors = [
 			}
 
 			.prose-block { margin-top: 3rem; }
+			.prose-block > h2, .cta > h2 {
+				display: block;
+				border-bottom: 2px solid var(--color-accent);
+				padding-bottom: 0.5rem;
+				margin-bottom: 1.25rem;
+				font-size: 1.8rem;
+			}
+			.numeral {
+				font-family: var(--font-serif);
+				font-size: 0.78em;
+				color: var(--color-text-muted);
+				margin-right: 0.75rem;
+				font-variant-numeric: tabular-nums;
+			}
 			.prose-block p {
 				line-height: 1.75;
 				color: var(--color-text-muted);
@@ -278,6 +288,12 @@ const sectors = [
 				color: var(--color-text-muted);
 			}
 
+			.two-col h2 {
+				font-size: 1.15rem;
+				font-family: var(--font-sans);
+				font-weight: 700;
+				border-bottom: none;
+			}
 			.two-col {
 				display: grid;
 				grid-template-columns: 1fr 1fr;
@@ -293,13 +309,13 @@ const sectors = [
 				padding: 0;
 			}
 			.tag-list li {
-				font-size: 0.85rem;
-				font-weight: 600;
-				padding: 0.3rem 0.7rem;
-				border-radius: 999px;
-				border: 1px solid var(--color-border);
-				background: var(--color-bg-offset);
+				font-size: 0.9rem;
 				color: var(--color-text-muted);
+			}
+			.tag-list li:not(:last-child)::after {
+				content: '·';
+				margin-left: 0.5rem;
+				opacity: 0.5;
 			}
 			.plain-list {
 				list-style: none;
@@ -331,13 +347,13 @@ const sectors = [
 			}
 			.btn {
 				display: inline-block;
-				padding: 0.8rem 1.5rem;
-				border-radius: 10px;
-				font-weight: 700;
+				padding: 0.55rem 1.1rem;
+				border-radius: 4px;
+				font-weight: 600;
 				font-size: 0.95rem;
 				text-decoration: none;
 				background: var(--color-accent);
-				color: #ffffff;
+				color: var(--color-bg);
 				border: 1px solid var(--color-accent);
 			}
 

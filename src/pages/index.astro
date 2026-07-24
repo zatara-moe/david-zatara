@@ -23,11 +23,21 @@ const DATA_BADGE: Record<string, string> = {
 
 const rows = patterns.rows;
 
-const metrics = [
-	{ figure: '15+', label: 'years across five sectors' },
-	{ figure: '220+', label: 'placements, 90% retention' },
-	{ figure: '30%', label: 'operating cost reduction' },
-	{ figure: '45%', label: 'average ROI, 25+ campaigns' },
+// Section register, doubles as the contents list.
+const sections = [
+	{ n: 'I', id: 'argument', label: 'The argument' },
+	{ n: 'II', id: 'evidence', label: 'Evidence' },
+	{ n: 'III', id: 'record', label: 'Track record' },
+	{ n: 'IV', id: 'work', label: 'Published work' },
+	{ n: 'V', id: 'contact', label: 'Contact' },
+];
+
+const record = [
+	{ figure: '15+ years', detail: 'across five sectors' },
+	{ figure: '220+ placements', detail: '90% retention at twelve months' },
+	{ figure: '30%', detail: 'operating cost reduction, medical e-commerce' },
+	{ figure: '45%', detail: 'average ROI across 25+ campaigns' },
+	{ figure: '15 countries', detail: 'UNICEF WASH campaign coordination' },
 ];
 ---
 
@@ -39,68 +49,76 @@ const metrics = [
 	<body>
 		<Header />
 		<main>
-			<!-- ============ BAND 1: HERO ============ -->
-			<section class="hero-dark">
-				<div class="hero-inner">
-					<p class="eyebrow">Cross-Industry Operations Analysis</p>
-					<h1>I find the same problem<br />in different industries.</h1>
-					<p class="lede">
+			<!-- ================= MASTHEAD ================= -->
+			<section class="masthead">
+				<div class="masthead-text">
+					<h1>David Zatara</h1>
+					<p class="standfirst">
+						Data &amp; Business Analyst<br />
+						Cross-industry operations &middot; Los Angeles
+					</p>
+					<p class="abstract">
 						Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and
-						industrial operations. The failure modes rarely change. Only the
-						vocabulary does. Recognizing that early is the job.
+						industrial operations. Enough overlap between them that I usually recognize
+						a problem before I know the industry it came from. This site collects the
+						work, with methods and limitations stated.
 					</p>
-
-					<div class="byline">
-						<img src={url('/david-zatara.jpg')} alt="" width="64" height="64" />
-						<div class="byline-text">
-							<span class="byline-name">David Zatara</span>
-							<span class="byline-role">Data &amp; Business Analyst · Los Angeles</span>
-						</div>
+					<div class="masthead-buttons">
+						<a href={url('/work')} class="btn">See the work</a>
+						<a href={url('/about')} class="btn btn-outline">How I work</a>
 					</div>
-
-					<div class="hero-buttons">
-						<a href={url('/work')} class="btn-solid">See the work</a>
-						<a href={url('/about')} class="btn-ghost">How I work</a>
-					</div>
+				</div>
+				<div class="masthead-portrait">
+					<img src={url('/david-zatara.jpg')} alt="David Zatara" width="200" height="200" />
 				</div>
 			</section>
 
-			<!-- ============ BAND 2: THE OPPOSING BELIEF ============ -->
-			<section class="band band-light">
-				<div class="band-inner">
-					<h2 class="section-title">Most companies hire for the industry</h2>
-					<div class="method-cols">
-						<p>
-							The assumption is that fifteen years inside one vertical beats fifteen
-							years across five. For deep domain questions that is correct, and I am not
-							the person to hire for them. Someone who has spent a career in oncology
-							billing knows things I do not.
-						</p>
-						<p>
-							For structural problems it runs the other way. When the failure crosses
-							functions, or the in-house experts are too close to see the shape of it, the
-							useful thing is having watched the same shape fail in four other industries
-							first. That is what the table below is.
-						</p>
-					</div>
-				</div>
+			<!-- ================= CONTENTS ================= -->
+			<nav class="contents" aria-label="Contents">
+				<span class="contents-label">Contents</span>
+				<ol>
+					{sections.map((s) => (
+						<li><span class="numeral">{s.n}</span><a href={`#${s.id}`}>{s.label}</a></li>
+					))}
+				</ol>
+			</nav>
+
+			<!-- ================= I. THE ARGUMENT ================= -->
+			<section id="argument" class="doc-section">
+				<h2><span class="numeral">I</span>Most companies hire for the industry</h2>
+				<p>
+					Usually that is the right call. If the question is which modifier codes a payer
+					rejects, hire the person who has billed that payer for a decade. I would not be
+					much use.
+				</p>
+				<p>
+					It works less well when the problem sits between two departments. Billing blames
+					scheduling, scheduling blames billing, and both are describing the same broken
+					handoff from different sides. Having watched that specific argument happen in a
+					warehouse and a recruiting pipeline makes it faster to spot in a clinic. The
+					table below is five versions of it.
+				</p>
 			</section>
 
-			<!-- ============ BAND 3: THE EVIDENCE ============ -->
-			<section class="band band-alt">
-				<div class="band-inner">
-					<h2 class="section-title">The same pattern, five industries</h2>
-					<p class="section-intro">
-						Each row is a real problem from a different sector. The first two columns
-						change every time. The third one does not.
-					</p>
+			<!-- ================= II. EVIDENCE ================= -->
+			<section id="evidence" class="doc-section">
+				<h2><span class="numeral">II</span>The same problem, five industries</h2>
+				<p>
+					Five problems from five sectors. Read down the third column: the diagnosis
+					repeats even though the industries have nothing to do with each other.
+				</p>
 
+				<figure class="exhibit">
 					<div class="table-scroll">
 						<table class="pattern-table">
+							<caption class="sr-only">
+								Five operational problems from different sectors and the diagnosis each
+								turned out to share.
+							</caption>
 							<thead>
 								<tr>
 									<th scope="col">Sector</th>
-									<th scope="col">The problem as reported</th>
+									<th scope="col">Problem as reported</th>
 									<th scope="col">What it actually was</th>
 									<th scope="col">Result</th>
 								</tr>
@@ -121,338 +139,294 @@ const metrics = [
 							</tbody>
 						</table>
 					</div>
-				</div>
+					<figcaption>
+						Table 1. Reported problem versus underlying diagnosis, 2015&ndash;2024.
+					</figcaption>
+				</figure>
 			</section>
 
-			<!-- ============ BAND 4: METRICS ============ -->
-			<section class="band band-metrics">
-				<div class="band-inner">
-					<ul class="metric-row">
-						{metrics.map((m) => (
-							<li>
-								<span class="metric-figure">{m.figure}</span>
-								<span class="metric-label">{m.label}</span>
-							</li>
-						))}
-					</ul>
-				</div>
+			<!-- ================= III. TRACK RECORD ================= -->
+			<section id="record" class="doc-section">
+				<h2><span class="numeral">III</span>Track record</h2>
+				<dl class="record">
+					{record.map((r) => (
+						<div class="record-row">
+							<dt>{r.figure}</dt>
+							<dd>{r.detail}</dd>
+						</div>
+					))}
+				</dl>
 			</section>
 
-			<!-- ============ BAND 5: WORK ============ -->
-			<section class="band band-light">
-				<div class="band-inner">
-					<div class="grid-2">
-						<section>
-							<h2 class="section-title">Recent studies</h2>
-							{studies.length > 0 ? (
-								<ul class="mini-list">
-									{studies.map((entry) => (
-										<li>
-											<span class={`badge badge--${entry.data.dataType}`}>
-												{DATA_BADGE[entry.data.dataType]}
-											</span>
-											<a href={url(`/work/${entry.id}/`)}>{entry.data.title}</a>
-											{entry.data.keyFinding && <small class="finding">{entry.data.keyFinding}</small>}
-											<small><FormattedDate date={entry.data.pubDate} /></small>
-										</li>
-									))}
-								</ul>
-							) : (
-								<p class="muted">Studies in progress. First publications coming shortly.</p>
-							)}
-							<a class="more" href={url('/work')}>All work &rarr;</a>
-						</section>
+			<!-- ================= IV. WORK ================= -->
+			<section id="work" class="doc-section">
+				<h2><span class="numeral">IV</span>Published work</h2>
+				<div class="grid-2">
+					<section>
+						<h3>Studies</h3>
+						{studies.length > 0 ? (
+							<ul class="mini-list">
+								{studies.map((entry) => (
+									<li>
+										<span class={`badge badge--${entry.data.dataType}`}>
+											{DATA_BADGE[entry.data.dataType]}
+										</span>
+										<a href={url(`/work/${entry.id}/`)}>{entry.data.title}</a>
+										{entry.data.keyFinding && <small class="finding">{entry.data.keyFinding}</small>}
+										<small><FormattedDate date={entry.data.pubDate} /></small>
+									</li>
+								))}
+							</ul>
+						) : (
+							<p class="muted">Studies in progress. First publications shortly.</p>
+						)}
+					</section>
 
-						<section>
-							<h2 class="section-title">Case studies</h2>
-							{cases.length > 0 ? (
-								<ul class="mini-list">
-									{cases.map((entry) => (
-										<li>
-											{entry.data.sector && <span class="sector">{entry.data.sector}</span>}
-											<a href={url(`/work/${entry.id}/`)}>{entry.data.title}</a>
-											{entry.data.outcome && <small>{entry.data.outcome}</small>}
-										</li>
-									))}
-								</ul>
-							) : (
-								<p class="muted">Project write-ups coming shortly.</p>
-							)}
-							<a class="more" href={url('/work')}>All work &rarr;</a>
-						</section>
-					</div>
+					<section>
+						<h3>Case studies</h3>
+						{cases.length > 0 ? (
+							<ul class="mini-list">
+								{cases.map((entry) => (
+									<li>
+										{entry.data.sector && <span class="sector">{entry.data.sector}</span>}
+										<a href={url(`/work/${entry.id}/`)}>{entry.data.title}</a>
+										{entry.data.outcome && <small>{entry.data.outcome}</small>}
+									</li>
+								))}
+							</ul>
+						) : (
+							<p class="muted">Project write-ups shortly.</p>
+						)}
+					</section>
 				</div>
+				<p class="more"><a href={url('/work')}>Full index of work &rarr;</a></p>
 			</section>
 
-			<!-- ============ BAND 6: CONTACT ============ -->
-			<section class="band band-dark cta-band">
-				<div class="band-inner cta-inner">
-					<h2>Where this works best</h2>
-					<p>
-						Problems where the data already exists but nobody has arranged it the right
-						way yet, and problems that cross more than one function. Industry matters
-						less than whether the problem is structural. Recent focus is healthcare
-						operations and multi-location businesses.
-					</p>
-					<ul class="contact-list">
-						<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
-						<li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-						<li><a href="https://github.com/">GitHub</a></li>
-					</ul>
-					<a href={url('/about')} class="btn-solid">How I work</a>
-				</div>
+			<!-- ================= V. CONTACT ================= -->
+			<section id="contact" class="doc-section">
+				<h2><span class="numeral">V</span>Where this works best</h2>
+				<p>
+					Work where the data is already being collected and nobody has had time to look
+					at it properly, or where a problem spans two teams that each think it belongs to
+					the other. Recent focus is healthcare operations and multi-location businesses.
+				</p>
+				<ul class="contact-list">
+					<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
+				</ul>
 			</section>
 		</main>
 		<Footer />
 
 		<style>
-			main { width: 100%; max-width: 100%; margin: 0; }
+			main { max-width: 860px; margin: 0 auto; padding: 0 1.25rem 4rem; }
 
-			.band { width: 100%; padding: 4.5rem 1.5rem; }
-			.band-inner { max-width: 1040px; margin: 0 auto; }
+			.sr-only {
+				position: absolute; width: 1px; height: 1px;
+				overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+			}
 
-			.band-light { background: var(--color-bg); color: var(--color-text-main); }
-			.band-alt { background: var(--color-bg-offset); color: var(--color-text-main); }
-			.band-dark { background: #0f172a; color: #e2e8f0; }
-
-			.section-title { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.2; }
-			.band-dark .section-title { color: #f1f5f9; }
-			.section-intro {
-				margin: 0 0 2.25rem;
-				max-width: 68ch;
+			/* ---------- Masthead ---------- */
+			.masthead {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 2.5rem;
+				align-items: start;
+				padding: 1rem 0 2.25rem;
+			}
+			.masthead h1 { margin: 0 0 0.6rem; font-size: 2.75rem; }
+			.standfirst {
+				margin: 0 0 1.4rem;
+				font-family: var(--font-sans);
+				font-size: 0.85rem;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--color-text-muted);
 				line-height: 1.7;
+			}
+			.abstract {
+				margin: 0 0 1.6rem;
+				font-size: 1.05rem;
+				line-height: 1.75;
+				max-width: 60ch;
+			}
+			.masthead-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+			.masthead-portrait img {
+				display: block;
+				width: 180px; height: 180px;
+				object-fit: cover;
+				border: 1px solid var(--color-border);
+			}
+
+			/* ---------- Contents ---------- */
+			.contents {
+				border-top: 1px solid var(--color-border);
+				border-bottom: 1px solid var(--color-border);
+				padding: 1rem 0;
+				margin-bottom: 1rem;
+			}
+			.contents-label {
+				display: block;
+				font-family: var(--font-sans);
+				font-size: 0.7rem;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--color-text-muted);
+				margin-bottom: 0.6rem;
+			}
+			.contents ol {
+				list-style: none; margin: 0; padding: 0;
+				display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem;
+			}
+			.contents li { display: flex; align-items: baseline; gap: 0.5rem; }
+			.contents a { font-family: var(--font-serif); font-size: 1rem; }
+
+			.numeral {
+				font-family: var(--font-serif);
+				font-size: 0.78em;
+				color: var(--color-text-muted);
+				font-variant-numeric: tabular-nums;
+			}
+
+			/* ---------- Sections ---------- */
+			.doc-section { padding-top: 2.5rem; scroll-margin-top: 5rem; }
+			.doc-section > h2 {
+				display: block;
+				border-bottom: 2px solid var(--color-accent);
+				padding-bottom: 0.5rem;
+				margin-bottom: 1.25rem;
+				font-size: 1.8rem;
+			}
+			.doc-section > h2 .numeral { margin-right: 0.75rem; }
+			.doc-section h3 {
+				font-size: 1.15rem;
+				font-family: var(--font-sans);
+				font-weight: 700;
+				color: var(--color-text-main);
+				margin: 0 0 0.9rem;
+			}
+			.doc-section p { max-width: 68ch; }
+
+			/* ---------- Exhibit ---------- */
+			.exhibit {
+				margin: 1.75rem 0 0;
+				padding: 1.5rem;
+				background: var(--color-paper);
+				border: 1px solid var(--color-border);
+			}
+			.exhibit figcaption {
+				margin-top: 0.9rem;
+				font-size: 0.82rem;
+				font-style: italic;
 				color: var(--color-text-muted);
 			}
-
-			/* ---------- Hero ---------- */
-			.hero-dark {
-				background: #0f172a;
-				background-image:
-					radial-gradient(ellipse 70% 60% at 20% 0%, rgba(96, 165, 250, 0.13), transparent 60%);
-				color: #e2e8f0;
-				padding: 5rem 1.5rem 4rem;
-			}
-			.hero-inner { max-width: 1040px; margin: 0 auto; }
-			.eyebrow {
-				margin: 0 0 1rem;
-				font-size: 0.75rem;
-				font-weight: 800;
-				letter-spacing: 0.16em;
-				text-transform: uppercase;
-				color: #60a5fa;
-			}
-			.hero-inner h1 {
-				margin: 0 0 1.3rem;
-				font-size: 3rem;
-				line-height: 1.15;
-				color: #f8fafc;
-				letter-spacing: -0.01em;
-			}
-			.lede {
-				font-size: 1.1rem;
-				line-height: 1.7;
-				color: #cbd5e1;
-				margin: 0 0 2rem;
-				max-width: 46rem;
-			}
-
-			.byline { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.75rem; }
-			.byline img {
-				display: block;
-				width: 64px; height: 64px;
-				border-radius: 50%;
-				object-fit: cover;
-				border: 1px solid rgba(148, 163, 184, 0.35);
-			}
-			.byline-text { display: flex; flex-direction: column; gap: 0.15rem; }
-			.byline-name { font-size: 1rem; font-weight: 700; color: #f1f5f9; }
-			.byline-role { font-size: 0.85rem; color: #94a3b8; }
-
-			.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
-			.btn-solid, .btn-ghost {
-				display: inline-block;
-				padding: 0.8rem 1.5rem;
-				border-radius: 10px;
-				font-weight: 700;
-				font-size: 0.95rem;
-				text-decoration: none;
-				transition: background-color 0.2s ease, border-color 0.2s ease;
-			}
-			.btn-solid { background: #60a5fa; color: #0f172a; border: 1px solid #60a5fa; }
-			.btn-solid:hover { background: #93c5fd; border-color: #93c5fd; }
-			.btn-ghost {
-				background: transparent;
-				color: #e2e8f0;
-				border: 1px solid rgba(148, 163, 184, 0.45);
-			}
-			.btn-ghost:hover { border-color: #60a5fa; color: #60a5fa; }
-
-			/* ---------- Metrics ---------- */
-			.band-metrics {
-				background: #1e293b;
-				padding: 2.25rem 1.5rem;
-				border-top: 1px solid rgba(148, 163, 184, 0.15);
-			}
-			.metric-row {
-				list-style: none; margin: 0; padding: 0;
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-				gap: 1.5rem 2rem;
-			}
-			.metric-row li { display: flex; flex-direction: column; gap: 0.2rem; }
-			.metric-figure {
-				font-family: var(--font-serif);
-				font-size: 2rem;
-				font-weight: 700;
-				line-height: 1;
-				color: #60a5fa;
-			}
-			.metric-label { font-size: 0.88rem; line-height: 1.45; color: #cbd5e1; }
-
-			/* ---------- Pattern table ---------- */
 			.table-scroll { overflow-x: auto; }
 			.pattern-table {
-				width: 100%;
-				border-collapse: collapse;
-				font-size: 0.92rem;
-				min-width: 720px;
+				width: 100%; border-collapse: collapse;
+				font-size: 0.9rem; min-width: 680px;
 			}
 			.pattern-table th, .pattern-table td {
-				text-align: left;
-				vertical-align: top;
-				padding: 1rem 1rem 1rem 0;
+				text-align: left; vertical-align: top;
+				padding: 0.85rem 1rem 0.85rem 0;
 				border-bottom: 1px solid var(--color-border);
 				line-height: 1.55;
 			}
 			.pattern-table thead th {
 				font-family: var(--font-sans);
-				font-size: 0.72rem;
-				font-weight: 800;
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
+				font-size: 0.68rem; font-weight: 700;
+				letter-spacing: 0.08em; text-transform: uppercase;
 				color: var(--color-text-muted);
-				border-bottom: 2px solid var(--color-border);
-				padding-bottom: 0.6rem;
+				border-bottom: 1.5px solid var(--color-text-muted);
+				padding-bottom: 0.5rem;
 			}
 			.pattern-table tbody th { font-weight: 400; padding-right: 1.25rem; }
+			.pattern-table tbody tr:last-child th,
+			.pattern-table tbody tr:last-child td { border-bottom: none; }
 			.sector-name {
-				display: block;
-				font-family: var(--font-sans);
-				font-weight: 700;
-				font-size: 0.98rem;
-				color: var(--color-text-main);
+				display: block; font-family: var(--font-serif);
+				font-weight: 700; font-size: 1rem; color: var(--color-text-main);
 			}
-			.sector-context {
-				display: block;
-				font-size: 0.82rem;
-				color: var(--color-text-muted);
-				margin-top: 0.15rem;
+			.sector-context, .sector-years {
+				display: block; font-size: 0.8rem;
+				color: var(--color-text-muted); margin-top: 0.15rem;
 			}
-			.sector-years {
-				display: block;
-				font-size: 0.78rem;
-				color: var(--color-text-muted);
-				opacity: 0.75;
-				margin-top: 0.15rem;
-			}
+			.sector-years { opacity: 0.8; }
 			.pattern-table td { color: var(--color-text-muted); }
-			.pattern-cell {
-				color: var(--color-text-main);
-				font-weight: 600;
-			}
-			.result-cell { font-size: 0.88rem; }
+			.pattern-cell { color: var(--color-text-main); font-weight: 600; }
+			.result-cell { font-size: 0.86rem; }
 
-			/* ---------- Method ---------- */
-			.method-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-			.method-cols p {
+			/* ---------- Track record ---------- */
+			.record { margin: 0; }
+			.record-row {
+				display: grid;
+				grid-template-columns: 13rem 1fr;
+				gap: 1.5rem;
+				padding: 0.7rem 0;
+				border-bottom: 1px dotted var(--color-border);
+			}
+			.record-row:last-child { border-bottom: none; }
+			.record dt {
 				margin: 0;
-				line-height: 1.8;
-				color: var(--color-text-muted);
-				font-size: 0.98rem;
+				font-family: var(--font-serif);
+				font-size: 1.1rem; font-weight: 700;
+				color: var(--color-accent);
+			}
+			.record dd {
+				margin: 0; font-size: 0.95rem;
+				line-height: 1.5; color: var(--color-text-muted);
 			}
 
-			/* ---------- Work ---------- */
-			.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
-			.grid-2 .section-title { margin-bottom: 1.25rem; font-size: 1.35rem; }
-			.mini-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+			/* ---------- Work lists ---------- */
+			.grid-2 { margin-top: 0; }
+			.mini-list { list-style: none; margin: 0; padding: 0; }
 			.mini-list li {
-				margin-bottom: 1.25rem;
-				padding-bottom: 1.25rem;
+				margin-bottom: 1.1rem; padding-bottom: 1.1rem;
 				border-bottom: 1px dashed var(--color-border);
 			}
 			.mini-list li:last-child { border-bottom: none; }
 			.mini-list a {
-				display: block;
-				margin: 0.35rem 0 0.25rem;
-				font-family: var(--font-serif);
-				font-size: 1.05rem;
-				font-weight: 600;
-				color: var(--color-text-main);
-				text-decoration: none;
+				display: block; margin: 0.3rem 0 0.2rem;
+				font-family: var(--font-serif); font-size: 1.05rem;
+				font-weight: 600; color: var(--color-text-main);
 				line-height: 1.35;
 			}
 			.mini-list a:hover { color: var(--color-accent); }
 			.mini-list small {
-				display: block;
-				font-size: 0.85rem;
-				color: var(--color-text-muted);
-				line-height: 1.5;
+				display: block; font-size: 0.84rem;
+				color: var(--color-text-muted); line-height: 1.5;
 			}
 			.mini-list .finding {
-				font-weight: 600;
-				color: var(--color-text-main);
-				margin-bottom: 0.3rem;
+				font-weight: 600; color: var(--color-text-main); margin-bottom: 0.25rem;
 			}
 
 			.badge, .sector {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.35rem;
-				font-size: 0.68rem;
-				font-weight: 800;
-				letter-spacing: 0.06em;
-				text-transform: uppercase;
+				display: inline-flex; align-items: center; gap: 0.35rem;
+				font-size: 0.66rem; font-weight: 700;
+				letter-spacing: 0.06em; text-transform: uppercase;
 				color: var(--color-text-muted);
 			}
-			.badge::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 999px; }
+			.badge::before { content: ''; width: 0.42rem; height: 0.42rem; border-radius: 999px; }
 			.badge--public::before { background: #15803d; }
-			.badge--synthetic::before { background: #d97706; }
+			.badge--synthetic::before { background: #b45309; }
 			.badge--client-anonymized::before { background: #15803d; }
-			.badge--mixed::before { background: #2563eb; }
+			.badge--mixed::before { background: var(--color-accent); }
 
 			.muted { color: var(--color-text-muted); font-style: italic; }
-			.more { font-weight: 600; }
+			.more { margin-top: 1.5rem; font-weight: 600; }
 
-			/* ---------- CTA ---------- */
-			.cta-band { padding: 4rem 1.5rem; }
-			.cta-inner {
-				display: flex;
-				flex-direction: column;
-				align-items: flex-start;
-				gap: 1rem;
-			}
-			.cta-inner h2 { margin: 0; font-size: 1.9rem; color: #f8fafc; }
-			.cta-inner p { margin: 0; max-width: 52rem; line-height: 1.75; color: #cbd5e1; }
 			.contact-list {
 				list-style: none; margin: 0; padding: 0;
-				display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+				display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem;
+				font-weight: 600;
 			}
-			.contact-list a { color: #60a5fa; font-weight: 600; }
-			.cta-inner .btn-solid { margin-top: 0.6rem; }
 
-			/* ---------- Responsive ---------- */
-			@media (max-width: 900px) {
-				.method-cols { grid-template-columns: 1fr; gap: 1.4rem; }
-				.grid-2 { grid-template-columns: 1fr; gap: 2.75rem; }
-			}
-			@media (max-width: 768px) {
-				.hero-dark { padding: 3.5rem 1.25rem; }
-				.hero-inner h1 { font-size: 2.1rem; }
-				.hero-inner h1 br { display: none; }
-				.lede { font-size: 1rem; }
-				.band { padding: 3.25rem 1.25rem; }
-				.section-title { font-size: 1.5rem; }
-				.metric-figure { font-size: 1.65rem; }
+			@media (max-width: 720px) {
+				.masthead { grid-template-columns: 1fr; gap: 1.5rem; }
+				.masthead-portrait { order: 1; }
+				.masthead-portrait img { width: 120px; height: 120px; }
+				.masthead h1 { font-size: 2.1rem; }
+				.doc-section > h2 { font-size: 1.5rem; }
+				.record-row { grid-template-columns: 1fr; gap: 0.15rem; }
 			}
 		</style>
 	</body>

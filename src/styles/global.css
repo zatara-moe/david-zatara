@@ -8,6 +8,7 @@
 	/* --- LIGHT THEME (Default) --- */
 	--color-bg: #ffffff;
 	--color-bg-offset: #f6f7f9;
+	--color-paper: #f7f5f0;
 	/* Clean white for premium feel */
 	--color-bg-header: rgba(255, 255, 255, 0.85);
 	--color-text-main: #1a1a1a;
@@ -32,6 +33,7 @@
 	--color-bg: #0f172a;
 	/* Deep Slate (Slate-900) */
 	--color-bg-offset: #1e293b;
+	--color-paper: #16233b;
 	/* Seamless: Same as main BG for a unified, infinite canvas look */
 	--color-bg-header: rgba(15, 23, 42, 0.8);
 	--color-text-main: #e2e8f0;

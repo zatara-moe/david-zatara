@@ -27,16 +27,6 @@ export const SOCIAL_LINKS: ReadonlyArray<{
     href: 'mailto:hello@davidzatara.com',
     icon: 'email',
   },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/',
-    icon: 'linkedin',
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/',
-    icon: 'github',
-  },
 ];
 
 export const FOOTER_CREDIT = {
