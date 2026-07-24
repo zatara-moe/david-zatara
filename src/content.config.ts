@@ -25,8 +25,8 @@ const researchMeta = {
 	keyFinding: z.string().optional(),
 };
 
-const research = defineCollection({
-	loader: glob({ base: './src/content/research', pattern: '**/*.{md,mdx}' }),
+const work = defineCollection({
+	loader: glob({ base: './src/content/work', pattern: '**/*.{md,mdx}' }),
 	schema: ({ image }: SchemaContext) =>
 		z.object({
 			title: z.string(),
@@ -39,42 +39,14 @@ const research = defineCollection({
 			tags: z.array(z.string()).optional(),
 			sector: z.string().optional(),
 			hasDashboard: z.boolean().optional(),
-			...researchMeta,
-		}),
-});
 
-const casestudies = defineCollection({
-	loader: glob({ base: './src/content/casestudies', pattern: '**/*.{md,mdx}' }),
-	schema: ({ image }: SchemaContext) =>
-		z.object({
-			title: z.string(),
-			description: z.string(),
-			pubDate: z.coerce.date(),
-			updatedDate: z.coerce.date().optional(),
-			heroImage: image().optional(),
-			authors: z.array(z.string()).optional(),
-			toc: z.boolean().optional(),
-			tags: z.array(z.string()).optional(),
-			sector: z.string().optional(),
+			// Distinguishes an applied study from an engagement write-up
+			// within the single unified collection.
+			kind: z.enum(['study', 'case-study']).default('study'),
+			status: z.enum(['published', 'in-progress']).default('published'),
 			outcome: z.string().optional(),
-			hasDashboard: z.boolean().optional(),
 			...researchMeta,
 		}),
 });
 
-const blog = defineCollection({
-	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-	schema: ({ image }: SchemaContext) =>
-		z.object({
-			title: z.string(),
-			description: z.string(),
-			pubDate: z.coerce.date(),
-			updatedDate: z.coerce.date().optional(),
-			heroImage: image().optional(),
-			authors: z.array(z.string()).optional(),
-			toc: z.boolean().optional(),
-			tags: z.array(z.string()).optional(),
-		}),
-});
-
-export const collections = { research, casestudies, blog };
+export const collections = { work };

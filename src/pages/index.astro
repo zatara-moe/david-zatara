@@ -8,13 +8,11 @@ import { getCollection } from 'astro:content';
 import { url } from '../utils/paths';
 import patterns from '../data/patterns.json';
 
-const research = (await getCollection('research')).sort(
+const allWork = (await getCollection('work')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-).slice(0, 3);
-
-const cases = (await getCollection('casestudies')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-).slice(0, 2);
+);
+const studies = allWork.filter((e) => e.data.kind !== 'case-study').slice(0, 3);
+const cases = allWork.filter((e) => e.data.kind === 'case-study').slice(0, 2);
 
 const DATA_BADGE: Record<string, string> = {
 	public: 'Real public data',
@@ -61,34 +59,40 @@ const metrics = [
 					</div>
 
 					<div class="hero-buttons">
-						<a href={url('/research')} class="btn-solid">Read the research</a>
+						<a href={url('/work')} class="btn-solid">See the work</a>
 						<a href={url('/about')} class="btn-ghost">How I work</a>
 					</div>
 				</div>
 			</section>
 
-			<!-- ============ BAND 2: METRICS ============ -->
-			<section class="band band-metrics">
+			<!-- ============ BAND 2: THE OPPOSING BELIEF ============ -->
+			<section class="band band-light">
 				<div class="band-inner">
-					<ul class="metric-row">
-						{metrics.map((m) => (
-							<li>
-								<span class="metric-figure">{m.figure}</span>
-								<span class="metric-label">{m.label}</span>
-							</li>
-						))}
-					</ul>
+					<h2 class="section-title">Most companies hire for the industry</h2>
+					<div class="method-cols">
+						<p>
+							The assumption is that fifteen years inside one vertical beats fifteen
+							years across five. For deep domain questions that is correct, and I am not
+							the person to hire for them. Someone who has spent a career in oncology
+							billing knows things I do not.
+						</p>
+						<p>
+							For structural problems it runs the other way. When the failure crosses
+							functions, or the in-house experts are too close to see the shape of it, the
+							useful thing is having watched the same shape fail in four other industries
+							first. That is what the table below is.
+						</p>
+					</div>
 				</div>
 			</section>
 
-			<!-- ============ BAND 3: THE EVIDENCE TABLE ============ -->
-			<section class="band band-light">
+			<!-- ============ BAND 3: THE EVIDENCE ============ -->
+			<section class="band band-alt">
 				<div class="band-inner">
 					<h2 class="section-title">The same pattern, five industries</h2>
 					<p class="section-intro">
 						Each row is a real problem from a different sector. The first two columns
-						change every time. The third one does not. That repetition is the whole
-						argument for hiring someone with range instead of someone with one vertical.
+						change every time. The third one does not.
 					</p>
 
 					<div class="table-scroll">
@@ -120,24 +124,17 @@ const metrics = [
 				</div>
 			</section>
 
-			<!-- ============ BAND 4: METHOD ============ -->
-			<section class="band band-dark">
+			<!-- ============ BAND 4: METRICS ============ -->
+			<section class="band band-metrics">
 				<div class="band-inner">
-					<h2 class="section-title">Why the range is the qualification</h2>
-					<div class="method-cols">
-						<p>
-							I hold a lot of unrelated systems in my head at once and notice when two
-							of them are shaped the same way. That is why the industry list is on the
-							front page instead of buried in a résumé. It is not a list of jobs. It is
-							the input to the method.
-						</p>
-						<p>
-							Most senior analysts have depth in one vertical and are extrapolating
-							outside it. I have seen the same queue-ownership failure in a nonprofit
-							campaign, a clinic billing cycle, and a warehouse reorder process. By the
-							fourth time, you stop needing the domain tour to find it.
-						</p>
-					</div>
+					<ul class="metric-row">
+						{metrics.map((m) => (
+							<li>
+								<span class="metric-figure">{m.figure}</span>
+								<span class="metric-label">{m.label}</span>
+							</li>
+						))}
+					</ul>
 				</div>
 			</section>
 
@@ -146,15 +143,15 @@ const metrics = [
 				<div class="band-inner">
 					<div class="grid-2">
 						<section>
-							<h2 class="section-title">Recent research</h2>
-							{research.length > 0 ? (
+							<h2 class="section-title">Recent studies</h2>
+							{studies.length > 0 ? (
 								<ul class="mini-list">
-									{research.map((entry) => (
+									{studies.map((entry) => (
 										<li>
 											<span class={`badge badge--${entry.data.dataType}`}>
 												{DATA_BADGE[entry.data.dataType]}
 											</span>
-											<a href={url(`/research/${entry.id}/`)}>{entry.data.title}</a>
+											<a href={url(`/work/${entry.id}/`)}>{entry.data.title}</a>
 											{entry.data.keyFinding && <small class="finding">{entry.data.keyFinding}</small>}
 											<small><FormattedDate date={entry.data.pubDate} /></small>
 										</li>
@@ -163,7 +160,7 @@ const metrics = [
 							) : (
 								<p class="muted">Studies in progress. First publications coming shortly.</p>
 							)}
-							<a class="more" href={url('/research')}>All research &rarr;</a>
+							<a class="more" href={url('/work')}>All work &rarr;</a>
 						</section>
 
 						<section>
@@ -173,7 +170,7 @@ const metrics = [
 									{cases.map((entry) => (
 										<li>
 											{entry.data.sector && <span class="sector">{entry.data.sector}</span>}
-											<a href={url(`/casestudies/${entry.id}/`)}>{entry.data.title}</a>
+											<a href={url(`/work/${entry.id}/`)}>{entry.data.title}</a>
 											{entry.data.outcome && <small>{entry.data.outcome}</small>}
 										</li>
 									))}
@@ -181,7 +178,7 @@ const metrics = [
 							) : (
 								<p class="muted">Project write-ups coming shortly.</p>
 							)}
-							<a class="more" href={url('/casestudies')}>All case studies &rarr;</a>
+							<a class="more" href={url('/work')}>All work &rarr;</a>
 						</section>
 					</div>
 				</div>
@@ -190,11 +187,12 @@ const metrics = [
 			<!-- ============ BAND 6: CONTACT ============ -->
 			<section class="band band-dark cta-band">
 				<div class="band-inner cta-inner">
-					<h2>What I am looking for</h2>
+					<h2>Where this works best</h2>
 					<p>
 						Problems where the data already exists but nobody has arranged it the right
-						way yet. Industry matters less than whether the problem is real. Recent
-						focus is healthcare operations and multi-location businesses.
+						way yet, and problems that cross more than one function. Industry matters
+						less than whether the problem is structural. Recent focus is healthcare
+						operations and multi-location businesses.
 					</p>
 					<ul class="contact-list">
 						<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
@@ -214,6 +212,7 @@ const metrics = [
 			.band-inner { max-width: 1040px; margin: 0 auto; }
 
 			.band-light { background: var(--color-bg); color: var(--color-text-main); }
+			.band-alt { background: var(--color-bg-offset); color: var(--color-text-main); }
 			.band-dark { background: #0f172a; color: #e2e8f0; }
 
 			.section-title { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.2; }
@@ -368,7 +367,7 @@ const metrics = [
 			.method-cols p {
 				margin: 0;
 				line-height: 1.8;
-				color: #cbd5e1;
+				color: var(--color-text-muted);
 				font-size: 0.98rem;
 			}
 

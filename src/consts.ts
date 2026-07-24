@@ -4,8 +4,6 @@ export const SITE_TITLE = 'David Zatara';
 export const SITE_DESCRIPTION =
   'Cross-industry operations analysis. Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and industrial operations, plus applied research on public datasets.';
 
-export const CV_URL = '/cv.pdf';
-
 export const CONTACT = {
   organization: 'David Zatara',
   addressLines: [

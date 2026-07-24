@@ -1,4 +1,5 @@
 ---
+kind: 'case-study'
 title: 'Template: Case Study Structure'
 description: 'A working template for engagement write-ups. Duplicate this file to document a new client project.'
 pubDate: 2026-07-23

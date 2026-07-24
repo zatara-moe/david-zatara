@@ -2,7 +2,6 @@
 const today = new Date();
 import {
   CONTACT,
-  CV_URL,
   FOOTER_CREDIT,
   SITE_DESCRIPTION,
   SITE_TITLE,
@@ -11,7 +10,6 @@ import {
 import Search from './Search.astro';
 import { url } from '../utils/paths';
 
-const cvHref = CV_URL ? url(CV_URL) : null;
 ---
 
 <footer class="site-footer">
@@ -30,11 +28,9 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             <h4>Quick Links</h4>
             <ul>
                 <li><a href={url('/')}>Home</a></li>
-                <li><a href={url('/research')}>Research</a></li>
-                <li><a href={url('/projects')}>Projects</a></li>
-                <li><a href={url('/casestudies')}>Case Studies</a></li>
+                <li><a href={url('/work')}>Work</a></li>
                 <li><a href={url('/about')}>About</a></li>
-                {cvHref && <li><a href={cvHref} target="_blank">Download CV</a></li>}
+                <li><a href={url('/about')}>About</a></li>
             </ul>
         </div>
 

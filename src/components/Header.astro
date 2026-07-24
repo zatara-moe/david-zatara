@@ -1,9 +1,8 @@
 ---
 import HeaderLink from './HeaderLink.astro';
-import { CV_URL, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 import { url } from '../utils/paths';
 
-const cvHref = CV_URL ? url(CV_URL) : null;
 ---
 
 <header>
@@ -12,20 +11,8 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         
 		<div class="internal-links">
 			<HeaderLink href={url('/')}>Home</HeaderLink>
-			<HeaderLink href={url('/research')}>Research</HeaderLink>
-			<HeaderLink href={url('/casestudies')}>Case Studies</HeaderLink>
-			<HeaderLink href={url('/projects')}>Projects</HeaderLink>
+			<HeaderLink href={url('/work')}>Work</HeaderLink>
 			<HeaderLink href={url('/about')}>About</HeaderLink>
-			<div class="dropdown">
-				<button class="dropbtn">Notes</button>
-				<div class="dropdown-content">
-					<HeaderLink href={url('/blog')}>Notes</HeaderLink>
-					<HeaderLink href={url('/tags')}>Tags</HeaderLink>
-					
-				</div>
-			</div>
-			{cvHref && <HeaderLink href={cvHref} target="_blank">CV</HeaderLink>}
-		</div>
 
         <div class="header-actions">
             
@@ -40,7 +27,6 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             <button id="menu-toggle" aria-label="Toggle Menu">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
-        </div>
 	</nav>
 
     <div id="mobile-menu" class="mobile-menu hidden">
@@ -49,20 +35,9 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             <button id="search-toggle-mobile" class="search-toggle" aria-label="Search site">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
-        </div>
         <a href={url('/')}>Home</a>
-        <a href={url('/research')}>Research</a>
-        <a href={url('/casestudies')}>Case Studies</a>
-        <a href={url('/projects')}>Projects</a>
+        <a href={url('/work')}>Work</a>
         <a href={url('/about')}>About</a>
-        <span class="mobile-menu-section">Notes</span>
-        <div class="mobile-submenu">
-            <a href={url('/blog')}>Notes</a>
-            <a href={url('/tags')}>Tags</a>
-            
-        </div>
-        {cvHref && <a href={cvHref} target="_blank">CV</a>}
-    </div>
 </header>
 
 <script>
@@ -325,7 +300,6 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         border-top: 1px solid var(--color-border);
         padding-top: 0.75rem;
     }
-    .mobile-submenu {
         display: flex;
         flex-direction: column;
         padding-left: 1rem;
