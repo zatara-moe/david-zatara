@@ -2,12 +2,12 @@
 
 export const SITE_TITLE = 'David Zatara';
 export const SITE_DESCRIPTION =
-  'Cross-industry operations analysis. Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and industrial operations, plus applied research on public datasets.';
+  'Process analysis and improvement across five sectors. Teardowns of processes that are public by law, using public data, with methods and limitations stated.';
 
 export const CONTACT = {
   organization: 'David Zatara',
   addressLines: [
-    'Data & Business Analysis',
+    'Process Analysis & Improvement',
     'Los Angeles, California',
   ],
   emails: [

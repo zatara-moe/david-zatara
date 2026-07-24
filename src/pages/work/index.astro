@@ -31,7 +31,7 @@ const sectors = [...new Set(entries.map((e) => e.data.sector).filter(Boolean))] 
   <head>
     <BaseHead
       title={`Work | ${SITE_TITLE}`}
-      description="Applied studies and project write-ups. Each states its data source, method, and limitations."
+      description="Teardowns of public processes and write-ups of past projects. Each states its data source, method, and limitations."
     />
   </head>
   <body>
@@ -40,9 +40,9 @@ const sectors = [...new Set(entries.map((e) => e.data.sector).filter(Boolean))] 
       <section class="intro">
         <h1>Work</h1>
         <p>
-          Applied studies on public datasets and write-ups of past projects. Each one
-          states where its data came from, what was done to it, and what it cannot tell
-          you.
+          Teardowns of processes that are public by law, plus write-ups of past
+          projects. Each one states where the data came from, what was done to it, and
+          which questions it cannot answer.
         </p>
       </section>
 
@@ -58,7 +58,7 @@ const sectors = [...new Set(entries.map((e) => e.data.sector).filter(Boolean))] 
       )}
 
       {entries.length === 0 ? (
-        <p class="empty">Nothing published yet. Studies in progress will appear here.</p>
+        <p class="empty">Nothing published yet. The first teardown is in progress.</p>
       ) : (
         <div class="work-grid">
           {entries.map((entry) => (
