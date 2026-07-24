@@ -412,9 +412,11 @@ const fallbackHero = id ? url(`/blog/${id}.png`) : url('/og.png');
 				text-align: center;
 				line-height: 1.2;
 			}
+			/* Article titles sit one deliberate step below page titles (2.75rem
+			   in the global scale). Everything else about them is inherited. */
 			.title h1 {
 				margin: 0 0 0.5em 0;
-				font-size: 2.2rem;
+				font-size: 2.25rem;
 			}
 			.date {
 				margin-bottom: 0.5em;
@@ -437,7 +439,7 @@ const fallbackHero = id ? url(`/blog/${id}.png`) : url('/og.png');
 			}
 			@media (max-width: 768px) {
 				.title h1 {
-					font-size: 1.6rem;
+					font-size: 1.75rem;   /* 28px — one step under the 34px index h1 */
 				}
 				.prose {
 					padding: 1rem 0.5rem;

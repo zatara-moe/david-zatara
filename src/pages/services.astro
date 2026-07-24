@@ -68,24 +68,15 @@ const notFor = [
 			description="Engagement types, sectors, and an honest account of where this work does not fit."
 		/>
 		<style>
+			/* Left-aligned to match the Research and Notes index pages. Centered
+			   headings on two of four index pages made page entry feel random. */
 			.services-hero {
-				text-align: center;
 				margin-bottom: 3rem;
 				padding: 2rem 0;
 			}
-			.services-hero h1 {
-				font-family: var(--font-serif);
-				font-size: 3.2rem;
-				margin: 0 0 1rem 0;
-				letter-spacing: -0.02em;
-			}
-			.services-hero p {
-				font-size: 1.15rem;
-				color: var(--color-text-muted);
-				max-width: 700px;
-				margin: 0 auto;
-				line-height: 1.7;
-			}
+			/* h1 size comes from the global scale — do not override. */
+			.services-hero h1 { margin: 0 0 1rem 0; }
+			.services-hero .page-intro { margin: 0; }
 			.engagement-card {
 				padding: 2rem;
 				background-color: var(--color-bg-offset);
@@ -197,9 +188,7 @@ const notFor = [
 				margin: 0 auto 1.5rem;
 				line-height: 1.7;
 			}
-			@media (max-width: 768px) {
-				.services-hero h1 { font-size: 2.4rem; }
-			}
+
 		</style>
 	</head>
 	<body>
@@ -207,7 +196,7 @@ const notFor = [
 		<main>
 			<section class="services-hero">
 				<h1>Services</h1>
-				<p>
+				<p class="page-intro">
 					Three engagement types, the sectors where this work has the most traction,
 					and a plain account of the cases where you should hire someone else.
 				</p>

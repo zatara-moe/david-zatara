@@ -20,25 +20,14 @@ const projects = projectsData.sort((a, b) => b.year - a.year);
 				margin: 0 auto;
 			}
 			.projects-hero {
-				text-align: center;
-				margin-bottom: 4rem;
+				margin-bottom: 3rem;
 				padding: 2rem 0;
 			}
 			.projects-hero h1 {
-				font-family: var(--font-serif);
-				font-size: 3.2rem;
+				/* size from global scale */
 				margin: 0 0 1rem 0;
-				color: var(--color-text-main);
-				letter-spacing: -0.02em;
-				line-height: 1.2;
 			}
-			.projects-hero p {
-				font-size: 1.15rem;
-				color: var(--color-text-muted);
-				max-width: 700px;
-				margin: 0 auto;
-				line-height: 1.7;
-			}
+			.projects-hero .page-intro { margin: 0; }
 			.projects-grid {
 				display: grid;
 				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -118,10 +107,12 @@ const projects = projectsData.sort((a, b) => b.year - a.year);
 				color: inherit;
 				text-decoration: none;
 			}
+			/* Card body copy is 1rem/1.65 site-wide — matches .blog-desc on the
+			   Notes index so equivalent content reads at one size. */
 			.project-description {
 				color: var(--color-text-muted);
-				font-size: 0.95rem;
-				line-height: 1.6;
+				font-size: 1rem;
+				line-height: 1.65;
 				margin-bottom: 1.5rem;
 				flex: 1;
 			}
@@ -157,7 +148,7 @@ const projects = projectsData.sort((a, b) => b.year - a.year);
 				gap: 0.5rem;
 			}
 			@media (max-width: 768px) {
-				.projects-hero h1 { font-size: 2.5rem; }
+				
 				.projects-grid { gap: 2rem; }
 				.project-content-wrapper { padding: 1.5rem; }
 			}
@@ -168,7 +159,7 @@ const projects = projectsData.sort((a, b) => b.year - a.year);
 		<main class="projects-section">
 			<div class="projects-hero">
 				<h1>Case Studies</h1>
-				<p>Engagement write-ups. Figures come from each client's own before-and-after reporting rather than controlled comparison, and are noted as such.</p>
+				<p class="page-intro">Engagement write-ups. Figures come from each client's own before-and-after reporting rather than controlled comparison, and are noted as such.</p>
 			</div>
 			
 			<div class="projects-grid">

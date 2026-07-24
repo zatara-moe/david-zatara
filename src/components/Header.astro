@@ -113,12 +113,16 @@ const cvHref = CV_URL ? url(CV_URL) : null;
 		margin: 0 auto;
 		height: 4.5rem;
 	}
+	/* The site name is a wordmark: it must read as the same thing in the nav,
+	   the hero, and the footer. The theme set this to the sans face while the
+	   hero and footer render it in the serif, so the same name appeared in two
+	   different typefaces one inch apart. Serif everywhere. */
 	h2 {
 		margin: 0;
 		font-size: 1.3em;
-		font-family: var(--font-sans);
+		font-family: var(--font-serif);
         font-weight: 700;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
 	}
 	h2 a {
 		text-decoration: none;

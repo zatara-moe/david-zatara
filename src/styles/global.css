@@ -109,13 +109,27 @@ h5 {
 	margin-bottom: 0.75rem;
 }
 
+/* Type scale. One ratio (~1.25) applied site-wide so a heading level means the
+   same thing on every page. Page templates should NOT override these sizes —
+   before this was centralised the six top-level pages rendered h1 at 35.2px,
+   40px, 48px, and 51.2px, which read as four different sites. */
 h1 {
-	font-size: 2.5rem;
+	font-size: 2.75rem;   /* 44px */
+	line-height: 1.15;
+	letter-spacing: -0.015em;
 	margin-top: 0;
 }
 
+/* 44px is too large on a phone — it wraps awkwardly and eats the first screen.
+   One step down below the tablet breakpoint. */
+@media (max-width: 768px) {
+	h1 { font-size: 2.125rem; }  /* 34px */
+	h2 { font-size: 1.625rem; }  /* 26px */
+	h3 { font-size: 1.3rem; }    /* ~21px */
+}
+
 h2 {
-	font-size: 2rem;
+	font-size: 2rem;      /* 32px */
 	margin-top: 2rem;
 	border-bottom: 2px solid var(--color-accent);
 	padding-bottom: 0.5rem;
@@ -123,9 +137,31 @@ h2 {
 }
 
 h3 {
-	font-size: 1.5rem;
+	font-size: 1.5rem;    /* 24px */
 	color: var(--color-accent);
 	margin-top: 1.5rem;
+}
+
+/* Standfirst / deck: the line under an h1. Sans, uppercase, muted — used on
+   the home hero and available to any page that needs a subtitle. Semantically
+   a <p>, not an <h2>, so it never competes with the heading hierarchy. */
+.standfirst {
+	font-family: var(--font-sans);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.55;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+	margin: 0 0 1.5rem;
+}
+
+/* Page intro paragraph under an h1 on index-style pages. */
+.page-intro {
+	font-size: 1.15rem;
+	line-height: 1.7;
+	color: var(--color-text-muted);
+	max-width: 62ch;
 }
 
 p {

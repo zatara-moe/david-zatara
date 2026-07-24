@@ -116,11 +116,12 @@ const { posts, currentPage, totalPages, nextPage, prevPage } = Astro.props;
             .meta-divider {
                 color: #ddd;
             }
+            /* Matches .project-description on the Case Studies index. */
             .blog-desc {
                 margin: 0 0 1.5rem 0;
                 color: var(--color-text-muted);
-                line-height: 1.7;
-                font-size: 1.05rem;
+                line-height: 1.65;
+                font-size: 1rem;
             }
             .read-more {
                 font-size: 0.9rem;
@@ -161,8 +162,8 @@ const { posts, currentPage, totalPages, nextPage, prevPage } = Astro.props;
 		<Header />
 		<main>
 			<h1>Notes</h1>
-            <p style="margin-bottom: 2rem; max-width: 700px; color: var(--color-text-muted);">
-                Explore our latest research highlights, tutorials, and announcements.
+            <p class="page-intro" style="margin-bottom: 2rem;">
+                Working notes on process analysis, measurement, and where this work does and does not apply.
             </p>
 
             <div class="blog-list">

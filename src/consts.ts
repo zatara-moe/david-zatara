@@ -32,13 +32,6 @@ export const SOCIAL_LINKS: ReadonlyArray<{
     href: 'mailto:hello@davidzatara.com',
     icon: 'email',
   },
-  // TODO: confirm this LinkedIn URL is correct before publishing, or delete
-  // this entry — a broken profile link is worse than no link.
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/davidzatara/',
-    icon: 'linkedin',
-  },
 ];
 
 export const FOOTER_CREDIT = {
