@@ -1,0 +1,111 @@
+---
+/**
+ * Embeds a standalone interactive dashboard (a self-contained HTML file placed
+ * in /public/dashboards/) inside a research article.
+ *
+ * Usage in an .mdx file:
+ *   <Dashboard src="/dashboards/senior-living-board-report.html"
+ *              title="Senior Living Board Report"
+ *              height={900} />
+ *
+ * The dashboard is sandboxed in an iframe so its styles and scripts cannot
+ * collide with the site. A "full screen" link is always provided because
+ * dashboards are hard to read in a narrow column on mobile.
+ */
+interface Props {
+  src: string;
+  title: string;
+  height?: number;
+  caption?: string;
+}
+
+const { src, title, height = 820, caption } = Astro.props;
+---
+
+<figure class="dashboard-embed">
+  <div class="dashboard-bar">
+    <span class="dashboard-title">{title}</span>
+    <a href={src} target="_blank" rel="noopener noreferrer" class="dashboard-expand">
+      Open full screen
+    </a>
+  </div>
+  <iframe
+    src={src}
+    title={title}
+    loading="lazy"
+    style={`height:${height}px`}
+    sandbox="allow-scripts allow-same-origin allow-popups"
+  ></iframe>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .dashboard-embed {
+    /* Break out of the prose column: dashboards need room to breathe. */
+    position: relative;
+    width: 100vw;
+    max-width: 1180px;
+    margin: 2.75rem 0 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--color-bg-offset);
+    box-shadow: var(--shadow-md);
+  }
+
+  .dashboard-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+  .dashboard-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .dashboard-expand {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .dashboard-expand:hover { text-decoration: underline; }
+
+  .dashboard-embed iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #fff;
+  }
+
+  .dashboard-embed figcaption {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    text-align: left;
+  }
+
+  @media (max-width: 1240px) {
+    .dashboard-embed {
+      width: 100%;
+      max-width: 100%;
+      left: 0;
+      transform: none;
+    }
+  }
+  @media (max-width: 768px) {
+    .dashboard-embed { border-radius: 14px; margin: 2rem 0; }
+    .dashboard-embed iframe { height: 560px !important; }
+  }
+</style>

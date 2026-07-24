@@ -1,0 +1,217 @@
+---
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  dataType: 'public' | 'synthetic' | 'client-anonymized' | 'mixed';
+  dataSource?: string;
+  dataSourceUrl?: string;
+  methods?: string[];
+  lastAnalyzed?: Date;
+  limitations?: string;
+  reproducibleUrl?: string;
+  keyFinding?: string;
+}
+
+const {
+  dataType,
+  dataSource,
+  dataSourceUrl,
+  methods = [],
+  lastAnalyzed,
+  limitations,
+  reproducibleUrl,
+  keyFinding,
+} = Astro.props;
+
+const DATA_TYPE_LABELS: Record<string, { label: string; note: string; tone: string }> = {
+  public: {
+    label: 'Real public data',
+    note: 'Findings are computed from publicly available datasets.',
+    tone: 'verified',
+  },
+  synthetic: {
+    label: 'Illustrative data',
+    note: 'Figures are synthetic and shown to demonstrate method, not to report real-world results.',
+    tone: 'caution',
+  },
+  'client-anonymized': {
+    label: 'Client data (anonymized)',
+    note: 'Based on real engagement data. Identifying details removed.',
+    tone: 'verified',
+  },
+  mixed: {
+    label: 'Mixed: real + illustrative',
+    note: 'Some figures come from public data; others are illustrative. Each is labeled in context.',
+    tone: 'mixed',
+  },
+};
+
+const badge = DATA_TYPE_LABELS[dataType];
+---
+
+<aside class="research-meta" aria-label="Research metadata">
+  {keyFinding && (
+    <div class="key-finding">
+      <span class="key-finding__label">Key finding</span>
+      <p>{keyFinding}</p>
+    </div>
+  )}
+
+  <div class="meta-grid">
+    <div class={`meta-item meta-item--badge meta-item--${badge.tone}`}>
+      <span class="meta-label">Data</span>
+      <span class="meta-value">{badge.label}</span>
+      <span class="meta-note">{badge.note}</span>
+    </div>
+
+    {dataSource && (
+      <div class="meta-item">
+        <span class="meta-label">Source</span>
+        <span class="meta-value">
+          {dataSourceUrl ? (
+            <a href={dataSourceUrl} target="_blank" rel="noopener noreferrer">{dataSource}</a>
+          ) : dataSource}
+        </span>
+      </div>
+    )}
+
+    {methods.length > 0 && (
+      <div class="meta-item">
+        <span class="meta-label">Methods</span>
+        <span class="meta-value">{methods.join(', ')}</span>
+      </div>
+    )}
+
+    {lastAnalyzed && (
+      <div class="meta-item">
+        <span class="meta-label">Analysis run</span>
+        <span class="meta-value"><FormattedDate date={lastAnalyzed} /></span>
+      </div>
+    )}
+
+    {reproducibleUrl && (
+      <div class="meta-item">
+        <span class="meta-label">Reproduce</span>
+        <span class="meta-value">
+          <a href={reproducibleUrl} target="_blank" rel="noopener noreferrer">Code and queries</a>
+        </span>
+      </div>
+    )}
+  </div>
+
+  {limitations && (
+    <details class="limitations">
+      <summary>What this analysis cannot tell you</summary>
+      <p>{limitations}</p>
+    </details>
+  )}
+</aside>
+
+<style>
+  .research-meta {
+    margin: 0 0 2.5rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-bg-offset);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .key-finding {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .key-finding__label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .key-finding p {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--color-text-main);
+    text-align: left;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+  .meta-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .meta-value {
+    font-size: 0.94rem;
+    color: var(--color-text-main);
+    font-weight: 600;
+  }
+  .meta-value a {
+    color: var(--color-accent);
+  }
+  .meta-note {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  .meta-item--badge .meta-value::before {
+    content: '';
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.45rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .meta-item--verified .meta-value::before { background: #15803d; }
+  .meta-item--caution  .meta-value::before { background: #d97706; }
+  .meta-item--mixed    .meta-value::before { background: #2563eb; }
+
+  .limitations {
+    margin: 1.25rem 0 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-bg);
+  }
+  .limitations summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-text-main);
+  }
+  .limitations p {
+    margin: 0.7rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    text-align: left;
+  }
+
+  @media (max-width: 768px) {
+    .research-meta { padding: 1rem; border-radius: 14px; }
+    .meta-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+  }
+</style>

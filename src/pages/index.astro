@@ -1,0 +1,419 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+import { url } from '../utils/paths';
+
+const research = (await getCollection('research')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+).slice(0, 3);
+
+const cases = (await getCollection('casestudies')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+).slice(0, 2);
+
+const DATA_BADGE: Record<string, string> = {
+	public: 'Real public data',
+	synthetic: 'Illustrative data',
+	'client-anonymized': 'Client data (anonymized)',
+	mixed: 'Real + illustrative',
+};
+
+const capabilities = [
+	{
+		n: '01',
+		title: 'Analysis & reporting',
+		body: 'Consolidating data that lives in scattered places, finding the specific problem inside it, and reporting it in terms someone can act on.',
+	},
+	{
+		n: '02',
+		title: 'Dashboards',
+		body: 'Reporting you keep using after the project ends. Built in Power BI, Looker Studio, Excel, or Google Sheets depending on where your data already lives.',
+	},
+	{
+		n: '03',
+		title: 'Benchmarking',
+		body: 'A number on its own means nothing. I read your figures against what is normal for your industry and your size, so you know whether something is a problem.',
+	},
+	{
+		n: '04',
+		title: 'Applied research',
+		body: 'Studies on public datasets, published openly with methods and limitations stated. The work on this site is the sample.',
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<!-- ============ DARK HERO ============ -->
+			<section class="hero-dark">
+				<div class="hero-inner">
+					<div class="hero-text">
+						<p class="eyebrow">Data &amp; Business Analysis</p>
+						<h1>What is your data<br />actually telling you?</h1>
+						<p class="lede">
+							I work with operations-heavy businesses to find the decision hiding
+							inside their numbers. Not a chart that restates what you already know,
+							but the two or three things worth acting on and the reasoning for why
+							they matter.
+						</p>
+						<div class="hero-buttons">
+							<a href={url('/research')} class="btn-solid">Read the research</a>
+							<a href={url('/about')} class="btn-ghost">About this practice</a>
+						</div>
+					</div>
+					<div class="hero-portrait">
+						<img src={url('/david-zatara.jpg')} alt="David Zatara" width="320" height="320" />
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ LIGHT: CAPABILITIES ============ -->
+			<section class="band band-light">
+				<div class="band-inner">
+					<h2 class="section-title">What I do</h2>
+					<div class="cap-grid">
+						{capabilities.map((c) => (
+							<div class="cap">
+								<span class="cap-num">{c.n}</span>
+								<h3>{c.title}</h3>
+								<p>{c.body}</p>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ DARK: APPROACH / TRUST ============ -->
+			<section class="band band-dark">
+				<div class="band-inner approach-inner">
+					<h2 class="section-title">How the work is published</h2>
+					<div class="approach-cols">
+						<p>
+							Every study on this site states where its data came from, what was done
+							to it, and what it cannot tell you. Findings computed from public datasets
+							are labeled as such. Figures that are illustrative are labeled as
+							illustrative. Nothing is presented as a result unless it is one.
+						</p>
+						<p>
+							That is partly a matter of doing the work honestly. It is also the most
+							useful thing an analyst can show you before you hire them, because it
+							tells you how they will handle your data when the answer is inconvenient.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ LIGHT: RECENT WORK ============ -->
+			<section class="band band-light">
+				<div class="band-inner">
+					<div class="grid-2">
+						<section>
+							<h2 class="section-title">Recent research</h2>
+							{research.length > 0 ? (
+								<ul class="mini-list">
+									{research.map((entry) => (
+										<li>
+											<span class={`badge badge--${entry.data.dataType}`}>
+												{DATA_BADGE[entry.data.dataType]}
+											</span>
+											<a href={url(`/research/${entry.id}/`)}>{entry.data.title}</a>
+											<small><FormattedDate date={entry.data.pubDate} /></small>
+										</li>
+									))}
+								</ul>
+							) : (
+								<p class="muted">Studies in progress. First publications coming shortly.</p>
+							)}
+							<a class="more" href={url('/research')}>All research &rarr;</a>
+						</section>
+
+						<section>
+							<h2 class="section-title">Case studies</h2>
+							{cases.length > 0 ? (
+								<ul class="mini-list">
+									{cases.map((entry) => (
+										<li>
+											{entry.data.sector && <span class="sector">{entry.data.sector}</span>}
+											<a href={url(`/casestudies/${entry.id}/`)}>{entry.data.title}</a>
+											{entry.data.outcome && <small>{entry.data.outcome}</small>}
+										</li>
+									))}
+								</ul>
+							) : (
+								<p class="muted">Engagement write-ups coming shortly.</p>
+							)}
+							<a class="more" href={url('/casestudies')}>All case studies &rarr;</a>
+						</section>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ DARK: CTA ============ -->
+			<section class="band band-dark cta-band">
+				<div class="band-inner cta-inner">
+					<h2>Start small</h2>
+					<p>
+						Send a sample of your data and the question you are stuck on. I will tell
+						you what I see before either of us commits to anything.
+					</p>
+					<a href={url('/about')} class="btn-solid">How I work</a>
+				</div>
+			</section>
+		</main>
+		<Footer />
+
+		<style>
+			main { width: 100%; max-width: 100%; margin: 0; }
+
+			/* ---------- Shared band system ---------- */
+			.band { width: 100%; padding: 4.5rem 1.5rem; }
+			.band-inner { max-width: 960px; margin: 0 auto; }
+
+			.band-light {
+				background: var(--color-bg);
+				color: var(--color-text-main);
+			}
+			.band-dark {
+				background: #0f172a;
+				color: #e2e8f0;
+			}
+			html[data-theme='dark'] .band-light {
+				background: var(--color-bg);
+			}
+
+			.section-title {
+				margin: 0 0 2rem;
+				font-size: 1.75rem;
+				line-height: 1.2;
+			}
+			.band-dark .section-title { color: #f1f5f9; }
+
+			/* ---------- Dark hero ---------- */
+			.hero-dark {
+				background: #0f172a;
+				background-image:
+					radial-gradient(ellipse 70% 60% at 20% 0%, rgba(96, 165, 250, 0.13), transparent 60%),
+					radial-gradient(ellipse 50% 50% at 90% 100%, rgba(96, 165, 250, 0.07), transparent 60%);
+				color: #e2e8f0;
+				padding: 5.5rem 1.5rem 5rem;
+			}
+			.hero-inner {
+				max-width: 960px;
+				margin: 0 auto;
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 4rem;
+				align-items: center;
+			}
+			.eyebrow {
+				margin: 0 0 1rem;
+				font-size: 0.75rem;
+				font-weight: 800;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				color: #60a5fa;
+			}
+			.hero-text h1 {
+				margin: 0 0 1.4rem;
+				font-size: 3.1rem;
+				line-height: 1.1;
+				color: #f8fafc;
+				letter-spacing: -0.01em;
+			}
+			.lede {
+				font-size: 1.1rem;
+				line-height: 1.75;
+				color: #94a3b8;
+				margin: 0 0 2.2rem;
+				max-width: 34rem;
+			}
+
+			.hero-portrait img {
+				display: block;
+				width: 300px;
+				height: 300px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 1px solid rgba(148, 163, 184, 0.28);
+				box-shadow:
+					0 0 0 10px rgba(96, 165, 250, 0.05),
+					0 25px 55px rgba(0, 0, 0, 0.45);
+				filter: none;
+			}
+			html[data-theme='dark'] .hero-portrait img { filter: none; }
+
+			/* ---------- Buttons ---------- */
+			.hero-buttons, .cta-inner { display: flex; gap: 1rem; flex-wrap: wrap; }
+			.btn-solid, .btn-ghost {
+				display: inline-block;
+				padding: 0.8rem 1.5rem;
+				border-radius: 10px;
+				font-weight: 700;
+				font-size: 0.95rem;
+				text-decoration: none;
+				transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+			}
+			.btn-solid {
+				background: #60a5fa;
+				color: #0f172a;
+				border: 1px solid #60a5fa;
+			}
+			.btn-solid:hover { background: #93c5fd; border-color: #93c5fd; transform: translateY(-1px); }
+			.btn-ghost {
+				background: transparent;
+				color: #e2e8f0;
+				border: 1px solid rgba(148, 163, 184, 0.45);
+			}
+			.btn-ghost:hover { border-color: #60a5fa; color: #60a5fa; transform: translateY(-1px); }
+
+			/* ---------- Capabilities ---------- */
+			.cap-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+				gap: 2.5rem 3rem;
+			}
+			.cap-num {
+				display: block;
+				margin-bottom: 0.7rem;
+				font-family: var(--font-sans);
+				font-size: 0.78rem;
+				font-weight: 800;
+				letter-spacing: 0.1em;
+				color: var(--color-accent);
+				opacity: 0.65;
+			}
+			.cap h3 {
+				margin: 0 0 0.55rem;
+				font-size: 1.05rem;
+				font-family: var(--font-sans);
+				font-weight: 700;
+				color: var(--color-text-main);
+			}
+			.cap p {
+				margin: 0;
+				font-size: 0.94rem;
+				line-height: 1.65;
+				color: var(--color-text-muted);
+			}
+
+			/* ---------- Approach (dark) ---------- */
+			.approach-cols {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 2.5rem;
+			}
+			.approach-cols p {
+				margin: 0;
+				line-height: 1.8;
+				color: #94a3b8;
+				font-size: 0.98rem;
+			}
+
+			/* ---------- Recent work ---------- */
+			.grid-2 {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 3.5rem;
+			}
+			.grid-2 .section-title { margin-bottom: 1.25rem; font-size: 1.35rem; }
+			.mini-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+			.mini-list li {
+				margin-bottom: 1.25rem;
+				padding-bottom: 1.25rem;
+				border-bottom: 1px dashed var(--color-border);
+			}
+			.mini-list li:last-child { border-bottom: none; }
+			.mini-list a {
+				display: block;
+				margin: 0.35rem 0 0.25rem;
+				font-family: var(--font-serif);
+				font-size: 1.05rem;
+				font-weight: 600;
+				color: var(--color-text-main);
+				text-decoration: none;
+				line-height: 1.35;
+			}
+			.mini-list a:hover { color: var(--color-accent); }
+			.mini-list small {
+				display: block;
+				font-size: 0.85rem;
+				color: var(--color-text-muted);
+				line-height: 1.5;
+			}
+
+			.badge, .sector {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+				font-size: 0.68rem;
+				font-weight: 800;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--color-text-muted);
+			}
+			.badge::before {
+				content: '';
+				width: 0.45rem;
+				height: 0.45rem;
+				border-radius: 999px;
+			}
+			.badge--public::before { background: #15803d; }
+			.badge--synthetic::before { background: #d97706; }
+			.badge--client-anonymized::before { background: #15803d; }
+			.badge--mixed::before { background: #2563eb; }
+
+			.muted { color: var(--color-text-muted); font-style: italic; }
+			.more { font-weight: 600; }
+
+			/* ---------- CTA ---------- */
+			.cta-band { padding: 4rem 1.5rem; }
+			.cta-inner {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 1.1rem;
+				max-width: 960px;
+				margin: 0 auto;
+			}
+			.cta-inner h2 { margin: 0; font-size: 1.9rem; color: #f8fafc; }
+			.cta-inner p {
+				margin: 0;
+				max-width: 46rem;
+				line-height: 1.75;
+				color: #94a3b8;
+			}
+			.cta-inner .btn-solid { margin-top: 0.6rem; }
+
+			/* ---------- Responsive ---------- */
+			@media (max-width: 900px) {
+				.hero-inner {
+					grid-template-columns: 1fr;
+					gap: 2.5rem;
+					text-align: left;
+				}
+				.hero-portrait { order: -1; }
+				.hero-portrait img { width: 180px; height: 180px; }
+				.approach-cols { grid-template-columns: 1fr; gap: 1.4rem; }
+				.grid-2 { grid-template-columns: 1fr; gap: 2.75rem; }
+			}
+			@media (max-width: 768px) {
+				.hero-dark { padding: 3.5rem 1.25rem; }
+				.hero-text h1 { font-size: 2.1rem; }
+				.hero-text h1 br { display: none; }
+				.lede { font-size: 1rem; }
+				.band { padding: 3.25rem 1.25rem; }
+				.section-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+				.cap-grid { gap: 2rem; }
+			}
+		</style>
+	</body>
+</html>

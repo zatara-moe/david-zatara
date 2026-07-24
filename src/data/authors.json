@@ -1,0 +1,14 @@
+[
+  {
+    "id": "david-zatara",
+    "name": "David Zatara",
+    "title": "Data & Business Analyst",
+    "role": "Principal",
+    "bio": "David works with operations-heavy businesses to find what their data is actually telling them. His background is in operations and marketing before analytics, which shapes how he approaches a dataset: looking for the decision hiding inside it rather than the chart. He publishes applied research using public datasets, with methods and limitations stated openly.",
+    "avatar": "/david-zatara.jpg",
+    "email": "hello@example.com",
+    "linkedin": "https://www.linkedin.com/",
+    "sortOrder": 0,
+    "alumni": false
+  }
+]

@@ -1,0 +1,89 @@
+---
+title: 'Template: How to Structure a Research Piece'
+description: 'A working template showing the IMRaD structure, research metadata, and dashboard embedding. Duplicate this file to start a new study.'
+pubDate: 2026-07-23
+authors: ['david-zatara']
+tags: ['methods', 'template']
+sector: 'Methods'
+toc: true
+
+# --- Research metadata (renders as the badge block at the top) ---
+dataType: synthetic
+dataSource: 'No real dataset. This file demonstrates structure only.'
+methods: ['Template', 'IMRaD']
+lastAnalyzed: 2026-07-23
+keyFinding: 'This is the one-sentence answer a skimming reader should get in five seconds. Lead with the conclusion, not the setup.'
+limitations: 'This template contains no real analysis. It exists to demonstrate the article structure and metadata fields. Delete it once real studies are published.'
+---
+
+import Dashboard from '../../components/Dashboard.astro';
+
+## Introduction
+
+State the question and why it matters to someone running a business. Two or three
+paragraphs at most. A reader should understand what is being asked and why they
+should care before they hit the first heading.
+
+Name the gap. What do people currently assume, and what is actually unknown or
+poorly measured? This is where the value of the piece is established.
+
+## Methods
+
+Describe the data and what was done to it, in enough detail that someone could
+repeat it. This section is what separates research from content marketing.
+
+Cover:
+
+- **Data source.** Where it came from, which release or version, and the date pulled.
+- **Scope.** How many records, which time period, which filters were applied.
+- **Cleaning.** What was removed or corrected, and why.
+- **Analysis.** The actual technique. Name it plainly.
+
+<div class="callout" data-callout="note">
+Be specific about exclusions. "Facilities with incomplete staffing data were
+excluded (n = 412)" is far more credible than silence about it.
+</div>
+
+## Results
+
+Report what the data shows. No interpretation yet, just findings.
+
+This is where charts and dashboards belong. An embedded dashboard looks like this:
+
+{/* <Dashboard
+  src="/dashboards/example.html"
+  title="Example Dashboard"
+  height={820}
+  caption="Figure 1. Caption explaining what the reader is looking at and how to read it."
+/> */}
+
+Every figure gets a caption that explains how to read it. A chart without a caption
+assumes the reader will do interpretive work they will not do.
+
+| Metric | Group A | Group B | Difference |
+|---|---|---|---|
+| Example | 00.0 | 00.0 | 00.0 |
+
+## Discussion
+
+Now interpret. What do the results mean, and what should someone do differently
+because of them?
+
+Separate what the data supports from what it merely suggests. Being explicit about
+this distinction is the strongest credibility signal in the whole piece.
+
+### Limitations
+
+State plainly what this analysis cannot tell you. Correlation without causation,
+missing variables, self-reported data, sample restrictions. Every study has these.
+Naming them is not a weakness; concealing them is.
+
+### What this means in practice
+
+Close with the operational takeaway. If someone runs a business in this sector,
+what should they check on Monday morning?
+
+## References
+
+Cite sources properly. Link to the dataset, the documentation, and any prior work
+the analysis builds on.
