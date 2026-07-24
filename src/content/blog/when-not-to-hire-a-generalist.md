@@ -1,13 +1,13 @@
 ---
 title: 'When Not to Hire Someone Like Me'
-description: 'Cross-industry pattern recognition is useful for a narrow class of problem. For most operational problems, domain depth wins, and it is worth being honest about which is which.'
+description: 'Cross-industry pattern recognition suits a narrow class of problem. For most operational problems, domain depth wins. Being honest about which is which.'
 pubDate: '2025-09-18'
 authors: ['david-zatara']
 tags: ['engagement', 'methods']
 toc: false
 ---
 
-The pitch for cross-industry experience is that patterns repeat, and someone who has seen a problem in four sectors recognises it faster in a fifth. I believe that, but it applies to a narrower band of problems than the pitch usually implies.
+The pitch for cross-industry experience is that patterns repeat, and someone who has seen a problem in four sectors recognizes it faster in a fifth. I believe that, but it applies to a narrower band of problems than the pitch usually implies.
 
 Cases where you should hire a specialist instead:
 

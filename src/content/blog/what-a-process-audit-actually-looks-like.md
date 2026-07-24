@@ -27,7 +27,7 @@ These workarounds are the most efficient available map of where the process brea
 
 ## Week two: reconcile the numbers
 
-Before analysing any reported gap, confirm the gap is real. Get the actual formula behind each metric — numerator, denominator, window, exclusions — from each group producing it. Recompute on a single definition. See how much of the difference survives.
+Before analyzing any reported gap, confirm the gap is real. Get the actual formula behind each metric — numerator, denominator, window, exclusions — from each group producing it. Recompute on a single definition. See how much of the difference survives.
 
 Some portion of variance regularly turns out to be definitional. That is worth knowing before anyone builds a plan to close a gap that is partly an artefact.
 

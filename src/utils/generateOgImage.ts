@@ -2,15 +2,37 @@ import satori from 'satori';
 import { html } from 'satori-html';
 import { Resvg } from '@resvg/resvg-js';
 
+/**
+ * OG images are rendered at build time using a font fetched from Google Fonts.
+ * That makes the build dependent on a live network call, so a transient outage,
+ * a firewalled CI runner, or a rate limit would otherwise abort the whole build
+ * partway through — taking the optimized images and other assets with it.
+ *
+ * The fetch is retried, then failures are surfaced to the caller, which degrades
+ * to skipping the OG image rather than failing the build.
+ */
 async function loadGoogleFont(font: string, text: string) {
     const API = `https://fonts.googleapis.com/css2?family=${font}&text=${encodeURIComponent(text)}`;
-    const css = await (await fetch(API, {
-        headers: { "User-Agent": "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1" }
-    })).text();
-    const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/);
-    if (!resource) throw new Error("Failed to download dynamic font");
-    const res = await fetch(resource[1]);
-    return res.arrayBuffer();
+
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+            const cssRes = await fetch(API, {
+                headers: { "User-Agent": "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1" }
+            });
+            if (!cssRes.ok) throw new Error(`Font CSS request failed: ${cssRes.status}`);
+            const css = await cssRes.text();
+            const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/);
+            if (!resource) throw new Error("Failed to parse font URL from Google Fonts response");
+            const res = await fetch(resource[1]);
+            if (!res.ok) throw new Error(`Font file request failed: ${res.status}`);
+            return await res.arrayBuffer();
+        } catch (error) {
+            lastError = error;
+            if (attempt < 2) await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+        }
+    }
+    throw lastError instanceof Error ? lastError : new Error("Failed to download dynamic font");
 }
 
 export async function generateOgImage(title: string, subtitle: string) {

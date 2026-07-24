@@ -73,7 +73,12 @@ const toc = headings.filter(
     margin-top: 1.5rem;
   }
 
-  @media (min-width: 1200px) {
+  /* The sidebar TOC is absolutely positioned at left:100% of the prose column,
+     so it needs the content width plus a 2rem margin plus its own 250px to fit.
+     At the theme's original 1200px breakpoint it extended ~22px past the
+     viewport, producing horizontal scroll on every post with toc:true.
+     1400px clears it. The mobile-details breakpoint below must match. */
+  @media (min-width: 1400px) {
     .toc-container {
       display: block;
       position: absolute;
@@ -154,7 +159,9 @@ const toc = headings.filter(
     background: var(--color-bg-offset);
   }
 
-  @media (min-width: 1200px) {
+  /* Must match the sidebar breakpoint above, or the TOC vanishes entirely in
+     the gap between the two. */
+  @media (min-width: 1400px) {
     .toc-mobile-details {
       display: none;
     }

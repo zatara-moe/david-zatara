@@ -30,9 +30,9 @@
     "link": ""
   },
   {
-    "id": "multi-location-standardisation",
-    "title": "Standardising Operations Across Multiple Clinic Locations",
-    "description": "A pain management practice expanding to several locations had each site running a locally evolved version of the same process, with costs rising and patient experience diverging. Standardising the handoffs between scheduling, intake, and billing while leaving genuinely local decisions local achieved a 25% cost reduction without a drop in experience scores.",
+    "id": "multi-location-standardization",
+    "title": "Standardizing Operations Across Multiple Clinic Locations",
+    "description": "A pain management practice expanding to several locations had each site running a locally evolved version of the same process, with costs rising and patient experience diverging. Standardizing the handoffs between scheduling, intake, and billing while leaving genuinely local decisions local achieved a 25% cost reduction without a drop in experience scores.",
     "year": 2022,
     "status": "Completed",
     "authors": ["david-zatara"],

@@ -7,7 +7,9 @@
 
 	/* --- LIGHT THEME (Default) --- */
 	--color-bg: #ffffff;
-	--color-bg-offset: #ffffff;
+	/* Card / panel surface. Must differ from --color-bg or every card on the
+	   site renders as a borderless-looking outline with no visual weight. */
+	--color-bg-offset: #f8fafc;
 	/* Clean white for premium feel */
 	--color-bg-header: rgba(255, 255, 255, 0.85);
 	--color-text-main: #1a1a1a;
@@ -31,7 +33,7 @@
 [data-theme="dark"] {
 	--color-bg: #0f172a;
 	/* Deep Slate (Slate-900) */
-	--color-bg-offset: #0f172a;
+	--color-bg-offset: #1a2438;
 	/* Seamless: Same as main BG for a unified, infinite canvas look */
 	--color-bg-header: rgba(15, 23, 42, 0.8);
 	--color-text-main: #e2e8f0;

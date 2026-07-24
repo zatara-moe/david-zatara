@@ -497,7 +497,7 @@ const fallbackHero = id ? url(`/blog/${id}.png`) : url('/og.png');
 						<div class="prose">
 							<div class="title">
 								<div class="date">
-									<FormattedDate date={pubDate} />
+									{pubDate && <FormattedDate date={pubDate} />}
 									{
 										updatedDate && (
 											<div class="last-updated-on">

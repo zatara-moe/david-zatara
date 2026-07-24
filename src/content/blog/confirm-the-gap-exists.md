@@ -46,6 +46,6 @@ The second is that the reconciliation itself frequently surfaces the real findin
 
 ## Limitations
 
-This is practitioner observation, not a measured result. I have not run a controlled study of how often reported gaps survive reconciliation, and the organisations where I have seen this were not randomly selected — they were organisations that had already concluded something was wrong, which plausibly biases toward messier measurement than average.
+This is practitioner observation, not a measured result. I have not run a controlled study of how often reported gaps survive reconciliation, and the organizations where I have seen this were not randomly selected — they were organizations that had already concluded something was wrong, which plausibly biases toward messier measurement than average.
 
 The claim is narrow: the check is cheap, it is skipped by default, and it pays often enough to be worth making routine.

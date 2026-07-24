@@ -1,6 +1,6 @@
 ---
 title: 'Problems That Live Between Departments'
-description: 'When billing blames scheduling and scheduling blames billing, both are usually right. The failure is in the handoff, which is the one part of the process nobody is measured on.'
+description: 'When billing blames scheduling and scheduling blames billing, both are usually right. The failure is in the handoff, which nobody is measured on.'
 pubDate: '2024-11-12'
 authors: ['david-zatara']
 tags: ['methods', 'process-analysis', 'diagnosis']
@@ -17,9 +17,9 @@ Departments are measured on what happens inside them. A scheduling team is asses
 
 The transfer between them is usually measured by nobody. It has no owner, no metric, and no meeting. It exists as an assumption on each side about what the other side will do with what it receives.
 
-This produces a specific and consistent failure mode. Each department optimises to its own measure, and a locally rational optimisation degrades the handoff. Scheduling books more appointments faster, which is exactly what it is asked to do, and captures slightly less information at intake because capture takes time. Billing then works from incomplete records, which raises denials, which is billing's problem to explain. Both teams are performing well against their own targets. The organisation is performing worse.
+This produces a specific and consistent failure mode. Each department optimizes to its own measure, and a locally rational optimization degrades the handoff. Scheduling books more appointments faster, which is exactly what it is asked to do, and captures slightly less information at intake because capture takes time. Billing then works from incomplete records, which raises denials, which is billing's problem to explain. Both teams are performing well against their own targets. The organization is performing worse.
 
-The general shape of this — that optimising components separately does not optimise the system, and can actively harm it — is old and well established in operations and systems thinking. What is worth adding is how reliably it hides. Neither team can see it, because for each of them the failure appears at the other end.
+The general shape of this — that optimizing components separately does not optimize the system, and can actively harm it — is old and well established in operations and systems thinking. What is worth adding is how reliably it hides. Neither team can see it, because for each of them the failure appears at the other end.
 
 ## What surfaces it
 
@@ -35,11 +35,11 @@ A few questions have been consistently more productive than a general process re
 
 ## Why industry expertise can miss it
 
-Deep domain experience is the right thing to hire for most problems. Someone who has billed a particular payer for a decade will beat a generalist on payer behaviour, decisively.
+Deep domain experience is the right thing to hire for most problems. Someone who has billed a particular payer for a decade will beat a generalist on payer behavior, decisively.
 
 Domain expertise is weaker on this specific class of problem, for a structural reason: expertise is generally acquired within a function. A billing expert has seen many billing operations and comparatively few scheduling operations. Their pattern library is deep in one column and thin across the row.
 
-Someone who has watched the same handoff fail in a warehouse, a recruiting pipeline, and a clinic is not more knowledgeable about any of those industries. They are, specifically, faster at recognising the shape. That is a narrow advantage and it is worth being precise about how narrow it is. It applies to problems that sit between functions. It does not apply to problems that sit inside one.
+Someone who has watched the same handoff fail in a warehouse, a recruiting pipeline, and a clinic is not more knowledgeable about any of those industries. They are, specifically, faster at recognizing the shape. That is a narrow advantage and it is worth being precise about how narrow it is. It applies to problems that sit between functions. It does not apply to problems that sit inside one.
 
 ## Limitations
 

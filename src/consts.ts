@@ -5,7 +5,8 @@ export const SITE_TITLE = 'David Zatara';
 export const SITE_DESCRIPTION =
   'Process analysis and improvement across healthcare, e-commerce, nonprofit, recruiting, and industrial operations.';
 
-// Set to '' to hide the CV link in the header until a PDF is published.
+// Set to '' to hide the CV link in the header and footer. To publish a CV,
+// drop the PDF in public/ and set this to '/cv.pdf'.
 export const CV_URL = '';
 
 export const CONTACT = {
@@ -31,6 +32,8 @@ export const SOCIAL_LINKS: ReadonlyArray<{
     href: 'mailto:hello@davidzatara.com',
     icon: 'email',
   },
+  // TODO: confirm this LinkedIn URL is correct before publishing, or delete
+  // this entry — a broken profile link is worse than no link.
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/davidzatara/',
