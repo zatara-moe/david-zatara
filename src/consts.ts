@@ -1,8 +1,12 @@
-// Global site data.
+// Place any global data in this file.
+// You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = 'David Zatara';
 export const SITE_DESCRIPTION =
-  'Process analysis and improvement across five sectors. Teardowns of processes that are public by law, using public data, with methods and limitations stated.';
+  'Process analysis and improvement across healthcare, e-commerce, nonprofit, recruiting, and industrial operations.';
+
+// Set to '' to hide the CV link in the header until a PDF is published.
+export const CV_URL = '';
 
 export const CONTACT = {
   organization: 'David Zatara',
@@ -27,10 +31,13 @@ export const SOCIAL_LINKS: ReadonlyArray<{
     href: 'mailto:hello@davidzatara.com',
     icon: 'email',
   },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/davidzatara/',
+    icon: 'linkedin',
+  },
 ];
 
-// Attribution for the upstream theme. Kept for license compliance, but worded
-// as a build credit rather than "designed by" so the site reads as your own.
 export const FOOTER_CREDIT = {
   designerName: 'Astro Scholar',
   designerUrl: 'https://github.com/shravanngoswamii/astro-scholar',
@@ -38,5 +45,8 @@ export const FOOTER_CREDIT = {
   sourceUrl: 'https://github.com/shravanngoswamii/astro-scholar',
 };
 
+// Umami analytics — configured via environment variables so no tracking ID is
+// committed. Set PUBLIC_UMAMI_WEBSITE_ID (e.g. in a .env file or a CI variable)
+// to enable it; leave it unset to disable analytics entirely.
 export const UMAMI_SRC = import.meta.env.PUBLIC_UMAMI_SRC ?? 'https://cloud.umami.is/script.js';
 export const UMAMI_WEBSITE_ID = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '';

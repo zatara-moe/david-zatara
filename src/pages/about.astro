@@ -1,394 +1,115 @@
 ---
-import { Image } from 'astro:assets';
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE } from '../consts';
-import { url } from '../utils/paths';
-import portrait from '../assets/david-zatara.jpg';
-
-// Answer-first facts. Scannable before any prose is read.
-const facts = [
-	{ label: 'Work', value: 'Process analysis and improvement' },
-	{ label: 'Experience', value: '15+ years across five sectors' },
-	{ label: 'Sectors', value: 'Healthcare, e-commerce, nonprofit, recruiting, industrial' },
-	{ label: 'Track record', value: '220+ placements at 90% retention · 30% operating cost reduction · 45% average ROI across 25+ campaigns' },
-	{ label: 'Based in', value: 'Los Angeles, California. Works remotely.' },
-	{ label: 'Contact', value: 'hello@davidzatara.com' },
-];
-
-const principles = [
-	{
-		title: 'I check whether I have seen this before',
-		body: 'Stockouts, claim denials, and stalled onboarding are often one problem: two teams each assuming the other owns a step. Checking against problems I have already worked through is usually quicker than learning a new industry from scratch, though it does mean I sometimes guess wrong for the first week.',
-	},
-	{
-		title: 'I find where the problem lives before building anything',
-		body: 'Operational problems tend to concentrate in one narrow place, and finding it is most of the work. A dashboard built before you know where to look mostly produces prettier versions of the same confusion.',
-	},
-	{
-		title: 'I keep the output short',
-		body: 'A long deck signals effort. It rarely signals that anything will change on Monday. I would rather hand over three things someone can act on this week.',
-	},
-	{
-		title: 'I write down what the data cannot answer',
-		body: 'Most datasets have gaps that matter, and it is worth knowing which questions yours cannot settle before you make a decision on it. I put those limits in the report rather than in a footnote.',
-	},
-	{
-		title: 'I try the boring solution first',
-		body: 'A request for a forecasting model often turns out to be one number nobody has been tracking. When that happens I say so, even though it makes for a shorter project.',
-	},
-];
-
-const stack = [
-	'SQL',
-	'Python',
-	'Power BI',
-	'Looker Studio',
-	'Excel',
-	'Google Sheets',
-	'CRM and platform exports',
-];
-
-const sectors = [
-	'Healthcare operations and multi-location practices',
-	'E-commerce and inventory',
-	'Professional services and agencies',
-	'Nonprofit and multi-region programs',
-];
+import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
+import Layout from '../layouts/BlogPost.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead
-			title={`About | ${SITE_TITLE}`}
-			description="Process analysis and improvement across five sectors. Teardowns of public processes using public data, with methods and limitations stated."
-		/>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section class="intro">
-				<p class="eyebrow">About</p>
-				<h1>Range, on purpose</h1>
-				<p class="lede">
-					I ran the processes before I analyzed them: workflows, inventory, campaign
-					spend, staffing, hiring. Five sectors over fifteen years. The variety was
-					not really planned, but it turned out to be the useful part.
-				</p>
-			</section>
+<Layout
+	title="About David Zatara"
+	description="Fifteen years across five sectors, and how that experience is and is not useful."
+	pubDate={new Date('January 1 2025')}
+	heroImage={AboutHeroImage}
+>
+	<p>
+		I work on operational problems that sit between departments — the ones where
+		billing blames scheduling, scheduling blames billing, and both descriptions
+		are accurate. That specific failure pattern is what fifteen years across
+		unrelated sectors turns out to be useful for.
+	</p>
 
-			<!-- Answer-first facts block. Portrait sits beside it, not above the claim. -->
-			<section class="facts" aria-label="Key facts">
-				<Image
-					class="portrait"
-					src={portrait}
-					alt="David Zatara"
-					width={360}
-					height={360}
-					densities={[1, 2]}
-					decoding="async"
-				/>
-				<dl>
-					{facts.map((f) => (
-						<div class="fact">
-							<dt>{f.label}</dt>
-							<dd>{f.value}</dd>
-						</div>
-					))}
-				</dl>
-			</section>
+	<h2>Background</h2>
 
-			<div class="two-col">
-				<section>
-					<h2>Tools</h2>
-					<ul class="tag-list">
-						{stack.map((s) => <li>{s}</li>)}
-					</ul>
-				</section>
-				<section>
-					<h2>Sectors</h2>
-					<ul class="plain-list">
-						{sectors.map((s) => <li>{s}</li>)}
-					</ul>
-				</section>
-			</div>
+	<p>
+		I started in architectural engineering, working on geotechnical and
+		environmental studies, structural calculations, and field inspection for
+		grading and foundation projects. That work involved multi-disciplinary teams
+		and regulatory compliance, and it established a habit that has stayed with
+		me: trace the load path before proposing a fix, because the place where
+		something fails is usually not the place where the problem originates.
+	</p>
 
-			<section class="prose-block">
-				<h2><span class="numeral">I</span>How I work</h2>
-				<div class="principles">
-					{principles.map((p) => (
-						<div class="principle">
-							<h3>{p.title}</h3>
-							<p>{p.body}</p>
-						</div>
-					))}
-				</div>
-			</section>
+	<p>
+		From there the path went through recruiting and staffing, marketing strategy
+		for UNICEF's Water, Sanitation and Hygiene sector, process management in
+		industrial distribution, and operations for e-commerce and healthcare
+		businesses. Roughly 220 permanent placements, 25-plus advertising campaigns,
+		campaign coordination across fifteen countries, and a number of process
+		rebuilds in clinics and warehouses.
+	</p>
 
-			<section class="prose-block">
-				<h2><span class="numeral">II</span>Publishing standard</h2>
-				<p>
-					Every study here states where the data came from, what was done to it, and
-					which questions it cannot answer.
-				</p>
-				<p>
-					Each piece carries a label showing whether its figures come from public
-					data, anonymized real-world data, or an illustrative model. The label is
-					required on every study.
-				</p>
-			</section>
+	<p>
+		The through-line is not an industry. It is that in each of those settings I
+		spent most of my time on the same structural problem in different clothing:
+		work that stalls at the boundary between two teams who are each performing
+		well against their own measures.
+	</p>
 
-			<section class="prose-block">
-				<h2><span class="numeral">III</span>How I think</h2>
-				<p>
-					I keep a lot of unrelated systems in my head at once, and I notice when a new
-					one behaves like something I have already taken apart. In practice that means
-					I can often find where a process is losing time or money well before I could
-					pass a basic quiz on the industry it belongs to.
-				</p>
-				<p>
-					The obvious limit: I am not a specialist. Someone who has spent fifteen years
-					in oncology billing will beat me on any question specific to oncology billing,
-					and there is no version of this where that is not true. What I am good at is
-					the problem two departments are arguing about, or the one everybody has looked
-					at so many times they have stopped seeing it.
-				</p>
-			</section>
+	<h2>How I work</h2>
 
-			<section class="prose-block">
-				<h2><span class="numeral">IV</span>Background</h2>
-				<p>
-					My route into analytics ran through operations and marketing rather than a
-					technical track. Before analysis was the job, I ran the processes that
-					analysis describes: UNICEF WASH campaigns across fifteen countries, technical
-					and executive recruiting, medical e-commerce inventory, and process automation
-					in power distribution.
-				</p>
-				<p>
-					Technical training came later and deliberately: the IBM data science sequence
-					covering SQL, Python, and analysis methodology. The architectural engineering
-					degree that preceded all of it is where the habit of checking assumptions
-					came from.
-				</p>
-			</section>
+	<p>
+		Engagements start by tracing individual units of work end to end — one
+		patient, one order, one candidate — rather than reviewing aggregate
+		reporting. Aggregates are structurally bad at showing where processes break
+		between teams, because each department's summary can look acceptable while
+		the transfers between them are failing.
+	</p>
 
-			<section class="cta">
-				<h2><span class="numeral">V</span>Where this works best</h2>
-				<p>
-					Work where the data is already being collected and nobody has had time to look
-					at it properly, or where a problem spans two teams that each think it belongs
-					to the other. Recent focus is healthcare operations and multi-location
-					businesses. Always happy to answer questions about the methods used in
-					anything published here.
-				</p>
-				<ul class="contact-list">
-					<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
-				</ul>
-				<a href={url('/work')} class="btn">See the work</a>
-			</section>
-		</main>
-		<Footer />
+	<p>
+		Before analysing any reported performance gap, I check that the gap is real.
+		A meaningful share of variance between teams or sites turns out to be
+		definitional — groups counting different things under the same metric name.
+		That check is unglamorous, takes days rather than weeks, and changes what the
+		engagement is about often enough to be worth making routine.
+	</p>
 
-		<style>
-			main { max-width: 820px; margin: 0 auto; padding: 0 1rem 4rem 3.5rem; }
+	<p>
+		Where automation is part of the answer, the ordering is fixed: make the
+		underlying data observable and trustworthy first, verify it against reality,
+		and only then reduce latency. Automating a lookup against stale data produces
+		fast, confident, wrong answers, which in a clinical or regulated context is
+		worse than a slow correct one.
+	</p>
 
-			.eyebrow {
-				margin: 0 0 0.85rem;
-				font-family: var(--font-serif);
-				font-size: 0.95rem;
-				font-variant: small-caps;
-				letter-spacing: 0.1em;
-				color: var(--color-accent);
-			}
-			.lede {
-				font-size: 1.12rem;
-				line-height: 1.7;
-				color: var(--color-text-muted);
-				margin: 0;
-				max-width: 60ch;
-			}
+	<h2>What I am not useful for</h2>
 
-			/* ---------- Facts block ---------- */
-			.facts {
-				margin: 2.5rem 0 0;
-				padding: 1.5rem;
-				border: 1px solid var(--color-border);
-				background: var(--color-paper);
-			}
-			.facts {
-				display: grid;
-				grid-template-columns: auto 1fr;
-				gap: 1.75rem;
-				align-items: start;
-			}
-			/* Matches the masthead plate treatment on the homepage. */
-			.portrait {
-				display: block;
-				width: 180px;
-				height: 180px;
-				object-fit: cover;
-				padding: 8px;
-				background: var(--color-bg);
-				border: 1px solid var(--color-border);
-				box-shadow:
-					0 0 0 4px var(--color-paper),
-					var(--shadow-md);
-				filter: grayscale(1) contrast(1.04);
-				transition: filter 0.35s ease;
-			}
-			.portrait:hover {
-				filter: grayscale(0) contrast(1);
-			}
-			.facts dl { margin: 0; display: grid; gap: 0.9rem; }
-			.fact {
-				display: grid;
-				grid-template-columns: 9rem 1fr;
-				gap: 1rem;
-				align-items: baseline;
-			}
-			.fact dt {
-				margin: 0;
-				font-size: 0.8rem;
-				font-weight: 800;
-				letter-spacing: 0.06em;
-				text-transform: uppercase;
-				color: var(--color-text-muted);
-			}
-			.fact dd {
-				margin: 0;
-				font-size: 1rem;
-				line-height: 1.5;
-				color: var(--color-text-main);
-			}
+	<p>
+		Cross-industry pattern recognition applies to a narrower band of problems
+		than the pitch usually implies. If the question is which modifier codes a
+		specific payer rejects, hire the person who has billed that payer for a
+		decade — they will be faster and more accurate, and it will not be close.
+		The same holds for regulatory questions, which have jurisdiction-specific
+		correct answers, and for work where the diagnosis is already settled and what
+		you need is execution capacity.
+	</p>
 
-			.prose-block { margin-top: 3rem; }
-			.prose-block > h2, .cta > h2 {
-				position: relative;
-				display: block;
-				border-bottom: 1.5px solid var(--color-accent);
-				padding-bottom: 0.45rem;
-				margin-bottom: 1.4rem;
-				font-size: 1.75rem;
-			}
-			.numeral {
-				position: absolute;
-				left: -2.75rem;
-				top: 0.15em;
-				font-family: var(--font-serif);
-				font-size: 0.72em;
-				color: var(--color-accent);
-			}
-			@media (max-width: 900px) {
-				.numeral { position: static; font-size: 0.78em; margin-right: 0.7rem; }
-			}
-			.prose-block p {
-				line-height: 1.75;
-				color: var(--color-text-muted);
-				margin: 0 0 1.1rem;
-				max-width: 66ch;
-			}
+	<p>
+		Where the cross-sector angle earns its cost is problems between two
+		functions, situations where several reasonable fixes have already failed
+		(usually evidence the problem is misstated), and cases where the same symptom
+		has surfaced in unrelated parts of a business.
+	</p>
 
-			.principles {
-				display: grid;
-				grid-template-columns: 1fr;
-				gap: 1.6rem;
-				margin-top: 1.4rem;
-			}
-			.principle {
-				padding-left: 1.1rem;
-				border-left: 3px solid var(--color-border);
-			}
-			.principle h3 {
-				margin: 0 0 0.45rem;
-				font-family: var(--font-sans);
-				font-size: 1rem;
-				font-weight: 700;
-				color: var(--color-text-main);
-			}
-			.principle p {
-				margin: 0;
-				font-size: 0.95rem;
-				line-height: 1.65;
-				color: var(--color-text-muted);
-			}
+	<h2>Publishing</h2>
 
-			.two-col h2 {
-				font-size: 1.15rem;
-				font-family: var(--font-sans);
-				font-weight: 700;
-				border-bottom: none;
-			}
-			.two-col {
-				display: grid;
-				grid-template-columns: 1fr 1fr;
-				gap: 3rem;
-				margin-top: 3rem;
-			}
-			.tag-list {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem;
-				list-style: none;
-				margin: 1rem 0 0;
-				padding: 0;
-			}
-			.tag-list li {
-				font-size: 0.9rem;
-				color: var(--color-text-muted);
-			}
-			.tag-list li:not(:last-child)::after {
-				content: '·';
-				margin-left: 0.5rem;
-				opacity: 0.5;
-			}
-			.plain-list {
-				list-style: none;
-				margin: 1rem 0 0;
-				padding: 0;
-			}
-			.plain-list li {
-				margin-bottom: 0.5rem;
-				font-size: 0.95rem;
-				line-height: 1.55;
-				color: var(--color-text-muted);
-			}
+	<p>
+		The research and notes on this site state their methods and their
+		limitations, including what could not be determined. Case studies note where
+		figures come from the client's own before-and-after reporting rather than a
+		controlled comparison, because that distinction matters and is usually
+		omitted. An analysis that reports total confidence across the board has
+		generally not looked hard enough.
+	</p>
 
-			.cta { margin-top: 3.5rem; }
-			.contact-list {
-				list-style: none;
-				margin: 0 0 1.4rem;
-				padding: 0;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem 1.5rem;
-			}
-			.contact-list a { font-weight: 600; }
-			.cta p {
-				line-height: 1.75;
-				color: var(--color-text-muted);
-				max-width: 62ch;
-				margin: 0 0 1.4rem;
-			}
-			.btn {
-				display: inline-block;
-				padding: 0.55rem 1.1rem;
-				border-radius: 4px;
-				font-weight: 600;
-				font-size: 0.95rem;
-				text-decoration: none;
-				background: var(--color-accent);
-				color: var(--color-bg);
-				border: 1px solid var(--color-accent);
-			}
+	<h2>Education &amp; contact</h2>
 
-			@media (max-width: 768px) {
-				.two-col { grid-template-columns: 1fr; gap: 2rem; }
-				.fact { grid-template-columns: 1fr; gap: 0.15rem; }
-				.facts { grid-template-columns: 1fr; gap: 1.25rem; }
-				.portrait { width: 120px; height: 120px; }
-			}
-		</style>
-	</body>
-</html>
+	<p>
+		B.S. Architectural Engineering, California State University, Fullerton.
+		International Baccalaureate bilingual diploma in Business and Computer
+		Science. Certifications in data science and SQL. English and Arabic, both
+		native.
+	</p>
+
+	<p>
+		Based in Los Angeles, working remotely.
+		Reachable at <a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a>.
+	</p>
+</Layout>

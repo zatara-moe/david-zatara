@@ -3,10 +3,11 @@
     "id": "david-zatara",
     "name": "David Zatara",
     "title": "Process Analysis & Improvement",
-    "role": "Process Analysis & Improvement",
-    "bio": "David works on process analysis and improvement, based in Los Angeles. Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and industrial operations have left him with a working library of ways a process breaks, most of them involving a handoff nobody owns. He publishes teardowns of public processes using public data, with methods and limitations stated openly.",
+    "role": "Principal",
+    "bio": "David works on operational problems that sit between departments, where each team can accurately describe a failure caused by the other. Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and industrial operations, with enough overlap between them to recognise a problem before knowing the industry it came from.",
     "avatar": "/david-zatara.jpg",
     "email": "hello@davidzatara.com",
+    "linkedin": "https://www.linkedin.com/in/davidzatara/",
     "sortOrder": 0,
     "alumni": false
   }

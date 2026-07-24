@@ -1,125 +1,58 @@
-<h1 align="center">Astro Scholar</h1>
+# davidzatara.com
 
-<p align="center">
-	A clean, modern Astro portfolio template for researchers, professors, students, and academic teams.
-</p>
+Personal site for David Zatara — process analysis and improvement.
 
-## Lighthouse
+Built on [Astro Scholar](https://github.com/shravanngoswamii/astro-scholar) by Shravan Goswami (MIT).
 
-<p align="center">
-	<img src=".github/lighthouse-score.png" alt="Lighthouse score showing 100 across all categories" width="900" />
-</p>
-
-## Why This Template
-
-Most portfolio templates look generic.
-This one is built for academic storytelling:
-
-- Blog posts for ideas, notes, and essays
-- Project pages for research work
-- Publications section from BibTeX
-- Team and author profiles
-- Search and generated OG images
-
-Built with Astro for speed, static output, and straightforward deployment.
-
-## What You Get
-
-- Astro + MDX content workflow
-- Blog with table of contents and reading-friendly layout
-- Projects and publications pages
-- Team page and author data model
-- RSS feed and sitemap generation
-- Search indexing via Pagefind
-- GitHub Pages deployment workflow
-- PR preview deployment workflow
-
-## Quick Start
-
-1. Clone the repository.
-2. Install dependencies.
-3. Run the dev server.
+## Running locally
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm run build    # outputs to dist/
+npm run preview
 ```
 
-Then open http://localhost:4321/astro-scholar
+## Where content lives
 
-## Commands
-
-| Command | Description |
+| What | Where |
 |---|---|
-| `npm run dev` | Start local dev server |
-| `npm run build` | Build production site |
-| `npm run preview` | Preview production build |
-| `npm run astro -- <command>` | Run Astro CLI commands |
+| Research / methods notes | `src/data/publications.bib` |
+| Case studies | `src/data/projects.json` |
+| Notes (blog) | `src/content/blog/*.md` |
+| Bio, contact, social links | `src/consts.ts` |
+| Author record | `src/data/authors.json` |
+| Services page | `src/pages/services.astro` |
+| About page | `src/pages/about.astro` |
 
-## Customization Guide
+## Adding a note
 
-Update these files first:
+Create `src/content/blog/some-slug.md`:
 
-- `src/consts.ts`: site title and global constants
-- `src/data/authors.json`: author profiles
-- `src/data/projects.json`: project entries
-- `src/data/publications.bib`: publication list
-- `src/content/blog/*.md`: blog posts
-- `src/styles/global.css`: theme and typography
-
-Layout and components:
-
-- `src/layouts/BlogPost.astro`: post layout
-- `src/components/Header.astro`: top navigation
-- `src/components/Footer.astro`: footer
-
-## Analytics (optional)
-
-[Umami](https://umami.is) analytics is built in and disabled by default — no tracking ID is committed. To enable it, set the `PUBLIC_UMAMI_WEBSITE_ID` environment variable to your own Umami website ID:
-
-- Locally: add `PUBLIC_UMAMI_WEBSITE_ID=your-id` to a `.env` file.
-- On GitHub Pages: add it as an Actions secret/variable (it's passed to the build in `website-deploy.yml`).
-
-Self-hosting Umami? Override the script URL with `PUBLIC_UMAMI_SRC`. Leave the ID unset to keep analytics off.
-
-## Deployment
-
-This repo is ready for GitHub Pages.
-
-- `main` branch deploys via `.github/workflows/website-deploy.yml`
-- Pull requests deploy preview sites via `.github/workflows/preview.yml`
-
-Base path is configured in `astro.config.mjs`:
-
-- default: `/astro-scholar`
-- PR preview: `/astro-scholar/pr-previews/<PR_NUMBER>`
-
-## Project Structure
-
-```text
-src/
-	components/      Reusable UI components
-	content/blog/    Markdown blog content
-	data/            Authors, projects, publications
-	layouts/         Page layouts
-	pages/           Route files
-	styles/          Global styles
-	utils/           Utility helpers
-public/
-	fonts/           Webfonts and static assets
+```yaml
+---
+title: 'Title'
+description: 'One or two sentences.'
+pubDate: '2026-01-15'
+authors: ['david-zatara']
+tags: ['methods']
+toc: true
+---
 ```
 
-## Community
+Tags generate their own pages automatically. The archive and RSS feed pick
+new posts up with no further wiring.
 
-- Contributing guide: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
-- Code of conduct: [.github/CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
-- Security policy: [.github/SECURITY.md](.github/SECURITY.md)
-- Pull request template: [.github/pull_request_template.md](.github/pull_request_template.md)
+## Adding a case study
 
-## Feedback & Suggestions
+Append an object to `src/data/projects.json`. `id`, `title`, `description`,
+`year`, and `status` are required. OG images are generated per project at
+`/projects/{id}.png`.
 
-If you have any suggestions/feedback, you can contact me via [my email](contact@shravangoswami.com). Alternatively, feel free to open an issue if you find bugs or want to request new features.
+## Notes
 
-## License
-
-Licensed under the MIT [LICENSE](LICENSE), Copyright © 2026
+- `CV_URL` in `src/consts.ts` is empty, which hides the CV link in the header
+  and footer. Set it to a PDF path to show it.
+- Search is built by Pagefind during `npm run build`; it does not work in
+  `astro dev`.
+- Site URL and base path are set in `astro.config.mjs`.
