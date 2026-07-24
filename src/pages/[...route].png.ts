@@ -12,7 +12,6 @@ export async function getStaticPaths() {
         { params: { route: 'og' }, props: { title: SITE_TITLE, subtitle: SITE_DESCRIPTION } },
         { params: { route: 'about' }, props: { title: 'About', subtitle: SITE_TITLE } },
         { params: { route: 'projects' }, props: { title: 'Projects', subtitle: SITE_TITLE } },
-        { params: { route: 'publications' }, props: { title: 'Publications', subtitle: SITE_TITLE } },
         { params: { route: 'research' }, props: { title: 'Research', subtitle: SITE_TITLE } },
         { params: { route: 'casestudies' }, props: { title: 'Case Studies', subtitle: SITE_TITLE } },
         { params: { route: 'blog' }, props: { title: 'Blog', subtitle: SITE_TITLE } },

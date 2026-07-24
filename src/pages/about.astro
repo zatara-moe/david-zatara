@@ -5,31 +5,41 @@ import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
 import { url } from '../utils/paths';
 
+// Answer-first facts. Scannable before any prose is read.
+const facts = [
+	{ label: 'Role', value: 'Data and business analyst. Independent.' },
+	{ label: 'Experience', value: '15+ years in operations, marketing, and analysis' },
+	{ label: 'Based in', value: 'Los Angeles, California. Works remotely.' },
+	{ label: 'Focus', value: 'Operational analysis, dashboards, benchmarking' },
+	{ label: 'Contact', value: 'hello@davidzatara.com' },
+];
+
 const principles = [
 	{
-		title: 'The problem is usually smaller than it looks',
-		body: 'Most operational problems concentrate in a narrow place. Finding where they live is most of the work, and it is usually more useful than building better reporting around a problem nobody has located yet.',
+		title: 'I locate the problem before building reporting',
+		body: 'Operational problems usually concentrate in one narrow place. Finding that place is most of the work. Building better dashboards around an unlocated problem does not help.',
 	},
 	{
-		title: 'A finding you cannot act on is trivia',
-		body: 'Analysis that does not change a decision is decoration. I would rather return three findings you can do something about than thirty you cannot.',
+		title: 'I return findings you can act on',
+		body: 'Three findings that change a decision are more useful than thirty that do not. I do not pad an analysis to look thorough.',
 	},
 	{
-		title: 'Say what the data cannot tell you',
-		body: 'Every dataset has gaps, and every method has limits. Stating them is not hedging. It is the difference between an analyst you can rely on and one who will hand you a confident answer that happens to be wrong.',
+		title: 'I state what the data cannot tell you',
+		body: 'Every dataset has gaps. Every method has limits. I write these down. A confident answer that turns out to be wrong is worse than a qualified one.',
 	},
 	{
-		title: 'Use the simplest tool that works',
-		body: 'Half the time a request for complex analysis turns out to be one number that nobody is tracking properly. I will tell you when that is the case rather than bill for complexity you do not need.',
+		title: 'I use the simplest tool that works',
+		body: 'Requests for complex analysis often turn out to be one number nobody is tracking properly. When that is the case, I say so rather than building something more complicated than the question requires.',
 	},
 ];
 
 const stack = [
-	'Excel and Google Sheets',
 	'SQL',
+	'Python',
 	'Power BI',
 	'Looker Studio',
-	'Python',
+	'Excel',
+	'Google Sheets',
 	'CRM and platform exports',
 ];
 
@@ -46,7 +56,7 @@ const sectors = [
 	<head>
 		<BaseHead
 			title={`About | ${SITE_TITLE}`}
-			description="Applied data analysis for operations-heavy businesses. Background, approach, and how the research on this site is published."
+			description="Data and business analyst. 15+ years in operations. Healthcare, e-commerce, and nonprofit sectors. SQL, Python, Power BI."
 		/>
 	</head>
 	<body>
@@ -56,62 +66,22 @@ const sectors = [
 				<p class="eyebrow">About</p>
 				<h1>An analyst who came from operations</h1>
 				<p class="lede">
-					I read business data as someone who has had to decide where the budget goes,
-					not as a technician who has never had to make that call. That shapes what I
-					look for in a dataset and what I hand back at the end.
+					I ran the processes before I analyzed them: workflows, inventory, campaign
+					spend, staffing. That is what shapes how I read a dataset.
 				</p>
 			</section>
 
-			<section class="prose-block">
-				<h2>Background</h2>
-				<p>
-					My route into analytics ran through operations and marketing rather than a
-					pure technical track. Before analysis was the job, the job was running the
-					processes the analysis is about: workflows, inventory, campaign spend,
-					staffing, and the reporting that was supposed to explain all of it.
-				</p>
-				<p>
-					That background is the reason I tend to look past the dashboard toward the
-					decision underneath it. It also means I am reasonably hard to impress with
-					a chart. A report that looks thorough but changes nothing is a familiar
-					object to anyone who has run an operation, and avoiding that outcome is
-					most of what I am doing on an engagement.
-				</p>
-				<p>
-					Formal training in the technical side came later and deliberately: the IBM
-					data science sequence covering SQL, Python, and analysis methodology. The
-					engineering degree that preceded all of it is probably the more relevant
-					credential, since it is where the habit of checking assumptions came from.
-				</p>
-			</section>
-
-			<section class="prose-block">
-				<h2>How I work</h2>
-				<div class="principles">
-					{principles.map((p) => (
-						<div class="principle">
-							<h3>{p.title}</h3>
-							<p>{p.body}</p>
+			<!-- Answer-first facts block. Portrait sits beside it, not above the claim. -->
+			<section class="facts" aria-label="Key facts">
+				<img class="portrait" src={url('/david-zatara.jpg')} alt="David Zatara" width="180" height="180" />
+				<dl>
+					{facts.map((f) => (
+						<div class="fact">
+							<dt>{f.label}</dt>
+							<dd>{f.value}</dd>
 						</div>
 					))}
-				</div>
-			</section>
-
-			<section class="prose-block">
-				<h2>Why this site publishes research</h2>
-				<p>
-					Most analysts ask you to take their competence on faith, or on the strength
-					of logos you cannot verify. The studies published here are meant to replace
-					that with something you can inspect: real datasets, stated methods, and
-					findings you can check against the source.
-				</p>
-				<p>
-					Each piece carries a label showing whether its figures come from public data,
-					anonymized client data, or an illustrative model. Anything I cannot support,
-					I say I cannot support. If the analysis on this site is useful to you, that
-					is the sample. If the caveats are more interesting than the conclusions, that
-					tells you something useful too.
-				</p>
+				</dl>
 			</section>
 
 			<div class="two-col">
@@ -129,14 +99,56 @@ const sectors = [
 				</section>
 			</div>
 
-			<section class="cta">
-				<h2>Working together</h2>
+			<section class="prose-block">
+				<h2>How I work</h2>
+				<div class="principles">
+					{principles.map((p) => (
+						<div class="principle">
+							<h3>{p.title}</h3>
+							<p>{p.body}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="prose-block">
+				<h2>Publishing standard</h2>
 				<p>
-					The easiest way to start is small. Send a sample of your data and the question
-					you are stuck on, and I will tell you what I see before either of us commits
-					to anything. You get a sense of how I think, and I get a sense of whether I
-					can actually help.
+					Every study on this site states three things: where the data came from,
+					what method was used, and what the data cannot tell you.
 				</p>
+				<p>
+					Each piece carries a label showing whether its figures come from public
+					data, anonymized real-world data, or an illustrative model. The label is
+					required on every study.
+				</p>
+			</section>
+
+			<section class="prose-block">
+				<h2>Background</h2>
+				<p>
+					My route into analytics ran through operations and marketing rather than a
+					technical track. Before analysis was the job, I ran the processes that
+					analysis describes.
+				</p>
+				<p>
+					Technical training came later: the IBM data science sequence covering SQL,
+					Python, and analysis methodology. The engineering degree that preceded it
+					is where the habit of checking assumptions came from.
+				</p>
+			</section>
+
+			<section class="cta">
+				<h2>Get in touch</h2>
+				<p>
+					Open to analyst roles, collaboration on applied research, and questions
+					about the methods used in any study here.
+				</p>
+				<ul class="contact-list">
+					<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
+					<li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+					<li><a href="https://github.com/">GitHub</a></li>
+				</ul>
 				<a href={url('/research')} class="btn">Read the research</a>
 			</section>
 		</main>
@@ -145,7 +157,6 @@ const sectors = [
 		<style>
 			main { max-width: 780px; margin: 0 auto; padding: 0 1rem 4rem; }
 
-			.intro { padding: 2.5rem 0 1rem; }
 			.eyebrow {
 				margin: 0 0 0.85rem;
 				font-size: 0.78rem;
@@ -154,7 +165,6 @@ const sectors = [
 				text-transform: uppercase;
 				color: var(--color-accent);
 			}
-			.intro h1 { margin: 0 0 1.1rem; font-size: 2.6rem; line-height: 1.15; }
 			.lede {
 				font-size: 1.12rem;
 				line-height: 1.7;
@@ -163,15 +173,57 @@ const sectors = [
 				max-width: 60ch;
 			}
 
+			/* ---------- Facts block ---------- */
+			.facts {
+				margin: 2.5rem 0 0;
+				padding: 1.5rem;
+				border: 1px solid var(--color-border);
+				border-radius: 12px;
+				background: var(--color-bg-offset);
+			}
+			.facts {
+				display: grid;
+				grid-template-columns: auto 1fr;
+				gap: 1.75rem;
+				align-items: start;
+			}
+			.portrait {
+				display: block;
+				width: 180px;
+				height: 180px;
+				border-radius: 12px;
+				object-fit: cover;
+				border: 1px solid var(--color-border);
+			}
+			.facts dl { margin: 0; display: grid; gap: 0.9rem; }
+			.fact {
+				display: grid;
+				grid-template-columns: 9rem 1fr;
+				gap: 1rem;
+				align-items: baseline;
+			}
+			.fact dt {
+				margin: 0;
+				font-size: 0.8rem;
+				font-weight: 800;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--color-text-muted);
+			}
+			.fact dd {
+				margin: 0;
+				font-size: 1rem;
+				line-height: 1.5;
+				color: var(--color-text-main);
+			}
+
 			.prose-block { margin-top: 3rem; }
-			.prose-block h2 { margin-bottom: 1rem; }
 			.prose-block p {
 				line-height: 1.75;
 				color: var(--color-text-muted);
 				margin: 0 0 1.1rem;
 				max-width: 66ch;
 			}
-			.prose-block p:last-child { margin-bottom: 0; }
 
 			.principles {
 				display: grid;
@@ -226,33 +278,45 @@ const sectors = [
 				padding: 0;
 			}
 			.plain-list li {
+				margin-bottom: 0.5rem;
 				font-size: 0.95rem;
-				line-height: 1.6;
+				line-height: 1.55;
 				color: var(--color-text-muted);
-				padding: 0.35rem 0;
-				border-bottom: 1px dashed var(--color-border);
 			}
-			.plain-list li:last-child { border-bottom: none; }
 
-			.cta {
-				margin-top: 3.5rem;
-				padding: 1.9rem;
-				border: 1px solid var(--color-border);
-				border-radius: 16px;
-				background: var(--color-bg-offset);
+			.cta { margin-top: 3.5rem; }
+			.contact-list {
+				list-style: none;
+				margin: 0 0 1.4rem;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem 1.5rem;
 			}
-			.cta h2 { margin-top: 0; }
+			.contact-list a { font-weight: 600; }
 			.cta p {
-				line-height: 1.7;
+				line-height: 1.75;
 				color: var(--color-text-muted);
 				max-width: 62ch;
-				margin-bottom: 1.4rem;
+				margin: 0 0 1.4rem;
+			}
+			.btn {
+				display: inline-block;
+				padding: 0.8rem 1.5rem;
+				border-radius: 10px;
+				font-weight: 700;
+				font-size: 0.95rem;
+				text-decoration: none;
+				background: var(--color-accent);
+				color: #ffffff;
+				border: 1px solid var(--color-accent);
 			}
 
 			@media (max-width: 768px) {
-				.intro h1 { font-size: 1.95rem; }
 				.two-col { grid-template-columns: 1fr; gap: 2rem; }
-				.cta { padding: 1.3rem; }
+				.fact { grid-template-columns: 1fr; gap: 0.15rem; }
+				.facts { grid-template-columns: 1fr; gap: 1.25rem; }
+				.portrait { width: 120px; height: 120px; }
 			}
 		</style>
 	</body>

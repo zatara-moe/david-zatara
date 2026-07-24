@@ -2,7 +2,7 @@
 
 export const SITE_TITLE = 'David Zatara';
 export const SITE_DESCRIPTION =
-  'Applied data research and analysis for operations-heavy businesses. Public-data studies, methods, and interactive dashboards.';
+  'Selected work and applied research in data analysis. Public-dataset studies, concept projects, and interactive dashboards.';
 
 export const CV_URL = '/cv.pdf';
 
@@ -13,7 +13,7 @@ export const CONTACT = {
     'Los Angeles, California',
   ],
   emails: [
-    'hello@example.com',
+    'hello@davidzatara.com',
   ],
 };
 
@@ -26,7 +26,7 @@ export const SOCIAL_LINKS: ReadonlyArray<{
 }> = [
   {
     label: 'Email',
-    href: 'mailto:hello@example.com',
+    href: 'mailto:hello@davidzatara.com',
     icon: 'email',
   },
   {

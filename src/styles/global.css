@@ -7,7 +7,7 @@
 
 	/* --- LIGHT THEME (Default) --- */
 	--color-bg: #ffffff;
-	--color-bg-offset: #ffffff;
+	--color-bg-offset: #f6f7f9;
 	/* Clean white for premium feel */
 	--color-bg-header: rgba(255, 255, 255, 0.85);
 	--color-text-main: #1a1a1a;
@@ -31,11 +31,11 @@
 [data-theme="dark"] {
 	--color-bg: #0f172a;
 	/* Deep Slate (Slate-900) */
-	--color-bg-offset: #0f172a;
+	--color-bg-offset: #1e293b;
 	/* Seamless: Same as main BG for a unified, infinite canvas look */
 	--color-bg-header: rgba(15, 23, 42, 0.8);
 	--color-text-main: #e2e8f0;
-	--color-text-muted: #94a3b8;
+	--color-text-muted: #cbd5e1;
 	--color-accent: #60a5fa;
 	/* Electric Blue */
 	--color-accent-light: #1e3a8a;
@@ -376,5 +376,16 @@ a:hover {
 	.blog-row img {
 		width: 100%;
 		height: auto;
+	}
+}
+
+/* Respect OS-level motion reduction. */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }

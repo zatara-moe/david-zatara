@@ -22,27 +22,18 @@ const DATA_BADGE: Record<string, string> = {
 	mixed: 'Real + illustrative',
 };
 
+// Condensed from the former four-card band into one-line items.
 const capabilities = [
-	{
-		n: '01',
-		title: 'Analysis & reporting',
-		body: 'Consolidating data that lives in scattered places, finding the specific problem inside it, and reporting it in terms someone can act on.',
-	},
-	{
-		n: '02',
-		title: 'Dashboards',
-		body: 'Reporting you keep using after the project ends. Built in Power BI, Looker Studio, Excel, or Google Sheets depending on where your data already lives.',
-	},
-	{
-		n: '03',
-		title: 'Benchmarking',
-		body: 'A number on its own means nothing. I read your figures against what is normal for your industry and your size, so you know whether something is a problem.',
-	},
-	{
-		n: '04',
-		title: 'Applied research',
-		body: 'Studies on public datasets, published openly with methods and limitations stated. The work on this site is the sample.',
-	},
+	'Analysis and reporting',
+	'Dashboards (Power BI, Looker Studio, Excel)',
+	'Industry benchmarking',
+	'Applied research on public datasets',
+];
+
+const credentials = [
+	'15+ years in operations',
+	'Healthcare, e-commerce, nonprofit',
+	'SQL, Python, Power BI, Excel',
 ];
 ---
 
@@ -54,66 +45,41 @@ const capabilities = [
 	<body>
 		<Header />
 		<main>
-			<!-- ============ DARK HERO ============ -->
+			<!-- ============ BAND 1: HERO ============ -->
 			<section class="hero-dark">
 				<div class="hero-inner">
-					<div class="hero-text">
-						<p class="eyebrow">Data &amp; Business Analysis</p>
-						<h1>What is your data<br />actually telling you?</h1>
-						<p class="lede">
-							I work with operations-heavy businesses to find the decision hiding
-							inside their numbers. Not a chart that restates what you already know,
-							but the two or three things worth acting on and the reasoning for why
-							they matter.
-						</p>
-						<div class="hero-buttons">
-							<a href={url('/research')} class="btn-solid">Read the research</a>
-							<a href={url('/about')} class="btn-ghost">About this practice</a>
+					<p class="eyebrow">Data &amp; Business Analysis</p>
+					<h1>I find the two or three things<br />in your data worth acting on.</h1>
+					<p class="lede">
+						For operations-heavy businesses. Every study on this site states its
+						data source, its method, and its limitations.
+					</p>
+
+					<ul class="cap-line">
+						{capabilities.map((c) => <li>{c}</li>)}
+					</ul>
+
+					<!-- Byline: attribution for the claim, not a competing focal point. -->
+					<div class="byline">
+						<img src={url('/david-zatara.jpg')} alt="" width="96" height="96" />
+						<div class="byline-text">
+							<span class="byline-name">David Zatara</span>
+							<span class="byline-role">Data &amp; Business Analyst · Los Angeles</span>
 						</div>
 					</div>
-					<div class="hero-portrait">
-						<img src={url('/david-zatara.jpg')} alt="David Zatara" width="320" height="320" />
+
+					<ul class="credentials">
+						{credentials.map((c) => <li>{c}</li>)}
+					</ul>
+
+					<div class="hero-buttons">
+						<a href={url('/research')} class="btn-solid">Read the research</a>
+						<a href={url('/about')} class="btn-ghost">About</a>
 					</div>
 				</div>
 			</section>
 
-			<!-- ============ LIGHT: CAPABILITIES ============ -->
-			<section class="band band-light">
-				<div class="band-inner">
-					<h2 class="section-title">What I do</h2>
-					<div class="cap-grid">
-						{capabilities.map((c) => (
-							<div class="cap">
-								<span class="cap-num">{c.n}</span>
-								<h3>{c.title}</h3>
-								<p>{c.body}</p>
-							</div>
-						))}
-					</div>
-				</div>
-			</section>
-
-			<!-- ============ DARK: APPROACH / TRUST ============ -->
-			<section class="band band-dark">
-				<div class="band-inner approach-inner">
-					<h2 class="section-title">How the work is published</h2>
-					<div class="approach-cols">
-						<p>
-							Every study on this site states where its data came from, what was done
-							to it, and what it cannot tell you. Findings computed from public datasets
-							are labeled as such. Figures that are illustrative are labeled as
-							illustrative. Nothing is presented as a result unless it is one.
-						</p>
-						<p>
-							That is partly a matter of doing the work honestly. It is also the most
-							useful thing an analyst can show you before you hire them, because it
-							tells you how they will handle your data when the answer is inconvenient.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			<!-- ============ LIGHT: RECENT WORK ============ -->
+			<!-- ============ BAND 2: WORK (moved up from position 4) ============ -->
 			<section class="band band-light">
 				<div class="band-inner">
 					<div class="grid-2">
@@ -127,6 +93,7 @@ const capabilities = [
 												{DATA_BADGE[entry.data.dataType]}
 											</span>
 											<a href={url(`/research/${entry.id}/`)}>{entry.data.title}</a>
+											{entry.data.keyFinding && <small class="finding">{entry.data.keyFinding}</small>}
 											<small><FormattedDate date={entry.data.pubDate} /></small>
 										</li>
 									))}
@@ -150,7 +117,7 @@ const capabilities = [
 									))}
 								</ul>
 							) : (
-								<p class="muted">Engagement write-ups coming shortly.</p>
+								<p class="muted">Project write-ups coming shortly.</p>
 							)}
 							<a class="more" href={url('/casestudies')}>All case studies &rarr;</a>
 						</section>
@@ -158,14 +125,19 @@ const capabilities = [
 				</div>
 			</section>
 
-			<!-- ============ DARK: CTA ============ -->
+			<!-- ============ BAND 3: CONTACT ============ -->
 			<section class="band band-dark cta-band">
 				<div class="band-inner cta-inner">
-					<h2>Start small</h2>
+					<h2>Get in touch</h2>
 					<p>
-						Send a sample of your data and the question you are stuck on. I will tell
-						you what I see before either of us commits to anything.
+						Open to analyst roles, collaboration on applied research, and questions
+						about the methods used in any study here.
 					</p>
+					<ul class="contact-list">
+						<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
+						<li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+						<li><a href="https://github.com/">GitHub</a></li>
+					</ul>
 					<a href={url('/about')} class="btn-solid">How I work</a>
 				</div>
 			</section>
@@ -187,9 +159,6 @@ const capabilities = [
 				background: #0f172a;
 				color: #e2e8f0;
 			}
-			html[data-theme='dark'] .band-light {
-				background: var(--color-bg);
-			}
 
 			.section-title {
 				margin: 0 0 2rem;
@@ -198,23 +167,16 @@ const capabilities = [
 			}
 			.band-dark .section-title { color: #f1f5f9; }
 
-			/* ---------- Dark hero ---------- */
+			/* ---------- Hero ---------- */
 			.hero-dark {
 				background: #0f172a;
 				background-image:
-					radial-gradient(ellipse 70% 60% at 20% 0%, rgba(96, 165, 250, 0.13), transparent 60%),
-					radial-gradient(ellipse 50% 50% at 90% 100%, rgba(96, 165, 250, 0.07), transparent 60%);
+					radial-gradient(ellipse 70% 60% at 20% 0%, rgba(96, 165, 250, 0.13), transparent 60%);
 				color: #e2e8f0;
-				padding: 5.5rem 1.5rem 5rem;
+				padding: 5rem 1.5rem 4.5rem;
 			}
-			.hero-inner {
-				max-width: 960px;
-				margin: 0 auto;
-				display: grid;
-				grid-template-columns: 1fr auto;
-				gap: 4rem;
-				align-items: center;
-			}
+			.hero-inner { max-width: 960px; margin: 0 auto; }
+
 			.eyebrow {
 				margin: 0 0 1rem;
 				font-size: 0.75rem;
@@ -223,37 +185,84 @@ const capabilities = [
 				text-transform: uppercase;
 				color: #60a5fa;
 			}
-			.hero-text h1 {
-				margin: 0 0 1.4rem;
-				font-size: 3.1rem;
-				line-height: 1.1;
+			.hero-inner h1 {
+				margin: 0 0 1.3rem;
+				font-size: 3rem;
+				line-height: 1.15;
 				color: #f8fafc;
 				letter-spacing: -0.01em;
 			}
 			.lede {
 				font-size: 1.1rem;
-				line-height: 1.75;
-				color: #94a3b8;
-				margin: 0 0 2.2rem;
-				max-width: 34rem;
+				line-height: 1.7;
+				color: #cbd5e1;
+				margin: 0 0 1.8rem;
+				max-width: 40rem;
 			}
 
-			.hero-portrait img {
+			/* Capabilities condensed to one scannable line-set. */
+			.cap-line {
+				list-style: none;
+				margin: 0 0 2.2rem;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem 0.75rem;
+			}
+			.cap-line li {
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: #cbd5e1;
+				padding: 0.3rem 0.75rem;
+				border: 1px solid rgba(148, 163, 184, 0.3);
+				border-radius: 999px;
+			}
+
+			/* ---------- Byline ---------- */
+			.byline {
+				display: flex;
+				align-items: center;
+				gap: 0.9rem;
+				margin-bottom: 1rem;
+			}
+			.byline img {
 				display: block;
-				width: 300px;
-				height: 300px;
+				width: 64px;
+				height: 64px;
 				border-radius: 50%;
 				object-fit: cover;
-				border: 1px solid rgba(148, 163, 184, 0.28);
-				box-shadow:
-					0 0 0 10px rgba(96, 165, 250, 0.05),
-					0 25px 55px rgba(0, 0, 0, 0.45);
-				filter: none;
+				border: 1px solid rgba(148, 163, 184, 0.35);
 			}
-			html[data-theme='dark'] .hero-portrait img { filter: none; }
+			.byline-text { display: flex; flex-direction: column; gap: 0.15rem; }
+			.byline-name {
+				font-size: 1rem;
+				font-weight: 700;
+				color: #f1f5f9;
+			}
+			.byline-role {
+				font-size: 0.85rem;
+				color: #94a3b8;
+			}
+
+			.credentials {
+				list-style: none;
+				margin: 0 0 2rem;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem 1.25rem;
+				font-size: 0.85rem;
+				color: #94a3b8;
+			}
+			.credentials li { position: relative; }
+			.credentials li + li::before {
+				content: '·';
+				position: absolute;
+				left: -0.75rem;
+			}
 
 			/* ---------- Buttons ---------- */
-			.hero-buttons, .cta-inner { display: flex; gap: 1rem; flex-wrap: wrap; }
+			.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
 			.btn-solid, .btn-ghost {
 				display: inline-block;
 				padding: 0.8rem 1.5rem;
@@ -261,65 +270,22 @@ const capabilities = [
 				font-weight: 700;
 				font-size: 0.95rem;
 				text-decoration: none;
-				transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+				transition: background-color 0.2s ease, border-color 0.2s ease;
 			}
 			.btn-solid {
 				background: #60a5fa;
 				color: #0f172a;
 				border: 1px solid #60a5fa;
 			}
-			.btn-solid:hover { background: #93c5fd; border-color: #93c5fd; transform: translateY(-1px); }
+			.btn-solid:hover { background: #93c5fd; border-color: #93c5fd; }
 			.btn-ghost {
 				background: transparent;
 				color: #e2e8f0;
 				border: 1px solid rgba(148, 163, 184, 0.45);
 			}
-			.btn-ghost:hover { border-color: #60a5fa; color: #60a5fa; transform: translateY(-1px); }
+			.btn-ghost:hover { border-color: #60a5fa; color: #60a5fa; }
 
-			/* ---------- Capabilities ---------- */
-			.cap-grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-				gap: 2.5rem 3rem;
-			}
-			.cap-num {
-				display: block;
-				margin-bottom: 0.7rem;
-				font-family: var(--font-sans);
-				font-size: 0.78rem;
-				font-weight: 800;
-				letter-spacing: 0.1em;
-				color: var(--color-accent);
-				opacity: 0.65;
-			}
-			.cap h3 {
-				margin: 0 0 0.55rem;
-				font-size: 1.05rem;
-				font-family: var(--font-sans);
-				font-weight: 700;
-				color: var(--color-text-main);
-			}
-			.cap p {
-				margin: 0;
-				font-size: 0.94rem;
-				line-height: 1.65;
-				color: var(--color-text-muted);
-			}
-
-			/* ---------- Approach (dark) ---------- */
-			.approach-cols {
-				display: grid;
-				grid-template-columns: 1fr 1fr;
-				gap: 2.5rem;
-			}
-			.approach-cols p {
-				margin: 0;
-				line-height: 1.8;
-				color: #94a3b8;
-				font-size: 0.98rem;
-			}
-
-			/* ---------- Recent work ---------- */
+			/* ---------- Work list ---------- */
 			.grid-2 {
 				display: grid;
 				grid-template-columns: 1fr 1fr;
@@ -350,6 +316,11 @@ const capabilities = [
 				color: var(--color-text-muted);
 				line-height: 1.5;
 			}
+			.mini-list .finding {
+				font-weight: 600;
+				color: var(--color-text-main);
+				margin-bottom: 0.3rem;
+			}
 
 			.badge, .sector {
 				display: inline-flex;
@@ -378,9 +349,10 @@ const capabilities = [
 			/* ---------- CTA ---------- */
 			.cta-band { padding: 4rem 1.5rem; }
 			.cta-inner {
+				display: flex;
 				flex-direction: column;
 				align-items: flex-start;
-				gap: 1.1rem;
+				gap: 1rem;
 				max-width: 960px;
 				margin: 0 auto;
 			}
@@ -389,30 +361,30 @@ const capabilities = [
 				margin: 0;
 				max-width: 46rem;
 				line-height: 1.75;
-				color: #94a3b8;
+				color: #cbd5e1;
 			}
+			.contact-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem 1.5rem;
+			}
+			.contact-list a { color: #60a5fa; font-weight: 600; }
 			.cta-inner .btn-solid { margin-top: 0.6rem; }
 
 			/* ---------- Responsive ---------- */
 			@media (max-width: 900px) {
-				.hero-inner {
-					grid-template-columns: 1fr;
-					gap: 2.5rem;
-					text-align: left;
-				}
-				.hero-portrait { order: -1; }
-				.hero-portrait img { width: 180px; height: 180px; }
-				.approach-cols { grid-template-columns: 1fr; gap: 1.4rem; }
 				.grid-2 { grid-template-columns: 1fr; gap: 2.75rem; }
 			}
 			@media (max-width: 768px) {
 				.hero-dark { padding: 3.5rem 1.25rem; }
-				.hero-text h1 { font-size: 2.1rem; }
-				.hero-text h1 br { display: none; }
+				.hero-inner h1 { font-size: 2.1rem; }
+				.hero-inner h1 br { display: none; }
 				.lede { font-size: 1rem; }
 				.band { padding: 3.25rem 1.25rem; }
 				.section-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
-				.cap-grid { gap: 2rem; }
 			}
 		</style>
 	</body>
