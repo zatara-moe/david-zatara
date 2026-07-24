@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
 import { url } from '../utils/paths';
+import portrait from '../assets/david-zatara.jpg';
 
 // Answer-first facts. Scannable before any prose is read.
 const facts = [
@@ -79,7 +81,15 @@ const sectors = [
 
 			<!-- Answer-first facts block. Portrait sits beside it, not above the claim. -->
 			<section class="facts" aria-label="Key facts">
-				<img class="portrait" src={url('/david-zatara.jpg')} alt="David Zatara" width="180" height="180" />
+				<Image
+					class="portrait"
+					src={portrait}
+					alt="David Zatara"
+					width={360}
+					height={360}
+					densities={[1, 2]}
+					decoding="async"
+				/>
 				<dl>
 					{facts.map((f) => (
 						<div class="fact">
@@ -213,14 +223,23 @@ const sectors = [
 				gap: 1.75rem;
 				align-items: start;
 			}
+			/* Matches the masthead plate treatment on the homepage. */
 			.portrait {
 				display: block;
 				width: 180px;
 				height: 180px;
 				object-fit: cover;
-				padding: 6px;
+				padding: 8px;
 				background: var(--color-bg);
 				border: 1px solid var(--color-border);
+				box-shadow:
+					0 0 0 4px var(--color-paper),
+					var(--shadow-md);
+				filter: grayscale(1) contrast(1.04);
+				transition: filter 0.35s ease;
+			}
+			.portrait:hover {
+				filter: grayscale(0) contrast(1);
 			}
 			.facts dl { margin: 0; display: grid; gap: 0.9rem; }
 			.fact {

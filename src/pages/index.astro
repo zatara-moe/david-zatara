@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import portrait from '../assets/david-zatara.jpg';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getCollection } from 'astro:content';
 import { url } from '../utils/paths';
@@ -70,7 +72,16 @@ const record = [
 					</div>
 				</div>
 				<div class="masthead-portrait">
-					<img src={url('/david-zatara.jpg')} alt="David Zatara" width="200" height="200" />
+					<Image
+						src={portrait}
+						alt="David Zatara"
+						width={360}
+						height={360}
+						densities={[1, 2]}
+						loading="eager"
+						fetchpriority="high"
+						decoding="async"
+					/>
 				</div>
 			</section>
 
@@ -255,13 +266,26 @@ const record = [
 				color: var(--color-text-main);
 			}
 			.masthead-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+			/* Portrait is treated as a plate reproduction: image, inner mount,
+			   ruled edge, then a second mat outside it. The spread-only shadow
+			   draws the outer mat; the soft one lifts the whole assembly off
+			   the page. Deliberately rectangular — a circular avatar is a
+			   web-app convention and would fight the document layout. */
 			.masthead-portrait img {
 				display: block;
 				width: 180px; height: 180px;
 				object-fit: cover;
-				padding: 6px;
+				padding: 8px;
 				background: var(--color-bg);
 				border: 1px solid var(--color-border);
+				box-shadow:
+					0 0 0 4px var(--color-paper),
+					var(--shadow-md);
+				filter: grayscale(1) contrast(1.04);
+				transition: filter 0.35s ease;
+			}
+			.masthead-portrait img:hover {
+				filter: grayscale(0) contrast(1);
 			}
 
 			/* ---------- Contents ---------- */

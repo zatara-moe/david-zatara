@@ -13,6 +13,7 @@ import { url } from '../utils/paths';
 			<HeaderLink href={url('/')}>Home</HeaderLink>
 			<HeaderLink href={url('/work')}>Work</HeaderLink>
 			<HeaderLink href={url('/about')}>About</HeaderLink>
+		</div>
 
         <div class="header-actions">
             
@@ -27,6 +28,7 @@ import { url } from '../utils/paths';
             <button id="menu-toggle" aria-label="Toggle Menu">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
+        </div>
 	</nav>
 
     <div id="mobile-menu" class="mobile-menu hidden">
@@ -35,9 +37,11 @@ import { url } from '../utils/paths';
             <button id="search-toggle-mobile" class="search-toggle" aria-label="Search site">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
+        </div>
         <a href={url('/')}>Home</a>
         <a href={url('/work')}>Work</a>
         <a href={url('/about')}>About</a>
+    </div>
 </header>
 
 <script>
@@ -288,24 +292,6 @@ import { url } from '../utils/paths';
     .mobile-menu a:hover {
         background-color: var(--color-bg-offset);
         color: var(--color-accent);
-    }
-    .mobile-menu-section {
-        padding: 0.5rem 0.875rem;
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: var(--color-text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-top: 0.5rem;
-        border-top: 1px solid var(--color-border);
-        padding-top: 0.75rem;
-    }
-        display: flex;
-        flex-direction: column;
-        padding-left: 1rem;
-        border-left: 2px solid var(--color-border);
-        margin-left: 1rem;
-        margin-bottom: 0.5rem;
     }
     .hidden { display: none; }
     

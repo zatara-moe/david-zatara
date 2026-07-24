@@ -29,10 +29,12 @@ export const SOCIAL_LINKS: ReadonlyArray<{
   },
 ];
 
+// Attribution for the upstream theme. Kept for license compliance, but worded
+// as a build credit rather than "designed by" so the site reads as your own.
 export const FOOTER_CREDIT = {
   designerName: 'Astro Scholar',
   designerUrl: 'https://github.com/shravanngoswamii/astro-scholar',
-  sourceLabel: 'Theme',
+  sourceLabel: 'Built with',
   sourceUrl: 'https://github.com/shravanngoswamii/astro-scholar',
 };
 
