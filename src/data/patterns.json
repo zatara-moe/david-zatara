@@ -1,0 +1,45 @@
+{
+  "_note": "The cross-industry evidence table. Each row is one sector, one concrete problem, and the underlying structural pattern it turned out to be. The argument of the site is that column 3 repeats while columns 1 and 2 change. Metrics are drawn from prior roles; keep them accurate and update as work is published.",
+  "rows": [
+    {
+      "sector": "Nonprofit",
+      "context": "UNICEF WASH, 15-country campaigns",
+      "problem": "Multi-region campaigns launched at different times with inconsistent messaging",
+      "pattern": "No single owner at the handoff between regional teams",
+      "result": "35% engagement lift, 40% reach increase",
+      "years": "2015–2018"
+    },
+    {
+      "sector": "Healthcare",
+      "context": "Multi-location pain management",
+      "problem": "Claim denials and appointment no-shows draining revenue",
+      "pattern": "A queue nobody owned, failing silently until month-end",
+      "result": "Denial and no-show rates cut materially across locations",
+      "years": "2019–2024"
+    },
+    {
+      "sector": "E-commerce",
+      "context": "Medical supply retailer",
+      "problem": "30% stockout rate alongside overstock on slow items",
+      "pattern": "Demand forecast decoupled from the reorder decision",
+      "result": "Stockouts to 5%, operating cost down 30%",
+      "years": "2019–2020"
+    },
+    {
+      "sector": "Recruiting",
+      "context": "Technical and executive hiring",
+      "problem": "Hiring timelines long enough to lose candidates mid-process",
+      "pattern": "A screening bottleneck disguised as a sourcing shortage",
+      "result": "50% faster hiring, 90% 12-month retention, 220+ placements",
+      "years": "2017–2022"
+    },
+    {
+      "sector": "Engineering / Industrial",
+      "context": "Power distribution, CIK",
+      "problem": "Payroll errors and interdepartmental project delays",
+      "pattern": "Manual reconciliation between systems that never agreed",
+      "result": "Payroll errors down 25%, project delays down 20%",
+      "years": "2016–2018"
+    }
+  ]
+}

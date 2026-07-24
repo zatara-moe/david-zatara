@@ -6,6 +6,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getCollection } from 'astro:content';
 import { url } from '../utils/paths';
+import patterns from '../data/patterns.json';
 
 const research = (await getCollection('research')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -18,22 +19,17 @@ const cases = (await getCollection('casestudies')).sort(
 const DATA_BADGE: Record<string, string> = {
 	public: 'Real public data',
 	synthetic: 'Illustrative data',
-	'client-anonymized': 'Client data (anonymized)',
+	'client-anonymized': 'Anonymized real-world data',
 	mixed: 'Real + illustrative',
 };
 
-// Condensed from the former four-card band into one-line items.
-const capabilities = [
-	'Analysis and reporting',
-	'Dashboards (Power BI, Looker Studio, Excel)',
-	'Industry benchmarking',
-	'Applied research on public datasets',
-];
+const rows = patterns.rows;
 
-const credentials = [
-	'15+ years in operations',
-	'Healthcare, e-commerce, nonprofit',
-	'SQL, Python, Power BI, Excel',
+const metrics = [
+	{ figure: '15+', label: 'years across five sectors' },
+	{ figure: '220+', label: 'placements, 90% retention' },
+	{ figure: '30%', label: 'operating cost reduction' },
+	{ figure: '45%', label: 'average ROI, 25+ campaigns' },
 ];
 ---
 
@@ -48,38 +44,104 @@ const credentials = [
 			<!-- ============ BAND 1: HERO ============ -->
 			<section class="hero-dark">
 				<div class="hero-inner">
-					<p class="eyebrow">Data &amp; Business Analysis</p>
-					<h1>I find the two or three things<br />in your data worth acting on.</h1>
+					<p class="eyebrow">Cross-Industry Operations Analysis</p>
+					<h1>I find the same problem<br />in different industries.</h1>
 					<p class="lede">
-						For operations-heavy businesses. Every study on this site states its
-						data source, its method, and its limitations.
+						Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and
+						industrial operations. The failure modes rarely change. Only the
+						vocabulary does. Recognizing that early is the job.
 					</p>
 
-					<ul class="cap-line">
-						{capabilities.map((c) => <li>{c}</li>)}
-					</ul>
-
-					<!-- Byline: attribution for the claim, not a competing focal point. -->
 					<div class="byline">
-						<img src={url('/david-zatara.jpg')} alt="" width="96" height="96" />
+						<img src={url('/david-zatara.jpg')} alt="" width="64" height="64" />
 						<div class="byline-text">
 							<span class="byline-name">David Zatara</span>
 							<span class="byline-role">Data &amp; Business Analyst · Los Angeles</span>
 						</div>
 					</div>
 
-					<ul class="credentials">
-						{credentials.map((c) => <li>{c}</li>)}
-					</ul>
-
 					<div class="hero-buttons">
 						<a href={url('/research')} class="btn-solid">Read the research</a>
-						<a href={url('/about')} class="btn-ghost">About</a>
+						<a href={url('/about')} class="btn-ghost">How I work</a>
 					</div>
 				</div>
 			</section>
 
-			<!-- ============ BAND 2: WORK (moved up from position 4) ============ -->
+			<!-- ============ BAND 2: METRICS ============ -->
+			<section class="band band-metrics">
+				<div class="band-inner">
+					<ul class="metric-row">
+						{metrics.map((m) => (
+							<li>
+								<span class="metric-figure">{m.figure}</span>
+								<span class="metric-label">{m.label}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+
+			<!-- ============ BAND 3: THE EVIDENCE TABLE ============ -->
+			<section class="band band-light">
+				<div class="band-inner">
+					<h2 class="section-title">The same pattern, five industries</h2>
+					<p class="section-intro">
+						Each row is a real problem from a different sector. The first two columns
+						change every time. The third one does not. That repetition is the whole
+						argument for hiring someone with range instead of someone with one vertical.
+					</p>
+
+					<div class="table-scroll">
+						<table class="pattern-table">
+							<thead>
+								<tr>
+									<th scope="col">Sector</th>
+									<th scope="col">The problem as reported</th>
+									<th scope="col">What it actually was</th>
+									<th scope="col">Result</th>
+								</tr>
+							</thead>
+							<tbody>
+								{rows.map((r) => (
+									<tr>
+										<th scope="row">
+											<span class="sector-name">{r.sector}</span>
+											<span class="sector-context">{r.context}</span>
+											<span class="sector-years">{r.years}</span>
+										</th>
+										<td>{r.problem}</td>
+										<td class="pattern-cell">{r.pattern}</td>
+										<td class="result-cell">{r.result}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ BAND 4: METHOD ============ -->
+			<section class="band band-dark">
+				<div class="band-inner">
+					<h2 class="section-title">Why the range is the qualification</h2>
+					<div class="method-cols">
+						<p>
+							I hold a lot of unrelated systems in my head at once and notice when two
+							of them are shaped the same way. That is why the industry list is on the
+							front page instead of buried in a résumé. It is not a list of jobs. It is
+							the input to the method.
+						</p>
+						<p>
+							Most senior analysts have depth in one vertical and are extrapolating
+							outside it. I have seen the same queue-ownership failure in a nonprofit
+							campaign, a clinic billing cycle, and a warehouse reorder process. By the
+							fourth time, you stop needing the domain tour to find it.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ BAND 5: WORK ============ -->
 			<section class="band band-light">
 				<div class="band-inner">
 					<div class="grid-2">
@@ -125,13 +187,14 @@ const credentials = [
 				</div>
 			</section>
 
-			<!-- ============ BAND 3: CONTACT ============ -->
+			<!-- ============ BAND 6: CONTACT ============ -->
 			<section class="band band-dark cta-band">
 				<div class="band-inner cta-inner">
-					<h2>Get in touch</h2>
+					<h2>What I am looking for</h2>
 					<p>
-						Open to analyst roles, collaboration on applied research, and questions
-						about the methods used in any study here.
+						Problems where the data already exists but nobody has arranged it the right
+						way yet. Industry matters less than whether the problem is real. Recent
+						focus is healthcare operations and multi-location businesses.
 					</p>
 					<ul class="contact-list">
 						<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>
@@ -147,25 +210,20 @@ const credentials = [
 		<style>
 			main { width: 100%; max-width: 100%; margin: 0; }
 
-			/* ---------- Shared band system ---------- */
 			.band { width: 100%; padding: 4.5rem 1.5rem; }
-			.band-inner { max-width: 960px; margin: 0 auto; }
+			.band-inner { max-width: 1040px; margin: 0 auto; }
 
-			.band-light {
-				background: var(--color-bg);
-				color: var(--color-text-main);
-			}
-			.band-dark {
-				background: #0f172a;
-				color: #e2e8f0;
-			}
+			.band-light { background: var(--color-bg); color: var(--color-text-main); }
+			.band-dark { background: #0f172a; color: #e2e8f0; }
 
-			.section-title {
-				margin: 0 0 2rem;
-				font-size: 1.75rem;
-				line-height: 1.2;
-			}
+			.section-title { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.2; }
 			.band-dark .section-title { color: #f1f5f9; }
+			.section-intro {
+				margin: 0 0 2.25rem;
+				max-width: 68ch;
+				line-height: 1.7;
+				color: var(--color-text-muted);
+			}
 
 			/* ---------- Hero ---------- */
 			.hero-dark {
@@ -173,10 +231,9 @@ const credentials = [
 				background-image:
 					radial-gradient(ellipse 70% 60% at 20% 0%, rgba(96, 165, 250, 0.13), transparent 60%);
 				color: #e2e8f0;
-				padding: 5rem 1.5rem 4.5rem;
+				padding: 5rem 1.5rem 4rem;
 			}
-			.hero-inner { max-width: 960px; margin: 0 auto; }
-
+			.hero-inner { max-width: 1040px; margin: 0 auto; }
 			.eyebrow {
 				margin: 0 0 1rem;
 				font-size: 0.75rem;
@@ -196,72 +253,22 @@ const credentials = [
 				font-size: 1.1rem;
 				line-height: 1.7;
 				color: #cbd5e1;
-				margin: 0 0 1.8rem;
-				max-width: 40rem;
+				margin: 0 0 2rem;
+				max-width: 46rem;
 			}
 
-			/* Capabilities condensed to one scannable line-set. */
-			.cap-line {
-				list-style: none;
-				margin: 0 0 2.2rem;
-				padding: 0;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem 0.75rem;
-			}
-			.cap-line li {
-				font-size: 0.85rem;
-				font-weight: 600;
-				color: #cbd5e1;
-				padding: 0.3rem 0.75rem;
-				border: 1px solid rgba(148, 163, 184, 0.3);
-				border-radius: 999px;
-			}
-
-			/* ---------- Byline ---------- */
-			.byline {
-				display: flex;
-				align-items: center;
-				gap: 0.9rem;
-				margin-bottom: 1rem;
-			}
+			.byline { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.75rem; }
 			.byline img {
 				display: block;
-				width: 64px;
-				height: 64px;
+				width: 64px; height: 64px;
 				border-radius: 50%;
 				object-fit: cover;
 				border: 1px solid rgba(148, 163, 184, 0.35);
 			}
 			.byline-text { display: flex; flex-direction: column; gap: 0.15rem; }
-			.byline-name {
-				font-size: 1rem;
-				font-weight: 700;
-				color: #f1f5f9;
-			}
-			.byline-role {
-				font-size: 0.85rem;
-				color: #94a3b8;
-			}
+			.byline-name { font-size: 1rem; font-weight: 700; color: #f1f5f9; }
+			.byline-role { font-size: 0.85rem; color: #94a3b8; }
 
-			.credentials {
-				list-style: none;
-				margin: 0 0 2rem;
-				padding: 0;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.4rem 1.25rem;
-				font-size: 0.85rem;
-				color: #94a3b8;
-			}
-			.credentials li { position: relative; }
-			.credentials li + li::before {
-				content: '·';
-				position: absolute;
-				left: -0.75rem;
-			}
-
-			/* ---------- Buttons ---------- */
 			.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
 			.btn-solid, .btn-ghost {
 				display: inline-block;
@@ -272,11 +279,7 @@ const credentials = [
 				text-decoration: none;
 				transition: background-color 0.2s ease, border-color 0.2s ease;
 			}
-			.btn-solid {
-				background: #60a5fa;
-				color: #0f172a;
-				border: 1px solid #60a5fa;
-			}
+			.btn-solid { background: #60a5fa; color: #0f172a; border: 1px solid #60a5fa; }
 			.btn-solid:hover { background: #93c5fd; border-color: #93c5fd; }
 			.btn-ghost {
 				background: transparent;
@@ -285,12 +288,92 @@ const credentials = [
 			}
 			.btn-ghost:hover { border-color: #60a5fa; color: #60a5fa; }
 
-			/* ---------- Work list ---------- */
-			.grid-2 {
-				display: grid;
-				grid-template-columns: 1fr 1fr;
-				gap: 3.5rem;
+			/* ---------- Metrics ---------- */
+			.band-metrics {
+				background: #1e293b;
+				padding: 2.25rem 1.5rem;
+				border-top: 1px solid rgba(148, 163, 184, 0.15);
 			}
+			.metric-row {
+				list-style: none; margin: 0; padding: 0;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+				gap: 1.5rem 2rem;
+			}
+			.metric-row li { display: flex; flex-direction: column; gap: 0.2rem; }
+			.metric-figure {
+				font-family: var(--font-serif);
+				font-size: 2rem;
+				font-weight: 700;
+				line-height: 1;
+				color: #60a5fa;
+			}
+			.metric-label { font-size: 0.88rem; line-height: 1.45; color: #cbd5e1; }
+
+			/* ---------- Pattern table ---------- */
+			.table-scroll { overflow-x: auto; }
+			.pattern-table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 0.92rem;
+				min-width: 720px;
+			}
+			.pattern-table th, .pattern-table td {
+				text-align: left;
+				vertical-align: top;
+				padding: 1rem 1rem 1rem 0;
+				border-bottom: 1px solid var(--color-border);
+				line-height: 1.55;
+			}
+			.pattern-table thead th {
+				font-family: var(--font-sans);
+				font-size: 0.72rem;
+				font-weight: 800;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--color-text-muted);
+				border-bottom: 2px solid var(--color-border);
+				padding-bottom: 0.6rem;
+			}
+			.pattern-table tbody th { font-weight: 400; padding-right: 1.25rem; }
+			.sector-name {
+				display: block;
+				font-family: var(--font-sans);
+				font-weight: 700;
+				font-size: 0.98rem;
+				color: var(--color-text-main);
+			}
+			.sector-context {
+				display: block;
+				font-size: 0.82rem;
+				color: var(--color-text-muted);
+				margin-top: 0.15rem;
+			}
+			.sector-years {
+				display: block;
+				font-size: 0.78rem;
+				color: var(--color-text-muted);
+				opacity: 0.75;
+				margin-top: 0.15rem;
+			}
+			.pattern-table td { color: var(--color-text-muted); }
+			.pattern-cell {
+				color: var(--color-text-main);
+				font-weight: 600;
+			}
+			.result-cell { font-size: 0.88rem; }
+
+			/* ---------- Method ---------- */
+			.method-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+			.method-cols p {
+				margin: 0;
+				line-height: 1.8;
+				color: #cbd5e1;
+				font-size: 0.98rem;
+			}
+
+			/* ---------- Work ---------- */
+			.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
 			.grid-2 .section-title { margin-bottom: 1.25rem; font-size: 1.35rem; }
 			.mini-list { list-style: none; margin: 0 0 1rem; padding: 0; }
 			.mini-list li {
@@ -332,12 +415,7 @@ const credentials = [
 				text-transform: uppercase;
 				color: var(--color-text-muted);
 			}
-			.badge::before {
-				content: '';
-				width: 0.45rem;
-				height: 0.45rem;
-				border-radius: 999px;
-			}
+			.badge::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 999px; }
 			.badge--public::before { background: #15803d; }
 			.badge--synthetic::before { background: #d97706; }
 			.badge--client-anonymized::before { background: #15803d; }
@@ -353,29 +431,19 @@ const credentials = [
 				flex-direction: column;
 				align-items: flex-start;
 				gap: 1rem;
-				max-width: 960px;
-				margin: 0 auto;
 			}
 			.cta-inner h2 { margin: 0; font-size: 1.9rem; color: #f8fafc; }
-			.cta-inner p {
-				margin: 0;
-				max-width: 46rem;
-				line-height: 1.75;
-				color: #cbd5e1;
-			}
+			.cta-inner p { margin: 0; max-width: 52rem; line-height: 1.75; color: #cbd5e1; }
 			.contact-list {
-				list-style: none;
-				margin: 0;
-				padding: 0;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem 1.5rem;
+				list-style: none; margin: 0; padding: 0;
+				display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
 			}
 			.contact-list a { color: #60a5fa; font-weight: 600; }
 			.cta-inner .btn-solid { margin-top: 0.6rem; }
 
 			/* ---------- Responsive ---------- */
 			@media (max-width: 900px) {
+				.method-cols { grid-template-columns: 1fr; gap: 1.4rem; }
 				.grid-2 { grid-template-columns: 1fr; gap: 2.75rem; }
 			}
 			@media (max-width: 768px) {
@@ -384,7 +452,8 @@ const credentials = [
 				.hero-inner h1 br { display: none; }
 				.lede { font-size: 1rem; }
 				.band { padding: 3.25rem 1.25rem; }
-				.section-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+				.section-title { font-size: 1.5rem; }
+				.metric-figure { font-size: 1.65rem; }
 			}
 		</style>
 	</body>

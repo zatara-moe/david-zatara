@@ -7,14 +7,19 @@ import { url } from '../utils/paths';
 
 // Answer-first facts. Scannable before any prose is read.
 const facts = [
-	{ label: 'Role', value: 'Data and business analyst. Independent.' },
-	{ label: 'Experience', value: '15+ years in operations, marketing, and analysis' },
+	{ label: 'Role', value: 'Data and business analyst' },
+	{ label: 'Experience', value: '15+ years across five sectors' },
+	{ label: 'Sectors', value: 'Healthcare, e-commerce, nonprofit, recruiting, industrial' },
+	{ label: 'Track record', value: '220+ placements at 90% retention · 30% operating cost reduction · 45% average ROI across 25+ campaigns' },
 	{ label: 'Based in', value: 'Los Angeles, California. Works remotely.' },
-	{ label: 'Focus', value: 'Operational analysis, dashboards, benchmarking' },
 	{ label: 'Contact', value: 'hello@davidzatara.com' },
 ];
 
 const principles = [
+	{
+		title: 'I look for the shape before the domain',
+		body: 'A stockout, a claim denial, and a stalled onboarding queue are frequently the same structural failure in different vocabulary. I start by asking which known shape this is, which is usually faster than learning the industry first.',
+	},
 	{
 		title: 'I locate the problem before building reporting',
 		body: 'Operational problems usually concentrate in one narrow place. Finding that place is most of the work. Building better dashboards around an unlocated problem does not help.',
@@ -56,7 +61,7 @@ const sectors = [
 	<head>
 		<BaseHead
 			title={`About | ${SITE_TITLE}`}
-			description="Data and business analyst. 15+ years in operations. Healthcare, e-commerce, and nonprofit sectors. SQL, Python, Power BI."
+			description="Cross-industry operations analyst. 15+ years across healthcare, e-commerce, nonprofit, recruiting, and industrial operations. SQL, Python, Power BI."
 		/>
 	</head>
 	<body>
@@ -64,10 +69,11 @@ const sectors = [
 		<main>
 			<section class="intro">
 				<p class="eyebrow">About</p>
-				<h1>An analyst who came from operations</h1>
+				<h1>An analyst with range, on purpose</h1>
 				<p class="lede">
 					I ran the processes before I analyzed them: workflows, inventory, campaign
-					spend, staffing. That is what shapes how I read a dataset.
+					spend, staffing, hiring. Five sectors over fifteen years. The breadth is not
+					an accident of my career, it is the thing that makes the method work.
 				</p>
 			</section>
 
@@ -125,24 +131,47 @@ const sectors = [
 			</section>
 
 			<section class="prose-block">
+				<h2>How I think</h2>
+				<p>
+					I hold a lot of unrelated systems in my head at once and notice when two of
+					them are shaped the same way. That is the actual skill. It is why I can walk
+					into an unfamiliar industry and find the bottleneck before I could pass a
+					quiz on the domain.
+				</p>
+				<p>
+					The trade-off is real and worth stating. I am not the person to hire for deep
+					vertical specialism. Someone who has spent fifteen years in oncology billing
+					knows things I do not. I am useful when the problem is structural, when it
+					crosses functions, or when the in-house experts are too close to it to see the
+					shape.
+				</p>
+			</section>
+
+			<section class="prose-block">
 				<h2>Background</h2>
 				<p>
 					My route into analytics ran through operations and marketing rather than a
 					technical track. Before analysis was the job, I ran the processes that
-					analysis describes.
+					analysis describes: UNICEF WASH campaigns across fifteen countries, technical
+					and executive recruiting, medical e-commerce inventory, and process automation
+					in power distribution.
 				</p>
 				<p>
-					Technical training came later: the IBM data science sequence covering SQL,
-					Python, and analysis methodology. The engineering degree that preceded it
-					is where the habit of checking assumptions came from.
+					Technical training came later and deliberately: the IBM data science sequence
+					covering SQL, Python, and analysis methodology. The architectural engineering
+					degree that preceded all of it is where the habit of checking assumptions
+					came from.
 				</p>
 			</section>
 
 			<section class="cta">
-				<h2>Get in touch</h2>
+				<h2>What I am looking for</h2>
 				<p>
-					Open to analyst roles, collaboration on applied research, and questions
-					about the methods used in any study here.
+					Problems where the data already exists but nobody has arranged it the right
+					way yet. Industry matters less than whether the problem is real. Recent focus
+					is healthcare operations and multi-location businesses. Open to analyst roles,
+					collaboration on applied research, and questions about the methods used in
+					any study here.
 				</p>
 				<ul class="contact-list">
 					<li><a href="mailto:hello@davidzatara.com">hello@davidzatara.com</a></li>

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://davidzatara.com/sitemap-index.xml
