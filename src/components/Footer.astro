@@ -3,7 +3,6 @@ const today = new Date();
 import {
   CONTACT,
   CV_URL,
-  FOOTER_CREDIT,
   SITE_DESCRIPTION,
   SITE_TITLE,
   SOCIAL_LINKS,
@@ -92,7 +91,7 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         </div>
     </div>
     <div class="footer-credit">
-        Designed & Created by <a href={FOOTER_CREDIT.designerUrl} target="_blank" rel="noopener noreferrer">{FOOTER_CREDIT.designerName}</a> | <a href={FOOTER_CREDIT.sourceUrl} target="_blank" rel="noopener noreferrer">{FOOTER_CREDIT.sourceLabel}</a>
+        &copy; {today.getFullYear()} {SITE_TITLE}
     </div>
 </footer>
 

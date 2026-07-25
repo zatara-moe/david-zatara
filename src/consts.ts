@@ -34,6 +34,9 @@ export const SOCIAL_LINKS: ReadonlyArray<{
   },
 ];
 
+// Unused: the footer now shows a plain copyright line. Kept for reference in
+// case theme attribution is restored. AstroScholar is MIT-licensed; the
+// required notice lives in LICENSE, not the footer.
 export const FOOTER_CREDIT = {
   designerName: 'Astro Scholar',
   designerUrl: 'https://github.com/shravanngoswamii/astro-scholar',
