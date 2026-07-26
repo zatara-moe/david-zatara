@@ -29,11 +29,9 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             <h4>Quick Links</h4>
             <ul>
                 <li><a href={url('/')}>Home</a></li>
-                <li><a href={url('/publications')}>Research</a></li>
                 <li><a href={url('/projects')}>Case Studies</a></li>
-                <li><a href={url('/services')}>Services</a></li>
-                <li><a href={url('/blog')}>Notes</a></li>
-                <li><a href={url('/about')}>About</a></li>
+                <li><a href={url('/publications')}>Research</a></li>
+                <li><a href={url('/cv')}>CV</a></li>
                 {cvHref && <li><a href={cvHref} target="_blank">Download CV</a></li>}
             </ul>
         </div>

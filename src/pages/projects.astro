@@ -107,7 +107,7 @@ const projects = projectsData.sort((a, b) => b.year - a.year);
 				color: inherit;
 				text-decoration: none;
 			}
-			/* Card body copy is 1rem/1.65 site-wide — matches .blog-desc on the
+			/* Card body copy is 1rem/1.65 site-wide, matches .blog-desc on the
 			   Notes index so equivalent content reads at one size. */
 			.project-description {
 				color: var(--color-text-muted);
@@ -159,7 +159,18 @@ const projects = projectsData.sort((a, b) => b.year - a.year);
 		<main class="projects-section">
 			<div class="projects-hero">
 				<h1>Case Studies</h1>
-				<p class="page-intro">Engagement write-ups. Figures come from each client's own before-and-after reporting rather than controlled comparison, and are noted as such.</p>
+				<p class="page-intro">
+					Each of these started as one kind of problem: work that broke down
+					between two teams, in a different industry each time. The method was the
+					same every time. Follow single pieces of work from start to finish,
+					check that the reported gap is even real, and fix the handoffs before
+					automating anything.
+				</p>
+				<p class="page-intro" style="font-size: 1rem; margin-top: 1rem;">
+					The numbers come from each client's own before-and-after reporting, not a
+					formal study. That difference matters, so it is noted here rather than
+					hidden.
+				</p>
 			</div>
 			
 			<div class="projects-grid">

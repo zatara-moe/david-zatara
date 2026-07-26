@@ -12,19 +12,9 @@ const cvHref = CV_URL ? url(CV_URL) : null;
         
 		<div class="internal-links">
 			<HeaderLink href={url('/')}>Home</HeaderLink>
-			<HeaderLink href={url('/publications')}>Research</HeaderLink>
 			<HeaderLink href={url('/projects')}>Case Studies</HeaderLink>
-			<HeaderLink href={url('/services')}>Services</HeaderLink>
+			<HeaderLink href={url('/publications')}>Research</HeaderLink>
 			<HeaderLink href={url('/cv')}>CV</HeaderLink>
-			<div class="dropdown">
-				<button class="dropbtn">Blog</button>
-				<div class="dropdown-content">
-					<HeaderLink href={url('/blog')}>News</HeaderLink>
-					<HeaderLink href={url('/tags')}>Tags</HeaderLink>
-					<HeaderLink href={url('/archive')}>Archive</HeaderLink>
-				</div>
-			</div>
-			{cvHref && <HeaderLink href={cvHref} target="_blank">CV</HeaderLink>}
 		</div>
 
         <div class="header-actions">
@@ -50,17 +40,9 @@ const cvHref = CV_URL ? url(CV_URL) : null;
             </button>
         </div>
         <a href={url('/')}>Home</a>
-        <a href={url('/publications')}>Research</a>
         <a href={url('/projects')}>Case Studies</a>
-        <a href={url('/services')}>Services</a>
+        <a href={url('/publications')}>Research</a>
         <a href={url('/cv')}>CV</a>
-        <span class="mobile-menu-section">Blog</span>
-        <div class="mobile-submenu">
-            <a href={url('/blog')}>News</a>
-            <a href={url('/tags')}>Tags</a>
-            <a href={url('/archive')}>Archive</a>
-        </div>
-        {cvHref && <a href={cvHref} target="_blank">CV</a>}
     </div>
 </header>
 
