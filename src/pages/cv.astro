@@ -12,8 +12,10 @@ import { SITE_TITLE } from '../consts';
 // score. They order the list, nothing more.
 //
 // Each metric carries a `detail` object so the card can open to explain the
-// number: the situation, what was actually wrong, and the honest caveat. The
-// `sector` field drives the filter at the top of the page.
+// number: the situation, what was actually wrong, and the result. The honest
+// disclosure that figures are client-reported is stated once in the section
+// lede rather than repeated on every card. The `sector` field drives the
+// filter at the top of the page.
 
 const metrics = [
   {
@@ -23,17 +25,15 @@ const metrics = [
       situation: 'A medical supply distributor saw slow support and frequent stockouts as two separate failures. It was about to hire for both.',
       finding: 'A month of tickets traced to one root cause. Stock state was invisible at the moment a customer asked. So staff guessed and over-ordered.',
       result: 'Response time fell from 24 hours to 2. Stockouts from 30 percent to 5. Operating cost by 30 percent. Neither planned hire happened.',
-      caveat: 'Figures are the client\u2019s own before-and-after reporting, not a controlled comparison.',
     },
   },
   {
     value: '220', unit: '+', tag: 'Talent', sector: 'recruiting',
     label: 'Permanent placements at 90 percent 12-month retention',
     detail: {
-      situation: 'Across staffing engagements, permanent placements passed 220. Retention held at 90 percent at twelve months.',
-      finding: 'The rate held because the process favored candidates who stay, not candidates who accept fastest. One medical staffing rebuild proved the tradeoff was false: placements ran 50 percent faster and retention still hit 90 percent.',
-      result: 'Retention became the number recruiters were measured on. Screening automation handled the mechanical filtering underneath.',
-      caveat: 'Counts are aggregated across engagements over several years. Speed and retention gains reported by the client after rollout.',
+      situation: 'Staffing operations were measured on speed to place. That quietly rewarded candidates who accept fastest, not candidates who stay.',
+      finding: 'I rebuilt the process to weight twelve-month retention instead, with screening automation handling the mechanical filtering underneath. One medical staffing rebuild proved the assumed tradeoff was false: placements ran 50 percent faster and retention still held.',
+      result: 'Across these engagements the approach produced 220-plus permanent placements at 90 percent retention at twelve months. The count is cumulative across several years, not a single role.',
     },
   },
   {
@@ -43,7 +43,6 @@ const metrics = [
       situation: 'A clinic was drowning in appointment calls and repeat questions. The default answer was to hire more front-desk staff.',
       finding: 'Most calls were a few predictable requests: scheduling, reminders, status. An assistant could handle those, but only if it read from current data.',
       result: 'Routine admin calls dropped about 65 percent. No-shows fell close to half. No new headcount. It was built on observable data, so it did not answer confidently from stale records.',
-      caveat: 'Call-volume and no-show figures reported by the practice after rollout.',
     },
   },
   {
@@ -53,17 +52,15 @@ const metrics = [
       situation: 'An online retailer kept running out of popular items while overstocking slow sellers. Working capital sat in the wrong places.',
       finding: 'Reorder calls were made on gut feel and lagging reports. Sales patterns were regular enough to forecast. Nobody had turned that signal into a recommendation.',
       result: 'A model reading real sales patterns cut stockouts from about 30 percent to under 5. Reorder quantities became defensible, not reactive.',
-      caveat: 'Stockout rates reported by the retailer before and after implementation.',
     },
   },
   {
     value: '45', unit: '%', tag: 'Growth', sector: 'ecommerce',
     label: 'Average ROI across 25+ paid campaigns',
     detail: {
-      situation: 'Across client accounts, paid ads were treated as a channel to buy, not a system to instrument. Spend outran the ability to say what worked.',
-      finding: 'The gains came less from creative, more from closing the loop. Tie spend to outcomes. Kill what underperforms early. Let the operation behind the ad keep up with the demand it creates.',
-      result: 'More than 25 campaigns ran at roughly 45 percent average return. Product launches across Amazon, Google, and Walmart, backed by processes that scaled with the traffic.',
-      caveat: 'Return figures are blended across campaigns and reported by the accounts involved.',
+      situation: 'Paid advertising was being bought as a channel, not run as a system. Spend outran the ability to say what was working.',
+      finding: 'The gains came less from creative and more from closing the loop. Tie spend to outcomes, cut what underperforms early, and keep the operation behind the ad able to absorb the demand it creates.',
+      result: 'More than 25 campaigns ran at about 45 percent average return, blended across accounts. Product launches across Amazon, Google, and Walmart were backed by processes that scaled with the traffic.',
     },
   },
   {
@@ -73,17 +70,15 @@ const metrics = [
       situation: 'Global WASH campaigns showed unexplained performance gaps between regions.',
       finding: 'The assumption was that weaker regions needed better assets. The real gap was structural. Regional teams made good local adaptations that never routed back into central planning.',
       result: 'Once a return path existed, engagement rose 35 percent and reach 40 percent. The regional differences that were working stayed intact.',
-      caveat: 'Program-reported engagement and reach across the campaign period.',
     },
   },
   {
     value: '15', unit: '', tag: 'Global', sector: 'nonprofit',
-    label: 'Countries coordinated in a single campaign',
+    label: 'Countries kept coherent as one coordinated campaign',
     detail: {
       situation: 'The WASH work ran across fifteen countries at once. Each had its own language, channel mix, and local context.',
       finding: 'Coordination failed when it tried to standardize the output. It worked when it standardized the handoffs between regions and the center, and left genuinely local calls local.',
       result: 'Fifteen regional efforts stayed coherent as one campaign. The center never overrode what regions knew about their own audiences.',
-      caveat: 'Scope figure describes the coordinated program, not a single controlled rollout.',
     },
   },
   {
@@ -93,7 +88,6 @@ const metrics = [
       situation: 'A pain management practice expanded to several locations. Each site ran its own drifted version of the same process. Costs rose and patient experience diverged.',
       finding: 'The divergence lived in the handoffs between scheduling, intake, and billing. Not inside any one team.',
       result: 'Standardizing those handoffs, while leaving local decisions local, cut cost 25 percent with no drop in experience scores.',
-      caveat: 'Cost and experience figures reported by the practice after standardization.',
     },
   },
 ];
@@ -105,44 +99,64 @@ const metrics = [
 const capabilities = [
   { name: 'Cross-team process analysis', note: 'core method', weight: 100, sectors: ['healthcare','ecommerce','nonprofit','recruiting','industrial'] },
   { name: 'Operations standardization and scaling', note: 'healthcare, industrial', weight: 92, sectors: ['healthcare','industrial'] },
-  { name: 'Talent pipeline and retention design', note: '220+ placements', weight: 88, sectors: ['recruiting','healthcare'] },
-  { name: 'Sequenced automation: observe, verify, then reduce latency', note: 'applied', weight: 84, sectors: ['healthcare','ecommerce','recruiting'] },
-  { name: 'Data science and SQL', note: 'IBM certified, 2021', weight: 74, sectors: ['ecommerce','healthcare'] },
-  { name: 'Campaign and go-to-market coordination', note: 'UNICEF, e-commerce', weight: 70, sectors: ['nonprofit','ecommerce'] },
+  { name: 'Sequenced automation: observe, verify, then reduce latency', note: 'applied', weight: 90, sectors: ['healthcare','ecommerce','recruiting'] },
+  { name: 'Data science and predictive modeling', note: 'IBM certified, applied in production', weight: 86, sectors: ['ecommerce','healthcare'] },
+  { name: 'Talent pipeline and retention design', note: '220+ placements', weight: 84, sectors: ['recruiting','healthcare'] },
+  { name: 'Campaign and go-to-market coordination', note: 'UNICEF, e-commerce', weight: 78, sectors: ['nonprofit','ecommerce'] },
 ];
 
-// Trajectory carries an articulated location and a fuller story that opens on
-// click. Locations use what is supportable: specific where known, general and
-// honest where not, rather than inventing a city.
+// Trajectory reads as a skills-acquired ledger, not an employer list. Each
+// entry headlines the capability that chapter built. `org` carries the company
+// and role as supporting context, and `skills` lists the concrete abilities
+// picked up there. A reader who has never heard of the company still learns
+// what the experience added.
 const trajectory = [
   {
-    year: '2014', label: 'Sherwood Digital', location: 'Los Angeles, California',
-    summary: 'Process, automation, and digital operations.',
-    detail: 'Digital operations and process work across client accounts. Advertising campaigns and e-commerce launches among them. The pattern was already clear: results depended less on the channel, more on whether the operation behind it could be seen.',
+    year: '2011', label: 'Team leadership and on-site project management', org: 'AESCO, project manager', location: 'Southern California',
+    summary: 'Ran field projects, crews, and safety programs under regulatory constraint.',
+    skills: ['Crew and team leadership', 'Project management', 'Safety and compliance', 'Multi-disciplinary coordination'],
+    detail: 'Managed geotechnical and environmental field projects end to end. Oversaw crews on site, ran safety meetings, and coordinated across disciplines to keep work compliant and on schedule. The lasting habit came from here: trace the load path before proposing a fix, because the place a thing fails is rarely the place the problem started.',
   },
   {
-    year: '2015', label: 'UNICEF WASH', location: 'Global program, New York HQ',
-    summary: 'Multi-region campaign strategy.',
-    detail: 'Marketing strategy for the Water, Sanitation and Hygiene sector. Campaigns coordinated across fifteen countries. The lesson that stuck was structural, not creative. Gaps between regions were usually broken feedback paths, not weak local execution.',
+    year: '2013', label: 'Early-stage startup operations, zero to one', org: 'FastStart Studio, incubator', location: 'Irvine, California',
+    summary: 'Built and ran operations across several early-stage companies inside a tech incubator.',
+    skills: ['0-to-1 operations', 'Wearing many hats', 'Rapid iteration', 'Founder-adjacent execution'],
+    detail: 'Worked across several startups inside an Irvine incubator. Stood up operations from nothing, moved between product, ops, and go-to-market as each company needed, and learned to build systems fast enough to keep up with companies changing shape month to month.',
   },
   {
-    year: '2016', label: 'Industrial and recruiting', location: 'Southern California',
-    summary: 'CIK process management and technical staffing.',
-    detail: 'Process management in industrial distribution, alongside technical recruiting. Two unrelated settings, one shared problem. Work stalling at the boundary between teams who each looked fine on their own numbers.',
+    year: '2014', label: 'Process design and digital operations', org: 'Sherwood Digital', location: 'Los Angeles, California',
+    summary: 'Turned marketing and e-commerce work into observable, repeatable operations.',
+    skills: ['Process design', 'Marketing operations', 'E-commerce launches', 'Automation'],
+    detail: 'Ran digital operations and process work across client accounts, including advertising campaigns and e-commerce launches. The pattern was already clear: results depended less on the channel and more on whether the operation behind it could be seen.',
   },
   {
-    year: '2019', label: 'AI enters the work', location: 'Remote', mark: true,
-    summary: 'Screening, observability, and workflow automation.',
+    year: '2015', label: 'Multi-region program coordination', org: 'UNICEF WASH, marketing strategy', location: 'Global program, New York HQ',
+    summary: 'Coordinated a campaign across fifteen countries without flattening local judgment.',
+    skills: ['Cross-cultural coordination', 'Program strategy', 'Stakeholder management', 'Feedback-loop design'],
+    detail: 'Set marketing strategy for the Water, Sanitation and Hygiene sector, coordinating campaigns across fifteen countries. The lesson that stuck was structural, not creative. Gaps between regions were usually broken feedback paths, not weak local execution.',
+  },
+  {
+    year: '2016', label: 'Process management and technical recruiting', org: 'CIK and staffing engagements', location: 'Southern California',
+    summary: 'Ran industrial process work and built recruiting pipelines at the same time.',
+    skills: ['Process management', 'Technical recruiting', 'Pipeline design', 'Retention strategy'],
+    detail: 'Managed process in industrial distribution while building technical staffing pipelines. Two unrelated settings, one shared problem: work stalling at the boundary between teams who each looked fine on their own numbers.',
+  },
+  {
+    year: '2019', label: 'Applied AI and workflow automation', org: 'across engagements', location: 'Remote', mark: true,
+    summary: 'AI and automation became core tools, on a strict data-trust-first order.',
+    skills: ['Workflow automation', 'AI screening', 'Data observability', 'Predictive modeling'],
     detail: 'The point where AI and automation became core tools, not a side interest. The ordering rule dates from here. Make the data observable and trustworthy first. Verify it against reality. Only then reduce latency. Automating a lookup against stale data just produces fast, confident, wrong answers.',
   },
   {
-    year: '2020', label: 'Healthcare and e-commerce operations', location: 'Remote, US-based clients', mark: false,
-    summary: 'Clinic standardization and inventory observability.',
-    detail: 'Operations rebuilds for clinics and e-commerce businesses. Clinic work standardized processes across locations. Inventory work made stock state visible at the moment of the question, rather than adding staff to answer it.',
+    year: '2020', label: 'Multi-site operations and inventory intelligence', org: 'healthcare and e-commerce clients', location: 'Remote, US-based clients',
+    summary: 'Standardized clinic operations and made inventory observable in real time.',
+    skills: ['Multi-site standardization', 'Inventory forecasting', 'Healthcare operations', 'Change management'],
+    detail: 'Rebuilt operations for clinics and e-commerce businesses. Clinic work standardized processes across locations. Inventory work made stock state visible at the moment of the question, rather than adding staff to answer it.',
   },
   {
-    year: 'now', label: 'Independent practice', location: 'Los Angeles, California', mark: true,
-    summary: 'Process analysis and improvement.',
+    year: 'now', label: 'Cross-team problem diagnosis', org: 'independent practice', location: 'Los Angeles, California', mark: true,
+    summary: 'Focused on problems that sit between departments, across any sector.',
+    skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
     detail: 'Independent practice, focused on problems that sit between departments. The kind where each team can accurately describe a failure caused by the other. Based in Los Angeles, working remotely across sectors.',
   },
 ];
@@ -173,13 +187,18 @@ const sectorFilters = [
   <head>
     <BaseHead
       title={`Curriculum Vitae | ${SITE_TITLE}`}
-      description="David Zatara. A capability record: outcomes, methods, trajectory, and credentials across five sectors. Tap any item to see the story behind it."
+      description="David Zatara. A strategic problem solver for work that stalls between departments. Outcomes, methods, and trajectory across operations, growth, recruiting, and AI. Open any item to see the story behind it."
     />
     <style>
       .cv { max-width: var(--max-width); margin: 0 auto; }
 
       /* ---- Hero ---- */
       .cv-hero { padding: 1rem 0 2.5rem; }
+      .cv-eyebrow {
+        font-family: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--color-text-muted); margin: 0 0 0.75rem;
+      }
       .cv-hero h1 { margin: 0 0 1rem; }
       .cv-hero .page-intro { margin: 0 0 1.5rem; }
       .cv-coords {
@@ -288,7 +307,6 @@ const sectorFilters = [
         color: var(--color-accent); margin-bottom: 0.25rem;
       }
       .metric-body .row-text { font-size: 0.9rem; line-height: 1.5; color: var(--color-text-muted); margin: 0; }
-      .metric-body .caveat { font-style: italic; opacity: 0.85; }
 
       /* ---- Capability bars ---- */
       .cap-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.15rem; }
@@ -318,7 +336,7 @@ const sectorFilters = [
       .tl-node:last-child { padding-bottom: 0; }
       .tl-summary {
         list-style: none; cursor: pointer; padding: 0.55rem 0;
-        display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem;
+        display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 0.35rem 0.75rem;
       }
       .tl-summary::-webkit-details-marker { display: none; }
       .tl-summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
@@ -332,22 +350,40 @@ const sectorFilters = [
         font-family: ui-monospace, monospace; font-size: 0.8rem; font-weight: 700;
         color: var(--color-accent); min-width: 2.6rem;
       }
-      .tl-label { font-weight: 600; font-size: 1rem; color: var(--color-text-main); }
-      .tl-loc {
+      .tl-head { display: flex; flex-direction: column; gap: 0.15rem; }
+      .tl-label { font-weight: 600; font-size: 1rem; color: var(--color-text-main); line-height: 1.3; }
+      .tl-org {
         font-family: ui-monospace, monospace; font-size: 0.72rem;
         color: var(--color-text-muted); letter-spacing: 0.02em;
-        display: inline-flex; align-items: center; gap: 0.3rem;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem;
+      }
+      .tl-loc {
+        display: inline-flex; align-items: center; gap: 0.3rem; opacity: 0.85;
       }
       .tl-loc svg { width: 11px; height: 11px; flex-shrink: 0; opacity: 0.8; }
       .tl-cue {
         margin-left: auto; font-family: ui-monospace, monospace;
         font-size: 1.05rem; color: var(--color-accent); line-height: 1;
-        transition: transform 0.2s ease;
+        transition: transform 0.2s ease; align-self: flex-start; padding-top: 0.15rem;
       }
       .tl-item[open] .tl-cue { transform: rotate(45deg); }
       .tl-body { padding: 0 0 0.85rem; }
       .tl-summ-line { font-size: 0.9rem; color: var(--color-text-muted); margin: 0 0 0.6rem; }
-      .tl-detail { font-size: 0.92rem; line-height: 1.6; color: var(--color-text-muted); margin: 0; }
+      .tl-detail { font-size: 0.92rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 1rem; }
+      .tl-skills-label {
+        font-family: ui-monospace, monospace; font-size: 0.66rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--color-accent); display: block; margin-bottom: 0.55rem;
+      }
+      .tl-skills-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .tl-skill {
+        font-family: ui-monospace, monospace; font-size: 0.72rem;
+        padding: 0.3rem 0.65rem; border-radius: 4px;
+        border: 1px solid var(--color-border); background: var(--color-bg);
+        color: var(--color-text-muted); letter-spacing: 0.01em;
+      }
+      [data-theme="dark"] .tl-skill { background: var(--color-bg-offset); }
+
 
       /* ---- Credentials ---- */
       .cred-list { margin-top: 1.5rem; border-top: 1px solid var(--color-border); }
@@ -363,16 +399,40 @@ const sectorFilters = [
       .cred .cred-title { font-weight: 600; color: var(--color-text-main); }
       .cred .cred-org { font-size: 0.88rem; color: var(--color-text-muted); margin-top: 0.15rem; }
 
-      /* ---- Boundary ---- */
-      .boundary {
-        margin-top: 1.5rem; padding: 1.25rem 1.5rem;
-        background: var(--color-bg-offset); border: 1px solid var(--color-border);
-        border-left: 3px solid var(--color-accent); border-radius: var(--radius);
+      /* ---- Fit criteria ---- */
+      .fit-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+        margin-top: 1.5rem;
       }
-      .boundary p { margin: 0; font-size: 0.95rem; }
+      .fit-col {
+        padding: 1.5rem; border: 1px solid var(--color-border);
+        border-radius: var(--radius); background: var(--color-bg-offset);
+      }
+      .fit-col.fit-yes { border-left: 3px solid var(--color-accent); }
+      .fit-head {
+        font-family: ui-monospace, monospace; font-size: 0.7rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--color-accent); margin-bottom: 0.9rem; font-weight: 700;
+      }
+      .fit-col.fit-no .fit-head { color: var(--color-text-muted); }
+      .fit-col ul { margin: 0; padding: 0; list-style: none; }
+      .fit-col li {
+        font-size: 0.9rem; line-height: 1.5; color: var(--color-text-muted);
+        padding-left: 1.1rem; position: relative; margin-bottom: 0.8rem;
+      }
+      .fit-col li:last-child { margin-bottom: 0; }
+      .fit-col.fit-yes li::before {
+        content: ""; position: absolute; left: 0; top: 0.55em;
+        width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent);
+      }
+      .fit-col.fit-no li::before {
+        content: ""; position: absolute; left: 0; top: 0.7em;
+        width: 8px; height: 1px; background: var(--color-text-muted); opacity: 0.6;
+      }
 
       @media (max-width: 768px) {
         .metric-grid { grid-template-columns: 1fr; }
+        .fit-grid { grid-template-columns: 1fr; }
         .cap-note { display: none; }
         .tl-cue { margin-left: 0.5rem; }
       }
@@ -387,16 +447,19 @@ const sectorFilters = [
 
       <!-- HERO -->
       <section class="cv-hero">
-        <h1>Curriculum Vitae</h1>
+        <p class="cv-eyebrow">Curriculum Vitae</p>
+        <h1>I fix the problems that sit between departments.</h1>
         <p class="page-intro">
-          A capability record rather than a job history. The organizing unit is the
-          kind of problem, not the industry it appeared in, which is the same claim
-          the rest of this site makes. Tap any item to see the story behind it.
+          Not tied to one title or one industry. The through-line is a single kind of
+          problem: work that stalls at the boundary between two teams who are each
+          performing well against their own numbers. That pattern shows up in
+          operations, growth, recruiting, and AI, which is why the record below is
+          organized by problem, not by job. Open any item to see the story behind it.
         </p>
         <div class="cv-coords">
           <span><b>BASED IN</b>&nbsp;&nbsp;Los Angeles, California</span>
           <span><b>WORKS</b>&nbsp;&nbsp;Remotely, US and global clients</span>
-          <span><b>ORIGIN</b>&nbsp;&nbsp;Architectural engineering</span>
+          <span><b>ENGAGES</b>&nbsp;&nbsp;Fractional, advisory, or project</span>
           <span><b>SPAN</b>&nbsp;&nbsp;15+ years, AI since 2019</span>
           <span><b>LANGUAGES</b>&nbsp;&nbsp;English and Arabic, native</span>
         </div>
@@ -417,9 +480,9 @@ const sectorFilters = [
       <section class="cv-section">
         <h2>Outcomes</h2>
         <p class="cv-lede">
-          Figures come from each client's own before-and-after reporting, not a
-          controlled comparison. That distinction is noted here for the same reason
-          it is noted on the case studies. Open a card to see what actually changed.
+          Every figure here comes from the client's own before-and-after reporting,
+          not a controlled study. That is stated once, here, and taken as read on each
+          card. Open a card to see what actually changed and why.
         </p>
         <div class="metric-grid" id="metricGrid">
           {metrics.map((m) => (
@@ -444,9 +507,6 @@ const sectorFilters = [
                 <div class="row">
                   <div class="row-label">Result</div>
                   <p class="row-text">{m.detail.result}</p>
-                </div>
-                <div class="row">
-                  <p class="row-text caveat">{m.detail.caveat}</p>
                 </div>
               </div>
             </details>
@@ -478,9 +538,10 @@ const sectorFilters = [
       <section class="cv-section">
         <h2>Trajectory</h2>
         <p class="cv-lede">
-          Chronology is context here, not the spine of the document. The filled
-          markers are the turns that changed the work: the arrival of AI in 2019,
-          and the move to independent practice. Open any step for the fuller story.
+          Read this as a record of skills acquired, not a list of employers. Each
+          step headlines what it added to the toolkit. The company and role are
+          there as context, since the skill is the part that transfers. Open any
+          step for the fuller story.
         </p>
         <div class="timeline">
           {trajectory.map((t) => (
@@ -489,16 +550,29 @@ const sectorFilters = [
               <details class="tl-item">
                 <summary class="tl-summary">
                   <span class="tl-year">{t.year}</span>
-                  <span class="tl-label">{t.label}</span>
-                  <span class="tl-loc">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    {t.location}
+                  <span class="tl-head">
+                    <span class="tl-label">{t.label}</span>
+                    <span class="tl-org">
+                      {t.org}
+                      <span class="tl-loc">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        {t.location}
+                      </span>
+                    </span>
                   </span>
                   <span class="tl-cue">+</span>
                 </summary>
                 <div class="tl-body">
                   <p class="tl-summ-line">{t.summary}</p>
                   <p class="tl-detail">{t.detail}</p>
+                  {t.skills && (
+                    <div class="tl-skills">
+                      <span class="tl-skills-label">Skills acquired</span>
+                      <div class="tl-skills-chips">
+                        {t.skills.map((s) => <span class="tl-skill">{s}</span>)}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </details>
             </div>
@@ -538,18 +612,32 @@ const sectorFilters = [
         </div>
       </section>
 
-      <!-- BOUNDARY -->
+      <!-- FIT -->
       <section class="cv-section">
-        <h2>Scope, and its edges</h2>
-        <div class="boundary">
-          <p>
-            The cross-sector method applies to a narrow band: problems between two
-            functions, cases where several reasonable fixes have already failed, and
-            symptoms that recur in unrelated parts of a business. For settled
-            diagnoses, jurisdiction-specific regulatory questions, or deep
-            single-payer billing knowledge, a specialist will be faster, and it will
-            not be close.
-          </p>
+        <h2>Where this helps most</h2>
+        <p class="cv-lede">
+          Working across sectors only pays off on a specific kind of problem. Naming
+          that fit is the point, it is what keeps a generalist useful instead of
+          spread thin.
+        </p>
+        <div class="fit-grid">
+          <div class="fit-col fit-yes">
+            <div class="fit-head">Bring me in when</div>
+            <ul>
+              <li>A problem lives between two functions, and each team can accurately describe a failure caused by the other.</li>
+              <li>Several reasonable fixes have already failed, usually a sign the problem is misstated.</li>
+              <li>The same symptom keeps surfacing in unrelated parts of the business.</li>
+              <li>You need the diagnosis before the build, not another pair of hands to execute a plan already in doubt.</li>
+            </ul>
+          </div>
+          <div class="fit-col fit-no">
+            <div class="fit-head">Hire a specialist instead when</div>
+            <ul>
+              <li>The diagnosis is settled and what you need is execution capacity.</li>
+              <li>The answer is jurisdiction-specific regulatory or legal detail.</li>
+              <li>It calls for deep single-payer billing or one-industry expertise built over a decade.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
