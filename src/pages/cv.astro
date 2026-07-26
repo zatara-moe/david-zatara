@@ -20,9 +20,9 @@ const metrics = [
     value: '30', unit: '%', tag: 'Ops', sector: 'ecommerce',
     label: 'Operating cost reduction, medical e-commerce',
     detail: {
-      situation: 'A medical supply distributor read slow support and frequent stockouts as two separate failures and was about to hire for both.',
-      finding: 'A month of tickets traced to one root cause. Stock state was not observable at the moment a customer asked about it, so staff guessed and reordered defensively.',
-      result: 'Response time fell from 24 hours to 2, stockouts from 30 percent to 5, operating cost by 30 percent. Neither planned hire was made.',
+      situation: 'A medical supply distributor saw slow support and frequent stockouts as two separate failures. It was about to hire for both.',
+      finding: 'A month of tickets traced to one root cause. Stock state was invisible at the moment a customer asked. So staff guessed and over-ordered.',
+      result: 'Response time fell from 24 hours to 2. Stockouts from 30 percent to 5. Operating cost by 30 percent. Neither planned hire happened.',
       caveat: 'Figures are the client\u2019s own before-and-after reporting, not a controlled comparison.',
     },
   },
@@ -30,19 +30,19 @@ const metrics = [
     value: '220', unit: '+', tag: 'Talent', sector: 'recruiting',
     label: 'Permanent placements at 90 percent 12-month retention',
     detail: {
-      situation: 'Across staffing engagements the running count of permanent placements passed 220, held to a 90 percent retention rate at twelve months.',
-      finding: 'The rate held because the process was reweighted toward candidates who stay rather than candidates who accept fastest. In one medical staffing rebuild the same change removed a tradeoff people assumed was fixed: placements ran 50 percent faster and retention still reached 90 percent, rather than one at the expense of the other.',
-      result: 'Retention became the headline number recruiters were measured on, and screening automation handled the mechanical filtering underneath it.',
-      caveat: 'Counts are aggregated across multiple engagements over several years. Speed and retention gains reported by the client after rollout.',
+      situation: 'Across staffing engagements, permanent placements passed 220. Retention held at 90 percent at twelve months.',
+      finding: 'The rate held because the process favored candidates who stay, not candidates who accept fastest. One medical staffing rebuild proved the tradeoff was false: placements ran 50 percent faster and retention still hit 90 percent.',
+      result: 'Retention became the number recruiters were measured on. Screening automation handled the mechanical filtering underneath.',
+      caveat: 'Counts are aggregated across engagements over several years. Speed and retention gains reported by the client after rollout.',
     },
   },
   {
     value: '65', unit: '%', tag: 'AI', sector: 'healthcare',
     label: 'Fewer routine admin calls, medical practice assistant',
     detail: {
-      situation: 'A clinic was drowning in appointment calls and repetitive patient questions, and the default answer was to hire more front-desk staff.',
-      finding: 'Most calls were a small set of predictable requests: scheduling, reminders, and status. A conversational assistant could handle those if, and only if, it read from data that was actually current.',
-      result: 'Routine administrative calls dropped by about 65 percent and no-shows fell close to half, without adding headcount. The assistant was built on observable data first, so it was not confidently answering from stale records.',
+      situation: 'A clinic was drowning in appointment calls and repeat questions. The default answer was to hire more front-desk staff.',
+      finding: 'Most calls were a few predictable requests: scheduling, reminders, status. An assistant could handle those, but only if it read from current data.',
+      result: 'Routine admin calls dropped about 65 percent. No-shows fell close to half. No new headcount. It was built on observable data, so it did not answer confidently from stale records.',
       caveat: 'Call-volume and no-show figures reported by the practice after rollout.',
     },
   },
@@ -50,9 +50,9 @@ const metrics = [
     value: '30', unit: '\u21925%', tag: 'AI', sector: 'ecommerce',
     label: 'Stockouts cut with a predictive inventory model',
     detail: {
-      situation: 'An online retailer kept running out of popular items while overstocking things that did not sell, so working capital was tied up in the wrong places.',
-      finding: 'Reorder decisions were being made on gut feel and lagging reports. Sales patterns were regular enough to forecast, but nobody had turned that signal into a reorder recommendation.',
-      result: 'A prediction model reading real sales patterns brought stockouts from about 30 percent down to under 5, and made the reorder quantities defensible rather than reactive.',
+      situation: 'An online retailer kept running out of popular items while overstocking slow sellers. Working capital sat in the wrong places.',
+      finding: 'Reorder calls were made on gut feel and lagging reports. Sales patterns were regular enough to forecast. Nobody had turned that signal into a recommendation.',
+      result: 'A model reading real sales patterns cut stockouts from about 30 percent to under 5. Reorder quantities became defensible, not reactive.',
       caveat: 'Stockout rates reported by the retailer before and after implementation.',
     },
   },
@@ -60,9 +60,9 @@ const metrics = [
     value: '45', unit: '%', tag: 'Growth', sector: 'ecommerce',
     label: 'Average ROI across 25+ paid campaigns',
     detail: {
-      situation: 'Across client accounts, paid advertising was treated as a channel to buy rather than a system to instrument, so spend outran the ability to say what was working.',
-      finding: 'The gains came less from creative and more from closing the loop: tie spend to outcomes, kill what underperformed early, and let the operation behind the ad keep up with the demand it created.',
-      result: 'More than 25 campaigns ran at roughly 45 percent average return, with product launches across Amazon, Google, and Walmart supported by processes that could scale with the traffic.',
+      situation: 'Across client accounts, paid ads were treated as a channel to buy, not a system to instrument. Spend outran the ability to say what worked.',
+      finding: 'The gains came less from creative, more from closing the loop. Tie spend to outcomes. Kill what underperforms early. Let the operation behind the ad keep up with the demand it creates.',
+      result: 'More than 25 campaigns ran at roughly 45 percent average return. Product launches across Amazon, Google, and Walmart, backed by processes that scaled with the traffic.',
       caveat: 'Return figures are blended across campaigns and reported by the accounts involved.',
     },
   },
@@ -70,9 +70,9 @@ const metrics = [
     value: '35', unit: '%', tag: 'Nonprofit', sector: 'nonprofit',
     label: 'Engagement lift, UNICEF WASH campaigns',
     detail: {
-      situation: 'Global Water, Sanitation and Hygiene campaigns showed unexplained performance variance between regions.',
-      finding: 'The assumption was that weaker regions needed better assets. The real gap was structural. Regional teams were making good local adaptations that had no route back into central planning.',
-      result: 'Once a return path existed, engagement rose 35 percent and reach 40 percent, without flattening the regional differences that were working.',
+      situation: 'Global WASH campaigns showed unexplained performance gaps between regions.',
+      finding: 'The assumption was that weaker regions needed better assets. The real gap was structural. Regional teams made good local adaptations that never routed back into central planning.',
+      result: 'Once a return path existed, engagement rose 35 percent and reach 40 percent. The regional differences that were working stayed intact.',
       caveat: 'Program-reported engagement and reach across the campaign period.',
     },
   },
@@ -80,9 +80,9 @@ const metrics = [
     value: '15', unit: '', tag: 'Global', sector: 'nonprofit',
     label: 'Countries coordinated in a single campaign',
     detail: {
-      situation: 'The WASH work ran across fifteen countries at once, each with its own language, channel mix, and local context.',
-      finding: 'Coordination failed when it tried to standardize the output. It worked when it standardized the handoffs between regions and the center while leaving genuinely local calls local.',
-      result: 'Fifteen regional efforts stayed coherent as one campaign without the center overriding what regions knew about their own audiences.',
+      situation: 'The WASH work ran across fifteen countries at once. Each had its own language, channel mix, and local context.',
+      finding: 'Coordination failed when it tried to standardize the output. It worked when it standardized the handoffs between regions and the center, and left genuinely local calls local.',
+      result: 'Fifteen regional efforts stayed coherent as one campaign. The center never overrode what regions knew about their own audiences.',
       caveat: 'Scope figure describes the coordinated program, not a single controlled rollout.',
     },
   },
@@ -90,8 +90,8 @@ const metrics = [
     value: '25', unit: '%', tag: 'Healthcare', sector: 'healthcare',
     label: 'Cost reduction across multi-site clinic operations',
     detail: {
-      situation: 'A pain management practice expanding to several locations had each site running a locally evolved version of the same process. Costs were rising and patient experience was diverging.',
-      finding: 'The divergence lived in the handoffs between scheduling, intake, and billing, not inside any one team.',
+      situation: 'A pain management practice expanded to several locations. Each site ran its own drifted version of the same process. Costs rose and patient experience diverged.',
+      finding: 'The divergence lived in the handoffs between scheduling, intake, and billing. Not inside any one team.',
       result: 'Standardizing those handoffs, while leaving local decisions local, cut cost 25 percent with no drop in experience scores.',
       caveat: 'Cost and experience figures reported by the practice after standardization.',
     },
@@ -116,45 +116,43 @@ const capabilities = [
 // honest where not, rather than inventing a city.
 const trajectory = [
   {
-    year: '2011', label: 'Architectural engineering', location: 'Southern California',
-    summary: 'AESCO. Geotechnical and structural work, field inspection.',
-    detail: 'Geotechnical and environmental studies, structural calculation, and field inspection on grading and foundation projects. Multi-disciplinary teams and regulatory compliance. This is where the working habit started: trace the load path before proposing a fix, because the place a thing fails is usually not the place the problem began.',
-  },
-  {
     year: '2014', label: 'Sherwood Digital', location: 'Los Angeles, California',
     summary: 'Process, automation, and digital operations.',
-    detail: 'Digital operations and process work across client accounts, including advertising campaigns and e-commerce launches. The through-line with later work was already visible: results depended less on the channel and more on whether the operation behind it was observable.',
+    detail: 'Digital operations and process work across client accounts. Advertising campaigns and e-commerce launches among them. The pattern was already clear: results depended less on the channel, more on whether the operation behind it could be seen.',
   },
   {
     year: '2015', label: 'UNICEF WASH', location: 'Global program, New York HQ',
     summary: 'Multi-region campaign strategy.',
-    detail: 'Marketing strategy for the Water, Sanitation and Hygiene sector, coordinating campaigns across fifteen countries. The lesson that carried forward was structural, not creative: performance gaps between regions were usually broken feedback paths, not weak local execution.',
+    detail: 'Marketing strategy for the Water, Sanitation and Hygiene sector. Campaigns coordinated across fifteen countries. The lesson that stuck was structural, not creative. Gaps between regions were usually broken feedback paths, not weak local execution.',
   },
   {
     year: '2016', label: 'Industrial and recruiting', location: 'Southern California',
     summary: 'CIK process management and technical staffing.',
-    detail: 'Process management in industrial distribution alongside technical recruiting. Two very different settings running the same underlying problem, work stalling at the boundary between teams who each looked fine on their own numbers.',
+    detail: 'Process management in industrial distribution, alongside technical recruiting. Two unrelated settings, one shared problem. Work stalling at the boundary between teams who each looked fine on their own numbers.',
   },
   {
     year: '2019', label: 'AI enters the work', location: 'Remote', mark: true,
     summary: 'Screening, observability, and workflow automation.',
-    detail: 'The point where automation and AI became part of the toolkit rather than a side interest. The ordering rule dates from here: make the underlying data observable and trustworthy first, verify it against reality, and only then reduce latency. Automating a lookup against stale data just produces fast, confident, wrong answers.',
+    detail: 'The point where AI and automation became core tools, not a side interest. The ordering rule dates from here. Make the data observable and trustworthy first. Verify it against reality. Only then reduce latency. Automating a lookup against stale data just produces fast, confident, wrong answers.',
   },
   {
     year: '2020', label: 'Healthcare and e-commerce operations', location: 'Remote, US-based clients', mark: false,
     summary: 'Clinic standardization and inventory observability.',
-    detail: 'Operations rebuilds for clinics and e-commerce businesses. Clinic standardization across locations, and inventory work where the fix was making stock state observable at the moment of the question rather than adding staff to answer it.',
+    detail: 'Operations rebuilds for clinics and e-commerce businesses. Clinic work standardized processes across locations. Inventory work made stock state visible at the moment of the question, rather than adding staff to answer it.',
   },
   {
     year: 'now', label: 'Independent practice', location: 'Los Angeles, California', mark: true,
     summary: 'Process analysis and improvement.',
-    detail: 'Independent practice focused on operational problems that sit between departments, where each team can accurately describe a failure caused by the other. Based in Los Angeles, working remotely with clients across sectors.',
+    detail: 'Independent practice, focused on problems that sit between departments. The kind where each team can accurately describe a failure caused by the other. Based in Los Angeles, working remotely across sectors.',
   },
 ];
 
-const credentials = [
+const certifications = [
   { title: 'IBM Data Science Professional Certificate', org: 'IBM, via Coursera', year: '2021' },
   { title: 'Databases and SQL for Data Science', org: 'IBM, via Coursera', year: '2021' },
+];
+
+const education = [
   { title: 'B.S. Architectural Engineering', org: 'California State University, Fullerton', year: '' },
   { title: 'IB Bilingual Diploma, Business and Computer Science', org: 'International Baccalaureate', year: '' },
 ];
@@ -508,11 +506,27 @@ const sectorFilters = [
         </div>
       </section>
 
-      <!-- CREDENTIALS -->
+      <!-- CERTIFICATIONS -->
       <section class="cv-section">
-        <h2>Credentials</h2>
+        <h2>Certifications</h2>
         <div class="cred-list">
-          {credentials.map((c) => (
+          {certifications.map((c) => (
+            <div class="cred">
+              <span class="cred-year">{c.year || '\u00b7'}</span>
+              <div class="cred-body">
+                <div class="cred-title">{c.title}</div>
+                <div class="cred-org">{c.org}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="cv-section">
+        <h2>Education</h2>
+        <div class="cred-list">
+          {education.map((c) => (
             <div class="cred">
               <span class="cred-year">{c.year || '\u00b7'}</span>
               <div class="cred-body">
