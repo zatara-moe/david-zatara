@@ -38,7 +38,7 @@ const metrics = [
   },
   {
     value: '65', unit: '%', tag: 'AI', sector: 'healthcare',
-    label: 'Fewer routine admin calls, medical practice assistant',
+    label: 'Routine admin calls cut 65 percent, AI assistant for a medical practice',
     detail: {
       situation: 'A clinic was drowning in appointment calls and repeat questions. The default answer was to hire more front-desk staff.',
       finding: 'Most calls were a few predictable requests: scheduling, reminders, status. An assistant could handle those, but only if it read from current data.',
@@ -59,7 +59,7 @@ const metrics = [
     label: 'Average ROI across 25+ paid campaigns',
     detail: {
       situation: 'Paid advertising was being bought as a channel, not run as a system. Spend outran the ability to say what was working.',
-      finding: 'The gains came less from creative and more from closing the loop. Tie spend to outcomes, cut what underperforms early, and keep the operation behind the ad able to absorb the demand it creates.',
+      finding: 'Spend was being treated as a cost, not a signal. There was no consistent loop connecting what went out to what came back, so the accounts could not tell what was working until it was too late to act on it.',
       result: 'More than 25 campaigns ran at about 45 percent average return, blended across accounts. Product launches across Amazon, Google, and Walmart were backed by processes that scaled with the traffic.',
     },
   },
@@ -99,8 +99,8 @@ const metrics = [
 const capabilities = [
   { name: 'Cross-team process analysis', note: 'core method', weight: 100, sectors: ['healthcare','ecommerce','nonprofit','recruiting','industrial'] },
   { name: 'Operations standardization and scaling', note: 'healthcare, industrial', weight: 92, sectors: ['healthcare','industrial'] },
-  { name: 'Sequenced automation: observe, verify, then reduce latency', note: 'applied', weight: 90, sectors: ['healthcare','ecommerce','recruiting'] },
-  { name: 'Data science and predictive modeling', note: 'IBM certified, applied in production', weight: 86, sectors: ['ecommerce','healthcare'] },
+  { name: 'Data-first automation design and implementation', note: 'applied across sectors', weight: 90, sectors: ['healthcare','ecommerce','recruiting'] },
+  { name: 'Data analytics, ML, and business intelligence', note: 'applied since 2017, IBM certified 2021', weight: 86, sectors: ['ecommerce','healthcare','recruiting'] },
   { name: 'Talent pipeline and retention design', note: '220+ placements', weight: 84, sectors: ['recruiting','healthcare'] },
   { name: 'Campaign and go-to-market coordination', note: 'UNICEF, e-commerce', weight: 78, sectors: ['nonprofit','ecommerce'] },
 ];
@@ -121,7 +121,7 @@ const trajectory = [
     year: '2013', label: 'Early-stage startup operations, zero to one', org: 'FastStart Studio, incubator', location: 'Irvine, California',
     summary: 'Built and ran operations across several early-stage companies inside a tech incubator.',
     skills: ['0-to-1 operations', 'Wearing many hats', 'Rapid iteration', 'Founder-adjacent execution'],
-    detail: 'Worked across several startups inside an Irvine incubator. Stood up operations from nothing, moved between product, ops, and go-to-market as each company needed, and learned to build systems fast enough to keep up with companies changing shape month to month.',
+    detail: 'Worked across several early-stage tech startups inside an Irvine incubator, mostly SaaS and digital-services companies still finding their model. Stood up go-to-market and operational systems from scratch, moved between functions as each company needed, and learned to build processes that could survive the company changing shape underneath them month to month.',
   },
   {
     year: '2014', label: 'Process design and digital operations', org: 'Sherwood Digital', location: 'Los Angeles, California',
@@ -136,16 +136,22 @@ const trajectory = [
     detail: 'Set marketing strategy for the Water, Sanitation and Hygiene sector, coordinating campaigns across fifteen countries. The lesson that stuck was structural, not creative. Gaps between regions were usually broken feedback paths, not weak local execution.',
   },
   {
-    year: '2016', label: 'Process management and technical recruiting', org: 'CIK and staffing engagements', location: 'Southern California',
+    year: '2016', label: 'Process management and technical recruiting', org: 'CIK Power Distributors', location: 'Southern California',
     summary: 'Ran industrial process work and built recruiting pipelines at the same time.',
     skills: ['Process management', 'Technical recruiting', 'Pipeline design', 'Retention strategy'],
     detail: 'Managed process in industrial distribution while building technical staffing pipelines. Two unrelated settings, one shared problem: work stalling at the boundary between teams who each looked fine on their own numbers.',
   },
   {
-    year: '2019', label: 'Applied AI and workflow automation', org: 'across engagements', location: 'Remote', mark: true,
-    summary: 'AI and automation became core tools, on a strict data-trust-first order.',
-    skills: ['Workflow automation', 'AI screening', 'Data observability', 'Predictive modeling'],
-    detail: 'The point where AI and automation became core tools, not a side interest. The ordering rule dates from here. Make the data observable and trustworthy first. Verify it against reality. Only then reduce latency. Automating a lookup against stale data just produces fast, confident, wrong answers.',
+    year: '2017', label: 'Data analytics and machine learning for operational decisions', org: 'Blackbox AI', location: 'Remote',
+    summary: 'Applied ML to candidate filtering and data mining. The start of the technical data work.',
+    skills: ['Data mining', 'ML-driven filtering', 'Business analytics', 'Candidate matching algorithms'],
+    detail: 'Applied machine learning to the operational side of recruiting: filtering candidates at scale using pattern-based models, mining data to surface signals that manual review missed, and using analytics to drive placement decisions. This was practitioner ML work applied to a real problem, not product development. The discipline of working from data first, rather than from assumptions, dates from here.',
+  },
+  {
+    year: '2019', label: 'ML and data science applied across sectors', org: 'across engagements', location: 'Remote', mark: true,
+    summary: 'The data analytics and ML foundation expanded beyond recruiting into operations and forecasting.',
+    skills: ['Data science', 'Predictive modeling', 'Workflow automation', 'Business analytics'],
+    detail: 'The data mining and ML work built at Blackbox expanded into other operational contexts: inventory forecasting, process automation, and workflow optimization. The underlying discipline was the same, make the data trustworthy, extract the signal, then act on it. LLMs arrived later and made delivery faster, but the modeling and analytics foundation was already in place by then.',
   },
   {
     year: '2020', label: 'Multi-site operations and inventory intelligence', org: 'healthcare and e-commerce clients', location: 'Remote, US-based clients',
@@ -154,7 +160,7 @@ const trajectory = [
     detail: 'Rebuilt operations for clinics and e-commerce businesses. Clinic work standardized processes across locations. Inventory work made stock state visible at the moment of the question, rather than adding staff to answer it.',
   },
   {
-    year: 'now', label: 'Cross-team problem diagnosis', org: 'independent practice', location: 'Los Angeles, California', mark: true,
+    year: 'now', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Los Angeles, California', mark: true,
     summary: 'Focused on problems that sit between departments, across any sector.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
     detail: 'Independent practice, focused on problems that sit between departments. The kind where each team can accurately describe a failure caused by the other. Based in Los Angeles, working remotely across sectors.',
@@ -450,17 +456,16 @@ const sectorFilters = [
         <p class="cv-eyebrow">Curriculum Vitae</p>
         <h1>I fix the problems that sit between departments.</h1>
         <p class="page-intro">
-          Not tied to one title or one industry. The through-line is a single kind of
-          problem: work that stalls at the boundary between two teams who are each
-          performing well against their own numbers. That pattern shows up in
-          operations, growth, recruiting, and AI, which is why the record below is
-          organized by problem, not by job. Open any item to see the story behind it.
+          The through-line across fifteen years is a single kind of problem: work that
+          stalls at the boundary between two teams who each report a failure caused by
+          the other. It shows up in operations, growth, recruiting, and AI. The record
+          below is organized around that problem, not around job titles.
         </p>
         <div class="cv-coords">
           <span><b>BASED IN</b>&nbsp;&nbsp;Los Angeles, California</span>
           <span><b>WORKS</b>&nbsp;&nbsp;Remotely, US and global clients</span>
           <span><b>ENGAGES</b>&nbsp;&nbsp;Fractional, advisory, or project</span>
-          <span><b>SPAN</b>&nbsp;&nbsp;15+ years, AI since 2019</span>
+          <span><b>EXPERIENCE</b>&nbsp;&nbsp;15+ years, ML and data work since 2017</span>
           <span><b>LANGUAGES</b>&nbsp;&nbsp;English and Arabic, native</span>
         </div>
 
@@ -517,10 +522,6 @@ const sectorFilters = [
       <!-- CAPABILITIES -->
       <section class="cv-section">
         <h2>Capability index</h2>
-        <p class="cv-lede">
-          Ordered by emphasis, not by a proficiency score. Each note states how the
-          capability was built rather than asserting a level.
-        </p>
         <div class="cap-list" id="capList">
           {capabilities.map((c) => (
             <div class="cap-row" data-sectors={c.sectors.join(' ')}>
@@ -538,10 +539,8 @@ const sectorFilters = [
       <section class="cv-section">
         <h2>Trajectory</h2>
         <p class="cv-lede">
-          Read this as a record of skills acquired, not a list of employers. Each
-          step headlines what it added to the toolkit. The company and role are
-          there as context, since the skill is the part that transfers. Open any
-          step for the fuller story.
+          A record of skills acquired, not a list of employers. The company is context.
+          The skill is the part that transfers.
         </p>
         <div class="timeline">
           {trajectory.map((t) => (
@@ -635,7 +634,7 @@ const sectorFilters = [
             <ul>
               <li>The diagnosis is settled and what you need is execution capacity.</li>
               <li>The answer is jurisdiction-specific regulatory or legal detail.</li>
-              <li>It calls for deep single-payer billing or one-industry expertise built over a decade.</li>
+              <li>It calls for deep domain expertise in one industry's technical or regulatory specifics, built over a decade.</li>
             </ul>
           </div>
         </div>
