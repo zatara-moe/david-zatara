@@ -7,11 +7,11 @@ tags: ['sector-outlook', 'nonprofit', 'ai', 'process-analysis', 'measurement']
 toc: true
 ---
 
-Two numbers describe the nonprofit sector's relationship with AI more honestly than any slogan about "AI for good." A late-2025 benchmark of 346 organizations found that 92 percent are using AI in some form, while only 7 percent report a major improvement in what their organization can actually accomplish. The humanitarian side reports the same shape from a much larger base: a survey of 2,539 practitioners across 144 countries found 93 percent using AI tools, and only 8 percent working in organizations where AI is meaningfully integrated.
+Two numbers tell the real story of nonprofits and AI, better than any "AI for good" slogan. A late-2025 study of 346 organizations found that 92 percent use AI in some way. Only 7 percent say it made a real difference to what they can actually get done. The humanitarian field shows the same split from a much bigger group: a survey of 2,539 workers across 144 countries found 93 percent using AI tools, and only 8 percent working somewhere AI is truly built into how the organization runs.
 
-Adoption is no longer the question. The gap between having the tools and getting results from them is the question, and most of the sector currently sits inside that gap.
+So adoption is not the question anymore. The real question is the gap between having the tools and getting results from them. Most of the sector is stuck in that gap right now.
 
-This is a familiar shape. It is the same gap I spend most of my time on in other sectors, wearing different clothing. The tools work. The individual using them is capable. The organization still does not improve, because the improvement has to travel across a boundary the tool never touches. In global programs that boundary has a specific and consequential location, and naming it is the point of this note.
+This gap is familiar. It's the same one I spend most of my time on in other fields, just wearing different clothes. The tools work. The person using them is capable. The organization still doesn't improve, because the improvement has to cross a line the tool never touches. In global programs, that line sits in a specific place. Pointing to it is what this note is about.
 
 ## The pattern is not a nonprofit problem
 

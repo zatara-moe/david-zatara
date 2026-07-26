@@ -7,7 +7,7 @@ tags: ['engagement', 'methods']
 toc: false
 ---
 
-The pitch for cross-industry experience is that patterns repeat, and someone who has seen a problem in four sectors recognizes it faster in a fifth. I believe that, but it applies to a narrower band of problems than the pitch usually implies.
+The pitch for cross-industry experience is simple: patterns repeat, so someone who has seen a problem in four fields spots it faster in a fifth. I believe that. But it only holds for a smaller set of problems than the pitch usually claims.
 
 Cases where you should hire a specialist instead:
 

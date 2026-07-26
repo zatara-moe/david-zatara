@@ -7,7 +7,7 @@ tags: ['methods', 'process-analysis', 'engagement']
 toc: true
 ---
 
-"Process audit" is a vague enough phrase that it is worth stating exactly what I mean by it, since the alternative is that everyone assumes something different and one of us is disappointed.
+"Process audit" is a vague phrase, so it's worth saying exactly what I mean by it. Otherwise everyone pictures something different, and one of us ends up disappointed.
 
 ## Week one: trace, do not survey
 
@@ -15,7 +15,7 @@ The first week is spent following individual units of work end to end. One patie
 
 Not a sample. Not an average. Individual cases, traced through every system and every person that touches them.
 
-This is deliberately inefficient-looking. The reason for it is that aggregate reporting is structurally bad at showing where processes break between teams — each department's summary can look acceptable while the transfers between them are failing. A trace makes the transfers visible because you are physically following the work across them.
+This is deliberately inefficient-looking. The reason for it is that aggregate reporting is structurally bad at showing where processes break between teams. Each department's summary can look acceptable while the transfers between them are failing. A trace makes the transfers visible because you are physically following the work across them.
 
 Typically five to ten traces. By the third or fourth, the same friction points start recurring, which is the signal that the sample is adequate.
 
@@ -27,7 +27,7 @@ These workarounds are the most efficient available map of where the process brea
 
 ## Week two: reconcile the numbers
 
-Before analyzing any reported gap, confirm the gap is real. Get the actual formula behind each metric — numerator, denominator, window, exclusions — from each group producing it. Recompute on a single definition. See how much of the difference survives.
+Before analyzing any reported gap, confirm the gap is real. Get the actual formula behind each metric (numerator, denominator, window, exclusions) from each group producing it. Recompute on a single definition. See how much of the difference survives.
 
 Some portion of variance regularly turns out to be definitional. That is worth knowing before anyone builds a plan to close a gap that is partly an artefact.
 

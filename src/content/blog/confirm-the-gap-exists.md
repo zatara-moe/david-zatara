@@ -7,7 +7,7 @@ tags: ['methods', 'measurement', 'process-analysis']
 toc: true
 ---
 
-An engagement usually opens with a gap. One region converts at half the rate of another. One site's denial rate is triple the network average. One recruiter places in twelve days and another in thirty.
+A job usually starts with a gap. One region closes deals at half the rate of another. One site turns away three times as many claims as the rest. One recruiter fills a role in twelve days while another takes thirty.
 
 The instinct is to explain the gap. The better first move is to check whether it is real.
 
@@ -40,12 +40,12 @@ This takes days, not weeks, and it changes what the engagement is about often en
 
 Two reasons.
 
-The first is that diagnosing a gap that does not exist produces a fix for nothing, and the fix has a cost. Worse, when the metric fails to move afterwards — because there was nothing to move — the conclusion drawn is usually that the intervention was wrong rather than that the problem was misstated.
+The first is that diagnosing a gap that does not exist produces a fix for nothing, and the fix has a cost. Worse, when the metric fails to move afterwards, because there was nothing to move, the conclusion drawn is usually that the intervention was wrong rather than that the problem was misstated.
 
 The second is that the reconciliation itself frequently surfaces the real finding. If two sites have been reporting incomparable numbers to the same leadership meeting for two years, that is a live problem in its own right, and generally a larger one than the gap that prompted the review.
 
 ## Limitations
 
-This is practitioner observation, not a measured result. I have not run a controlled study of how often reported gaps survive reconciliation, and the organizations where I have seen this were not randomly selected — they were organizations that had already concluded something was wrong, which plausibly biases toward messier measurement than average.
+This is practitioner observation, not a measured result. I have not run a controlled study of how often reported gaps survive reconciliation, and the organizations where I have seen this were not randomly selected. They were organizations that had already concluded something was wrong, which plausibly biases toward messier measurement than average.
 
 The claim is narrow: the check is cheap, it is skipped by default, and it pays often enough to be worth making routine.

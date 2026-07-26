@@ -19,7 +19,7 @@ The transfer between them is usually measured by nobody. It has no owner, no met
 
 This produces a specific and consistent failure mode. Each department optimizes to its own measure, and a locally rational optimization degrades the handoff. Scheduling books more appointments faster, which is exactly what it is asked to do, and captures slightly less information at intake because capture takes time. Billing then works from incomplete records, which raises denials, which is billing's problem to explain. Both teams are performing well against their own targets. The organization is performing worse.
 
-The general shape of this — that optimizing components separately does not optimize the system, and can actively harm it — is old and well established in operations and systems thinking. What is worth adding is how reliably it hides. Neither team can see it, because for each of them the failure appears at the other end.
+The general shape of this, that optimizing components separately does not optimize the system and can actively harm it, is old and well established in operations and systems thinking. What is worth adding is how reliably it hides. Neither team can see it, because for each of them the failure appears at the other end.
 
 ## What surfaces it
 
@@ -27,7 +27,7 @@ A few questions have been consistently more productive than a general process re
 
 **Ask each side what they assume the other does.** Not what the process document says. What they believe happens. Divergence here is common, and the size of the divergence is roughly proportional to how long the handoff has been unowned.
 
-**Follow one unit of work end to end.** One patient, one order, one candidate. Not a sample, not an average — a single case, traced across every system and person it touches. Aggregate reporting is specifically bad at revealing handoff failures because each department's aggregate looks acceptable. The failure is visible in the trace and invisible in the summary.
+**Follow one unit of work end to end.** One patient, one order, one candidate. Not a sample, not an average, but a single case, traced across every system and person it touches. Aggregate reporting is specifically bad at revealing handoff failures because each department's aggregate looks acceptable. The failure is visible in the trace and invisible in the summary.
 
 **Ask what people do when the handoff fails.** There is almost always an informal workaround: a side spreadsheet, a standing phone call, one person who reconciles things manually. Locating the workaround locates the break. It is also, usually, the cheapest available description of what the fix needs to accomplish.
 

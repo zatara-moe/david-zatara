@@ -22,7 +22,7 @@ const metrics = [
     value: '30', unit: '%', tag: 'Ops', sector: 'ecommerce',
     label: 'Operating cost reduction, medical e-commerce',
     detail: {
-      situation: 'A medical supply distributor saw slow support and frequent stockouts as two separate failures. It was about to hire for both.',
+      situation: 'Two failures turned out to be one. A medical supply distributor was treating slow support and frequent stockouts as separate problems and was about to hire for both.',
       finding: 'A month of tickets traced to one root cause. Stock state was invisible at the moment a customer asked. So staff guessed and over-ordered.',
       result: 'Response time fell from 24 hours to 2. Stockouts from 30 percent to 5. Operating cost by 30 percent. Neither planned hire happened.',
     },
@@ -31,8 +31,8 @@ const metrics = [
     value: '220', unit: '+', tag: 'Talent', sector: 'recruiting',
     label: 'Permanent placements at 90 percent 12-month retention',
     detail: {
-      situation: 'Staffing operations were measured on speed to place. That quietly rewarded candidates who accept fastest, not candidates who stay.',
-      finding: 'I rebuilt the process to weight twelve-month retention instead, with screening automation handling the mechanical filtering underneath. One medical staffing rebuild proved the assumed tradeoff was false: placements ran 50 percent faster and retention still held.',
+      situation: 'Measuring recruiters on speed to place quietly selects for the wrong thing. Fast acceptors are not the same as candidates who stay.',
+      finding: 'Retention became the metric, with automated screening doing the routine filtering underneath. One medical staffing rebuild proved the assumed tradeoff was false: placements ran 50 percent faster and retention still held.',
       result: 'Across these engagements the approach produced 220-plus permanent placements at 90 percent retention at twelve months. The count is cumulative across several years, not a single role.',
     },
   },
@@ -40,9 +40,9 @@ const metrics = [
     value: '65', unit: '%', tag: 'AI', sector: 'healthcare',
     label: 'Routine admin calls cut 65 percent, AI assistant for a medical practice',
     detail: {
-      situation: 'A clinic was drowning in appointment calls and repeat questions. The default answer was to hire more front-desk staff.',
+      situation: 'The default answer to too many calls is more staff. A clinic drowning in appointment calls and repeat questions was headed exactly there.',
       finding: 'Most calls were a few predictable requests: scheduling, reminders, status. An assistant could handle those, but only if it read from current data.',
-      result: 'Routine admin calls dropped about 65 percent. No-shows fell close to half. No new headcount. It was built on observable data, so it did not answer confidently from stale records.',
+      result: 'Routine admin calls dropped about 65 percent. No-shows fell close to half. No new headcount. It ran on current data, so it never gave confident answers from old records.',
     },
   },
   {
@@ -51,14 +51,14 @@ const metrics = [
     detail: {
       situation: 'An online retailer kept running out of popular items while overstocking slow sellers. Working capital sat in the wrong places.',
       finding: 'Reorder calls were made on gut feel and lagging reports. Sales patterns were regular enough to forecast. Nobody had turned that signal into a recommendation.',
-      result: 'A model reading real sales patterns cut stockouts from about 30 percent to under 5. Reorder quantities became defensible, not reactive.',
+      result: 'Stockouts fell from about 30 percent to under 5. A model reading real sales patterns meant reorder amounts were based on real demand, not guesswork.',
     },
   },
   {
     value: '45', unit: '%', tag: 'Growth', sector: 'ecommerce',
     label: 'Average ROI across 25+ paid campaigns',
     detail: {
-      situation: 'Paid advertising was being bought as a channel, not run as a system. Spend outran the ability to say what was working.',
+      situation: 'No one could say what was working. Paid advertising across client accounts was being bought as a channel rather than run as a system, so spend outran the ability to evaluate it.',
       finding: 'Spend was being treated as a cost, not a signal. There was no consistent loop connecting what went out to what came back, so the accounts could not tell what was working until it was too late to act on it.',
       result: 'More than 25 campaigns ran at about 45 percent average return, blended across accounts. Product launches across Amazon, Google, and Walmart were backed by processes that scaled with the traffic.',
     },
@@ -67,8 +67,8 @@ const metrics = [
     value: '35', unit: '%', tag: 'Nonprofit', sector: 'nonprofit',
     label: 'Engagement lift, UNICEF WASH campaigns',
     detail: {
-      situation: 'Global WASH campaigns showed unexplained performance gaps between regions.',
-      finding: 'The assumption was that weaker regions needed better assets. The real gap was structural. Regional teams made good local adaptations that never routed back into central planning.',
+      situation: 'Performance gaps between WASH regions kept appearing with no clear cause. The assumption was creative quality. The real reason was structural.',
+      finding: 'Regional teams were already making good local adaptations. None of it was getting back to central planning. The feedback path did not exist.',
       result: 'Once a return path existed, engagement rose 35 percent and reach 40 percent. The regional differences that were working stayed intact.',
     },
   },
@@ -76,7 +76,7 @@ const metrics = [
     value: '15', unit: '', tag: 'Global', sector: 'nonprofit',
     label: 'Countries kept coherent as one coordinated campaign',
     detail: {
-      situation: 'The WASH work ran across fifteen countries at once. Each had its own language, channel mix, and local context.',
+      situation: 'Fifteen countries, each with its own language, channel mix, and local context, coordinated as one campaign.',
       finding: 'Coordination failed when it tried to standardize the output. It worked when it standardized the handoffs between regions and the center, and left genuinely local calls local.',
       result: 'Fifteen regional efforts stayed coherent as one campaign. The center never overrode what regions knew about their own audiences.',
     },
@@ -85,7 +85,7 @@ const metrics = [
     value: '25', unit: '%', tag: 'Healthcare', sector: 'healthcare',
     label: 'Cost reduction across multi-site clinic operations',
     detail: {
-      situation: 'A pain management practice expanded to several locations. Each site ran its own drifted version of the same process. Costs rose and patient experience diverged.',
+      situation: 'A pain management practice grew to several locations. Over time each site changed the shared process in its own way. Costs went up and patient experience got uneven.',
       finding: 'The divergence lived in the handoffs between scheduling, intake, and billing. Not inside any one team.',
       result: 'Standardizing those handoffs, while leaving local decisions local, cut cost 25 percent with no drop in experience scores.',
     },
@@ -125,37 +125,37 @@ const trajectory = [
   },
   {
     year: '2014', label: 'Process design and digital operations', org: 'Sherwood Digital', location: 'Los Angeles, California',
-    summary: 'Turned marketing and e-commerce work into observable, repeatable operations.',
+    summary: 'Made marketing and online-store work run in a clear, repeatable way.',
     skills: ['Process design', 'Marketing operations', 'E-commerce launches', 'Automation'],
-    detail: 'Ran digital operations and process work across client accounts, including advertising campaigns and e-commerce launches. The pattern was already clear: results depended less on the channel and more on whether the operation behind it could be seen.',
+    detail: 'Results depended less on the channel and more on whether the operation behind it could be seen. Digital operations and process work across client accounts, including advertising campaigns and e-commerce launches, made that clear early.',
   },
   {
     year: '2015', label: 'Multi-region program coordination', org: 'UNICEF WASH, marketing strategy', location: 'Global program, New York HQ',
-    summary: 'Coordinated a campaign across fifteen countries without flattening local judgment.',
+    summary: 'Ran one campaign across fifteen countries without erasing what each region knew.',
     skills: ['Cross-cultural coordination', 'Program strategy', 'Stakeholder management', 'Feedback-loop design'],
-    detail: 'Set marketing strategy for the Water, Sanitation and Hygiene sector, coordinating campaigns across fifteen countries. The lesson that stuck was structural, not creative. Gaps between regions were usually broken feedback paths, not weak local execution.',
+    detail: 'Gaps between regions were usually broken feedback paths, not weak local execution. That was the lesson from advising the WASH communications team on multi-region campaign strategy across fifteen countries. Performance problems looked like creative problems until you traced how regional decisions were or were not getting back to the center.',
   },
   {
     year: '2016', label: 'Process management and technical recruiting', org: 'CIK Power Distributors', location: 'Southern California',
     summary: 'Ran industrial process work and built recruiting pipelines at the same time.',
     skills: ['Process management', 'Technical recruiting', 'Pipeline design', 'Retention strategy'],
-    detail: 'Managed process in industrial distribution while building technical staffing pipelines. Two unrelated settings, one shared problem: work stalling at the boundary between teams who each looked fine on their own numbers.',
+    detail: 'Two unrelated settings, one shared problem: work stalling at the boundary between teams who each looked fine on their own numbers. Industrial distribution process and technical staffing pipelines ran at the same time, and the failure mode in each was identical.',
   },
   {
     year: '2017', label: 'Data analytics and machine learning for operational decisions', org: 'Blackbox AI', location: 'Remote',
-    summary: 'Applied ML to candidate filtering and data mining. The start of the technical data work.',
+    summary: 'Used ML to filter candidates and find patterns in data. The start of the technical work.',
     skills: ['Data mining', 'ML-driven filtering', 'Business analytics', 'Candidate matching algorithms'],
-    detail: 'Applied machine learning to the operational side of recruiting: filtering candidates at scale using pattern-based models, mining data to surface signals that manual review missed, and using analytics to drive placement decisions. This was practitioner ML work applied to a real problem, not product development. The discipline of working from data first, rather than from assumptions, dates from here.',
+    detail: 'Working from data rather than from assumptions starts here. Applied machine learning to the operational side of recruiting: filtering candidates at scale using pattern-based models, mining data to surface signals that manual review missed. Practitioner ML work on a real problem, not product development.',
   },
   {
     year: '2019', label: 'ML and data science applied across sectors', org: 'across engagements', location: 'Remote', mark: true,
-    summary: 'The data analytics and ML foundation expanded beyond recruiting into operations and forecasting.',
+    summary: 'The data and ML work grew past recruiting into operations and forecasting.',
     skills: ['Data science', 'Predictive modeling', 'Workflow automation', 'Business analytics'],
-    detail: 'The data mining and ML work built at Blackbox expanded into other operational contexts: inventory forecasting, process automation, and workflow optimization. The underlying discipline was the same, make the data trustworthy, extract the signal, then act on it. LLMs arrived later and made delivery faster, but the modeling and analytics foundation was already in place by then.',
+    detail: 'Make the data trustworthy first. Check it against reality. Only then make it fast. That order matters. Reverse it and you get fast, confident, wrong answers, which are worse than slow, correct ones. The Blackbox data work grew here into inventory forecasting, process automation, and more. LLMs came later and made the work faster. The foundation was already there.',
   },
   {
     year: '2020', label: 'Multi-site operations and inventory intelligence', org: 'healthcare and e-commerce clients', location: 'Remote, US-based clients',
-    summary: 'Standardized clinic operations and made inventory observable in real time.',
+    summary: 'Made clinic operations consistent and gave a live view of inventory.',
     skills: ['Multi-site standardization', 'Inventory forecasting', 'Healthcare operations', 'Change management'],
     detail: 'Rebuilt operations for clinics and e-commerce businesses. Clinic work standardized processes across locations. Inventory work made stock state visible at the moment of the question, rather than adding staff to answer it.',
   },
@@ -163,7 +163,7 @@ const trajectory = [
     year: 'now', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Los Angeles, California', mark: true,
     summary: 'Focused on problems that sit between departments, across any sector.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
-    detail: 'Independent practice, focused on problems that sit between departments. The kind where each team can accurately describe a failure caused by the other. Based in Los Angeles, working remotely across sectors.',
+    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Independent, based in Los Angeles, working remotely across many fields.',
   },
 ];
 
@@ -456,10 +456,10 @@ const sectorFilters = [
         <p class="cv-eyebrow">Curriculum Vitae</p>
         <h1>I fix the problems that sit between departments.</h1>
         <p class="page-intro">
-          The through-line across fifteen years is a single kind of problem: work that
-          stalls at the boundary between two teams who each report a failure caused by
-          the other. It shows up in operations, growth, recruiting, and AI. The record
-          below is organized around that problem, not around job titles.
+          For fifteen years I've fixed one kind of problem: the work that breaks down
+          between two teams. Each team blames the other, and each is partly right. It
+          happens in operations, marketing, hiring, and AI. This page is organized
+          around that problem, not around job titles.
         </p>
         <div class="cv-coords">
           <span><b>BASED IN</b>&nbsp;&nbsp;Los Angeles, California</span>
@@ -485,9 +485,9 @@ const sectorFilters = [
       <section class="cv-section">
         <h2>Outcomes</h2>
         <p class="cv-lede">
-          Every figure here comes from the client's own before-and-after reporting,
-          not a controlled study. That is stated once, here, and taken as read on each
-          card. Open a card to see what actually changed and why.
+          Every number here comes from the client's own before-and-after reporting, not
+          a formal study. I say that once, here, so I don't repeat it on every card. Open
+          a card to see what changed and why.
         </p>
         <div class="metric-grid" id="metricGrid">
           {metrics.map((m) => (
@@ -615,26 +615,26 @@ const sectorFilters = [
       <section class="cv-section">
         <h2>Where this helps most</h2>
         <p class="cv-lede">
-          Working across sectors only pays off on a specific kind of problem. Naming
-          that fit is the point, it is what keeps a generalist useful instead of
-          spread thin.
+          Working across many fields only helps with one kind of problem. Being clear
+          about that is the point. It's what makes a generalist useful instead of
+          stretched too thin.
         </p>
         <div class="fit-grid">
           <div class="fit-col fit-yes">
             <div class="fit-head">Bring me in when</div>
             <ul>
-              <li>A problem lives between two functions, and each team can accurately describe a failure caused by the other.</li>
-              <li>Several reasonable fixes have already failed, usually a sign the problem is misstated.</li>
-              <li>The same symptom keeps surfacing in unrelated parts of the business.</li>
-              <li>You need the diagnosis before the build, not another pair of hands to execute a plan already in doubt.</li>
+              <li>A problem sits between two teams, and each one can point to a real failure caused by the other.</li>
+              <li>You've already tried a few sensible fixes and none worked. That usually means the problem is being described wrong.</li>
+              <li>The same issue keeps showing up in parts of the business that seem unrelated.</li>
+              <li>You need someone to find the real problem first, not just another pair of hands to run a plan you already doubt.</li>
             </ul>
           </div>
           <div class="fit-col fit-no">
             <div class="fit-head">Hire a specialist instead when</div>
             <ul>
-              <li>The diagnosis is settled and what you need is execution capacity.</li>
-              <li>The answer is jurisdiction-specific regulatory or legal detail.</li>
-              <li>It calls for deep domain expertise in one industry's technical or regulatory specifics, built over a decade.</li>
+              <li>You already know the problem and just need people to do the work.</li>
+              <li>The answer depends on specific legal or regulatory rules.</li>
+              <li>You need deep expertise in one industry's technical details, the kind that takes ten years to build.</li>
             </ul>
           </div>
         </div>

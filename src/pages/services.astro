@@ -10,53 +10,53 @@ const engagements = [
 		name: 'Process Audit',
 		length: '2–3 weeks',
 		summary:
-			'Individual units of work traced end to end across every system and person they touch, plus a reconciliation of the metrics being used to describe the problem.',
+			'I follow single pieces of work from start to finish, through every system and person they touch. I also check that the numbers everyone is using actually mean the same thing.',
 		includes: [
-			'Five to ten end-to-end traces of real cases',
-			'Metric reconciliation across teams or sites',
-			'Written findings with costs quantified where the data supports it',
-			'A first recommended action and rough cost',
-			'An explicit list of what could not be determined',
+			'Five to ten real cases followed from start to finish',
+			'A check that teams and sites are measuring the same things',
+			'Written findings, with dollar costs where the data supports them',
+			'A first recommended fix and a rough cost',
+			'A clear list of what I could not figure out',
 		],
 	},
 	{
 		name: 'Implementation',
 		length: '6–8 weeks',
 		summary:
-			'Acting on audit findings. Handoffs redesigned, data made observable before anything is automated, and the people doing the work involved throughout rather than trained at the end.',
+			'Putting the audit findings to work. I redesign the handoffs between teams. I make the data trustworthy before automating anything. And I involve the people who do the work the whole way through, instead of training them at the end.',
 		includes: [
-			'Process redesign focused on transfers between teams',
-			'Data quality work ahead of any automation',
-			'Automation only where the answer requires no judgment',
-			'Measurement built in from the start, not retrofitted',
+			'Redesigned steps, focused on the handoffs between teams',
+			'Data cleanup before any automation',
+			'Automation only where no human judgment is needed',
+			'Measurement built in from the start, not added later',
 		],
 	},
 	{
 		name: 'Ongoing Review',
 		length: 'Quarterly',
 		summary:
-			'Periodic re-measurement after an engagement closes, on the assumption that processes drift back and that the useful question is how far and where.',
+			'A regular re-check after the work is done. Processes tend to slip back over time. The useful question is how far they slipped, and where.',
 		includes: [
-			'Re-run of the original measures on the original definitions',
-			'Drift analysis against the post-implementation baseline',
-			'Adjustment where the process has moved',
+			'The same measurements as before, using the same definitions',
+			'A comparison against where things stood right after the fix',
+			'Fixes where the process has slipped',
 		],
 	},
 ];
 
 const sectors = [
-	{ name: 'Healthcare operations', detail: 'Multi-location practices, scheduling and billing handoffs, intake' },
-	{ name: 'E-commerce', detail: 'Inventory visibility, customer service workflow, fulfilment' },
-	{ name: 'Recruiting & staffing', detail: 'Pipeline design, screening, retention-weighted process' },
-	{ name: 'Nonprofit & global', detail: 'Multi-region coordination, campaign operations' },
-	{ name: 'Industrial', detail: 'Payroll and HR process, interdepartmental coordination' },
+	{ name: 'Healthcare operations', detail: 'Practices with several locations, scheduling and billing handoffs, patient intake' },
+	{ name: 'E-commerce', detail: 'Knowing what stock you have, customer service steps, order fulfillment' },
+	{ name: 'Recruiting & staffing', detail: 'Building the hiring pipeline, screening, and a process built around who stays' },
+	{ name: 'Nonprofit & global', detail: 'Coordinating across regions, running campaigns' },
+	{ name: 'Industrial', detail: 'Payroll and HR steps, coordination between departments' },
 ];
 
 const notFor = [
-	'A problem inside one technical function — hire the specialist, they will be faster and more accurate',
-	'Regulatory and compliance questions, which have jurisdiction-specific correct answers',
-	'Work where the diagnosis is already settled and what you need is execution capacity',
-	'Situations where the real issue is a specific manager rather than a process',
+	'A problem inside one technical area. Hire the specialist, they will be faster and more accurate',
+	'Legal and compliance questions, which have specific right answers by location',
+	'Work where you already know the problem and just need people to do it',
+	'Situations where the real issue is one manager, not a process',
 ];
 ---
 
@@ -74,7 +74,7 @@ const notFor = [
 				margin-bottom: 3rem;
 				padding: 2rem 0;
 			}
-			/* h1 size comes from the global scale — do not override. */
+			/* h1 size comes from the global scale, do not override. */
 			.services-hero h1 { margin: 0 0 1rem 0; }
 			.services-hero .page-intro { margin: 0; }
 			.engagement-card {
@@ -197,8 +197,8 @@ const notFor = [
 			<section class="services-hero">
 				<h1>Services</h1>
 				<p class="page-intro">
-					Three engagement types, the sectors where this work has the most traction,
-					and a plain account of the cases where you should hire someone else.
+					Three ways to work together, the fields where this helps most, and a plain
+					list of the times you should hire someone else.
 				</p>
 			</section>
 
@@ -233,9 +233,9 @@ const notFor = [
 			<section style="margin-top: 3rem;">
 				<h2>Where this is the wrong fit</h2>
 				<p style="color: var(--color-text-muted); line-height: 1.7;">
-					Cross-industry pattern recognition helps with a narrow class of problem —
-					mainly failures that sit between two functions. For most operational
-					problems, domain depth wins. Cases where a specialist is the better call:
+					Spotting patterns across industries helps with a narrow set of problems,
+					mainly the ones that fall between two teams. For most problems, deep
+					experience in one field wins. Times a specialist is the better call:
 				</p>
 				<div class="fit-box">
 					<ul>
@@ -247,9 +247,9 @@ const notFor = [
 			<section class="contact-cta">
 				<h2>Starting a conversation</h2>
 				<p>
-					The useful first step is usually a short call about the specific problem,
-					after which I will say whether this is a fit. If it is not, I will say so
-					then rather than after an engagement.
+					The best first step is usually a short call about your specific problem.
+					After that, I'll tell you whether I'm a fit. If I'm not, I'll say so then,
+					not after we've started.
 				</p>
 				<a href={`mailto:${CONTACT.emails[0]}`} class="btn">Get in touch</a>
 				<p style="margin: 1rem auto 0; font-size: 0.92rem;">

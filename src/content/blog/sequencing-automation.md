@@ -7,7 +7,7 @@ tags: ['automation', 'data-quality', 'implementation', 'methods']
 toc: true
 ---
 
-Most automation projects I have been brought into were scoped as latency problems. Something takes too long; make it take less time. That framing is usually right about the symptom and wrong about the order of operations.
+Most automation projects I get called into are described as speed problems. Something takes too long, so make it faster. That description is usually right about the symptom and wrong about the order to fix things in.
 
 ## The failure mode
 
@@ -39,4 +39,4 @@ The counter I have found effective is to instrument the error rate early and rep
 
 It does not argue against automation. In the case above, the automated system ended up handling the majority of routine inquiries and freeing the team for genuinely complex ones, which was the correct outcome.
 
-It argues only that the order is fixed. Trust, then speed. Reversing them produces a system that is confidently wrong at scale, and confidently wrong at scale is difficult to walk back — both technically and with the customers who were told the wrong thing quickly.
+It argues only that the order is fixed. Trust, then speed. Reversing them produces a system that is confidently wrong at scale, and confidently wrong at scale is difficult to walk back, both technically and with the customers who were told the wrong thing quickly.
