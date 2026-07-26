@@ -194,7 +194,7 @@ const { posts, currentPage, totalPages, nextPage, prevPage } = Astro.props;
                                             <span class="meta-divider">&bull;</span>
                                             <span class="blog-tags" style="display: inline-flex; gap: 0.25rem;">
                                                 {post.data.tags.map((tag) => (
-                                                    <a href={url(`/tags/${tag}`)} style="text-decoration: none; color: var(--color-accent); font-weight: 600;">#{tag}</a>
+                                                    <a href={url(`/tags/${tag}`)} style="text-decoration: none; color: var(--color-accent); font-weight: 700;">#{tag}</a>
                                                 ))}
                                             </span>
                                         </>
@@ -234,7 +234,7 @@ const { posts, currentPage, totalPages, nextPage, prevPage } = Astro.props;
                         <span style="padding: 0.5rem 1rem; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text-muted); opacity: 0.5; cursor: not-allowed; font-weight: 500;">&larr; Previous</span>
                     )}
 
-                    <span style="display: flex; align-items: center; font-weight: 600; color: var(--color-text-muted);">
+                    <span style="display: flex; align-items: center; font-weight: 700; color: var(--color-text-muted);">
                         Page {currentPage} of {totalPages}
                     </span>
 

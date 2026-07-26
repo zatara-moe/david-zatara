@@ -105,12 +105,13 @@ h4,
 h5 {
 	font-family: var(--font-serif);
 	color: var(--color-text-main);
+	font-weight: 700;
 	line-height: 1.2;
 	margin-bottom: 0.75rem;
 }
 
 /* Type scale. One ratio (~1.25) applied site-wide so a heading level means the
-   same thing on every page. Page templates should NOT override these sizes —
+   same thing on every page. Page templates should NOT override these sizes,
    before this was centralised the six top-level pages rendered h1 at 35.2px,
    40px, 48px, and 51.2px, which read as four different sites. */
 h1 {
@@ -120,7 +121,7 @@ h1 {
 	margin-top: 0;
 }
 
-/* 44px is too large on a phone — it wraps awkwardly and eats the first screen.
+/* 44px is too large on a phone, it wraps awkwardly and eats the first screen.
    One step down below the tablet breakpoint. */
 @media (max-width: 768px) {
 	h1 { font-size: 2.125rem; }  /* 34px */
@@ -137,18 +138,27 @@ h2 {
 }
 
 h3 {
-	font-size: 1.5rem;    /* 24px */
+	font-size: 1.35rem;    /* ~22px, clearly below h2's 32px */
 	color: var(--color-accent);
 	margin-top: 1.5rem;
 }
 
-/* Standfirst / deck: the line under an h1. Sans, uppercase, muted — used on
+/* Body emphasis. Atkinson ships 400 and 700 only, so 700 is the real bold
+   (600 rendered as synthetic bold and read as muddy). Emphasized keywords in
+   prose also take the main text color so they lift off the muted body copy. */
+strong,
+b {
+	font-weight: 700;
+	color: var(--color-text-main);
+}
+
+/* Standfirst / deck: the line under an h1. Sans, uppercase, muted, used on
    the home hero and available to any page that needs a subtitle. Semantically
    a <p>, not an <h2>, so it never competes with the heading hierarchy. */
 .standfirst {
 	font-family: var(--font-sans);
 	font-size: 0.95rem;
-	font-weight: 600;
+	font-weight: 700;
 	line-height: 1.55;
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
@@ -185,7 +195,7 @@ a:hover {
 	display: inline-block;
 	background-color: var(--color-accent);
 	color: var(--color-bg);
-	font-weight: 600;
+	font-weight: 700;
 	padding: 0.5rem 1rem;
 	border-radius: 4px;
 	text-decoration: none !important;
