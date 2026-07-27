@@ -4,6 +4,7 @@ description: 'Automating a lookup against stale data produces fast, confident, w
 pubDate: '2022-02-08'
 authors: ['david-zatara']
 tags: ['automation', 'data-quality', 'implementation', 'methods']
+category: note
 toc: true
 ---
 

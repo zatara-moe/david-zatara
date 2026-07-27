@@ -4,6 +4,7 @@ description: 'Cross-industry pattern recognition suits a narrow class of problem
 pubDate: '2025-09-18'
 authors: ['david-zatara']
 tags: ['engagement', 'methods']
+category: practice
 toc: false
 ---
 

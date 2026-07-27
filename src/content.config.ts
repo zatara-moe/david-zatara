@@ -18,6 +18,9 @@ const blog = defineCollection({
 			authors: z.array(z.string()).optional(), // References 'id' in authors.json
 			toc: z.boolean().optional(),
 			tags: z.array(z.string()).optional(),
+			// Routing field. 'working-paper' and 'note' render on /publications;
+			// 'practice' pieces describe how engagements run and render on /projects.
+			category: z.enum(['working-paper', 'note', 'practice']).default('note'),
 		}),
 });
 

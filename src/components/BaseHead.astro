@@ -66,7 +66,7 @@ const imageUrl = typeof image === 'string'
 	})();
 </script>
 <style is:inline>
-	/* CSS variables inline — available immediately in all modes (dev + prod), before any external CSS */
+	/* CSS variables inline, available immediately in all modes (dev + prod), before any external CSS */
 	:root {
 		--color-bg: #ffffff;
 		--color-bg-offset: #ffffff;
@@ -91,7 +91,7 @@ const imageUrl = typeof image === 'string'
 	}
 	html[data-theme='dark'], html[data-theme='dark'] body { background-color: var(--color-bg); color-scheme: dark; }
 	html[data-theme='light'], html[data-theme='light'] body { background-color: var(--color-bg); color-scheme: light; }
-	/* Critical header layout — prevents FOUC before component CSS loads */
+	/* Critical header layout, prevents FOUC before component CSS loads */
 	header {
 		position: sticky;
 		top: 0;
@@ -109,7 +109,7 @@ const imageUrl = typeof image === 'string'
 		height: 4.5rem;
 	}
 	header { background-color: var(--color-bg-header); }
-	/* Critical card backgrounds — prevents white flash in dark mode */
+	/* Critical card backgrounds, prevents white flash in dark mode */
 	.project-card, .interactive-card, .pi-card, .collab-card, .team-card {
 		background-color: var(--color-bg-offset);
 		border-color: var(--color-border);

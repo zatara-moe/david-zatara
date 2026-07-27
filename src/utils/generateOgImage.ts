@@ -9,7 +9,7 @@ const OG_TAGLINE = 'Process Analysis and Improvement';
  * OG images are rendered at build time using a font fetched from Google Fonts.
  * That makes the build dependent on a live network call, so a transient outage,
  * a firewalled CI runner, or a rate limit would otherwise abort the whole build
- * partway through — taking the optimized images and other assets with it.
+ * partway through, taking the optimized images and other assets with it.
  *
  * The fetch is retried, then failures are surfaced to the caller, which degrades
  * to skipping the OG image rather than failing the build.

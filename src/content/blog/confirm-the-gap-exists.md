@@ -4,6 +4,7 @@ description: 'A meaningful share of apparent variance between teams turns out to
 pubDate: '2023-06-14'
 authors: ['david-zatara']
 tags: ['methods', 'measurement', 'process-analysis']
+category: note
 toc: true
 ---
 

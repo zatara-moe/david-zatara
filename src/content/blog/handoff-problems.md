@@ -4,6 +4,7 @@ description: 'When billing blames scheduling and scheduling blames billing, both
 pubDate: '2024-11-12'
 authors: ['david-zatara']
 tags: ['methods', 'process-analysis', 'diagnosis']
+category: note
 toc: true
 ---
 

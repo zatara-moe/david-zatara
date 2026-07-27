@@ -4,6 +4,7 @@ description: 'A plain description of the first two weeks of an engagement, writt
 pubDate: '2025-03-04'
 authors: ['david-zatara']
 tags: ['methods', 'process-analysis', 'engagement']
+category: practice
 toc: true
 ---
 

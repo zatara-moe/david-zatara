@@ -4,6 +4,7 @@ description: 'Adoption is near universal and impact is rare. Two structural reas
 pubDate: '2026-07-25'
 authors: ['david-zatara']
 tags: ['sector-outlook', 'nonprofit', 'ai', 'process-analysis', 'measurement']
+category: note
 toc: true
 ---
 

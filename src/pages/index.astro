@@ -6,53 +6,21 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { Image } from 'astro:assets';
 import portrait from '../assets/david-zatara.jpg';
 import { getCollection } from 'astro:content';
-import bibFileRaw from '../data/publications.bib?raw';
 import { url } from '../utils/paths';
 
-const posts = (await getCollection('blog')).sort(
+const allPosts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-).slice(0, 3);
+);
 
-interface Author { first: string; last: string; }
-interface BibEntry { type: string; key: string; fields: Record<string, string>; authors: Author[]; }
+// The working paper already has the featured band above, so these two columns
+// carry the other two kinds of writing. Both link straight to the piece; the
+// old BibTeX-driven column fell back to /publications for any entry without a
+// url field, which made three of four titles dead ends.
+const notes = allPosts.filter((p) => p.data.category === 'note').slice(0, 3);
+const practice = allPosts.filter((p) => p.data.category === 'practice').slice(0, 3);
 
-function parseBibTeX(input: string): BibEntry[] {
-    const entries: BibEntry[] = [];
-    const rawEntries = input.split(/@(\w+)\s*\{/g).slice(1);
-    for (let i = 0; i < rawEntries.length; i += 2) {
-        const type = rawEntries[i].trim();
-        const body = rawEntries[i+1];
-        if (!body) continue;
-        const keyMatch = body.match(/^\s*([^,]+),/);
-        const key = keyMatch ? keyMatch[1].trim() : 'unknown';
-        const fields: Record<string, string> = { title: "Untitled", year: "0000" };
-        const fieldRegex = /(\w+)\s*=\s*(?:\{((?:[^{}]|{[^{}]*})*)\}|"((?:[^"]|\\")*)"|\{((?:[^{}]|{[^{}]*})*)\}|(\d+))/g;
-        let match;
-        while ((match = fieldRegex.exec(body)) !== null) {
-            const fieldKey = match[1].toLowerCase();
-            const val = match[2] || match[3] || match[4] || match[5] || "";
-            fields[fieldKey] = val.replace(/\s+/g, ' ').trim();
-        }
-        let authors: Author[] = [];
-        if (fields.author) {
-            authors = fields.author.split(/\s+and\s+/i).map(str => {
-                const parts = str.split(',');
-                if (parts.length > 1) return { first: parts[1].trim(), last: parts[0].trim() };
-                const names = str.trim().split(' ');
-                const last = names.pop() || "";
-                return { first: names.join(' '), last };
-            });
-        }
-        entries.push({ type, key, fields, authors });
-    }
-    return entries;
-}
-
-const publications = parseBibTeX(bibFileRaw).sort((a, b) =>
-    (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0)
-).slice(0, 3);
-
-const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}` : auth.last;
+const fmtDate = (d: Date) =>
+	d.toLocaleDateString('en-us', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
 <!doctype html>
@@ -83,6 +51,13 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
 
     /* Main grid */
     .main-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:0; }
+    .idx-list { list-style:none;padding:0;margin:0 0 1.5rem; }
+    .idx-list li { margin-bottom:1.35rem;padding-bottom:1.35rem;border-bottom:1px dashed var(--color-border); }
+    .idx-list li:last-child { border-bottom:none; }
+    .idx-title { display:block;font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--color-text-main);line-height:1.35;margin-bottom:0.35rem;text-decoration:none; }
+    .idx-title:hover { color:var(--color-accent); }
+    .idx-desc { font-size:0.88rem;line-height:1.55;color:var(--color-text-muted);margin:0 0 0.4rem; }
+    .idx-date { color:var(--color-text-muted);text-transform:uppercase;font-size:0.72rem;letter-spacing:0.04em; }
     .pub-item { margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--color-border); }
     .pub-item:last-child { border-bottom:none;margin-bottom:0; }
     .pub-title { font-weight:700;color:var(--color-text-main);display:block;margin-bottom:0.25rem;font-family:var(--font-serif);font-size:1.05rem;line-height:1.35; }
@@ -108,7 +83,7 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
         <h1>David Zatara</h1>
         <p class="standfirst">Healthcare Operations Research<br/>Los Angeles, California</p>
         <p class="hero-lede">
-          Independent researcher and operations analyst. I use public government data to find patterns in how healthcare systems measure — and sometimes misrepresent — what they deliver. Fifteen years across healthcare, e-commerce, nonprofit, and industrial operations.
+          Independent researcher and operations analyst. I use public government data to find patterns in how healthcare systems measure, and sometimes misrepresent, what they deliver. Fifteen years across healthcare, e-commerce, nonprofit, and industrial operations.
         </p>
         <div class="hero-buttons">
           <a href={url('/papers/01-staffing-week-shape')} class="btn">Read the research</a>
@@ -122,65 +97,56 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
 
     <!-- FEATURED PAPER BAND -->
     <div class="featured-band">
-      <p class="featured-label">Latest research · Working Paper No. 01</p>
+      <p class="featured-label">Latest research · Working Paper No. 01 · Preprint, not peer-reviewed</p>
       <div class="featured-grid">
         <div>
           <h2 class="featured-title">The staffing week has a shape that quarterly averages erase</h2>
-          <p class="featured-deck">Nursing home ratings are calculated on a Wednesday. The daily data — 10.8 million facility-days — shows coverage drops 18% by Sunday. Forty-three percent of facilities meeting the federal staffing standard on their published average fall below it every weekend.</p>
+          <p class="featured-deck">Nursing home ratings are calculated on a Wednesday. The daily data covers 10.8 million facility-days, and it shows coverage falling 18% from its Wednesday peak by Sunday. Forty-three percent of facilities meeting the federal staffing standard on their published average fall below it every weekend.</p>
           <div class="featured-stats">
-            <div class="fstat"><div class="fstat-num">16.3%</div><div class="fstat-label">Median weekend staffing drop, sustained across 3 years</div></div>
+            <div class="fstat"><div class="fstat-num">16.7%</div><div class="fstat-label">Median per-facility weekend drop, sustained across 3 years</div></div>
             <div class="fstat"><div class="fstat-num">391k</div><div class="fstat-label">Residents in facilities that pass on average, fail on weekends</div></div>
-            <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's drop — 5.8pp below the national figure</div></div>
+            <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's drop, 5.8pp below the national figure</div></div>
             <div class="fstat"><div class="fstat-num">38pp</div><div class="fstat-label">Weekday vs weekend compliance gap, every quarter</div></div>
           </div>
           <a href={url('/papers/01-staffing-week-shape')} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
         </div>
         <div>
-          <p class="featured-chart-label">Median nurse hours per resident day by day of week — national average, 2017–2020</p>
+          <p class="featured-chart-label">Median nurse hours per resident day by day of week, national medians, 2017 to 2020</p>
           <div class="ccw" style="height:220px">
-            <canvas id="hero-chart" role="img" aria-label="HPRD peaks Wednesday at 3.96, drops to 3.24 Sunday — an 18% reduction"></canvas>
+            <canvas id="hero-chart" role="img" aria-label="HPRD peaks Wednesday at 3.96, drops to 3.24 Sunday, an 18% reduction"></canvas>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- RESEARCH + NOTES -->
+    <!-- METHODS NOTES + PRACTICE -->
     <div class="main-grid">
       <section>
-        <h2 style="margin-top:0">Selected Research</h2>
-        <div>
-          {publications.map((pub) => (
-            <div class="pub-item">
-              <a href={pub.fields.url || url('/publications')} class="pub-title">
-                {pub.fields.title.replace(/[{}]/g, '')}
-              </a>
-              <div class="pub-meta">
-                <span class="pub-badge">{pub.fields.type || 'Working Paper'}</span>
-                {pub.fields.year}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div style="margin-top:1.5rem">
-          <a href={url('/publications')} style="font-weight:700">All research →</a>
-        </div>
-      </section>
-
-      <section>
-        <h2 style="margin-top:0">Notes</h2>
-        <ul style="list-style:none;padding:0">
-          {posts.map((post) => (
-            <li style="margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px dashed var(--color-border)">
-              <a href={url(`/blog/${post.id}/`)} style="display:block;font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--color-text-main);margin-bottom:0.25rem;line-height:1.35">
-                {post.data.title}
-              </a>
-              <small style="color:var(--color-text-muted);text-transform:uppercase;font-size:0.75rem">
-                {post.data.pubDate.toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric' })}
-              </small>
+        <h2 style="margin-top:0">Methods notes</h2>
+        <ul class="idx-list">
+          {notes.map((post) => (
+            <li>
+              <a href={url(`/blog/${post.id}/`)} class="idx-title">{post.data.title}</a>
+              <p class="idx-desc">{post.data.description}</p>
+              <small class="idx-date">{fmtDate(post.data.pubDate)}</small>
             </li>
           ))}
         </ul>
-        <a href={url('/blog')} style="font-weight:700">All notes →</a>
+        <a href={url('/publications')} style="font-weight:700">All research &rarr;</a>
+      </section>
+
+      <section>
+        <h2 style="margin-top:0">How the work runs</h2>
+        <ul class="idx-list">
+          {practice.map((post) => (
+            <li>
+              <a href={url(`/blog/${post.id}/`)} class="idx-title">{post.data.title}</a>
+              <p class="idx-desc">{post.data.description}</p>
+              <small class="idx-date">{fmtDate(post.data.pubDate)}</small>
+            </li>
+          ))}
+        </ul>
+        <a href={url('/projects')} style="font-weight:700">Case studies &rarr;</a>
       </section>
     </div>
   </main>
@@ -188,12 +154,20 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
   <script>
-    const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
-    const grid   = isDark ? '#334155' : '#eaeaea';
-    const txt    = isDark ? '#94a3b8' : '#555555';
-    const accent = isDark ? '#60a5fa' : '#003366';
+    // The header toggle sets data-theme on <html>. Reading prefers-color-scheme
+    // instead left the chart in light mode on a dark page after a manual toggle.
+    const isDarkNow = () =>
+      document.documentElement.getAttribute('data-theme') === 'dark';
 
-    new Chart(document.getElementById('hero-chart'), {
+    let heroChart = null;
+
+    function drawHeroChart() {
+      const isDark = isDarkNow();
+      const grid   = isDark ? '#334155' : '#eaeaea';
+      const txt    = isDark ? '#94a3b8' : '#555555';
+
+      if (heroChart) heroChart.destroy();
+      heroChart = new Chart(document.getElementById('hero-chart'), {
       type: 'bar',
       data: {
         labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
@@ -225,6 +199,14 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
                border: { display: false }}
         }
       }
+      });
+    }
+
+    drawHeroChart();
+
+    new MutationObserver(drawHeroChart).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
     });
   </script>
 </body>
