@@ -13,7 +13,7 @@ export const CONTACT = {
   organization: 'David Zatara',
   addressLines: [
     'Process Analysis & Improvement',
-    'Los Angeles, California',
+    'Flagstaff, Arizona',
   ],
   emails: [
     'hello@davidzatara.com',

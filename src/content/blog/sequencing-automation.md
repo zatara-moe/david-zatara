@@ -1,5 +1,5 @@
 ---
-title: 'Sequencing Automation: Data Trust Before Speed'
+title: 'Automating a stale number makes it authoritative'
 description: 'Automating a lookup against stale data produces fast, confident, wrong answers. In a clinical or regulated context that is worse than a slow correct one.'
 pubDate: '2022-02-08'
 authors: ['david-zatara']

@@ -1,12 +1,12 @@
 # David Zatara
 
-> Independent researcher and operations consultant. Working papers on healthcare
+> Independent data analyst and operations consultant. Working papers on healthcare
 > operations, built from public federal data (CMS Payroll-Based Journal, Care
 > Compare, Medicare claims and appeals files). Also consults on cross-functional
 > process failure — the class of operational problem that sits between two
 > departments, where each side accurately reports a failure caused by the other.
 
-Based in Los Angeles, California. Available for fractional and project-based
+Based in Flagstaff, Arizona. Available for fractional and project-based
 engagements. Contact: hello@davidzatara.com
 
 ## Working papers
@@ -22,17 +22,17 @@ dataset snapshot and reproduction code.
 Practitioner notes on diagnosing operational failure. Not peer-reviewed;
 written from direct consulting experience.
 
-- [Problems That Live Between Departments](https://davidzatara.com/blog/handoff-problems/): Why cross-functional handoffs fail invisibly, and how to find them.
-- [Before You Diagnose a Performance Gap, Confirm It Exists](https://davidzatara.com/blog/confirm-the-gap-exists/): A reconciliation procedure for measurement artifacts that masquerade as real performance gaps.
-- [Sequencing Automation: Data Trust Before Speed](https://davidzatara.com/blog/sequencing-automation/): Why automating a stale data source produces confident, wrong answers.
-- [92% of Nonprofits Use AI. 7% Say It Changed Anything.](https://davidzatara.com/blog/nonprofit-global-ai-outlook/): Why near-universal AI adoption in nonprofit and global programs rarely translates to organizational change.
+- [When billing blames scheduling and both are right](https://davidzatara.com/blog/handoff-problems/): Why cross-functional handoffs fail invisibly, and how to find them.
+- [Half your performance gap might just be a denominator](https://davidzatara.com/blog/confirm-the-gap-exists/): A reconciliation procedure for measurement artifacts that masquerade as real performance gaps.
+- [Automating a stale number makes it authoritative](https://davidzatara.com/blog/sequencing-automation/): Why automating a stale data source produces confident, wrong answers.
+- [92% of nonprofits use AI. 7% say it changed anything](https://davidzatara.com/blog/nonprofit-global-ai-outlook/): Why near-universal AI adoption in nonprofit and global programs rarely translates to organizational change.
 
 ## Practice notes
 
 What it is like to work with David Zatara, written plainly.
 
-- [What a Process Audit Actually Involves](https://davidzatara.com/blog/what-a-process-audit-actually-looks-like/)
-- [When Not to Hire Someone Like Me](https://davidzatara.com/blog/when-not-to-hire-a-generalist/): An honest account of which problems this practice is and is not suited to.
+- [What a process audit actually involves](https://davidzatara.com/blog/what-a-process-audit-actually-looks-like/)
+- [When not to hire someone like me](https://davidzatara.com/blog/when-not-to-hire-a-generalist/): An honest account of which problems this practice is and is not suited to.
 
 ## Other pages
 

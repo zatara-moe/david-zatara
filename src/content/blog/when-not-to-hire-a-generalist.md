@@ -1,5 +1,5 @@
 ---
-title: 'When Not to Hire Someone Like Me'
+title: 'When not to hire someone like me'
 description: 'Cross-industry pattern recognition suits a narrow class of problem. For most operational problems, domain depth wins. Being honest about which is which.'
 pubDate: '2025-09-18'
 authors: ['david-zatara']
