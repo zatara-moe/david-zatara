@@ -95,7 +95,36 @@ main {
 	width: 100%;
 	max-width: var(--max-width);
 	margin: 0 auto;
-	padding: 3rem 1rem;
+	/* Consistent top clearance for all inner pages. Pages that put a hero
+	   section (index) or a wrapper div (papers) inside main override this
+	   only within that element, not here. */
+	padding: 2.5rem 1rem 3rem;
+}
+
+/* Shared page header block. Every inner page (Research, Case Studies, CV,
+   Blog, Papers) wraps its eyebrow + H1 + standfirst in this element.
+   Gives identical vertical rhythm on every page so the H1 does not jump
+   when navigating between them. */
+.page-header {
+	margin-bottom: 2.5rem;
+	padding-bottom: 1.5rem;
+	border-bottom: 1px solid var(--color-border);
+}
+.page-header h1 {
+	margin: 0 0 0.5rem;
+}
+.page-header .page-intro {
+	margin: 0;
+}
+/* Optional eyebrow label above the H1 */
+.page-eyebrow {
+	font-family: var(--font-sans);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-accent);
+	margin: 0 0 0.5rem;
 }
 
 h1,

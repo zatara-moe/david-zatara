@@ -28,7 +28,8 @@ const fmtDate = (d: Date) =>
 <head>
   <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   <style>
-    .hero { display:flex;align-items:center;gap:4rem;padding:4rem 0 2rem;margin-bottom:0; }
+    /* top padding removed — global main padding-top (2.5rem) handles it */
+    .hero { display:flex;align-items:center;gap:4rem;padding:1.5rem 0 2rem;margin-bottom:0; }
     .hero-content { flex:3; }
     .hero-content h1 { margin-bottom:0.5rem; }
     .hero-lede { font-size:1.1rem;line-height:1.7;margin-bottom:2rem; }

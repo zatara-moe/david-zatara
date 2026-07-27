@@ -196,17 +196,14 @@ const sectorFilters = [
       description="David Zatara. A strategic problem solver for work that stalls between departments. Outcomes, methods, and trajectory across operations, growth, recruiting, and AI. Open any item to see the story behind it."
     />
     <style>
-      .cv { max-width: var(--max-width); margin: 0 auto; }
-
-      /* ---- Hero ---- */
-      .cv-hero { padding: 1rem 0 2.5rem; }
+      /* .cv max-width handled by global main rule */
+      /* ---- Hero: uses global .page-header + .page-eyebrow ---- */
       .cv-eyebrow {
         font-family: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
         font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
         color: var(--color-text-muted); margin: 0 0 0.75rem;
       }
-      .cv-hero h1 { margin: 0 0 1rem; }
-      .cv-hero .page-intro { margin: 0 0 1.5rem; }
+      .page-intro { margin: 0 0 1.5rem; }
       .cv-coords {
         display: flex; flex-wrap: wrap; gap: 1.25rem 2rem;
         font-family: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
@@ -449,10 +446,8 @@ const sectorFilters = [
   </head>
   <body>
     <Header />
-    <main class="cv">
-
-      <!-- HERO -->
-      <section class="cv-hero">
+    <main>
+      <div class="page-header">
         <p class="cv-eyebrow">Curriculum Vitae</p>
         <h1>I fix the problems that sit between departments.</h1>
         <p class="page-intro">
@@ -479,7 +474,7 @@ const sectorFilters = [
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       <!-- OUTCOMES -->
       <section class="cv-section">

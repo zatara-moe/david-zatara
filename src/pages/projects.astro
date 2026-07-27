@@ -23,19 +23,8 @@ const practice = (await getCollection('blog'))
 	<head>
 		<BaseHead title={`Case Studies | ${SITE_TITLE}`} description="Engagement write-ups across healthcare, e-commerce, nonprofit, and recruiting operations." />
 		<style>
-			.projects-section {
-				max-width: var(--max-width);
-				margin: 0 auto;
-			}
-			.projects-hero {
-				margin-bottom: 3rem;
-				padding: 2rem 0;
-			}
-			.projects-hero h1 {
-				/* size from global scale */
-				margin: 0 0 1rem 0;
-			}
-			.projects-hero .page-intro { margin: 0; }
+			/* .projects-section and .projects-hero removed;
+			   layout now uses global main + .page-header */
 			.projects-grid {
 				display: grid;
 				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -204,8 +193,8 @@ const practice = (await getCollection('blog'))
 	</head>
 	<body>
 		<Header />
-		<main class="projects-section">
-			<div class="projects-hero">
+		<main>
+			<div class="page-header">
 				<h1>Case Studies</h1>
 				<p class="page-intro">
 					Each of these started as one kind of problem: work that broke down
@@ -214,7 +203,7 @@ const practice = (await getCollection('blog'))
 					check that the reported gap is even real, and fix the handoffs before
 					automating anything.
 				</p>
-				<p class="page-intro" style="font-size: 1rem; margin-top: 1rem;">
+				<p class="page-intro" style="font-size: 0.95rem; margin-top: 0.75rem;">
 					The numbers come from each client's own before-and-after reporting, not a
 					formal study. That difference matters, so it is noted here rather than
 					hidden.
