@@ -36,18 +36,19 @@ const fmtDate = (d: Date) =>
     .hero-image img { width:260px;height:260px;object-fit:cover;border-radius:50%;border:6px solid var(--color-bg);box-shadow:0 0 0 1px var(--color-border),var(--shadow-lg); }
     .hero-buttons { display:flex;gap:1rem;flex-wrap:wrap; }
 
-    /* Featured paper band */
-    .featured-band { background:var(--color-bg-offset);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);margin:2rem -1.5rem 2.5rem;padding:2rem 1.5rem; }
-    .featured-label { font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);font-weight:700;margin:0 0 0.4rem; }
-    .featured-title { font-family:var(--font-serif);font-size:1.3rem;line-height:1.3;color:var(--color-text-main);margin:0 0 0.5rem; }
-    .featured-deck { font-size:0.9rem;line-height:1.6;color:var(--color-text-muted);margin:0 0 1.25rem; }
-    .featured-grid { display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start; }
-    .featured-stats { display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem; }
-    .fstat { background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:0.75rem 1rem; }
-    .fstat-num { font-size:1.4rem;font-weight:700;color:var(--color-accent);line-height:1; }
-    .fstat-label { font-size:0.72rem;color:var(--color-text-muted);margin-top:0.2rem;line-height:1.4; }
-    .featured-chart-label { font-size:0.75rem;color:var(--color-text-muted);margin:0 0 0.5rem; }
-    .ccw { position:relative;width:100%; }
+    /* Featured paper band — full width, no chart */
+    .featured-band { background:var(--color-bg-offset);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);margin:2rem -1.5rem 2.5rem;padding:2.25rem 1.5rem; }
+    .featured-label { font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);font-weight:700;margin:0 0 0.5rem; }
+    .featured-title { font-family:var(--font-serif);font-size:1.55rem;line-height:1.25;color:var(--color-text-main);margin:0 0 0.65rem;max-width:42rem; }
+    .featured-deck { font-size:0.93rem;line-height:1.65;color:var(--color-text-muted);margin:0 0 1.5rem;max-width:52rem; }
+    /* Four stats in a row — horizontal sweep of the finding */
+    .featured-stats { display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin-bottom:1.4rem; }
+    .fstat { background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:1rem 1.1rem; }
+    .fstat-num { font-size:1.65rem;font-weight:700;color:var(--color-accent);line-height:1; }
+    .fstat-label { font-size:0.72rem;color:var(--color-text-muted);margin-top:0.3rem;line-height:1.45; }
+    /* Pull-quote beneath the stat row */
+    .featured-finding { font-family:var(--font-serif);font-size:1rem;line-height:1.65;color:var(--color-text-main);border-left:3px solid var(--color-accent);padding:0.6rem 0 0.6rem 1rem;margin:0 0 1.25rem;max-width:52rem; }
+    .featured-finding strong { color:var(--color-accent); }
 
     /* Main grid */
     .main-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:0; }
@@ -68,7 +69,7 @@ const fmtDate = (d: Date) =>
       .hero { flex-direction:column-reverse;text-align:center;padding:2rem 0;gap:2rem; }
       .hero-image img { width:180px;height:180px; }
       .hero-buttons { justify-content:center; }
-      .featured-grid { grid-template-columns:1fr; }
+      .featured-stats { grid-template-columns:1fr 1fr; }
       .main-grid { grid-template-columns:1fr; }
       .featured-band { margin:2rem -1rem 2rem;padding:1.5rem 1rem; }
     }
@@ -98,25 +99,16 @@ const fmtDate = (d: Date) =>
     <!-- FEATURED PAPER BAND -->
     <div class="featured-band">
       <p class="featured-label">Latest research · Working Paper No. 01 · Preprint, not peer-reviewed</p>
-      <div class="featured-grid">
-        <div>
-          <h2 class="featured-title">The staffing week has a shape that quarterly averages erase</h2>
-          <p class="featured-deck">Nursing home ratings are calculated on a Wednesday. The daily data covers 10.8 million facility-days, and it shows coverage falling 18% from its Wednesday peak by Sunday. Forty-three percent of facilities meeting the federal staffing standard on their published average fall below it every weekend.</p>
-          <div class="featured-stats">
-            <div class="fstat"><div class="fstat-num">16.7%</div><div class="fstat-label">Median per-facility weekend drop, sustained across 3 years</div></div>
-            <div class="fstat"><div class="fstat-num">391k</div><div class="fstat-label">Residents in facilities that pass on average, fail on weekends</div></div>
-            <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's drop, 5.8pp below the national figure</div></div>
-            <div class="fstat"><div class="fstat-num">38pp</div><div class="fstat-label">Weekday vs weekend compliance gap, every quarter</div></div>
-          </div>
-          <a href={url('/papers/01-staffing-week-shape')} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
-        </div>
-        <div>
-          <p class="featured-chart-label">Median nurse hours per resident day by day of week, national medians, 2017 to 2020</p>
-          <div class="ccw" style="height:220px">
-            <canvas id="hero-chart" role="img" aria-label="HPRD peaks Wednesday at 3.96, drops to 3.24 Sunday, an 18% reduction"></canvas>
-          </div>
-        </div>
+      <h2 class="featured-title">The staffing week has a shape that quarterly averages erase</h2>
+      <p class="featured-deck">Nursing home ratings are calculated on a Wednesday. The daily data covers 10.8 million facility-days across 15,829 facilities, and it shows coverage falling 18% from the Wednesday peak by Sunday. The quarterly average erases that drop entirely.</p>
+      <div class="featured-stats">
+        <div class="fstat"><div class="fstat-num">16.7%</div><div class="fstat-label">Median per-facility weekend staffing drop, sustained across 3 years</div></div>
+        <div class="fstat"><div class="fstat-num">391k</div><div class="fstat-label">Residents in facilities that pass on the quarterly average but fail every weekend</div></div>
+        <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's weekend drop, vs 16.7% nationally. The effect of mandatory minimums.</div></div>
+        <div class="fstat"><div class="fstat-num">38pp</div><div class="fstat-label">Weekday vs weekend compliance gap, present in every quarter of the dataset</div></div>
       </div>
+      <p class="featured-finding">43% of facilities that meet the federal staffing standard on their published quarterly average <strong>fall below it every single weekend.</strong> The rating families use to compare nursing homes was calculated on a Wednesday.</p>
+      <a href={url('/papers/01-staffing-week-shape')} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
     </div>
 
     <!-- METHODS NOTES + PRACTICE -->
@@ -152,62 +144,6 @@ const fmtDate = (d: Date) =>
   </main>
   <Footer />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-  <script>
-    // The header toggle sets data-theme on <html>. Reading prefers-color-scheme
-    // instead left the chart in light mode on a dark page after a manual toggle.
-    const isDarkNow = () =>
-      document.documentElement.getAttribute('data-theme') === 'dark';
 
-    let heroChart = null;
-
-    function drawHeroChart() {
-      const isDark = isDarkNow();
-      const grid   = isDark ? '#334155' : '#eaeaea';
-      const txt    = isDark ? '#94a3b8' : '#555555';
-
-      if (heroChart) heroChart.destroy();
-      heroChart = new Chart(document.getElementById('hero-chart'), {
-      type: 'bar',
-      data: {
-        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
-        datasets: [
-          {
-            data: [3.841, 3.937, 3.965, 3.927, 3.826, 3.288, 3.238],
-            backgroundColor: ['#eda100','#2a78d6','#2a78d6','#2a78d6','#eda100','#eb6834','#eb6834'],
-            borderRadius: 4,
-            maxBarThickness: 44
-          },
-          {
-            type: 'line',
-            data: [3.841, 3.937, 3.965, 3.927, 3.826, 3.288, 3.238],
-            borderColor: isDark ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.1)',
-            borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, fill: false
-          }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { label: c => c.parsed.y.toFixed(2) + ' HPRD' }}
-        },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: txt, font: { size: 11 }}},
-          y: { min: 3.0, max: 4.1, grid: { color: grid },
-               ticks: { color: txt, font: { size: 10 }, callback: v => v.toFixed(1) },
-               border: { display: false }}
-        }
-      }
-      });
-    }
-
-    drawHeroChart();
-
-    new MutationObserver(drawHeroChart).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme']
-    });
-  </script>
 </body>
 </html>
