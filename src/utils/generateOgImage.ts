@@ -30,7 +30,7 @@ async function loadGoogleFont(font: string, text: string) {
 }
 
 export async function generateOgImage(title: string, subtitle: string) {
-    const textToLoad = title + subtitle + OG_TAGLINE + SITE_TITLE + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const textToLoad = title + subtitle + OG_TAGLINE + SITE_TITLE + "davidzatara.com ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,/:-–%";
     const fontDataRegular = await loadGoogleFont("Public+Sans", textToLoad);
     const fontDataBold = await loadGoogleFont("Public+Sans:wght@600", textToLoad);
 
