@@ -44,6 +44,9 @@ const imageUrl = typeof image === 'string'
 ---
 
 <meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
 <script is:inline data-cfasync="false">
 	(() => {
 		const root = document.documentElement;
@@ -70,21 +73,21 @@ const imageUrl = typeof image === 'string'
 	/* CSS variables inline, available immediately in all modes (dev + prod), before any external CSS */
 	:root {
 		--color-bg: #ffffff;
-		--color-bg-offset: #ffffff;
-		--color-bg-header: rgba(255, 255, 255, 0.85);
-		--color-text-main: #1a1a1a;
-		--color-text-muted: #555555;
+		--color-bg-offset: #f8fafc;
+		--color-bg-header: rgba(255, 255, 255, 0.88);
+		--color-text-main: #14161a;
+		--color-text-muted: #5a6270;
 		--color-accent: #003366;
-		--color-border: #eaeaea;
+		--color-border: #e4e7ec;
 	}
 	[data-theme='dark'] {
-		--color-bg: #0f172a;
-		--color-bg-offset: #0f172a;
-		--color-bg-header: rgba(15, 23, 42, 0.8);
-		--color-text-main: #e2e8f0;
-		--color-text-muted: #94a3b8;
-		--color-accent: #60a5fa;
-		--color-border: #334155;
+		--color-bg: #0f1117;
+		--color-bg-offset: #181c24;
+		--color-bg-header: rgba(15, 17, 23, 0.85);
+		--color-text-main: #e8eaf0;
+		--color-text-muted: #8b95a8;
+		--color-accent: #5b9cf6;
+		--color-border: #2a3040;
 	}
 	html, body { min-height: 100%; background-color: var(--color-bg); }
 	@media (prefers-color-scheme: dark) {

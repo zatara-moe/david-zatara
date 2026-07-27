@@ -25,7 +25,7 @@ written from direct consulting experience.
 - [When billing blames scheduling and both are right](https://davidzatara.com/blog/handoff-problems/): Why cross-functional handoffs fail invisibly, and how to find them.
 - [Half your performance gap might just be a denominator](https://davidzatara.com/blog/confirm-the-gap-exists/): A reconciliation procedure for measurement artifacts that masquerade as real performance gaps.
 - [Automating a stale number makes it authoritative](https://davidzatara.com/blog/sequencing-automation/): Why automating a stale data source produces confident, wrong answers.
-- [92% of nonprofits use AI. 7% say it changed anything](https://davidzatara.com/blog/nonprofit-global-ai-outlook/): Why near-universal AI adoption in nonprofit and global programs rarely translates to organizational change.
+- [92% of nonprofits use AI. Of those, 7% say it made a difference](https://davidzatara.com/blog/nonprofit-global-ai-outlook/): Why near-universal AI adoption in nonprofit and global programs rarely translates to organizational change.
 
 ## Practice notes
 
