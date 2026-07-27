@@ -77,4 +77,4 @@ If you are choosing a nursing home, ask about the weekend. The rating on the web
 
 ---
 
-*Data: CMS Payroll-Based Journal Public Use Files, 2017Q1–2020Q2. 10,832,137 facility-days, 15,829 facilities. All code and data snapshots: [zatara-research-data/01-weekend-staffing-cliff](https://github.com/zatara-research-data/01-weekend-staffing-cliff). Full technical paper: Working Paper No. 01.*
+*Data: CMS Payroll-Based Journal Public Use Files, 2017Q1–2020Q2. 10,832,137 facility-days, 15,829 facilities. All code and data snapshots: [zatara-research-data/01-weekend-staffing-cliff](https://github.com/zatara-research-data/01-weekend-staffing-cliff). Full technical paper: [Working Paper No. 01](https://davidzatara.com/papers/01-staffing-week-shape).*
