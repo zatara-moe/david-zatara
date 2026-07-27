@@ -16,7 +16,15 @@ const allPosts = (await getCollection('blog')).sort(
 // carry the other two kinds of writing. Both link straight to the piece; the
 // old BibTeX-driven column fell back to /publications for any entry without a
 // url field, which made three of four titles dead ends.
-const notes = allPosts.filter((p) => p.data.category === 'note').slice(0, 3);
+//
+// The nonprofit post leads on date but sits below the healthcare-specific notes
+// on the homepage until its reference list is resolved. Once sourcing is added,
+// remove the sort override below and let date order take over.
+const allNotes = allPosts.filter((p) => p.data.category === 'note');
+const notes = [
+	...allNotes.filter((p) => p.id !== 'nonprofit-global-ai-outlook').slice(0, 2),
+	...allNotes.filter((p) => p.id === 'nonprofit-global-ai-outlook'),
+].slice(0, 3);
 const practice = allPosts.filter((p) => p.data.category === 'practice').slice(0, 3);
 
 const fmtDate = (d: Date) =>
@@ -85,7 +93,7 @@ const fmtDate = (d: Date) =>
         <h1>David Zatara</h1>
         <p class="standfirst">Healthcare Operations Research<br/>Los Angeles, California</p>
         <p class="hero-lede">
-          Independent researcher and operations analyst. I use public government data to find patterns in how healthcare systems measure, and sometimes misrepresent, what they deliver. Fifteen years across healthcare, e-commerce, nonprofit, and industrial operations.
+          Independent researcher focused on healthcare operations. I use public government data to find the gaps between what a metric claims to measure and what it actually captures, gaps that are often invisible in the published figures health systems and families rely on.
         </p>
         <div class="hero-buttons">
           <a href={url('/papers/01-staffing-week-shape')} class="btn">Read the research</a>
@@ -101,21 +109,21 @@ const fmtDate = (d: Date) =>
     <div class="featured-band">
       <p class="featured-label">Latest research · Working Paper No. 01 · Preprint, not peer-reviewed</p>
       <h2 class="featured-title">The staffing week has a shape that quarterly averages erase</h2>
-      <p class="featured-deck">Nursing home ratings are calculated on a Wednesday. The daily data covers 10.8 million facility-days across 15,829 facilities, and it shows coverage falling 18% from the Wednesday peak by Sunday. The quarterly average erases that drop entirely.</p>
+      <p class="featured-deck">CMS publishes a quarterly staffing average for every nursing home in the country. That single number is what families use to compare facilities and what regulators use to measure compliance. This paper asks what the daily data shows that the quarterly average hides.</p>
       <div class="featured-stats">
-        <div class="fstat"><div class="fstat-num">16.7%</div><div class="fstat-label">Median per-facility weekend staffing drop, sustained across 3 years</div></div>
-        <div class="fstat"><div class="fstat-num">391k</div><div class="fstat-label">Residents in facilities that pass on the quarterly average but fail every weekend</div></div>
-        <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's weekend drop, vs 16.7% nationally. The effect of mandatory minimums.</div></div>
-        <div class="fstat"><div class="fstat-num">38pp</div><div class="fstat-label">Weekday vs weekend compliance gap, present in every quarter of the dataset</div></div>
+        <div class="fstat"><div class="fstat-num">16.7%</div><div class="fstat-label">Typical weekend staffing drop per facility, stable across every quarter</div></div>
+        <div class="fstat"><div class="fstat-num">391k</div><div class="fstat-label">Residents in facilities that pass the federal standard on paper but fail it every weekend</div></div>
+        <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's drop, half the national rate, in the only large state with mandatory daily minimums</div></div>
+        <div class="fstat"><div class="fstat-num">38pp</div><div class="fstat-label">Gap between weekday and weekend compliance rates, every quarter, no exceptions</div></div>
       </div>
-      <p class="featured-finding">43% of facilities that meet the federal staffing standard on their published quarterly average <strong>fall below it every single weekend.</strong> The rating families use to compare nursing homes was calculated on a Wednesday.</p>
+      <p class="featured-finding">The rating families use to compare nursing homes is calculated on a Wednesday. That is the peak day. <strong>43% of facilities that pass the federal staffing standard on their published rating fall below it every single weekend</strong>, when the residents are still there.</p>
       <a href={url('/papers/01-staffing-week-shape')} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
     </div>
 
     <!-- METHODS NOTES + PRACTICE -->
     <div class="main-grid">
       <section>
-        <h2 style="margin-top:0">Methods notes</h2>
+        <h2 style="margin-top:0">Research notes</h2>
         <ul class="idx-list">
           {notes.map((post) => (
             <li>
@@ -129,7 +137,7 @@ const fmtDate = (d: Date) =>
       </section>
 
       <section>
-        <h2 style="margin-top:0">How the work runs</h2>
+        <h2 style="margin-top:0">Working with me</h2>
         <ul class="idx-list">
           {practice.map((post) => (
             <li>
