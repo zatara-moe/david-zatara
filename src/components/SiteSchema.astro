@@ -1,0 +1,59 @@
+---
+// Site-wide JSON-LD. Rendered once, in BaseHead, on every page.
+//
+// This exists for two different readers. Search engines use it to build an
+// entity profile for "David Zatara" independent of any single page's copy,
+// which is what backs a knowledge panel or a rich result. AI answer engines
+// use the same graph to decide what kind of thing this site is before they
+// decide whether to cite it. Neither reader sees this block; both use it.
+//
+// Keep this the single source of truth for identity fields. Page-level
+// schema (ScholarlyArticle, etc.) should reference this via @id rather than
+// repeating author details inline.
+import { SITE_TITLE, SITE_DESCRIPTION, CONTACT } from '../consts';
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://davidzatara.com';
+const personId = `${siteUrl}/#person`;
+const websiteId = `${siteUrl}/#website`;
+
+const graph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': personId,
+			name: 'David Zatara',
+			url: siteUrl,
+			jobTitle: 'Operations Researcher and Consultant',
+			description:
+				'Independent researcher focused on healthcare operations. Publishes working papers built from public federal data on the gap between what a metric claims to measure and what it actually captures.',
+			email: CONTACT.emails[0],
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Los Angeles',
+				addressRegion: 'CA',
+				addressCountry: 'US',
+			},
+			knowsAbout: [
+				'Healthcare operations',
+				'Nursing home staffing',
+				'Process analysis',
+				'Data analysis',
+				'Operations consulting',
+			],
+			sameAs: [] as string[], // Add LinkedIn / GitHub / Google Scholar URLs here once set.
+		},
+		{
+			'@type': 'WebSite',
+			'@id': websiteId,
+			url: siteUrl,
+			name: SITE_TITLE,
+			description: SITE_DESCRIPTION,
+			publisher: { '@id': personId },
+			inLanguage: 'en-US',
+		},
+	],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

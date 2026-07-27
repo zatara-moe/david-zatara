@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
+import ArticleSchema from '../components/ArticleSchema.astro';
 import AuthorLink from '../components/AuthorLink.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
@@ -11,13 +12,36 @@ import { url } from '../utils/paths';
 
 type Props = CollectionEntry<'blog'>['data'] & { id?: string, headings?: { depth: number; slug: string; text: string }[], toc?: boolean };
 
-const { title, description, pubDate, updatedDate, heroImage, authors, tags, id, headings = [], toc } = Astro.props;
+const {
+	title, description, pubDate, updatedDate, heroImage, authors, tags, id, headings = [], toc,
+	category, formalTitle, paperNumber, repoUrl, datasetName, datasetSource, datasetRetrieved,
+} = Astro.props;
 const fallbackHero = id ? url(`/blog/${id}.png`) : url('/og.png');
+const canonicalPostUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const heroSrc = typeof fallbackHero === 'string'
+	? new URL(fallbackHero, Astro.site).toString()
+	: fallbackHero;
 ---
 
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} />
+		<ArticleSchema
+			title={title}
+			formalTitle={formalTitle}
+			description={description}
+			pubDate={pubDate}
+			updatedDate={updatedDate}
+			url={canonicalPostUrl}
+			image={heroSrc}
+			tags={tags}
+			category={category}
+			paperNumber={paperNumber}
+			repoUrl={repoUrl}
+			datasetName={datasetName}
+			datasetSource={datasetSource}
+			datasetRetrieved={datasetRetrieved}
+		/>
 		<style>
 			html {
 				scroll-padding-top: 5.5rem; /* Account for sticky header height when scrolling to anchors */
@@ -480,7 +504,46 @@ const fallbackHero = id ? url(`/blog/${id}.png`) : url('/og.png');
 					border-radius: 14px;
 				}
 			}
-		</style>
+			.cite-block {
+			margin-top: 3rem;
+			padding: 1.5rem 1.75rem;
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius, 12px);
+			background: var(--color-bg-offset);
+		}
+		.cite-heading {
+			font-family: var(--font-serif);
+			font-size: 1.05rem;
+			margin: 0 0 0.9rem;
+		}
+		.cite-plain {
+			font-size: 0.92rem;
+			line-height: 1.6;
+			color: var(--color-text-main);
+			margin: 0 0 1rem;
+			text-align: left;
+		}
+		.cite-bibtex {
+			font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+			font-size: 0.8rem;
+			line-height: 1.55;
+			background: var(--color-bg);
+			border: 1px solid var(--color-border);
+			border-radius: 8px;
+			padding: 1rem 1.1rem;
+			overflow-x: auto;
+			margin: 0 0 1rem;
+		}
+		.cite-data {
+			font-size: 0.85rem;
+			color: var(--color-text-muted);
+			margin: 0;
+			text-align: left;
+		}
+		.cite-data a {
+			color: var(--color-accent);
+		}
+	</style>
 	</head>
 
 	<body>
@@ -538,6 +601,28 @@ const fallbackHero = id ? url(`/blog/${id}.png`) : url('/og.png');
 								</>
 							)}
 							<slot />
+
+							{category === 'working-paper' && (
+								<div class="cite-block" itemscope itemtype="https://schema.org/ScholarlyArticle">
+									<h2 class="cite-heading">Cite this paper</h2>
+									<p class="cite-plain">
+										Zatara, D. ({pubDate.getFullYear()}). <em itemprop="headline">{formalTitle || title}</em>{paperNumber && <> (Working Paper No. {String(paperNumber).padStart(2, '0')})</>}. davidzatara.com.
+									</p>
+									<pre class="cite-bibtex"><code>{`@techreport{zatara${pubDate.getFullYear()}paper${paperNumber ?? ''},
+  title       = {${formalTitle || title}},
+  author      = {Zatara, David},
+  year        = {${pubDate.getFullYear()}},
+  institution = {Independent Practice},
+  type        = {Working Paper}${paperNumber ? `,\n  number      = {${paperNumber}}` : ''}
+}`}</code></pre>
+									{(datasetName || repoUrl) && (
+										<p class="cite-data">
+											Data: {datasetSource && <>{datasetSource}, </>}{datasetName}{datasetRetrieved && <> (retrieved {datasetRetrieved})</>}.
+											{repoUrl && <> Code and data snapshots: <a href={repoUrl}>{repoUrl.replace('https://github.com/', '')}</a>.</>}
+										</p>
+									)}
+								</div>
+							)}
 						</div>
 					</div>
 				</div>

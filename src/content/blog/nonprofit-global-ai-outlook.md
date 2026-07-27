@@ -1,6 +1,6 @@
 ---
-title: 'Nonprofit and Global Operations in an AI-Driven World'
-description: 'Adoption is near universal and impact is rare. Two structural reasons: AI is added on the side of the boundary that already holds the power, and it quietly deskills the people who run the work while making experts who replace the ones who build it. A double-edged sword.'
+title: '92% of Nonprofits Use AI. 7% Say It Changed Anything.'
+description: 'Adoption is near-universal and impact is rare. Two structural reasons: AI gets added on the side of the boundary that already holds the power, and it erodes the skills of the people doing the work while making one expert capable of replacing a team.'
 pubDate: '2026-07-25'
 authors: ['david-zatara']
 tags: ['sector-outlook', 'nonprofit', 'ai', 'process-analysis', 'measurement']
@@ -8,7 +8,7 @@ category: note
 toc: true
 ---
 
-Two numbers tell the real story of nonprofits and AI, better than any "AI for good" slogan. A late-2025 study of 346 organizations found that 92 percent use AI in some way. Only 7 percent say it made a real difference to what they can actually get done. The humanitarian field shows the same split from a much bigger group: a survey of 2,539 workers across 144 countries found 93 percent using AI tools, and only 8 percent working somewhere AI is truly built into how the organization runs.
+Two numbers tell the real story of nonprofits and AI, better than any "AI for good" slogan. A late-2025 study of 346 organizations found that 92 percent use AI in some way. Only 7 percent say it made a real difference to what they get done. The humanitarian field shows the same split from a much bigger group: a survey of 2,539 workers across 144 countries found 93 percent using AI tools, and only 8 percent working somewhere AI is truly built into how the organization runs.
 
 So adoption is not the question anymore. The real question is the gap between having the tools and getting results from them. Most of the sector is stuck in that gap right now.
 
@@ -18,15 +18,15 @@ This gap is familiar. It's the same one I spend most of my time on in other fiel
 
 It helps to say first that the sector is not behind. Business AI adoption ran from about 55 percent in 2023 to nearly 80 percent in 2025, and the plateau shows up there too. A widely cited McKinsey figure has 88 percent of organizations regularly using AI in at least one function, with only about a third past experimentation into genuine scale. Everyone is stuck in roughly the same place.
 
-So the interesting question is not why nonprofits lag, because they do not. It is why near-universal adoption produces so little organizational change, in any sector. My answer, from years of watching it, is that most AI gets added inside a single function, and most of the value people expect from it lives between functions. The tool speeds up a step. The problem was never the speed of the step. It was the transfer to the next one.
+Nonprofits are not lagging. The real question is why near-universal adoption produces so little organizational change, in any sector. My answer, from years of watching it, is that most AI gets added inside a single function, and most of the value people expect from it lives between functions. The tool speeds up a step. The problem was never the speed of the step. It was the transfer to the next one.
 
 Global and humanitarian programs are worth studying closely because they make this general failure unusually visible, and unusually expensive.
 
 ## Where the boundary sits in a global program
 
-A global campaign or a multi-country response is not one organization doing one thing. It is a center that plans and funds, and a set of regional or local actors who deliver in contexts the center does not directly see. The work that matters most, and fails most often, is the transfer between those two levels.
+A global campaign or a multi-country response is a center that plans and funds, and a set of regional or local actors who deliver in contexts the center does not directly see. The work that matters most, and fails most often, is the transfer between those two levels.
 
-I saw this directly while advising the WASH (water, sanitation, and hygiene) communications team on multi-region campaign strategy, working with their Comms Director on how campaigns ran across fifteen countries. The recurring finding was not that weaker regions needed better assets. It was that regional teams were already making good local adaptations, and those adaptations had no route back into central planning. The center could not see what the field knew. Performance gaps between regions were usually broken feedback paths, not weak local execution. Once a return path existed, engagement and reach rose, and the regional differences that were working stayed intact rather than being standardized away.
+I saw this directly while advising the WASH (water, sanitation, and hygiene) communications team on multi-region campaign strategy, working with their Comms Director on how campaigns ran across fifteen countries. The recurring finding: regional teams were already making good local adaptations, and those adaptations had no route back into central planning. The center could not see what the field knew. Performance gaps between regions were usually broken feedback paths, not weak local execution. Once a return path existed, engagement and reach rose, and the regional differences that were working stayed intact rather than being standardized away.
 
 That is the boundary AI is now being added around, and the direction it is being added from matters enormously.
 
@@ -72,13 +72,13 @@ So the sword cuts both ways at once. Naive automation deskills the people who ru
 
 None of this is an argument against AI in global programs. It is an argument about sequence and location, and it is the same argument I would make about automating a clinic or a warehouse, with the stakes raised.
 
-**Build the feedback path before the central capability.** The highest-value AI application in a multi-level program is usually not faster central planning. It is making the field's local knowledge legible to the center without flattening it: structured capture of what regional teams are actually deciding and why, summarization that preserves the local reasoning instead of averaging it out. That is a genuinely good use of language models, and almost nobody is funding it, because it does not look like transformation on a slide.
+**Build the feedback path before the central capability.** The highest-value AI application in a multi-level program is usually not faster central planning. It is making the field's local knowledge legible to the center without flattening it: structured capture of what regional teams are deciding and why, summarization that preserves the local reasoning instead of averaging it out. That is one of the better uses of language models, and almost nobody is funding it, because it does not look like transformation on a slide.
 
 **Make the data trustworthy before you make it fast.** In any context that requires neutrality or accountability, and humanitarian work requires both, automating a lookup against data you have not verified produces confident, wrong answers that are worse than slow correct ones. Reconcile the definitions across regions first. Then automate. Reversing that order is the most common and most expensive mistake I see.
 
 **Fund the edge, not only the center.** The adoption data already shows local actors moving faster than their institutions. The governance gap, 84 percent of nonprofits saying they need funding to develop AI while only 17 percent report their funders have engaged them on it, is most acute exactly where the contextual knowledge lives. An organization serious about not widening the boundary will put AI capability, training, and policy where the field is, not only where the budget already sits.
 
-**Use AI to build systems, not to replace the doing of the work.** This is the guard against deskilling, and it is a design choice made at the start, not a policy bolted on later. Aim the tool at constructing something the team then owns and understands, rather than at quietly performing the task in the team's place. Keep some deliberate unaided practice in the workflow, the way the deskilling research recommends, so the underlying skill stays exercised and the staff retain the ability to judge whether the AI is right. An operation that can still function, and still evaluate its tools, on the day the tool is unavailable is worth more than one that is slightly faster until that day arrives.
+**Use AI to build systems, not to replace the doing of the work.** This is the guard against deskilling, and it is a design choice made at the start, not a policy bolted on later. Aim the tool at constructing something the team then owns and understands, rather than at performing the task in the team's place. Keep some deliberate unaided practice in the workflow, the way the deskilling research recommends, so the underlying skill stays exercised and the staff retain the ability to judge whether the AI is right. An operation that can still function, and still evaluate its tools, on the day the tool is unavailable is worth more than one that is slightly faster until that day arrives.
 
 ## Limitations
 

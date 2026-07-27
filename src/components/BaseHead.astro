@@ -3,6 +3,7 @@ import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { SITE_TITLE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../consts';
 import { url } from '../utils/paths';
+import SiteSchema from './SiteSchema.astro';
 
 interface Props {
 	title: string;
@@ -178,6 +179,8 @@ const imageUrl = typeof image === 'string'
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={imageUrl} />
+
+<SiteSchema />
 
 <!-- Umami Analytics -->
 {UMAMI_WEBSITE_ID && (

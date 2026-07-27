@@ -3,7 +3,7 @@
 
 export const SITE_TITLE = 'David Zatara';
 export const SITE_DESCRIPTION =
-  'Process analysis and improvement across healthcare, e-commerce, nonprofit, recruiting, and industrial operations.';
+  'Working papers on healthcare operations, built from public federal data. Process analysis across healthcare, e-commerce, and nonprofit operations.';
 
 // Set to '' to hide the CV link in the header and footer. To publish a CV,
 // drop the PDF in public/ and set this to '/cv.pdf'.
