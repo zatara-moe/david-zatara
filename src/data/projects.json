@@ -1,7 +1,7 @@
 [
   {
     "id": "medical-ecommerce-operations",
-    "title": "When Customer Service and Inventory Are the Same Problem",
+    "title": "When customer service and inventory are the same problem",
     "description": "A medical supply distributor treated slow support and frequent stockouts as two separate failures and proposed two hires. Tracing a month of tickets showed a single root cause: stock state was not observable at the moment a customer asked about it. Response time fell from 24 hours to 2, stockouts from 30% to 5%, operating costs by 30%. Neither hire was made.",
     "year": 2020,
     "status": "Completed",
@@ -11,7 +11,7 @@
   },
   {
     "id": "multi-region-campaign-coordination",
-    "title": "Coordinating a Campaign Across Fifteen Countries Without Flattening It",
+    "title": "Fifteen countries, one campaign — the feedback path that made it work",
     "description": "Global WASH campaigns for UNICEF showed unexplained performance variance between regions. The assumption was that weaker regions needed better assets. The actual gap was structural: regional teams were making good adaptation decisions that had no route back into planning. Engagement rose 35% and reach 40% once a return path existed.",
     "year": 2018,
     "status": "Completed",
@@ -21,8 +21,8 @@
   },
   {
     "id": "recruitment-pipeline-rebuild",
-    "title": "Rebuilding a Staffing Pipeline Around Retention Rather Than Speed",
-    "description": "A medical staffing company measured recruiters on time-to-place, which quietly selected for candidates who accepted quickly rather than those who stayed. Reweighting the process around twelve-month retention, with screening automation handling the mechanical filtering, produced 90% retention and 50% faster placements at the same time.",
+    "title": "The recruitment metric was selecting for the wrong candidates",
+    "description": "A medical staffing company measured recruiters on time-to-place, which was selecting for candidates who accepted quickly rather than those who stayed. Reweighting the process around twelve-month retention, with screening automation handling the mechanical filtering, produced 90% retention and 50% faster placements at the same time.",
     "year": 2021,
     "status": "Completed",
     "authors": ["david-zatara"],
@@ -31,8 +31,8 @@
   },
   {
     "id": "multi-location-standardization",
-    "title": "Standardizing Operations Across Multiple Clinic Locations",
-    "description": "A pain management practice expanding to several locations had each site running a locally evolved version of the same process, with costs rising and patient experience diverging. Standardizing the handoffs between scheduling, intake, and billing while leaving genuinely local decisions local achieved a 25% cost reduction without a drop in experience scores.",
+    "title": "Four clinics running four versions of the same process",
+    "description": "A pain management practice expanding to several locations had each site running a locally evolved version of the same process, with costs rising and patient experience diverging. Standardizing the handoffs between scheduling, intake, and billing while leaving local decisions local achieved a 25% cost reduction without a drop in experience scores.",
     "year": 2022,
     "status": "Completed",
     "authors": ["david-zatara"],
