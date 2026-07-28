@@ -12,14 +12,14 @@ const allPosts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-// The working paper already has the featured band above, so these two columns
-// carry the other two kinds of writing. Both link straight to the piece; the
-// old BibTeX-driven column fell back to /publications for any entry without a
-// url field, which made three of four titles dead ends.
-//
-// The nonprofit post leads on date but sits below the healthcare-specific notes
-// on the homepage until its reference list is resolved. Once sourcing is added,
-// remove the sort override below and let date order take over.
+// Working papers sorted by paperNumber descending.
+// papers[0] = latest (featured band), papers[1] = second (compact row).
+const papers = allPosts
+	.filter((p) => p.data.category === 'working-paper')
+	.sort((a, b) => (b.data.paperNumber ?? 0) - (a.data.paperNumber ?? 0));
+const featuredPaper = papers[0];
+const secondPaper   = papers[1] ?? null;
+
 const allNotes = allPosts.filter((p) => p.data.category === 'note');
 const notes = [
 	...allNotes.filter((p) => p.id !== 'nonprofit-global-ai-outlook').slice(0, 2),
@@ -55,6 +55,11 @@ const fmtDate = (d: Date) =>
     .fstat { background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:1rem 1.1rem; }
     .fstat-num { font-size:1.65rem;font-weight:700;color:var(--color-text-main);line-height:1; }
     .fstat-label { font-size:0.72rem;color:var(--color-text-muted);margin-top:0.3rem;line-height:1.45; }
+    .second-paper { border-top:1px solid var(--color-border);padding:1.5rem 0 0.5rem;margin-bottom:2rem; }
+    .second-paper-label { font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.4rem; }
+    .second-paper-title { font-size:1.05rem;font-weight:600;color:var(--color-accent);line-height:1.3;display:block;margin-bottom:0.5rem;text-decoration:none; }
+    .second-paper-title:hover { opacity:0.75; text-decoration:none; }
+    .second-paper-desc { font-size:0.88rem;color:var(--color-text-muted);line-height:1.6;margin:0;max-width:60ch; }
     /* Pull-quote beneath the stat row */
     .featured-finding { font-family:var(--font-sans);font-size:1rem;line-height:1.7;color:var(--color-text-main);border-left:2px solid var(--color-border);padding:0.6rem 0 0.6rem 1rem;margin:0 0 1.25rem;max-width:52rem; }
     .featured-finding strong { color:var(--color-accent); }
@@ -96,7 +101,7 @@ const fmtDate = (d: Date) =>
           Independent data analyst focused on healthcare operations. I use public government data to find the gaps between what a metric claims to measure and what it actually captures, gaps that are often invisible in the published figures health systems and families rely on.
         </p>
         <div class="hero-buttons">
-          <a href={url('/papers/01-staffing-week-shape')} class="btn">Read the research</a>
+          <a href={url(featuredPaper ? `/papers/${featuredPaper.id}/` : '/publications')} class="btn">Read the research</a>
           <a href={url('/projects')} class="btn btn-outline">See the work</a>
         </div>
       </div>
@@ -105,20 +110,24 @@ const fmtDate = (d: Date) =>
       </div>
     </section>
 
-    <!-- FEATURED PAPER BAND -->
-    <div class="featured-band">
-      <p class="featured-label">Latest research · Working Paper No. 01 · Preprint, not peer-reviewed</p>
-      <h2 class="featured-title">Coverage falls 18% from Wednesday to Sunday</h2>
-      <p class="featured-deck">CMS publishes a quarterly staffing average for every nursing home in the country. That single number is what families use to compare facilities and what regulators use to measure compliance. This paper asks what the daily data shows that the quarterly average hides.</p>
-      <div class="featured-stats">
-        <div class="fstat"><div class="fstat-num">16.7%</div><div class="fstat-label">Typical weekend staffing drop per facility, stable across every quarter</div></div>
-        <div class="fstat"><div class="fstat-num">391k</div><div class="fstat-label">Residents in facilities that pass the federal standard on paper but fail it every weekend</div></div>
-        <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's drop, half the national rate, in the only large state with mandatory daily minimums</div></div>
-        <div class="fstat"><div class="fstat-num">38pp</div><div class="fstat-label">Gap between weekday and weekend compliance rates, every quarter, no exceptions</div></div>
+    <!-- FEATURED PAPER BAND — driven by highest paperNumber in the collection -->
+    {featuredPaper && (
+      <div class="featured-band">
+        <p class="featured-label">Latest research · Working Paper No. {featuredPaper.data.paperNumber?.toString().padStart(2, '0')} · Preprint, not peer-reviewed</p>
+        <h2 class="featured-title">{featuredPaper.data.title}</h2>
+        <p class="featured-deck">{featuredPaper.data.description}</p>
+        <a href={url(`/papers/${featuredPaper.id}/`)} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
       </div>
-      <p class="featured-finding">The rating families use to compare nursing homes is calculated on a Wednesday. That is the peak day. <strong>43% of facilities that pass the federal staffing standard on their published rating fall below it every single weekend</strong>, when the residents are still there.</p>
-      <a href={url('/papers/01-staffing-week-shape')} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
-    </div>
+    )}
+
+    <!-- SECOND PAPER COMPACT ROW -->
+    {secondPaper && (
+      <div class="second-paper">
+        <div class="second-paper-label">Working Paper No. {secondPaper.data.paperNumber?.toString().padStart(2, '0')} · {secondPaper.data.pubDate.getFullYear()}</div>
+        <a href={url(`/papers/${secondPaper.id}/`)} class="second-paper-title">{secondPaper.data.title}</a>
+        <p class="second-paper-desc">{secondPaper.data.description}</p>
+      </div>
+    )}
 
     <!-- METHODS NOTES + PRACTICE -->
     <div class="main-grid">

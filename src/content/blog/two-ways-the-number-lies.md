@@ -4,6 +4,13 @@ description: 'Federal investigators found 938,000 unsupported RN hours in a sing
 pubDate: '2026-07-27'
 authors: ['david-zatara']
 tags: ['healthcare', 'nursing-homes', 'data-analysis', 'measurement', 'OIG', 'policy']
+category: working-paper
+paperNumber: 2
+formalTitle: 'Two failure modes in nursing home staffing data: accuracy and distribution'
+repoUrl: 'https://github.com/zatara-research-data/02-two-ways-the-number-lies'
+datasetName: 'Payroll-Based Journal Daily Nurse Staffing Public Use Files'
+datasetSource: 'Centers for Medicare & Medicaid Services'
+datasetRetrieved: '2026-07-01'
 toc: true
 ---
 
