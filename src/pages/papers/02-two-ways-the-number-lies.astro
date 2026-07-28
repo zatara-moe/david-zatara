@@ -12,19 +12,19 @@ const description = "When federal auditors found that nursing homes submitted 93
 <head>
   <BaseHead title={title} description={description} />
   <style>
-    .pw { max-width:780px;margin:0 auto;padding:2rem 1.5rem 4rem; }
-    .eyebrow { font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 .5rem; }
-    .ptitle { font-family:var(--font-serif);font-size:2rem;line-height:1.2;color:var(--color-text-main);margin:0 0 .5rem; }
-    .subtitle { font-family:var(--font-serif);font-size:1.1rem;font-style:italic;color:var(--color-text-muted);margin:0 0 .75rem; }
-    .deck { font-size:1.05rem;line-height:1.65;color:var(--color-text-muted);margin:0 0 1.5rem; }
+    /* max-width and side padding only; top clearance comes from global main */
+    .pw { max-width: 780px; margin: 0 auto; padding: 0 0.5rem 4rem; }
+    .eyebrow { font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 .5rem; }
+    .ptitle { font-family: var(--font-sans); font-size: 2rem; line-height: 1.2; color: var(--color-text-main); margin: 0 0 .75rem; }
+    .deck { font-size: 1.05rem; line-height: 1.65; color: var(--color-text-muted); margin: 0 0 1.5rem; }
     .meta { display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.85rem;color:var(--color-text-muted);margin:0 0 .75rem; }
     .badge { display:inline-block;font-size:.75rem;padding:.2rem .7rem;border-radius:4px;background:var(--color-accent-light);color:var(--color-accent);margin-bottom:1.5rem; }
     hr.rule { border:none;border-top:1px solid var(--color-border);margin:2rem 0; }
     .abstract { background:var(--color-bg-offset);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:0 0 2rem; }
-    .al { font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 .5rem; }
-    .at { font-family:var(--font-serif);font-size:.97rem;line-height:1.75;color:var(--color-text-main);margin:0; }
+    .abstract-label { font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 .5rem; }
+    .abstract-text { font-family:var(--font-sans);font-size:.97rem;line-height:1.75;color:var(--color-text-main);margin:0; }
     .sh { font-family:var(--font-sans);font-size:.85rem;font-weight:700;color:var(--color-text-muted);letter-spacing:.03em;margin:2.5rem 0 .75rem;text-transform:uppercase; }
-    .body { font-family:var(--font-serif);font-size:1.05rem;line-height:1.8;color:var(--color-text-main);margin:0 0 1rem; }
+    .body { font-family:var(--font-sans);font-size:1.05rem;line-height:1.8;color:var(--color-text-main);margin:0 0 1rem; }
     .cw { background:var(--color-bg-offset);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0 2rem; }
     .ct { font-family:var(--font-sans);font-size:.9rem;font-weight:700;color:var(--color-text-main);margin:0 0 .25rem; }
     .cs { font-family:var(--font-sans);font-size:.8rem;color:var(--color-text-muted);margin:0 0 1.25rem; }
@@ -36,28 +36,29 @@ const description = "When federal auditors found that nursing homes submitted 93
     .stat { background:var(--color-bg-offset);border-radius:var(--radius);padding:.9rem 1rem; }
     .sn { font-size:1.5rem;font-weight:700;color:var(--color-text-main);line-height:1; }
     .sl { font-size:.75rem;color:var(--color-text-muted);margin-top:.3rem;line-height:1.4; }
-    .verdict { border-left:3px solid var(--color-accent);padding:1rem 1.25rem;background:var(--color-accent-light);border-radius:0 var(--radius) var(--radius) 0;margin:1.5rem 0; }
-    .limits { border-left:3px solid var(--color-border);padding:1rem 1.25rem;margin:2rem 0; }
+    .limits { border-left:3px solid var(--color-accent);padding:1rem 1.25rem;background:var(--color-accent-light);border-radius:0 var(--radius) var(--radius) 0;margin:2rem 0; }
     .li { font-size:.93rem;line-height:1.65;color:var(--color-text-main);margin:0 0 .6rem;padding-left:1rem;position:relative; }
-    .li::before { content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--color-text-muted); }
+    .li::before { content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--color-accent); }
     .tb { font-size:.85rem;color:var(--color-text-muted);cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.6rem 0;border:none;background:none;font-family:var(--font-sans); }
     .tb:hover { color:var(--color-text-main); }
     .db { background:var(--color-bg-offset);border-radius:var(--radius);padding:1rem 1.25rem;margin:.25rem 0 1rem;font-size:.88rem;line-height:1.65;color:var(--color-text-muted);display:none; }
-    .db p { margin:0 0 .5rem; } .db p:last-child { margin:0; }
+    .db p { margin:0 0 .5rem; }
+    .db p:last-child { margin:0; }
     .db strong { color:var(--color-text-main);font-weight:600; }
     .bibtex { font-family:monospace;font-size:.78rem;color:var(--color-text-muted);background:var(--color-bg-offset);border-radius:var(--radius);padding:.9rem 1rem;white-space:pre-wrap;margin:.5rem 0 0; }
     .series { font-size:.82rem;color:var(--color-text-muted);border-top:1px solid var(--color-border);padding-top:1.5rem;margin-top:2rem;line-height:1.6; }
     .series a { color:var(--color-accent); }
+    @media(max-width:600px){ .ptitle{font-size:1.5rem} .stats{grid-template-columns:1fr 1fr} }
+  
+    .subtitle { font-size:1.0rem;color:var(--color-text-muted);margin:0 0 .75rem;line-height:1.5; }
+    .verdict { border-left:3px solid var(--color-accent);padding:1rem 1.25rem;background:var(--color-accent-light);border-radius:0 var(--radius) var(--radius) 0;margin:1.5rem 0; }
     .arc-row { display:flex;gap:0;border-radius:8px;overflow:hidden;height:44px;margin-bottom:16px; }
     .arc-seg { display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:700;line-height:1.3; }
     .arc-cards { display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1rem; }
     .arc-card { background:var(--color-bg-offset);border-radius:var(--radius);padding:10px; }
     .arc-num { font-size:1.1rem;font-weight:700;line-height:1; }
     .arc-label { font-size:.7rem;color:var(--color-text-muted);margin-top:3px;line-height:1.4; }
-    @media(max-width:600px) {
-      .ptitle{font-size:1.5rem} .stats{grid-template-columns:1fr 1fr}
-      .arc-cards{grid-template-columns:1fr 1fr} .arc-row{height:36px}
-    }
+    @media(max-width:600px){ .arc-cards{grid-template-columns:1fr 1fr} .arc-row{height:36px} }
   </style>
 </head>
 <body>
@@ -78,8 +79,8 @@ const description = "When federal auditors found that nursing homes submitted 93
       <hr class="rule" />
 
       <div class="abstract">
-        <p class="al">Abstract</p>
-        <p class="at">In June 2026, the HHS Office of Inspector General reported that for March 2024, nursing homes submitted approximately 938,000 registered-nurse hours to the Payroll-Based Journal that were not supported by required documentation — about 5% of RN hours, affecting an estimated 42% of RNs. That audit asked whether reported hours are accurate. A prior analysis showed that even accurate hours, summarized as a quarterly average, misrepresent what residents experience on weekends [Zatara 2024]. This paper extends the daily PBJ analysis through 2024Q4 using 29 quarters and 21.5 million facility-days. The weekend staffing cliff widened during the 2021 staffing crisis (peak 18.01% in 2021Q2), had partially recovered to 15.88% by 2024, and reached its lowest point in the eight-year record (15.12%) in 2024Q4. RN staffing drops approximately 46% on weekends versus 16% for total nurse hours, meaning the accuracy problem OIG identified lands on a floor that is already nearly twice as exposed as the headline metric suggests. However, the two failure modes are structurally independent: quarter-end hour inflation and weekend cliff depth are uncorrelated (r = -0.016 across all quarters). The compounding is real but operates through level, not behavioral overlap, and requires two separate regulatory interventions.</p>
+        <p class="abstract-label">Abstract</p>
+        <p class="abstract-text">In June 2026, the HHS Office of Inspector General reported that for March 2024, nursing homes submitted approximately 938,000 registered-nurse hours to the Payroll-Based Journal that were not supported by required documentation — about 5% of RN hours, affecting an estimated 42% of RNs. That audit asked whether reported hours are accurate. A prior analysis showed that even accurate hours, summarized as a quarterly average, misrepresent what residents experience on weekends [Zatara 2024]. This paper extends the daily PBJ analysis through 2024Q4 using 29 quarters and 21.5 million facility-days. The weekend staffing cliff widened during the 2021 staffing crisis (peak 18.01% in 2021Q2), had partially recovered to 15.88% by 2024, and reached its lowest point in the eight-year record (15.12%) in 2024Q4. RN staffing drops approximately 46% on weekends versus 16% for total nurse hours, meaning the accuracy problem OIG identified lands on a floor that is already nearly twice as exposed as the headline metric suggests. However, the two failure modes are structurally independent: quarter-end hour inflation and weekend cliff depth are uncorrelated (r = -0.016 across all quarters). The compounding is real but operates through level, not behavioral overlap, and requires two separate regulatory interventions.</p>
       </div>
 
       <p class="sh">1. Why this matters now</p>
@@ -204,10 +205,16 @@ const description = "When federal auditors found that nursing homes submitted 93
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
   <script>
-    const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
-    const grid   = isDark ? '#334155' : '#eaeaea';
-    const txt    = isDark ? '#94a3b8' : '#555555';
-    const surf   = isDark ? '#1a2438' : '#f8fafc';
+  function renderCharts() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const grid = isDark ? '#334155' : '#eaeaea';
+    const txt  = isDark ? '#94a3b8' : '#555555';
+    const surf = isDark ? '#1a2438' : '#f8fafc';
+
+    document.querySelectorAll('canvas').forEach(cv => {
+      const existing = Chart.getChart(cv);
+      if (existing) existing.destroy();
+    });
     const Q = ['2017Q1','2017Q2','2017Q3','2017Q4','2018Q4','2019Q1','2019Q2','2019Q3','2019Q4',
                '2020Q1','2020Q2','2020Q3','2020Q4','2021Q1','2021Q2','2021Q3','2021Q4',
                '2022Q1','2022Q2','2022Q3','2022Q4','2023Q1','2023Q2','2023Q3','2023Q4',
@@ -300,6 +307,14 @@ const description = "When federal auditors found that nursing homes submitted 93
           y:{min:15,max:19,grid:{color:grid},ticks:{color:txt,font:{size:11},callback:v=>v+'%'},border:{display:false}}
         }}
     });
+  }
+
+  renderCharts();
+
+  new MutationObserver(renderCharts).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
   </script>
 </body>
 </html>

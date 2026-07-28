@@ -160,10 +160,10 @@ const trajectory = [
     detail: 'Rebuilt operations for clinics and e-commerce businesses. Clinic work standardized processes across locations. Inventory work made stock state visible at the moment of the question, rather than adding staff to answer it.',
   },
   {
-    year: 'now', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Los Angeles, California', mark: true,
+    year: 'now', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Flagstaff, Arizona', mark: true,
     summary: 'Focused on problems that sit between departments, across any sector.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
-    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Independent, based in Los Angeles, working remotely across many fields.',
+    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Independent, based in Flagstaff, Arizona, working remotely across many fields. Prior chapters of this work, including Sherwood Digital, were based in Los Angeles.',
   },
 ];
 
@@ -193,20 +193,17 @@ const sectorFilters = [
   <head>
     <BaseHead
       title={`Curriculum Vitae | ${SITE_TITLE}`}
-      description="David Zatara. A strategic problem solver for work that stalls between departments. Outcomes, methods, and trajectory across operations, growth, recruiting, and AI. Open any item to see the story behind it."
+      description="David Zatara. Operations data analyst and consultant for work that stalls between departments. Outcomes, methods, and trajectory across healthcare, e-commerce, nonprofit, and AI. Open any item to see the story behind it."
     />
     <style>
-      .cv { max-width: var(--max-width); margin: 0 auto; }
-
-      /* ---- Hero ---- */
-      .cv-hero { padding: 1rem 0 2.5rem; }
+      /* .cv max-width handled by global main rule */
+      /* ---- Hero: uses global .page-header + .page-eyebrow ---- */
       .cv-eyebrow {
         font-family: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
         font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
         color: var(--color-text-muted); margin: 0 0 0.75rem;
       }
-      .cv-hero h1 { margin: 0 0 1rem; }
-      .cv-hero .page-intro { margin: 0 0 1.5rem; }
+      .page-intro { margin: 0 0 1.5rem; }
       .cv-coords {
         display: flex; flex-wrap: wrap; gap: 1.25rem 2rem;
         font-family: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
@@ -449,10 +446,8 @@ const sectorFilters = [
   </head>
   <body>
     <Header />
-    <main class="cv">
-
-      <!-- HERO -->
-      <section class="cv-hero">
+    <main>
+      <div class="page-header">
         <p class="cv-eyebrow">Curriculum Vitae</p>
         <h1>I fix the problems that sit between departments.</h1>
         <p class="page-intro">
@@ -462,7 +457,7 @@ const sectorFilters = [
           around that problem, not around job titles.
         </p>
         <div class="cv-coords">
-          <span><b>BASED IN</b>&nbsp;&nbsp;Los Angeles, California</span>
+          <span><b>BASED IN</b>&nbsp;&nbsp;Flagstaff, Arizona</span>
           <span><b>WORKS</b>&nbsp;&nbsp;Remotely, US and global clients</span>
           <span><b>ENGAGES</b>&nbsp;&nbsp;Fractional, advisory, or project</span>
           <span><b>EXPERIENCE</b>&nbsp;&nbsp;15+ years, ML and data work since 2017</span>
@@ -479,7 +474,7 @@ const sectorFilters = [
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       <!-- OUTCOMES -->
       <section class="cv-section">

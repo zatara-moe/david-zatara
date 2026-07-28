@@ -1,9 +1,10 @@
 ---
-title: 'What a Process Audit Actually Involves'
+title: 'What a process audit actually involves'
 description: 'A plain description of the first two weeks of an engagement, written because "process audit" means very different things to different people.'
 pubDate: '2025-03-04'
 authors: ['david-zatara']
 tags: ['methods', 'process-analysis', 'engagement']
+category: practice
 toc: true
 ---
 

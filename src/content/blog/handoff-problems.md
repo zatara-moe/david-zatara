@@ -1,9 +1,10 @@
 ---
-title: 'Problems That Live Between Departments'
+title: 'When billing blames scheduling and both are right'
 description: 'When billing blames scheduling and scheduling blames billing, both are usually right. The failure is in the handoff, which nobody is measured on.'
 pubDate: '2024-11-12'
 authors: ['david-zatara']
 tags: ['methods', 'process-analysis', 'diagnosis']
+category: note
 toc: true
 ---
 

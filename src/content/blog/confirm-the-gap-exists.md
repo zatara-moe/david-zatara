@@ -1,9 +1,10 @@
 ---
-title: 'Before You Diagnose a Performance Gap, Confirm It Exists'
+title: 'Half your performance gap might just be a denominator'
 description: 'A meaningful share of apparent variance between teams turns out to be definitional. They are counting different things and calling them by the same name.'
 pubDate: '2023-06-14'
 authors: ['david-zatara']
 tags: ['methods', 'measurement', 'process-analysis']
+category: note
 toc: true
 ---
 

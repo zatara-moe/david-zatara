@@ -18,6 +18,19 @@ const blog = defineCollection({
 			authors: z.array(z.string()).optional(), // References 'id' in authors.json
 			toc: z.boolean().optional(),
 			tags: z.array(z.string()).optional(),
+			// Routing field. 'working-paper' and 'note' render on /publications;
+			// 'practice' pieces describe how engagements run and render on /projects.
+			category: z.enum(['working-paper', 'note', 'practice']).default('note'),
+			// Working-paper-only citation metadata. Optional so notes and practice
+			// pieces are unaffected. When set on a working-paper entry, BlogPost
+			// renders a ScholarlyArticle schema and a visible "Cite this paper"
+			// block instead of the plain Article schema.
+			formalTitle: z.string().optional(),
+			paperNumber: z.number().optional(),
+			repoUrl: z.string().optional(),
+			datasetName: z.string().optional(),
+			datasetSource: z.string().optional(),
+			datasetRetrieved: z.string().optional(),
 		}),
 });
 

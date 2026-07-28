@@ -6,53 +6,29 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { Image } from 'astro:assets';
 import portrait from '../assets/david-zatara.jpg';
 import { getCollection } from 'astro:content';
-import bibFileRaw from '../data/publications.bib?raw';
 import { url } from '../utils/paths';
 
-const posts = (await getCollection('blog')).sort(
+const allPosts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-).slice(0, 3);
+);
 
-interface Author { first: string; last: string; }
-interface BibEntry { type: string; key: string; fields: Record<string, string>; authors: Author[]; }
+// The working paper already has the featured band above, so these two columns
+// carry the other two kinds of writing. Both link straight to the piece; the
+// old BibTeX-driven column fell back to /publications for any entry without a
+// url field, which made three of four titles dead ends.
+//
+// The nonprofit post leads on date but sits below the healthcare-specific notes
+// on the homepage until its reference list is resolved. Once sourcing is added,
+// remove the sort override below and let date order take over.
+const allNotes = allPosts.filter((p) => p.data.category === 'note');
+const notes = [
+	...allNotes.filter((p) => p.id !== 'nonprofit-global-ai-outlook').slice(0, 2),
+	...allNotes.filter((p) => p.id === 'nonprofit-global-ai-outlook'),
+].slice(0, 3);
+const practice = allPosts.filter((p) => p.data.category === 'practice').slice(0, 3);
 
-function parseBibTeX(input: string): BibEntry[] {
-    const entries: BibEntry[] = [];
-    const rawEntries = input.split(/@(\w+)\s*\{/g).slice(1);
-    for (let i = 0; i < rawEntries.length; i += 2) {
-        const type = rawEntries[i].trim();
-        const body = rawEntries[i+1];
-        if (!body) continue;
-        const keyMatch = body.match(/^\s*([^,]+),/);
-        const key = keyMatch ? keyMatch[1].trim() : 'unknown';
-        const fields: Record<string, string> = { title: "Untitled", year: "0000" };
-        const fieldRegex = /(\w+)\s*=\s*(?:\{((?:[^{}]|{[^{}]*})*)\}|"((?:[^"]|\\")*)"|\{((?:[^{}]|{[^{}]*})*)\}|(\d+))/g;
-        let match;
-        while ((match = fieldRegex.exec(body)) !== null) {
-            const fieldKey = match[1].toLowerCase();
-            const val = match[2] || match[3] || match[4] || match[5] || "";
-            fields[fieldKey] = val.replace(/\s+/g, ' ').trim();
-        }
-        let authors: Author[] = [];
-        if (fields.author) {
-            authors = fields.author.split(/\s+and\s+/i).map(str => {
-                const parts = str.split(',');
-                if (parts.length > 1) return { first: parts[1].trim(), last: parts[0].trim() };
-                const names = str.trim().split(' ');
-                const last = names.pop() || "";
-                return { first: names.join(' '), last };
-            });
-        }
-        entries.push({ type, key, fields, authors });
-    }
-    return entries;
-}
-
-const publications = parseBibTeX(bibFileRaw).sort((a, b) =>
-    (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0)
-).slice(0, 3);
-
-const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}` : auth.last;
+const fmtDate = (d: Date) =>
+	d.toLocaleDateString('en-us', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
 <!doctype html>
@@ -60,32 +36,41 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
 <head>
   <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   <style>
-    .hero { display:flex;align-items:center;gap:4rem;padding:4rem 0 2rem;margin-bottom:0; }
+    /* top padding removed — global main padding-top (2.5rem) handles it */
+    .hero { display:flex;align-items:center;gap:4rem;padding:1.5rem 0 2rem;margin-bottom:0; }
     .hero-content { flex:3; }
     .hero-content h1 { margin-bottom:0.5rem; }
     .hero-lede { font-size:1.1rem;line-height:1.7;margin-bottom:2rem; }
     .hero-image { flex:2;text-align:center;position:relative; }
-    .hero-image img { width:260px;height:260px;object-fit:cover;border-radius:50%;border:6px solid var(--color-bg);box-shadow:0 0 0 1px var(--color-border),var(--shadow-lg); }
+    .hero-image img { width:200px;height:200px;object-fit:cover;border-radius:8px;box-shadow:var(--shadow-sm); }
     .hero-buttons { display:flex;gap:1rem;flex-wrap:wrap; }
 
-    /* Featured paper band */
-    .featured-band { background:var(--color-bg-offset);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);margin:2rem -1.5rem 2.5rem;padding:2rem 1.5rem; }
-    .featured-label { font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent);font-weight:700;margin:0 0 0.4rem; }
-    .featured-title { font-family:var(--font-serif);font-size:1.3rem;line-height:1.3;color:var(--color-text-main);margin:0 0 0.5rem; }
-    .featured-deck { font-size:0.9rem;line-height:1.6;color:var(--color-text-muted);margin:0 0 1.25rem; }
-    .featured-grid { display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start; }
-    .featured-stats { display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem; }
-    .fstat { background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:0.75rem 1rem; }
-    .fstat-num { font-size:1.4rem;font-weight:700;color:var(--color-accent);line-height:1; }
-    .fstat-label { font-size:0.72rem;color:var(--color-text-muted);margin-top:0.2rem;line-height:1.4; }
-    .featured-chart-label { font-size:0.75rem;color:var(--color-text-muted);margin:0 0 0.5rem; }
-    .ccw { position:relative;width:100%; }
+    /* Featured paper band — full width, no chart */
+    .featured-band { background:var(--color-bg-offset);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);margin:2rem -1.5rem 2.5rem;padding:2.25rem 1.5rem; }
+    .featured-label { font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-muted);font-weight:600;margin:0 0 0.5rem; }
+    .featured-title { font-family:var(--font-sans);font-size:1.4rem;font-weight:600;line-height:1.2;color:var(--color-text-main);margin:0 0 0.65rem;max-width:42rem; }
+    .featured-deck { font-size:0.93rem;line-height:1.65;color:var(--color-text-muted);margin:0 0 1.5rem;max-width:52rem; }
+    /* Four stats in a row — horizontal sweep of the finding */
+    .featured-stats { display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin-bottom:1.4rem; }
+    .fstat { background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:1rem 1.1rem; }
+    .fstat-num { font-size:1.65rem;font-weight:700;color:var(--color-text-main);line-height:1; }
+    .fstat-label { font-size:0.72rem;color:var(--color-text-muted);margin-top:0.3rem;line-height:1.45; }
+    /* Pull-quote beneath the stat row */
+    .featured-finding { font-family:var(--font-sans);font-size:1rem;line-height:1.7;color:var(--color-text-main);border-left:2px solid var(--color-border);padding:0.6rem 0 0.6rem 1rem;margin:0 0 1.25rem;max-width:52rem; }
+    .featured-finding strong { color:var(--color-accent); }
 
     /* Main grid */
     .main-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:0; }
+    .idx-list { list-style:none;padding:0;margin:0 0 1.5rem; }
+    .idx-list li { margin-bottom:1.35rem;padding-bottom:1.35rem;border-bottom:1px dashed var(--color-border); }
+    .idx-list li:last-child { border-bottom:none; }
+    .idx-title { display:block;font-family:var(--font-sans);font-size:1rem;font-weight:600;color:var(--color-text-main);line-height:1.35;margin-bottom:0.35rem;text-decoration:none; }
+    .idx-title:hover { color:var(--color-accent); }
+    .idx-desc { font-size:0.88rem;line-height:1.55;color:var(--color-text-muted);margin:0 0 0.4rem; }
+    .idx-date { color:var(--color-text-muted);text-transform:uppercase;font-size:0.72rem;letter-spacing:0.04em; }
     .pub-item { margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--color-border); }
     .pub-item:last-child { border-bottom:none;margin-bottom:0; }
-    .pub-title { font-weight:700;color:var(--color-text-main);display:block;margin-bottom:0.25rem;font-family:var(--font-serif);font-size:1.05rem;line-height:1.35; }
+    .pub-title { font-weight:700;color:var(--color-text-main);display:block;margin-bottom:0.25rem;font-family:var(--font-sans);font-size:1rem;line-height:1.35; }
     .pub-meta { font-size:0.85rem;color:var(--color-text-muted); }
     .pub-badge { display:inline-block;font-size:0.7rem;padding:0.15rem 0.5rem;border-radius:3px;background:var(--color-accent-light);color:var(--color-accent);margin-right:0.4rem;vertical-align:middle; }
 
@@ -93,7 +78,7 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
       .hero { flex-direction:column-reverse;text-align:center;padding:2rem 0;gap:2rem; }
       .hero-image img { width:180px;height:180px; }
       .hero-buttons { justify-content:center; }
-      .featured-grid { grid-template-columns:1fr; }
+      .featured-stats { grid-template-columns:1fr 1fr; }
       .main-grid { grid-template-columns:1fr; }
       .featured-band { margin:2rem -1rem 2rem;padding:1.5rem 1rem; }
     }
@@ -106,9 +91,9 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
     <section class="hero">
       <div class="hero-content">
         <h1>David Zatara</h1>
-        <p class="standfirst">Healthcare Operations Research<br/>Los Angeles, California</p>
+        <p class="standfirst">Healthcare Operations Data Analyst<br/>Flagstaff, Arizona</p>
         <p class="hero-lede">
-          Independent researcher and operations analyst. I use public government data to find patterns in how healthcare systems measure — and sometimes misrepresent — what they deliver. Fifteen years across healthcare, e-commerce, nonprofit, and industrial operations.
+          Independent data analyst focused on healthcare operations. I use public government data to find the gaps between what a metric claims to measure and what it actually captures, gaps that are often invisible in the published figures health systems and families rely on.
         </p>
         <div class="hero-buttons">
           <a href={url('/papers/01-staffing-week-shape')} class="btn">Read the research</a>
@@ -122,117 +107,52 @@ const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}`
 
     <!-- FEATURED PAPER BAND -->
     <div class="featured-band">
-      <p class="featured-label">Latest research · Working Paper No. 02 · July 2026</p>
-      <div class="featured-grid">
-        <div>
-          <h2 class="featured-title">Two ways the same number lies</h2>
-          <p class="featured-deck">Federal auditors found 938,000 unsupported RN hours in a single month. That is the accuracy problem. The daily data shows there is also a distribution problem — RN coverage drops 46% on weekends, to half the weekday level. The two problems are structurally independent and require separate interventions. Anchored to OIG report A-09-24-02005 (June 2026). 29 quarters, 21.5M facility-days.</p>
-          <div class="featured-stats">
-            <div class="fstat"><div class="fstat-num">18.01%</div><div class="fstat-label">Peak weekend drop (2021Q2, staffing crisis)</div></div>
-            <div class="fstat"><div class="fstat-num">46%</div><div class="fstat-label">RN-specific weekend drop vs 16% for total nurse hours</div></div>
-          </div>
-          <a href={url('/papers/02-two-ways-the-number-lies')} style="font-weight:700;color:var(--color-accent)">Read the full paper with charts →</a>
-        </div>
-        <div>
-          <p class="featured-chart-label">Weekend staffing drop % by quarter, 2017–2024 — crisis widening and partial recovery</p>
-          <div class="ccw" style="height:240px">
-            <canvas id="hero-chart" role="img" aria-label="Weekend drop peaks 18.01% in 2021Q2, recovers to 15.12% in 2024Q4. Pre-COVID baseline 16.30%."></canvas>
-          </div>
-        </div>
+      <p class="featured-label">Latest research · Working Paper No. 01 · Preprint, not peer-reviewed</p>
+      <h2 class="featured-title">Coverage falls 18% from Wednesday to Sunday</h2>
+      <p class="featured-deck">CMS publishes a quarterly staffing average for every nursing home in the country. That single number is what families use to compare facilities and what regulators use to measure compliance. This paper asks what the daily data shows that the quarterly average hides.</p>
+      <div class="featured-stats">
+        <div class="fstat"><div class="fstat-num">16.7%</div><div class="fstat-label">Typical weekend staffing drop per facility, stable across every quarter</div></div>
+        <div class="fstat"><div class="fstat-num">391k</div><div class="fstat-label">Residents in facilities that pass the federal standard on paper but fail it every weekend</div></div>
+        <div class="fstat"><div class="fstat-num">10.9%</div><div class="fstat-label">California's drop, half the national rate, in the only large state with mandatory daily minimums</div></div>
+        <div class="fstat"><div class="fstat-num">38pp</div><div class="fstat-label">Gap between weekday and weekend compliance rates, every quarter, no exceptions</div></div>
       </div>
+      <p class="featured-finding">The rating families use to compare nursing homes is calculated on a Wednesday. That is the peak day. <strong>43% of facilities that pass the federal staffing standard on their published rating fall below it every single weekend</strong>, when the residents are still there.</p>
+      <a href={url('/papers/01-staffing-week-shape')} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
     </div>
 
-    <!-- RESEARCH + NOTES -->
+    <!-- METHODS NOTES + PRACTICE -->
     <div class="main-grid">
       <section>
-        <h2 style="margin-top:0">Selected Research</h2>
-        <div>
-          {publications.map((pub) => (
-            <div class="pub-item">
-              <a href={pub.fields.url || url('/publications')} class="pub-title">
-                {pub.fields.title.replace(/[{}]/g, '')}
-              </a>
-              <div class="pub-meta">
-                <span class="pub-badge">{pub.fields.type || 'Working Paper'}</span>
-                {pub.fields.year}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div style="margin-top:1.5rem">
-          <a href={url('/publications')} style="font-weight:700">All research →</a>
-        </div>
-      </section>
-
-      <section>
-        <h2 style="margin-top:0">Notes</h2>
-        <ul style="list-style:none;padding:0">
-          {posts.map((post) => (
-            <li style="margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px dashed var(--color-border)">
-              <a href={url(`/blog/${post.id}/`)} style="display:block;font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--color-text-main);margin-bottom:0.25rem;line-height:1.35">
-                {post.data.title}
-              </a>
-              <small style="color:var(--color-text-muted);text-transform:uppercase;font-size:0.75rem">
-                {post.data.pubDate.toLocaleDateString('en-us', { year:'numeric', month:'short', day:'numeric' })}
-              </small>
+        <h2 style="margin-top:0">Research notes</h2>
+        <ul class="idx-list">
+          {notes.map((post) => (
+            <li>
+              <a href={url(`/blog/${post.id}/`)} class="idx-title">{post.data.title}</a>
+              <p class="idx-desc">{post.data.description}</p>
+              <small class="idx-date">{fmtDate(post.data.pubDate)}</small>
             </li>
           ))}
         </ul>
-        <a href={url('/blog')} style="font-weight:700">All notes →</a>
+        <a href={url('/publications')} style="font-weight:700">All research &rarr;</a>
+      </section>
+
+      <section>
+        <h2 style="margin-top:0">Working with me</h2>
+        <ul class="idx-list">
+          {practice.map((post) => (
+            <li>
+              <a href={url(`/blog/${post.id}/`)} class="idx-title">{post.data.title}</a>
+              <p class="idx-desc">{post.data.description}</p>
+              <small class="idx-date">{fmtDate(post.data.pubDate)}</small>
+            </li>
+          ))}
+        </ul>
+        <a href={url('/projects')} style="font-weight:700">Case studies &rarr;</a>
       </section>
     </div>
   </main>
   <Footer />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-  <script>
-    const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
-    const grid   = isDark ? '#334155' : '#eaeaea';
-    const txt    = isDark ? '#94a3b8' : '#555555';
-    const accent = isDark ? '#60a5fa' : '#003366';
 
-    const Q=['2017Q1','2017Q2','2017Q3','2017Q4','2018Q4','2019Q1','2019Q2','2019Q3','2019Q4',
-             '2020Q1','2020Q2','2020Q3','2020Q4','2021Q1','2021Q2','2021Q3','2021Q4',
-             '2022Q1','2022Q2','2022Q3','2022Q4','2023Q1','2023Q2','2023Q3','2023Q4',
-             '2024Q1','2024Q2','2024Q3','2024Q4'];
-    const DROP=[15.86,16.91,16.21,15.97,15.74,16.24,17.21,16.75,15.84,
-                16.29,16.43,16.52,15.83,16.48,18.01,17.50,17.12,
-                17.19,17.92,16.97,16.59,16.65,17.45,16.50,16.02,
-                16.05,16.52,15.83,15.12];
-    const BASE=16.30;
-    new Chart(document.getElementById('hero-chart'), {
-      type: 'bar',
-      data: {
-        labels: Q,
-        datasets: [
-          {
-            data: DROP,
-            backgroundColor: DROP.map(v=>v>=BASE?'#eb6834':'#2a78d6'),
-            borderRadius: {topLeft:3,topRight:3},
-            maxBarThickness: 14
-          },
-          {
-            type: 'line',
-            data: Array(29).fill(BASE),
-            borderColor: txt,
-            borderWidth: 1, borderDash: [5,4], pointRadius: 0, fill: false
-          }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { label: c => c.parsed.y.toFixed(2) + '% drop' }}
-        },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: txt, font: { size: 8 }, maxRotation: 45, autoSkip: true, maxTicksLimit: 10 }},
-          y: { min: 14, max: 19, grid: { color: grid },
-               ticks: { color: txt, font: { size: 10 }, callback: v => v+'%' },
-               border: { display: false }}
-        }
-      }
-    });
-  </script>
 </body>
 </html>

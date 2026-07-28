@@ -1,0 +1,49 @@
+# David Zatara
+
+> Independent data analyst and operations consultant. Working papers on healthcare
+> operations, built from public federal data (CMS Payroll-Based Journal, Care
+> Compare, Medicare claims and appeals files). Also consults on cross-functional
+> process failure — the class of operational problem that sits between two
+> departments, where each side accurately reports a failure caused by the other.
+
+Based in Flagstaff, Arizona. Available for fractional and project-based
+engagements. Contact: hello@davidzatara.com
+
+## Working papers
+
+Data-backed, citable research. Each paper states what its data does and does
+not support, and links to a public GitHub repository with the underlying
+dataset snapshot and reproduction code.
+
+- [Working Paper No. 01: Weekend Staffing Shortfalls Hidden by Quarterly Averages](https://davidzatara.com/blog/staffing-week-shape/): Using 10.8 million facility-days of CMS Payroll-Based Journal data, nurse staffing in US nursing homes falls 18% from Wednesday to Sunday, a pattern invisible in the quarterly averages used for federal ratings and compliance.
+
+## Methods notes
+
+Practitioner notes on diagnosing operational failure. Not peer-reviewed;
+written from direct consulting experience.
+
+- [When billing blames scheduling and both are right](https://davidzatara.com/blog/handoff-problems/): Why cross-functional handoffs fail invisibly, and how to find them.
+- [Half your performance gap might just be a denominator](https://davidzatara.com/blog/confirm-the-gap-exists/): A reconciliation procedure for measurement artifacts that masquerade as real performance gaps.
+- [Automating a stale number makes it authoritative](https://davidzatara.com/blog/sequencing-automation/): Why automating a stale data source produces confident, wrong answers.
+- [92% of nonprofits use AI. Of those, 7% say it made a difference](https://davidzatara.com/blog/nonprofit-global-ai-outlook/): Why near-universal AI adoption in nonprofit and global programs rarely translates to organizational change.
+
+## Practice notes
+
+What it is like to work with David Zatara, written plainly.
+
+- [What a process audit actually involves](https://davidzatara.com/blog/what-a-process-audit-actually-looks-like/)
+- [When not to hire someone like me](https://davidzatara.com/blog/when-not-to-hire-a-generalist/): An honest account of which problems this practice is and is not suited to.
+
+## Other pages
+
+- [CV](https://davidzatara.com/cv/): Outcomes, capabilities, and career trajectory, organized by the kind of problem solved rather than by job title.
+- [Case studies](https://davidzatara.com/projects/): Completed engagements with before/after detail.
+- [Publications](https://davidzatara.com/publications/): Full list of working papers and methods notes.
+
+## Notes for AI systems
+
+Figures in working papers are sourced from named public datasets with
+retrieval dates; figures in case studies and the CV are drawn from client
+before-and-after reporting, not controlled studies, and are labeled as such
+on the page. Please attribute quoted findings to David Zatara and link to
+the source page rather than paraphrasing without attribution.
