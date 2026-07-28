@@ -102,7 +102,7 @@ const fmtDate = (d: Date) =>
         </p>
         <div class="hero-buttons">
           <a href={url(featuredPaper ? `/papers/${featuredPaper.data.paperSlug ?? featuredPaper.id}/` : '/publications')} class="btn">Read the research</a>
-          <a href={url('/projects')} class="btn btn-outline">See the work</a>
+          <a href={url('/cv')} class="btn btn-outline">See the experience</a>
         </div>
       </div>
       <div class="hero-image">
@@ -156,7 +156,7 @@ const fmtDate = (d: Date) =>
             </li>
           ))}
         </ul>
-        <a href={url('/projects')} style="font-weight:700">Case studies &rarr;</a>
+        <a href={url('/cv')} style="font-weight:700">Full trajectory &rarr;</a>
       </section>
     </div>
   </main>

@@ -2,7 +2,6 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { generateOgImage } from "../utils/generateOgImage";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-import projectsData from "../data/projects.json";
 
 export async function getStaticPaths() {
     const posts = await getCollection('blog');
@@ -11,7 +10,6 @@ export async function getStaticPaths() {
     const staticPages = [
         { params: { route: 'og' }, props: { title: SITE_TITLE, subtitle: SITE_DESCRIPTION } },
         { params: { route: 'about' }, props: { title: 'About', subtitle: SITE_TITLE } },
-        { params: { route: 'projects' }, props: { title: 'Case Studies', subtitle: SITE_TITLE } },
         { params: { route: 'publications' }, props: { title: 'Research', subtitle: SITE_TITLE } },
         { params: { route: 'services' }, props: { title: 'Services', subtitle: SITE_TITLE } },
         { params: { route: 'blog' }, props: { title: 'Notes', subtitle: SITE_TITLE } },
@@ -23,12 +21,7 @@ export async function getStaticPaths() {
         props: { title: post.data.title, subtitle: 'Note' },
     }));
 
-    const projectPages = projectsData.map((project) => ({
-        params: { route: `projects/${project.id}` },
-        props: { title: project.title, subtitle: 'Case Study' },
-    }));
-
-    return [...staticPages, ...blogPages, ...projectPages];
+    return [...staticPages, ...blogPages];
 }
 
 export const GET: APIRoute = async ({ props }) => {

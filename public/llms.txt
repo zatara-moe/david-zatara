@@ -36,8 +36,7 @@ What it is like to work with David Zatara, written plainly.
 
 ## Other pages
 
-- [CV](https://davidzatara.com/cv/): Outcomes, capabilities, and career trajectory, organized by the kind of problem solved rather than by job title.
-- [Case studies](https://davidzatara.com/projects/): Completed engagements with before/after detail.
+- [CV](https://davidzatara.com/cv/): Outcomes, capabilities, and career trajectory, organized by the kind of problem solved rather than by job title. Individual engagements, including outcomes and client sector, are listed within the trajectory timeline.
 - [Publications](https://davidzatara.com/publications/): Full list of working papers and methods notes.
 
 ## Notes for AI systems

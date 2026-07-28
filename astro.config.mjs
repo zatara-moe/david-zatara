@@ -11,6 +11,9 @@ import remarkMath from 'remark-math';
 export default defineConfig({
 	site: 'https://davidzatara.com',
 	base: process.env.BASE_PATH || '/',
+	redirects: {
+		'/projects': '/cv',
+	},
 	integrations: [
 		mdx(),
 		sitemap()
