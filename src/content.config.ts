@@ -28,6 +28,9 @@ const blog = defineCollection({
 			formalTitle: z.string().optional(),
 			paperNumber: z.number().optional(),
 			paperSlug: z.string().optional(),
+			// 'draft' marks a paper published with sections still in preparation.
+			// Drives the visible status badge on the paper page and homepage.
+			paperStatus: z.enum(['complete', 'draft']).optional(),
 			repoUrl: z.string().optional(),
 			datasetName: z.string().optional(),
 			datasetSource: z.string().optional(),
