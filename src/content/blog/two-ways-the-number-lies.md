@@ -6,6 +6,7 @@ authors: ['david-zatara']
 tags: ['healthcare', 'nursing-homes', 'data-analysis', 'measurement', 'OIG', 'policy']
 category: working-paper
 paperNumber: 2
+paperSlug: '02-two-ways-the-number-lies'
 formalTitle: 'Two failure modes in nursing home staffing data: accuracy and distribution'
 repoUrl: 'https://github.com/zatara-research-data/02-two-ways-the-number-lies'
 datasetName: 'Payroll-Based Journal Daily Nurse Staffing Public Use Files'

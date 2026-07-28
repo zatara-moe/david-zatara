@@ -27,6 +27,7 @@ const blog = defineCollection({
 			// block instead of the plain Article schema.
 			formalTitle: z.string().optional(),
 			paperNumber: z.number().optional(),
+			paperSlug: z.string().optional(),
 			repoUrl: z.string().optional(),
 			datasetName: z.string().optional(),
 			datasetSource: z.string().optional(),

@@ -101,7 +101,7 @@ const fmtDate = (d: Date) =>
           Independent data analyst focused on healthcare operations. I use public government data to find the gaps between what a metric claims to measure and what it actually captures, gaps that are often invisible in the published figures health systems and families rely on.
         </p>
         <div class="hero-buttons">
-          <a href={url(featuredPaper ? `/papers/${featuredPaper.id}/` : '/publications')} class="btn">Read the research</a>
+          <a href={url(featuredPaper ? `/papers/${featuredPaper.data.paperSlug ?? featuredPaper.id}/` : '/publications')} class="btn">Read the research</a>
           <a href={url('/projects')} class="btn btn-outline">See the work</a>
         </div>
       </div>
@@ -116,7 +116,7 @@ const fmtDate = (d: Date) =>
         <p class="featured-label">Latest research · Working Paper No. {featuredPaper.data.paperNumber?.toString().padStart(2, '0')} · Preprint, not peer-reviewed</p>
         <h2 class="featured-title">{featuredPaper.data.title}</h2>
         <p class="featured-deck">{featuredPaper.data.description}</p>
-        <a href={url(`/papers/${featuredPaper.id}/`)} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
+        <a href={url(`/papers/${featuredPaper.data.paperSlug ?? featuredPaper.id}/`)} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
       </div>
     )}
 
@@ -124,7 +124,7 @@ const fmtDate = (d: Date) =>
     {secondPaper && (
       <div class="second-paper">
         <div class="second-paper-label">Working Paper No. {secondPaper.data.paperNumber?.toString().padStart(2, '0')} · {secondPaper.data.pubDate.getFullYear()}</div>
-        <a href={url(`/papers/${secondPaper.id}/`)} class="second-paper-title">{secondPaper.data.title}</a>
+        <a href={url(`/papers/${secondPaper.data.paperSlug ?? secondPaper.id}/`)} class="second-paper-title">{secondPaper.data.title}</a>
         <p class="second-paper-desc">{secondPaper.data.description}</p>
       </div>
     )}

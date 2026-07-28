@@ -7,6 +7,7 @@ tags: ['healthcare', 'nursing-homes', 'data-analysis', 'measurement', 'policy']
 category: working-paper
 formalTitle: 'Weekend Staffing Shortfalls Hidden by Quarterly Averages: Evidence from 10.8 Million Nursing Home Facility-Days'
 paperNumber: 1
+paperSlug: '01-staffing-week-shape'
 repoUrl: 'https://github.com/zatara-research-data/01-weekend-staffing-cliff'
 datasetName: 'Payroll-Based Journal Public Use Files'
 datasetSource: 'Centers for Medicare & Medicaid Services'
