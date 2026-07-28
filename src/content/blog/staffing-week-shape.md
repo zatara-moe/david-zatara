@@ -8,7 +8,7 @@ category: working-paper
 formalTitle: 'Weekend Staffing Shortfalls Hidden by Quarterly Averages: Evidence from 10.8 Million Nursing Home Facility-Days'
 paperNumber: 1
 paperSlug: '01-staffing-week-shape'
-repoUrl: 'https://github.com/zatara-moe/01-weekend-staffing-cliff'
+repoUrl: 'https://github.com/zatara-moe/zatara-research-data/tree/main/01-weekend-staffing-cliff'
 datasetName: 'Payroll-Based Journal Public Use Files'
 datasetSource: 'Centers for Medicare & Medicaid Services'
 datasetRetrieved: '2024-09-01'
@@ -87,4 +87,4 @@ If you are choosing a nursing home, ask about the weekend. The rating on the web
 
 ---
 
-*Data: CMS Payroll-Based Journal Public Use Files, 2017Q1–2020Q2. 10,832,137 facility-days, 15,829 facilities. All code and data snapshots: [zatara-moe/01-weekend-staffing-cliff](https://github.com/zatara-moe/01-weekend-staffing-cliff). Full technical paper: [Working Paper No. 01](https://davidzatara.com/papers/01-staffing-week-shape).*
+*Data: CMS Payroll-Based Journal Public Use Files, 2017Q1–2020Q2. 10,832,137 facility-days, 15,829 facilities. All code and data snapshots: [zatara-research-data/01-weekend-staffing-cliff](https://github.com/zatara-moe/zatara-research-data/tree/main/01-weekend-staffing-cliff). Full technical paper: [Working Paper No. 01](https://davidzatara.com/papers/01-staffing-week-shape).*
