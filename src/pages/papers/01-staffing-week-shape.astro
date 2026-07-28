@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const title = "The staffing week has a shape that quarterly averages erase";
-const description = "Using 10.8 million facility-days of daily CMS staffing data, this paper shows nurse coverage peaks Tuesday–Thursday and drops sharply on weekends, a four-day pattern invisible in the quarterly average families and regulators rely on.";
+const description = "Using 10.8 million facility-days of daily CMS staffing data, this paper shows nurse coverage peaks Tuesday–Thursday and drops sharply on weekends — a four-day pattern invisible in the quarterly average families and regulators rely on.";
 ---
 
 <!doctype html>
@@ -12,19 +12,18 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
 <head>
   <BaseHead title={title} description={description} />
   <style>
-    /* max-width and side padding only; top clearance comes from global main */
-    .pw { max-width: 780px; margin: 0 auto; padding: 0 0.5rem 4rem; }
+    .pw { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
     .eyebrow { font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 .5rem; }
-    .ptitle { font-family: var(--font-sans); font-size: 2rem; line-height: 1.2; color: var(--color-text-main); margin: 0 0 .75rem; }
+    .ptitle { font-family: var(--font-serif); font-size: 2rem; line-height: 1.2; color: var(--color-text-main); margin: 0 0 .75rem; }
     .deck { font-size: 1.05rem; line-height: 1.65; color: var(--color-text-muted); margin: 0 0 1.5rem; }
     .meta { display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.85rem;color:var(--color-text-muted);margin:0 0 .75rem; }
     .badge { display:inline-block;font-size:.75rem;padding:.2rem .7rem;border-radius:4px;background:var(--color-accent-light);color:var(--color-accent);margin-bottom:1.5rem; }
     hr.rule { border:none;border-top:1px solid var(--color-border);margin:2rem 0; }
     .abstract { background:var(--color-bg-offset);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:0 0 2rem; }
     .abstract-label { font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 .5rem; }
-    .abstract-text { font-family:var(--font-sans);font-size:.97rem;line-height:1.75;color:var(--color-text-main);margin:0; }
+    .abstract-text { font-family:var(--font-serif);font-size:.97rem;line-height:1.75;color:var(--color-text-main);margin:0; }
     .sh { font-family:var(--font-sans);font-size:.85rem;font-weight:700;color:var(--color-text-muted);letter-spacing:.03em;margin:2.5rem 0 .75rem;text-transform:uppercase; }
-    .body { font-family:var(--font-sans);font-size:1.05rem;line-height:1.8;color:var(--color-text-main);margin:0 0 1rem; }
+    .body { font-family:var(--font-serif);font-size:1.05rem;line-height:1.8;color:var(--color-text-main);margin:0 0 1rem; }
     .cw { background:var(--color-bg-offset);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0 2rem; }
     .ct { font-family:var(--font-sans);font-size:.9rem;font-weight:700;color:var(--color-text-main);margin:0 0 .25rem; }
     .cs { font-family:var(--font-sans);font-size:.8rem;color:var(--color-text-muted);margin:0 0 1.25rem; }
@@ -57,13 +56,13 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
     <div class="pw">
       <p class="eyebrow">Working Paper No. 01 · October 2024</p>
       <h1 class="ptitle">{title}</h1>
-      <p class="deck">The number families use to compare nursing homes is a quarterly average that treats all seven days equally. The daily data reveals a staffing week with a distinct shape, and four of its days are not what the published figure describes.</p>
+      <p class="deck">The number families use to compare nursing homes is a quarterly average that treats all seven days equally. The daily data reveals a staffing week with a distinct shape — and four of its days are not what the published figure describes.</p>
       <div class="meta">
         <span>David Zatara</span>
         <span>CMS PBJ · 2017Q1–2020Q2</span>
         <span>15,829 facilities · 10.8M facility-days</span>
       </div>
-      <span class="badge">Preprint, not peer-reviewed</span>
+      <span class="badge">Preprint — not peer-reviewed</span>
       <hr class="rule" />
 
       <div class="abstract">
@@ -72,23 +71,23 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
       </div>
 
       <p class="sh">1. The shape of the staffing week</p>
-      <p class="body">Coverage peaks on Tuesday and Wednesday at 3.96 nurse hours per resident. Thursday holds near that level. Friday drops 3.4% from peak. Saturday drops another 14%. Sunday reaches 3.24, an 18.2% decline from Wednesday. Three days carry full coverage. Four days do not. The quarterly average treats all seven as identical.</p>
+      <p class="body">Coverage peaks on Tuesday and Wednesday at 3.96 nurse hours per resident. Thursday holds near that level. Friday drops 3.4% from peak. Saturday drops another 14%. Sunday reaches 3.24 — an 18.2% decline from Wednesday. Three days carry full coverage. Four days do not. The quarterly average treats all seven as identical.</p>
       <div class="cw">
-        <p class="ct">Median HPRD by day of week, grand average across 10 quarters</p>
+        <p class="ct">Median HPRD by day of week — grand average across 10 quarters</p>
         <p class="cs">10.8 million facility-days. Every bar is real data.</p>
-        <div class="ccw" style="height:290px"><canvas id="c1" role="img" aria-label="HPRD peaks Wednesday 3.96, bottoms Sunday 3.24, an 18% drop"></canvas></div>
+        <div class="ccw" style="height:290px"><canvas id="c1" role="img" aria-label="HPRD peaks Wednesday 3.96, bottoms Sunday 3.24 — an 18% drop"></canvas></div>
         <div class="legend">
           <span><span class="ld" style="background:#2a78d6"></span>Peak coverage (Tue–Thu)</span>
           <span><span class="ld" style="background:#eda100"></span>Transition (Mon, Fri)</span>
           <span><span class="ld" style="background:#eb6834"></span>Weekend (Sat–Sun)</span>
         </div>
       </div>
-      <p class="body">For a typical facility with 78 residents, the Wednesday-to-Sunday difference is 56 nurse hours, or six eight-hour shifts gone from the building. Every week, at nearly every facility in the country.</p>
+      <p class="body">For a typical facility with 78 residents, the Wednesday-to-Sunday difference is 56 nurse hours — six eight-hour shifts gone from the building. Every week, at nearly every facility in the country.</p>
 
       <p class="sh">2. The gap does not close</p>
       <p class="body">Across 10 consecutive quarters, the weekday-weekend gap held within a 1.5 percentage point band. CMS has had this daily data since 2016. The gap did not narrow.</p>
       <div class="cw">
-        <p class="ct">Weekday vs weekend HPRD, national medians, 2017–2020</p>
+        <p class="ct">Weekday vs weekend HPRD — national medians, 2017–2020</p>
         <p class="cs">Dashed line: 3.48 HPRD proposed federal minimum</p>
         <div class="ccw" style="height:260px"><canvas id="c2" role="img" aria-label="Weekday near 3.87, weekend near 3.25, gap persists every quarter"></canvas></div>
         <div class="legend">
@@ -100,13 +99,13 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
       <p class="sh">3. The pattern is universal</p>
       <p class="body">Sixty-one percent of facility-quarters show a weekend drop between 10% and 20%. Only 0.4% show weekends staffed equal to or above weekdays. The gap appears in for-profit and nonprofit facilities, in 1-star and 5-star facilities, in large chains and independents.</p>
       <div class="cw">
-        <p class="ct">Distribution of weekend staffing drops across 146,241 facility-quarters</p>
+        <p class="ct">Distribution of weekend staffing drops — 146,241 facility-quarters</p>
         <p class="cs">Share of facility-quarters in each drop range</p>
         <div class="ccw" style="height:240px"><canvas id="c3" role="img" aria-label="Bell curve centered on 15-20% drop; most facilities in that range"></canvas></div>
       </div>
 
       <p class="sh">4. What the federal minimum looks like measured by day</p>
-      <p class="body">CMS finalized a 3.48 HPRD minimum in April 2024. Measured against daily data rather than the quarterly average, the compliance picture changes completely, and the change is stable across every quarter in the dataset.</p>
+      <p class="body">CMS finalized a 3.48 HPRD minimum in April 2024. Measured against daily data rather than the quarterly average, the compliance picture changes completely — and the change is stable across every quarter in the dataset.</p>
       <div class="cw">
         <p class="ct">Facilities meeting the 3.48 HPRD standard: weekday vs weekend</p>
         <p class="cs">Gap holds near 38 percentage points across all 10 quarters</p>
@@ -136,7 +135,7 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
       </div>
 
       <p class="sh">6. What a mandate does to the weekend floor</p>
-      <p class="body">California's weekend drop is 10.9% versus 16.7% for every other state, a gap of nearly six percentage points sustained across all 10 quarters. California is the only large state with mandatory minimum staffing ratios. For a 78-resident facility, the California-to-Alabama difference is approximately 22 nurse hours every weekend day.</p>
+      <p class="body">California's weekend drop is 10.9% versus 16.7% for every other state — nearly six percentage points, sustained across all 10 quarters. California is the only large state with mandatory minimum staffing ratios. For a 78-resident facility, the California-to-Alabama difference is approximately 22 nurse hours every weekend day.</p>
       <div class="cw">
         <p class="ct">California vs all other states: weekend HPRD by quarter</p>
         <p class="cs">California's floor stays consistently above the national figure for three straight years</p>
@@ -161,7 +160,7 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
       </div>
 
       <p class="sh">8. The metric that improved during the crisis</p>
-      <p class="body">In 2020 Q2, national HPRD rose 4% as COVID emptied facilities. Resident census fell 9.1%. Same staff, fewer residents, better-looking ratio, during the worst quarter nursing homes had faced in decades.</p>
+      <p class="body">In 2020 Q2, national HPRD rose 4% as COVID emptied facilities. Resident census fell 9.1%. Same staff, fewer residents, better-looking ratio — during the worst quarter nursing homes had faced in decades.</p>
       <div class="cw">
         <p class="ct">HPRD rising as census falls: the COVID Q2 2020 artifact</p>
         <p class="cs">The staffing metric improved as conditions worsened</p>
@@ -177,7 +176,7 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
         <p class="li"><strong>Whether the weekend drop causes harm.</strong> This paper measures a staffing pattern. Connecting it to patient outcomes requires inspection deficiency and Medicare claims data.</p>
         <p class="li"><strong>Why the drop exists.</strong> Scheduling norms, pay differentials, weekend labor supply, and ownership structure are all plausible drivers. This data cannot separate them.</p>
         <p class="li"><strong>Whether the pattern held after mid-2020.</strong> This dataset ends in 2020 Q2. Post-COVID staffing dynamics may have changed the picture.</p>
-        <p class="li"><strong>Whether the California effect is causal.</strong> Consistent with mandatory minimums compressing the weekend reduction, but observational data cannot establish causation.</p>
+        <p class="li"><strong>Whether the California effect is causal.</strong> Consistent with mandatory minimums compressing the weekend reduction — but observational data cannot establish causation.</p>
       </div>
 
       <button class="tb" onclick="var d=document.getElementById('d1');d.style.display=d.style.display==='block'?'none':'block'">▸ Data and method</button>
@@ -212,24 +211,10 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
   <script>
-  // The header toggle sets data-theme on <html>. Reading prefers-color-scheme
-  // instead left all eight charts in light mode on a dark page.
-  function renderCharts() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
     const grid = isDark ? '#334155' : '#eaeaea';
     const txt  = isDark ? '#94a3b8' : '#555555';
     const surf = isDark ? '#1a2438' : '#f8fafc';
-
-    // Clear anything a previous render left behind.
-    document.querySelectorAll('canvas').forEach(cv => {
-      const existing = Chart.getChart(cv);
-      if (existing) existing.destroy();
-    });
-    const mapEl = document.getElementById('map');
-    const barEl = document.getElementById('legend-bar');
-    if (mapEl) mapEl.innerHTML = '';
-    if (barEl) barEl.innerHTML = '';
-
     const Q = ['2017Q1','2017Q2','2017Q3','2017Q4','2018Q4','2019Q1','2019Q2','2019Q3','2019Q4','2020Q2'];
 
     new Chart(document.getElementById('c1'),{type:'bar',data:{labels:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],datasets:[{data:[3.841,3.937,3.965,3.927,3.826,3.288,3.238],backgroundColor:['#eda100','#2a78d6','#2a78d6','#2a78d6','#eda100','#eb6834','#eb6834'],borderRadius:4,maxBarThickness:56},{type:'line',data:[3.841,3.937,3.965,3.927,3.826,3.288,3.238],borderColor:isDark?'rgba(255,255,255,.15)':'rgba(0,0,0,.12)',borderWidth:1.5,borderDash:[4,3],pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toFixed(3)+' HPRD',afterLabel:c=>((c.parsed.y-3.965)/3.965*100).toFixed(1)+'% vs Wednesday'}}},scales:{x:{grid:{display:false},ticks:{color:txt,font:{size:12}}},y:{min:3.0,max:4.1,grid:{color:grid},ticks:{color:txt,font:{size:11},callback:v=>v.toFixed(1)},border:{display:false}}}}});
@@ -269,14 +254,6 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
     const ht=[3.654,3.679,3.668,3.679,3.718,3.693,3.708,3.708,3.703,3.851];
     const ct=[80.9,79.9,79.7,79.7,78.9,79.0,78.5,78.6,78.9,71.7];
     new Chart(document.getElementById('c8'),{type:'line',data:{labels:Q,datasets:[{label:'HPRD',data:ht,borderColor:'#2a78d6',backgroundColor:'rgba(42,120,214,.06)',fill:true,borderWidth:2,pointRadius:4,pointBackgroundColor:'#2a78d6',pointBorderColor:surf,pointBorderWidth:2,yAxisID:'y',tension:.3},{label:'Census',data:ct,borderColor:'#eb6834',backgroundColor:'rgba(235,104,52,.06)',fill:true,borderWidth:2,pointRadius:4,pointBackgroundColor:'#eb6834',pointBorderColor:surf,pointBorderWidth:2,yAxisID:'y1',tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:txt,font:{size:10},maxRotation:45,autoSkip:false}},y:{position:'left',min:3.5,max:4.0,grid:{color:grid},ticks:{color:'#2a78d6',font:{size:11},callback:v=>v.toFixed(2)},border:{display:false},title:{display:true,text:'HPRD',color:'#2a78d6',font:{size:11}}},y1:{position:'right',min:65,max:85,grid:{display:false},ticks:{color:'#eb6834',font:{size:11}},border:{display:false},title:{display:true,text:'Daily census',color:'#eb6834',font:{size:11}}}}}});
-  }
-
-  renderCharts();
-
-  new MutationObserver(renderCharts).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-  });
   </script>
 </body>
 </html>

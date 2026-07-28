@@ -3,7 +3,6 @@ import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { SITE_TITLE, UMAMI_SRC, UMAMI_WEBSITE_ID } from '../consts';
 import { url } from '../utils/paths';
-import SiteSchema from './SiteSchema.astro';
 
 interface Props {
 	title: string;
@@ -44,9 +43,6 @@ const imageUrl = typeof image === 'string'
 ---
 
 <meta charset="utf-8" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
 <script is:inline data-cfasync="false">
 	(() => {
 		const root = document.documentElement;
@@ -70,24 +66,24 @@ const imageUrl = typeof image === 'string'
 	})();
 </script>
 <style is:inline>
-	/* CSS variables inline, available immediately in all modes (dev + prod), before any external CSS */
+	/* CSS variables inline — available immediately in all modes (dev + prod), before any external CSS */
 	:root {
 		--color-bg: #ffffff;
-		--color-bg-offset: #f8fafc;
-		--color-bg-header: rgba(255, 255, 255, 0.88);
-		--color-text-main: #14161a;
-		--color-text-muted: #5a6270;
+		--color-bg-offset: #ffffff;
+		--color-bg-header: rgba(255, 255, 255, 0.85);
+		--color-text-main: #1a1a1a;
+		--color-text-muted: #555555;
 		--color-accent: #003366;
-		--color-border: #e4e7ec;
+		--color-border: #eaeaea;
 	}
 	[data-theme='dark'] {
-		--color-bg: #0f1117;
-		--color-bg-offset: #181c24;
-		--color-bg-header: rgba(15, 17, 23, 0.85);
-		--color-text-main: #e8eaf0;
-		--color-text-muted: #8b95a8;
-		--color-accent: #5b9cf6;
-		--color-border: #2a3040;
+		--color-bg: #0f172a;
+		--color-bg-offset: #0f172a;
+		--color-bg-header: rgba(15, 23, 42, 0.8);
+		--color-text-main: #e2e8f0;
+		--color-text-muted: #94a3b8;
+		--color-accent: #60a5fa;
+		--color-border: #334155;
 	}
 	html, body { min-height: 100%; background-color: var(--color-bg); }
 	@media (prefers-color-scheme: dark) {
@@ -95,7 +91,7 @@ const imageUrl = typeof image === 'string'
 	}
 	html[data-theme='dark'], html[data-theme='dark'] body { background-color: var(--color-bg); color-scheme: dark; }
 	html[data-theme='light'], html[data-theme='light'] body { background-color: var(--color-bg); color-scheme: light; }
-	/* Critical header layout, prevents FOUC before component CSS loads */
+	/* Critical header layout — prevents FOUC before component CSS loads */
 	header {
 		position: sticky;
 		top: 0;
@@ -113,7 +109,7 @@ const imageUrl = typeof image === 'string'
 		height: 4.5rem;
 	}
 	header { background-color: var(--color-bg-header); }
-	/* Critical card backgrounds, prevents white flash in dark mode */
+	/* Critical card backgrounds — prevents white flash in dark mode */
 	.project-card, .interactive-card, .pi-card, .collab-card, .team-card {
 		background-color: var(--color-bg-offset);
 		border-color: var(--color-border);
@@ -182,8 +178,6 @@ const imageUrl = typeof image === 'string'
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={imageUrl} />
-
-<SiteSchema />
 
 <!-- Umami Analytics -->
 {UMAMI_WEBSITE_ID && (

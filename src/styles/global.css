@@ -1,47 +1,52 @@
-/* David Zatara — design tokens and base styles.
-   Typography: Public Sans (Google Fonts, loaded in BaseHead.astro).
-   No serif anywhere — full sans, analyst/gov-data register.
-   Color: near-black #14161a as the dominant text/heading color;
-   navy #003366 reserved for links and interactive accents only. */
+/* Academic Portfolio Theme */
 
 :root {
-	--font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	--font-serif: var(--font-sans);
+	/* Typography */
+	--font-sans: 'Atkinson', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--font-serif: "Georgia", "Times New Roman", Times, serif;
 
-	/* LIGHT THEME */
+	/* --- LIGHT THEME (Default) --- */
 	--color-bg: #ffffff;
+	/* Card / panel surface. Must differ from --color-bg or every card on the
+	   site renders as a borderless-looking outline with no visual weight. */
 	--color-bg-offset: #f8fafc;
-	--color-bg-header: rgba(255, 255, 255, 0.88);
-	--color-text-main: #14161a;
-	--color-text-muted: #5a6270;
+	/* Clean white for premium feel */
+	--color-bg-header: rgba(255, 255, 255, 0.85);
+	--color-text-main: #1a1a1a;
+	--color-text-muted: #555555;
 	--color-accent: #003366;
-	--color-accent-light: #e8f0fa;
-	--color-border: #e4e7ec;
-	--color-header-border: rgba(0, 0, 0, 0.07);
-	--color-bg-mobile-menu: rgba(255, 255, 255, 0.96);
+	/* Oxford Blue */
+	--color-accent-light: #e6f0fa;
+	--color-border: #eaeaea;
+	--color-header-border: rgba(0, 0, 0, 0.08);
+	--color-bg-mobile-menu: rgba(255, 255, 255, 0.95);
 
-	/* Spacing and UI */
+	/* Spacing & UI */
 	--max-width: 960px;
-	--radius: 6px;
+	--radius: 8px;
 	--shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-	--shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-	--shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08);
+	--shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+	--shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
 }
 
+/* --- DARK THEME --- */
 [data-theme="dark"] {
-	--color-bg: #0f1117;
-	--color-bg-offset: #181c24;
-	--color-bg-header: rgba(15, 17, 23, 0.85);
-	--color-text-main: #e8eaf0;
-	--color-text-muted: #8b95a8;
-	--color-accent: #5b9cf6;
-	--color-accent-light: #1a2d50;
-	--color-border: #2a3040;
-	--color-header-border: rgba(255, 255, 255, 0.08);
-	--color-bg-mobile-menu: rgba(15, 17, 23, 0.96);
+	--color-bg: #0f172a;
+	/* Deep Slate (Slate-900) */
+	--color-bg-offset: #1a2438;
+	/* Seamless: Same as main BG for a unified, infinite canvas look */
+	--color-bg-header: rgba(15, 23, 42, 0.8);
+	--color-text-main: #e2e8f0;
+	--color-text-muted: #94a3b8;
+	--color-accent: #60a5fa;
+	/* Electric Blue */
+	--color-accent-light: #1e3a8a;
+	--color-border: #334155;
+	--color-header-border: rgba(255, 255, 255, 0.1);
+	--color-bg-mobile-menu: rgba(15, 23, 42, 0.95);
 
-	--shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-	--shadow-md: 0 4px 6px rgba(0, 0, 0, 0.45);
+	--shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+	--shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5);
 	--shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
 }
 
@@ -50,106 +55,120 @@ html {
 	scroll-behavior: smooth;
 }
 
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--color-bg); }
-::-webkit-scrollbar-thumb { background-color: var(--color-border); border-radius: 10px; border: 2px solid var(--color-bg); }
-::-webkit-scrollbar-thumb:hover { background-color: var(--color-text-muted); }
+/* Minimal Scrollbar for Browser and Modals */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
 
-*, *:before, *:after { box-sizing: inherit; }
+::-webkit-scrollbar-track {
+	background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--color-border);
+	border-radius: 10px;
+	border: 2px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: var(--color-text-muted);
+}
+
+*,
+*:before,
+*:after {
+	box-sizing: inherit;
+}
 
 body {
 	font-family: var(--font-sans);
 	background-color: var(--color-bg);
 	color: var(--color-text-main);
-	line-height: 1.65;
+	line-height: 1.6;
 	margin: 0;
-	font-size: 17px;
-	transition: background-color 0.25s ease, color 0.25s ease;
+	font-size: 18px;
+	transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 main {
 	width: 100%;
 	max-width: var(--max-width);
 	margin: 0 auto;
-	padding: 2.5rem 1rem 3rem;
+	padding: 3rem 1rem;
 }
 
-.page-header {
-	margin-bottom: 2.5rem;
-	padding-bottom: 1.5rem;
-	border-bottom: 1px solid var(--color-border);
-}
-.page-header h1 { margin: 0 0 0.5rem; }
-.page-header .page-intro { margin: 0; }
-
-.page-eyebrow {
-	font-family: var(--font-sans);
-	font-size: 0.7rem;
-	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--color-accent);
-	margin: 0 0 0.5rem;
-}
-
-/* Headings: Public Sans throughout, no serif. Weight 600 for h1, 500 for h2/h3. */
-h1, h2, h3, h4, h5 {
-	font-family: var(--font-sans);
+h1,
+h2,
+h3,
+h4,
+h5 {
+	font-family: var(--font-serif);
 	color: var(--color-text-main);
-	font-weight: 600;
+	font-weight: 700;
 	line-height: 1.2;
 	margin-bottom: 0.75rem;
 }
 
+/* Type scale. One ratio (~1.25) applied site-wide so a heading level means the
+   same thing on every page. Page templates should NOT override these sizes,
+   before this was centralised the six top-level pages rendered h1 at 35.2px,
+   40px, 48px, and 51.2px, which read as four different sites. */
 h1 {
-	font-size: 2.5rem;
+	font-size: 2.75rem;   /* 44px */
 	line-height: 1.15;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.015em;
 	margin-top: 0;
-	font-weight: 600;
+}
+
+/* 44px is too large on a phone, it wraps awkwardly and eats the first screen.
+   One step down below the tablet breakpoint. */
+@media (max-width: 768px) {
+	h1 { font-size: 2.125rem; }  /* 34px */
+	h2 { font-size: 1.625rem; }  /* 26px */
+	h3 { font-size: 1.3rem; }    /* ~21px */
 }
 
 h2 {
-	font-size: 1.5rem;
+	font-size: 2rem;      /* 32px */
 	margin-top: 2rem;
-	font-weight: 500;
-	/* No underline, no border. Let whitespace do the work. */
-	border-bottom: none;
-	padding-bottom: 0;
-	display: block;
+	border-bottom: 2px solid var(--color-accent);
+	padding-bottom: 0.5rem;
+	display: inline-block;
 }
 
 h3 {
-	font-size: 1.1rem;
-	font-weight: 500;
-	color: var(--color-text-main);
+	font-size: 1.35rem;    /* ~22px, clearly below h2's 32px */
+	color: var(--color-accent);
 	margin-top: 1.5rem;
 }
 
-@media (max-width: 768px) {
-	h1 { font-size: 1.9rem; }
-	h2 { font-size: 1.3rem; }
-	h3 { font-size: 1rem; }
-}
-
-strong, b {
-	font-weight: 600;
+/* Body emphasis. Atkinson ships 400 and 700 only, so 700 is the real bold
+   (600 rendered as synthetic bold and read as muddy). Emphasized keywords in
+   prose also take the main text color so they lift off the muted body copy. */
+strong,
+b {
+	font-weight: 700;
 	color: var(--color-text-main);
 }
 
+/* Standfirst / deck: the line under an h1. Sans, uppercase, muted, used on
+   the home hero and available to any page that needs a subtitle. Semantically
+   a <p>, not an <h2>, so it never competes with the heading hierarchy. */
 .standfirst {
 	font-family: var(--font-sans);
-	font-size: 0.8rem;
-	font-weight: 600;
-	line-height: 1.5;
-	letter-spacing: 0.07em;
+	font-size: 0.95rem;
+	font-weight: 700;
+	line-height: 1.55;
+	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	color: var(--color-text-muted);
 	margin: 0 0 1.5rem;
 }
 
+/* Page intro paragraph under an h1 on index-style pages. */
 .page-intro {
-	font-size: 1.1rem;
+	font-size: 1.15rem;
 	line-height: 1.7;
 	color: var(--color-text-muted);
 	max-width: 62ch;
@@ -160,47 +179,34 @@ p {
 	color: var(--color-text-muted);
 }
 
-/* Links: navy reserved for links only. */
 a {
 	color: var(--color-accent);
 	text-decoration: none;
-	transition: opacity 0.15s;
+	transition: 0.2s;
 }
 
 a:hover {
-	opacity: 0.75;
+	opacity: 0.8;
 	text-decoration: underline;
 }
 
 /* Buttons */
 .btn {
 	display: inline-block;
-	background-color: var(--color-text-main);
+	background-color: var(--color-accent);
 	color: var(--color-bg);
-	font-family: var(--font-sans);
-	font-weight: 600;
-	font-size: 0.9rem;
-	padding: 0.5rem 1.1rem;
-	border-radius: var(--radius);
+	font-weight: 700;
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
 	text-decoration: none !important;
-	letter-spacing: 0.01em;
-	transition: opacity 0.15s;
 }
-
-.btn:hover { opacity: 0.85; }
 
 .btn-outline {
 	background: transparent;
-	border: 1px solid var(--color-border);
-	color: var(--color-text-main);
-	padding: 0.5rem 1.1rem;
-	border-radius: var(--radius);
-	font-weight: 600;
-	font-size: 0.9rem;
-}
-
-.btn-outline:hover {
-	border-color: var(--color-text-muted);
+	border: 1px solid var(--color-accent);
+	color: var(--color-accent);
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
 }
 
 /* Grids */
@@ -218,12 +224,12 @@ a:hover {
 	margin-top: 2rem;
 }
 
-/* Author link */
+/* Tooltip / Author Hover */
 .author-link {
 	position: relative;
 	display: inline-block;
 	cursor: pointer;
-	border-bottom: 1px dotted var(--color-text-muted);
+	border-bottom: 1px dotted var(--color-accent);
 	color: var(--color-text-main);
 }
 
@@ -284,12 +290,21 @@ a:hover {
 	margin-bottom: 0.25rem;
 }
 
-/* BibTeX scrollbar */
-.bibtex-panel::-webkit-scrollbar { height: 6px; }
-.bibtex-panel::-webkit-scrollbar-track { background: transparent; }
-.bibtex-panel::-webkit-scrollbar-thumb { background-color: var(--color-border); border-radius: 10px; }
+/* Minimal Scrollbar for BibTeX panel */
+.bibtex-panel::-webkit-scrollbar {
+	height: 6px;
+}
 
-/* Blog row listing */
+.bibtex-panel::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.bibtex-panel::-webkit-scrollbar-thumb {
+	background-color: var(--color-border);
+	border-radius: 10px;
+}
+
+/* Blog Row Listing */
 .blog-row {
 	display: flex;
 	gap: 1.5rem;
@@ -298,40 +313,46 @@ a:hover {
 	align-items: flex-start;
 }
 
-.blog-row:first-child { padding-top: 0; }
-.blog-row:last-child { border-bottom: none; }
+.blog-row:first-child {
+	padding-top: 0;
+}
+
+.blog-row:last-child {
+	border-bottom: none;
+}
 
 .blog-row img {
 	width: 200px;
 	height: 120px;
 	object-fit: cover;
-	border-radius: var(--radius);
+	border-radius: 6px;
 	flex-shrink: 0;
 }
 
-.blog-content { flex: 1; }
+.blog-content {
+	flex: 1;
+}
 
 .blog-title {
 	margin: 0 0 0.5rem 0;
-	font-size: 1.2rem;
-	font-family: var(--font-sans);
-	font-weight: 600;
+	font-size: 1.4rem;
+	font-family: var(--font-serif);
 	color: var(--color-text-main);
 }
 
 .blog-meta {
-	font-size: 0.85rem;
+	font-size: 0.9rem;
 	color: var(--color-text-muted);
 	margin-bottom: 0.5rem;
 }
 
 .blog-desc {
 	margin: 0;
-	font-size: 0.95rem;
+	font-size: 1rem;
 	color: var(--color-text-muted);
 }
 
-/* Publication list */
+/* Publication List */
 .publication-item {
 	margin-bottom: 1.5rem;
 	padding-bottom: 1.5rem;
@@ -339,50 +360,69 @@ a:hover {
 }
 
 .pub-title {
-	font-weight: 600;
-	font-size: 1rem;
+	font-weight: 700;
+	font-size: 1.1rem;
 	color: var(--color-text-main);
 	display: block;
 }
 
-.pub-authors { margin: 0.25rem 0; color: var(--color-text-muted); }
-.pub-venue { font-style: italic; color: var(--color-text-muted); }
+.pub-authors {
+	margin: 0.25rem 0;
+	color: var(--color-text-muted);
+}
 
-/* Team card — de-centred, no circle border */
-.team-card { text-align: left; }
+.pub-venue {
+	font-style: italic;
+	color: var(--color-text-muted);
+}
+
+/* Team Card */
+.team-card {
+	text-align: center;
+}
 
 .team-avatar {
-	width: 80px;
-	height: 80px;
-	border-radius: var(--radius);
+	width: 140px;
+	height: 140px;
+	border-radius: 50%;
 	object-fit: cover;
-	margin-bottom: 0.75rem;
+	margin-bottom: 1rem;
+	border: 3px solid var(--color-accent-light);
 }
 
 .team-name {
-	font-weight: 600;
-	font-size: 1rem;
+	font-weight: 700;
+	font-size: 1.1rem;
 	display: block;
 	color: var(--color-text-main);
 }
 
 .team-role {
-	font-size: 0.85rem;
-	color: var(--color-text-muted);
+	font-size: 0.9rem;
+	color: var(--color-accent);
 	display: block;
 	margin-bottom: 0.5rem;
 }
 
-/* Project card */
+/* Project Card Override */
 .project-card {
 	background-color: var(--color-bg-offset);
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
 }
 
-[data-theme="dark"] img { filter: brightness(0.88); }
+/* Dark mode optimization for images */
+[data-theme="dark"] img {
+	filter: brightness(0.9);
+}
 
 @media (max-width: 720px) {
-	.blog-row { flex-direction: column; }
-	.blog-row img { width: 100%; height: auto; }
+	.blog-row {
+		flex-direction: column;
+	}
+
+	.blog-row img {
+		width: 100%;
+		height: auto;
+	}
 }
