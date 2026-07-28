@@ -3,144 +3,125 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
-import bibFileRaw from '../data/publications.bib?raw';
 import { getCollection } from 'astro:content';
 import { url } from '../utils/paths';
 
-const notes = (await getCollection('blog')).sort(
+const allPosts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const papers = allPosts
+	.filter((p) => p.data.category === 'working-paper')
+	.sort((a, b) => (b.data.paperNumber ?? 0) - (a.data.paperNumber ?? 0));
+
+const notes = allPosts.filter((p) => p.data.category === 'note');
+const practice = allPosts.filter((p) => p.data.category === 'practice');
 
 function fmtDate(d: Date): string {
 	return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 }
-
-interface Author { first: string; last: string; }
-interface BibEntry { type: string; key: string; fields: Record<string, string>; authors: Author[]; }
-
-function parseBibTeX(input: string): BibEntry[] {
-    const entries: BibEntry[] = [];
-    const rawEntries = input.split(/@(\w+)\s*\{/g).slice(1);
-    for (let i = 0; i < rawEntries.length; i += 2) {
-        const type = rawEntries[i].trim();
-        const body = rawEntries[i+1];
-        if (!body) continue;
-        const keyMatch = body.match(/^\s*([^,]+),/);
-        const key = keyMatch ? keyMatch[1].trim() : 'unknown';
-        const fields: Record<string, string> = { title: "Untitled", year: "0000" };
-        const fieldRegex = /(\w+)\s*=\s*(?:\{((?:[^{}]|{[^{}]*})*)\}|"((?:[^"]|\\")*)"|(\d+))/g;
-        let match;
-        while ((match = fieldRegex.exec(body)) !== null) {
-            const fieldKey = match[1].toLowerCase();
-            const val = match[2] || match[3] || match[4] || "";
-            fields[fieldKey] = val.replace(/\s+/g, ' ').trim();
-        }
-        let authors: Author[] = [];
-        if (fields.author) {
-            authors = fields.author.split(/\s+and\s+/i).map(str => {
-                const parts = str.split(',');
-                if (parts.length > 1) return { first: parts[1].trim(), last: parts[0].trim() };
-                const names = str.trim().split(' ');
-                const last = names.pop() || "";
-                return { first: names.join(' '), last };
-            });
-        }
-        entries.push({ type, key, fields, authors });
-    }
-    return entries;
-}
-
-const publications = parseBibTeX(bibFileRaw).sort((a, b) =>
-    (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0)
-);
-
-// Working Papers lead; Methods Notes follow. Within each, newest first.
-const workingPapers = publications.filter(p => /working/i.test(p.fields.type || ''));
-const methodsNotes  = publications.filter(p => !/working/i.test(p.fields.type || ''));
-
-const formatAuthor = (auth: Author) => auth.first ? `${auth.first} ${auth.last}` : auth.last;
-
-// Map a BibTeX entry to its on-site paper page when one exists.
-const paperPages: Record<string, string> = {
-  'zatara2024staffingweek': '/papers/01-staffing-week-shape',
-  'zatara2026twoways': '/papers/02-two-ways-the-number-lies',
-};
-const paperHref = (entry: BibEntry) =>
-  paperPages[entry.key] ? url(paperPages[entry.key]) : (entry.fields.url || null);
 ---
 
 <!doctype html>
 <html lang="en">
 <head>
-  <BaseHead title={`Research | ${SITE_TITLE}`} description="Independent research using public healthcare data, plus shorter method notes on measurement and operations." />
+  <BaseHead title={`Research | ${SITE_TITLE}`} description="Data analysis and methods notes on healthcare operations. Each piece states what it found, what data it used, and what it could not determine." />
   <style>
-    .page-intro { font-size: 1.05rem; line-height: 1.7; color: var(--color-text-muted); max-width: 46rem; }
-    .section-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); font-weight: 700; margin: 3rem 0 0.25rem; }
-    .section-sub { font-size: 0.9rem; color: var(--color-text-muted); margin: 0 0 1.25rem; }
+    .page-intro { font-size: 1.05rem; line-height: 1.7; color: var(--color-text-muted); max-width: 46rem; margin-bottom: 2.5rem; }
 
-    .paper-card { display: block; border: 1px solid var(--color-border); border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-    .paper-card:hover { border-color: var(--color-accent); box-shadow: var(--shadow-md); }
-    .paper-card-badge { display: inline-block; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; background: var(--color-accent-light); color: var(--color-accent); font-weight: 700; margin-bottom: 0.75rem; }
-    .paper-card-title { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.3; color: var(--color-text-main); margin: 0 0 0.5rem; }
+    .section { margin-bottom: 3rem; }
+    .section-header { margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--color-border); }
+    .section-title { font-size: 1.15rem; font-weight: 600; color: var(--color-text-main); margin: 0 0 0.25rem; }
+    .section-explain { font-size: 0.88rem; color: var(--color-text-muted); margin: 0; line-height: 1.5; }
+
+    .paper-card { display: block; border: 1px solid var(--color-border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; text-decoration: none; transition: border-color 0.15s ease; }
+    .paper-card:hover { border-color: var(--color-accent); text-decoration: none; }
+    .paper-card-label { display: inline-block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 3px; border: 1px solid var(--color-border); color: var(--color-text-muted); font-weight: 600; margin-bottom: 0.6rem; }
+    .paper-card-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; color: var(--color-text-main); margin: 0 0 0.5rem; }
     .paper-card:hover .paper-card-title { color: var(--color-accent); }
-    .paper-card-abstract { font-size: 0.93rem; line-height: 1.65; color: var(--color-text-muted); margin: 0 0 0.75rem; }
-    .paper-card-meta { font-size: 0.82rem; color: var(--color-text-muted); }
-    .paper-card-cta { font-size: 0.85rem; font-weight: 700; color: var(--color-accent); margin-top: 0.5rem; display: inline-block; }
+    .paper-card-desc { font-size: 0.9rem; line-height: 1.6; color: var(--color-text-muted); margin: 0 0 0.6rem; }
+    .paper-card-meta { font-size: 0.78rem; color: var(--color-text-muted); }
+    .paper-card-cta { font-size: 0.82rem; font-weight: 600; color: var(--color-accent); margin-top: 0.4rem; display: inline-block; }
 
-    .notes-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-border); margin-top: 1rem; }
-    .note-item { display: flex; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; transition: background-color 0.15s ease; }
-    .note-item:hover { background-color: var(--color-bg-offset); }
-    .note-date { flex-shrink: 0; width: 5rem; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; color: var(--color-accent); padding-top: 0.15rem; }
-    .note-body { display: flex; flex-direction: column; gap: 0.3rem; }
-    .note-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; color: var(--color-text-main); line-height: 1.3; }
-    .note-item:hover .note-title { color: var(--color-accent); }
-    .note-desc { font-size: 0.9rem; line-height: 1.5; color: var(--color-text-muted); }
+    .note-list { display: flex; flex-direction: column; }
+    .note-row { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; transition: background-color 0.1s ease; align-items: flex-start; }
+    .note-row:first-child { padding-top: 0; }
+    .note-row:last-child { border-bottom: none; }
+    .note-row:hover { background-color: var(--color-bg-offset); }
+    .note-date { flex-shrink: 0; width: 4.5rem; font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); padding-top: 0.15rem; }
+    .note-body { flex: 1; }
+    .note-title { font-weight: 600; font-size: 1rem; color: var(--color-text-main); line-height: 1.3; margin-bottom: 0.25rem; }
+    .note-row:hover .note-title { color: var(--color-accent); }
+    .note-desc { font-size: 0.85rem; line-height: 1.55; color: var(--color-text-muted); }
+
     @media (max-width: 600px) {
-      .note-item { flex-direction: column; gap: 0.4rem; }
+      .note-row { flex-direction: column; gap: 0.25rem; }
       .note-date { width: auto; }
-      .paper-card { padding: 1.25rem; }
+      .paper-card { padding: 1rem 1.25rem; }
     }
   </style>
 </head>
 <body>
   <Header />
   <main>
-    <h1>Research</h1>
-    <p class="page-intro">Independent analysis using public government data, alongside shorter method notes. Each piece states what it is based on and what it could not determine.</p>
+    <div class="page-header">
+      <h1>Research</h1>
+      <p class="page-intro">Each piece states what it found, what data it used, and what it could not determine.</p>
+    </div>
 
-    <p class="section-label">Working papers</p>
-    <p class="section-sub">Full empirical analyses with data, charts, and reproduction code.</p>
-    {workingPapers.map((entry) => {
-      const href = paperHref(entry);
-      return (
-        <a href={href || '#'} class="paper-card">
-          <span class="paper-card-badge">{entry.fields.number ? `Working Paper No. ${entry.fields.number.padStart(2,'0')}` : 'Working Paper'}</span>
-          <h2 class="paper-card-title">{entry.fields.title.replace(/[{}]/g, '')}</h2>
-          {entry.fields.abstract && (
-            <p class="paper-card-abstract">{entry.fields.abstract.replace(/[{}]/g, '').slice(0, 280)}{entry.fields.abstract.length > 280 ? '…' : ''}</p>
-          )}
-          <div class="paper-card-meta">
-            {entry.authors.map(a => formatAuthor(a)).join(', ')} · {entry.fields.year}
-          </div>
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Data analysis</h2>
+        <p class="section-explain">Full studies with public government data, charts, and code you can check.</p>
+      </div>
+      {papers.map((paper) => (
+        <a href={url(`/papers/${paper.data.paperSlug ?? paper.id}/`)} class="paper-card">
+          <span class="paper-card-label">Paper {paper.data.paperNumber?.toString().padStart(2, '0')}</span>
+          <h3 class="paper-card-title">{paper.data.title}</h3>
+          <p class="paper-card-desc">{paper.data.description}</p>
+          <div class="paper-card-meta">David Zatara · {fmtDate(paper.data.pubDate)}</div>
           <span class="paper-card-cta">Read the full paper with charts →</span>
-        </a>
-      );
-    })}
-    {workingPapers.length === 0 && <p>No working papers yet.</p>}
-
-    <p class="section-label">Method notes</p>
-    <p class="section-sub">Shorter writing on measurement, operations, and how the analysis is done.</p>
-    <div class="notes-list">
-      {notes.map((note) => (
-        <a href={url(`/blog/${note.id}/`)} class="note-item">
-          <span class="note-date">{fmtDate(note.data.pubDate)}</span>
-          <span class="note-body">
-            <span class="note-title">{note.data.title}</span>
-            <span class="note-desc">{note.data.description}</span>
-          </span>
         </a>
       ))}
     </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">How I think about measurement</h2>
+        <p class="section-explain">Shorter notes on problems I see repeatedly: numbers that hide their own gaps, handoffs nobody owns, automation applied in the wrong order.</p>
+      </div>
+      <div class="note-list">
+        {notes.map((note) => (
+          <a href={url(`/blog/${note.id}/`)} class="note-row">
+            <span class="note-date">{fmtDate(note.data.pubDate)}</span>
+            <span class="note-body">
+              <span class="note-title">{note.data.title}</span>
+              <span class="note-desc">{note.data.description}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {practice.length > 0 && (
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">What working together looks like</h2>
+          <p class="section-explain">Plain descriptions of how an engagement runs and when I am not the right fit.</p>
+        </div>
+        <div class="note-list">
+          {practice.map((post) => (
+            <a href={url(`/blog/${post.id}/`)} class="note-row">
+              <span class="note-date">{fmtDate(post.data.pubDate)}</span>
+              <span class="note-body">
+                <span class="note-title">{post.data.title}</span>
+                <span class="note-desc">{post.data.description}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
   </main>
   <Footer />
 </body>

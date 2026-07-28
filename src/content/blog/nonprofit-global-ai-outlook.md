@@ -1,6 +1,6 @@
 ---
 title: '92% of nonprofits use AI. Of those, 7% say it made a difference'
-description: 'Adoption is near-universal and impact is rare. Two structural reasons: AI gets added on the side of the boundary that already holds the power, and it erodes the skills of the people doing the work while making one expert capable of replacing a team.'
+description: 'Adoption is near-universal and impact is rare. AI tends to help the people giving instructions, not the people doing the work. And the people doing the work lose skills the longer the tool does it for them.'
 pubDate: '2026-07-25'
 authors: ['david-zatara']
 tags: ['sector-outlook', 'nonprofit', 'ai', 'process-analysis', 'measurement']
