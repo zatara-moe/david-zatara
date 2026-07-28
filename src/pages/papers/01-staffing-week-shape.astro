@@ -22,8 +22,8 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
     .abstract { background:var(--color-bg-offset);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:0 0 2rem; }
     .abstract-label { font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 .5rem; }
     .abstract-text { font-family:var(--font-serif);font-size:.97rem;line-height:1.75;color:var(--color-text-main);margin:0; }
-    .sh { font-family:var(--font-sans);font-size:.85rem;font-weight:700;color:var(--color-text-muted);letter-spacing:.03em;margin:2.5rem 0 .75rem;text-transform:uppercase; }
-    .body { font-family:var(--font-serif);font-size:1.05rem;line-height:1.8;color:var(--color-text-main);margin:0 0 1rem; }
+    .sh { font-family:var(--font-sans);font-size:1rem;font-weight:600;color:var(--color-text-main);letter-spacing:.01em;margin:2.75rem 0 .75rem;border-left:3px solid var(--color-accent);padding-left:.75rem; }
+    .body { font-family:var(--font-sans);font-size:1.05rem;line-height:1.85;color:var(--color-text-main);margin:0 0 1.5rem; }
     .cw { background:var(--color-bg-offset);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0 2rem; }
     .ct { font-family:var(--font-sans);font-size:.9rem;font-weight:700;color:var(--color-text-main);margin:0 0 .25rem; }
     .cs { font-family:var(--font-sans);font-size:.8rem;color:var(--color-text-muted);margin:0 0 1.25rem; }
@@ -32,9 +32,9 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
     .legend span { display:flex;align-items:center;gap:.3rem; }
     .ld { width:10px;height:10px;border-radius:2px;flex-shrink:0; }
     .stats { display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.25rem 0; }
-    .stat { background:var(--color-bg-offset);border-radius:var(--radius);padding:.9rem 1rem; }
-    .sn { font-size:1.5rem;font-weight:700;color:var(--color-text-main);line-height:1; }
-    .sl { font-size:.75rem;color:var(--color-text-muted);margin-top:.3rem;line-height:1.4; }
+    .stat { background:var(--color-bg-offset);border-radius:var(--radius);padding:1.1rem 1.25rem;border:1px solid var(--color-border); }
+    .sn { font-size:2.2rem;font-weight:700;color:var(--color-text-main);line-height:1;letter-spacing:-0.02em; }
+    .sl { font-size:.78rem;color:var(--color-text-muted);margin-top:.5rem;line-height:1.45; }
     .limits { border-left:3px solid var(--color-accent);padding:1rem 1.25rem;background:var(--color-accent-light);border-radius:0 var(--radius) var(--radius) 0;margin:2rem 0; }
     .li { font-size:.93rem;line-height:1.65;color:var(--color-text-main);margin:0 0 .6rem;padding-left:1rem;position:relative; }
     .li::before { content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--color-accent); }
@@ -172,7 +172,7 @@ const description = "Using 10.8 million facility-days of daily CMS staffing data
       </div>
 
       <div class="limits">
-        <p class="sh" style="margin-top:0;color:var(--color-accent)">What this analysis does not tell you</p>
+        <p class="sh" style="margin-top:0;border-left:none;padding-left:0;color:var(--color-accent)">What this analysis does not tell you</p>
         <p class="li"><strong>Whether the weekend drop causes harm.</strong> This paper measures a staffing pattern. Connecting it to patient outcomes requires inspection deficiency and Medicare claims data.</p>
         <p class="li"><strong>Why the drop exists.</strong> Scheduling norms, pay differentials, weekend labor supply, and ownership structure are all plausible drivers. This data cannot separate them.</p>
         <p class="li"><strong>Whether the pattern held after mid-2020.</strong> This dataset ends in 2020 Q2. Post-COVID staffing dynamics may have changed the picture.</p>
