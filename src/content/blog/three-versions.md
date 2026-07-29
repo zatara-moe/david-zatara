@@ -133,6 +133,26 @@ The currently published FY2015-16, FY2016-17, and FY2018-19 reports each carry a
 
 This is an observation, not a finding. It does not establish that those years had earlier versions with different values, only that the current files were issued long after the periods they describe. Testing whether the pattern documented here for FY2019-20 extends to other years would require locating the earlier files, which has not been done.
 
+### Some published values cannot be correct in any version
+
+Extracting the raw count tables across every available year surfaces arithmetic that cannot be correct regardless of any revision history.
+
+Of 199 county-year observations where both figures are published, 19 report more 14-day certifications than 72-hour holds. A 14-day certification follows a 72-hour hold. Under facility-based reporting a modest excess is possible, since a person may be held in one county and certified in another, but the magnitudes here are not modest.
+
+| County | Year | Adult 72-hour | 14-day | Ratio |
+|---|---|---|---|---|
+| Sonoma | FY2021-22 | 1,016 | 7,364 | 7.2 |
+| Sonoma | FY2020-21 | 907 | 5,005 | 5.5 |
+| Sacramento | FY2020-21 | 84 | 289 | 3.4 |
+| Monterey | FY2020-21 | 964 | 2,108 | 2.2 |
+| Riverside | FY2021-22 | 290 | 588 | 2.0 |
+
+Sonoma's rate table confirms the count table rather than correcting it, publishing 27.0 adult 72-hour detentions per 10,000 alongside 196.0 fourteen-day certifications per 10,000. A 14-day certification rate of 196 per 10,000 residents is not a possible value.
+
+A separate check runs the same test from the other direction. Dividing a published count by its published rate recovers the population denominator the department used. For most counties this returns a sensible figure: Los Angeles 7.7 million adults, Kern 626,000, Humboldt 108,000. For Ventura in fiscal year 2018-19 it returns 39,139, against an actual county population of roughly 840,000. Ventura also returns two incompatible populations in adjacent years.
+
+These are not revision artifacts. They appear inside single published documents and are internally inconsistent within them.
+
 ## What this does and does not support
 
 **Supported.**
@@ -145,6 +165,8 @@ This is an observation, not a finding. It does not establish that those years ha
 - No version contains language disclosing that it revises another.
 - The latest values are consistent with adjacent fiscal years and the earliest values are not.
 - As of July 28, 2026, the DHCS data page links the August 2022 version.
+- Across all available years, 19 of 199 county-year observations report more 14-day certifications than 72-hour holds, and in several cases the rate table confirms rather than corrects the count table.
+- Inverting a published rate against its published count returns an implausible population denominator for at least one county-year.
 
 **Not supported.**
 

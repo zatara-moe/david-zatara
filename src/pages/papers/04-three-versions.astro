@@ -101,7 +101,7 @@ const description = "Three documents on the California health department domain 
 
       <div class="abstract">
         <p class="abstract-label">Abstract</p>
-        <p class="abstract-text">California publishes annual county-level data on involuntary psychiatric detention under a statutory mandate. Three separate documents, all hosted on the state health department's own domain, all titled as the fiscal year 2019-20 report, carry publication dates of February 2021, July 2021, and August 2022. They do not agree. The statewide count of adult 72-hour detentions is 17,736 in the first, 29,117 in the second, and 117,620 in the third. Los Angeles County appears as 168 detentions in the first two and 38,849 in the third. None of the three documents contains any language indicating that it revises, corrects, or supersedes another. The department's own data page currently links the latest version, but the two superseded files remain live at their original addresses.</p>
+        <p class="abstract-text">California publishes annual county-level data on involuntary psychiatric detention under a statutory mandate. Three separate documents, all hosted on the state health department's own domain, all titled as the fiscal year 2019-20 report, carry publication dates of February 2021, July 2021, and August 2022. They do not agree. The statewide count of adult 72-hour detentions is 17,736 in the first, 29,117 in the second, and 117,620 in the third. Los Angeles County appears as 168 detentions in the first two and 38,849 in the third. None of the three documents contains any language indicating that it revises, corrects, or supersedes another. Separately, 19 of 199 county-year observations across all available years report more 14-day certifications than 72-hour holds, an arithmetic relationship that cannot hold under the reporting rules, and inverting a published rate against its published count returns an implausible population for at least one county-year. These are not revision artifacts; they are internally inconsistent within single published documents. The department's own data page currently links the latest FY2019-20 version, but the two superseded files remain live at their original addresses.</p>
       </div>
 
       <p class="sh">1. Why three versions is the finding</p>
@@ -205,7 +205,30 @@ const description = "Three documents on the California health department domain 
       <p class="body">The currently published FY2015-16, FY2016-17, and FY2018-19 reports each carry a date stamp of October 2021, several years after their respective fiscal years closed. Multiple historical years appear to have been republished in a single month.</p>
       <p class="body">This is an observation, not a finding. It does not establish that those years had earlier versions with different values, only that the current files were issued long after the periods they describe. Testing whether the pattern documented here extends to other years would require locating the earlier files, which has not been done.</p>
 
-      <p class="sh">9. What this does and does not support</p>
+      <p class="sh">9. Some published values cannot be correct in any version</p>
+      <p class="body">Extracting the raw count tables across every available year surfaces arithmetic that cannot be correct regardless of any revision history.</p>
+      <p class="body">Of 199 county-year observations where both figures are published, 19 report more 14-day certifications than 72-hour holds. A 14-day certification follows a 72-hour hold. Under facility-based reporting a modest excess is possible, since a person may be held in one county and certified in another, but the magnitudes here are not modest.</p>
+
+      <div class="cw">
+        <p class="ct">A 14-day certification cannot outnumber the 72-hour holds that precede it</p>
+        <p class="cs">Five of the 19 county-year observations where this occurs, ranked by ratio.</p>
+        <table class="dtable">
+          <thead><tr><th>County</th><th>Year</th><th class="num">Adult 72-hour</th><th class="num">14-day</th><th class="num">Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Sonoma</td><td>FY2021-22</td><td class="num">1,016</td><td class="num">7,364</td><td class="num"><strong>7.2x</strong></td></tr>
+            <tr><td>Sonoma</td><td>FY2020-21</td><td class="num">907</td><td class="num">5,005</td><td class="num">5.5x</td></tr>
+            <tr><td>Sacramento</td><td>FY2020-21</td><td class="num">84</td><td class="num">289</td><td class="num">3.4x</td></tr>
+            <tr><td>Monterey</td><td>FY2020-21</td><td class="num">964</td><td class="num">2,108</td><td class="num">2.2x</td></tr>
+            <tr><td>Riverside</td><td>FY2021-22</td><td class="num">290</td><td class="num">588</td><td class="num">2.0x</td></tr>
+          </tbody>
+        </table>
+        <p class="cnote">Sonoma's rate table confirms the count table rather than correcting it: 27.0 adult 72-hour detentions per 10,000 alongside 196.0 fourteen-day certifications per 10,000. A rate of 196 per 10,000 residents is not a possible value.</p>
+      </div>
+
+      <p class="body">A separate check runs the same test from the other direction. Dividing a published count by its published rate recovers the population denominator the department used. For most counties this returns a sensible figure: Los Angeles 7.7 million adults, Kern 626,000, Humboldt 108,000. For Ventura in fiscal year 2018-19 it returns 39,139, against an actual county population of roughly 840,000. Ventura also returns two incompatible populations in adjacent years.</p>
+      <p class="body">These are not revision artifacts. They appear inside single published documents and are internally inconsistent within them.</p>
+
+      <p class="sh">10. What this does and does not support</p>
 
       <div class="support">
         <div class="sup-col sup-yes">
@@ -218,6 +241,8 @@ const description = "Three documents on the California health department domain 
           <p class="sup-item">No version contains language disclosing that it revises another.</p>
           <p class="sup-item">The latest values are consistent with adjacent fiscal years; the earliest are not.</p>
           <p class="sup-item">As of July 28, 2026, the DHCS data page links the August 2022 version.</p>
+          <p class="sup-item">19 of 199 county-year observations report more 14-day certifications than 72-hour holds, and in several cases the rate table confirms rather than corrects the count table.</p>
+          <p class="sup-item">Inverting a published rate against its published count returns an implausible population denominator for at least one county-year.</p>
         </div>
         <div class="sup-col sup-no">
           <p class="sup-label">Not supported</p>
@@ -231,7 +256,7 @@ const description = "Three documents on the California health department domain 
         </div>
       </div>
 
-      <p class="sh">10. Reproduction</p>
+      <p class="sh">11. Reproduction</p>
       <p class="body">Scripts, dataset snapshot, and the three source PDFs under their original filenames, so the comparison can be re-run against the files as they existed on the retrieval date:</p>
       <p><a href="https://github.com/zatara-moe/zatara-research-data/tree/main/04-three-versions" style="color:var(--color-accent)">zatara-research-data/04-three-versions</a></p>
 
