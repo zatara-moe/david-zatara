@@ -1,9 +1,8 @@
 # David Zatara
 
-> Public data analyst. Governments publish the numbers that decide who gets
-> care, who gets detained, and who gets counted. Those numbers are supposed
-> to mean exactly what they say. I check whether they do. Also consults
-> on cross-functional process failure.
+> Public data analyst. There's always a number everyone quotes and nobody
+> checks. I find it, pull the data underneath it, and see if it actually
+> holds up. Also consults on cross-functional process failure.
 
 Based in Flagstaff, Arizona. Available for fractional and project-based
 engagements. Contact: hello@davidzatara.com
