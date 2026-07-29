@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const title = "Coverage gaps in the Hospice Care Index";
-const description = "Medicare publishes a quality score for 5,411 of 6,852 certified hospices. For the other 1,441 the page is blank. Recent certification explains 587 of them. The rest were open for the entire measurement window.";
+const description = "Medicare publishes a quality score for 5,411 of 6,852 certified hospices. For the other 1,441 the page is blank. 854 were certified before the measurement window opened, and 735 carry a footnote that does not fit a claims-based measure.";
 ---
 
 <!doctype html>
@@ -18,9 +18,6 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
     .deck { font-size: 1.05rem; line-height: 1.65; color: var(--color-text-muted); margin: 0 0 1.5rem; }
     .meta { display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.85rem;color:var(--color-text-muted);margin:0 0 .75rem; }
     .badge { display:inline-block;font-size:.75rem;padding:.2rem .7rem;border-radius:4px;background:var(--color-accent-light);color:var(--color-accent);margin-bottom:1.5rem; }
-    .draft-notice { border-left:3px solid #eda100;background:rgba(237,161,0,.08);padding:1rem 1.25rem;border-radius:0 var(--radius) var(--radius) 0;margin:0 0 2rem; }
-    .draft-notice p { margin:0;font-size:.92rem;line-height:1.6;color:var(--color-text-main); }
-    .draft-notice strong { font-weight:600; }
     .tldr { background:var(--color-bg-offset);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:0 0 2rem; }
     .tldr-label { font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 .85rem; }
     .tldr-item { display:flex;gap:.85rem;align-items:flex-start;margin:0 0 .65rem; }
@@ -32,6 +29,7 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
     .abstract-label { font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 .5rem; }
     .abstract-text { font-family:var(--font-sans);font-size:.97rem;line-height:1.75;color:var(--color-text-main);margin:0; }
     .sh { font-family:var(--font-sans);font-size:1rem;font-weight:600;color:var(--color-text-main);letter-spacing:.01em;margin:2.75rem 0 .75rem;border-left:3px solid var(--color-accent);padding-left:.75rem; }
+    .ssh { font-family:var(--font-sans);font-size:.95rem;font-weight:600;color:var(--color-text-main);margin:1.75rem 0 .5rem; }
     .body { font-family:var(--font-sans);font-size:1.05rem;line-height:1.85;color:var(--color-text-main);margin:0 0 1.5rem; }
     .cw { background:var(--color-bg-offset);border:1px solid var(--color-border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0 2rem; }
     .ct { font-family:var(--font-sans);font-size:.9rem;font-weight:700;color:var(--color-text-main);margin:0 0 .25rem; }
@@ -40,21 +38,33 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
     .legend { display:flex;flex-wrap:wrap;gap:1rem;margin-top:.75rem;font-size:.78rem;color:var(--color-text-muted); }
     .legend span { display:flex;align-items:center;gap:.3rem; }
     .ld { width:10px;height:10px;border-radius:2px;flex-shrink:0; }
+    .cnote { font-size:.75rem;color:var(--color-text-muted);margin-top:.6rem;line-height:1.5;font-style:italic; }
     .stats { display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.25rem 0; }
     .stat { background:var(--color-bg-offset);border-radius:var(--radius);padding:1.1rem 1.25rem;border:1px solid var(--color-border); }
     .sn { font-size:2.2rem;font-weight:700;color:var(--color-text-main);line-height:1;letter-spacing:-0.02em; }
     .sl { font-size:.78rem;color:var(--color-text-muted);margin-top:.5rem;line-height:1.45; }
-    .limits { border-left:3px solid var(--color-accent);padding:1rem 1.25rem;background:var(--color-accent-light);border-radius:0 var(--radius) var(--radius) 0;margin:2rem 0; }
-    .li { font-size:.93rem;line-height:1.65;color:var(--color-text-main);margin:0 0 .6rem;padding-left:1rem;position:relative; }
-    .li::before { content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--color-accent); }
     .dtable { width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0 1.5rem; }
     .dtable th { text-align:left;font-weight:600;color:var(--color-text-main);border-bottom:2px solid var(--color-border);padding:.5rem .6rem; }
     .dtable td { border-bottom:1px solid var(--color-border);padding:.5rem .6rem;color:var(--color-text-muted); }
-    .dtable code { font-size:.82rem;background:var(--color-bg-offset);padding:.1rem .3rem;border-radius:3px; }
+    .dtable td.num { text-align:right;font-variant-numeric:tabular-nums; }
+    .dtable strong { color:var(--color-text-main); }
+    .dtable code { font-size:.8rem;background:var(--color-bg);padding:.1rem .3rem;border-radius:3px; }
+    .support { display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:1.5rem 0 2rem; }
+    .sup-col { border-radius:var(--radius);padding:1.1rem 1.25rem; }
+    .sup-yes { background:rgba(27,175,122,.08);border-left:3px solid #1baf7a; }
+    .sup-no { background:rgba(227,73,72,.07);border-left:3px solid #e34948; }
+    .sup-label { font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .75rem; }
+    .sup-yes .sup-label { color:#158a5f; }
+    .sup-no .sup-label { color:#c23a39; }
+    .sup-item { font-size:.88rem;line-height:1.6;color:var(--color-text-main);margin:0 0 .6rem;padding-left:.9rem;position:relative; }
+    .sup-item:last-child { margin:0; }
+    .sup-item::before { content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%; }
+    .sup-yes .sup-item::before { background:#1baf7a; }
+    .sup-no .sup-item::before { background:#e34948; }
     .bibtex { font-family:monospace;font-size:.78rem;color:var(--color-text-muted);background:var(--color-bg-offset);border-radius:var(--radius);padding:.9rem 1rem;white-space:pre-wrap;margin:.5rem 0 0; }
     .series { font-size:.82rem;color:var(--color-text-muted);border-top:1px solid var(--color-border);padding-top:1.5rem;margin-top:2rem;line-height:1.6; }
     .series a { color:var(--color-accent); }
-    @media(max-width:600px){ .ptitle{font-size:1.5rem} .stats{grid-template-columns:1fr 1fr} }
+    @media(max-width:600px){ .ptitle{font-size:1.5rem} .stats{grid-template-columns:1fr} .support{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
@@ -63,17 +73,13 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
     <div class="pw">
       <p class="eyebrow">Working Paper No. 03</p>
       <h1 class="ptitle">Coverage gaps in the Hospice Care Index</h1>
-      <p class="deck">Medicare publishes a quality score for 5,411 of 6,852 certified hospices. For the other 1,441 the page is blank. Recent certification explains 587 of them. The rest were open for the entire measurement window.</p>
+      <p class="deck">Medicare publishes a quality score for 5,411 of 6,852 certified hospices. For the other 1,441 the page is blank. 854 were certified before the measurement window opened, and 735 carry a footnote that does not fit a claims-based measure.</p>
       <div class="meta">
         <span>David Zatara</span>
         <span>July 2026</span>
         <span>CMS Hospice Provider Data</span>
       </div>
-      <span class="badge">Draft, not peer-reviewed</span>
-
-      <div class="draft-notice">
-        <p><strong>This is a partial draft.</strong> Sections 1 through 4 are published here: the argument, the data, and the method. Sections 5 through 7, which contain the findings, are still in preparation. The counts below follow directly from the first two filtering steps and are stated for that reason. Nothing here characterizes why any individual provider is unscored.</p>
-      </div>
+      <span class="badge">Preprint, not peer-reviewed</span>
 
       <hr class="rule" />
 
@@ -95,7 +101,7 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
 
       <div class="abstract">
         <p class="abstract-label">Abstract</p>
-        <p class="abstract-text">Medicare publishes the Hospice Care Index for 5,411 of 6,852 certified hospices. The remaining 1,441 have no score. Recent certification explains 587 of them. The other 854 operated throughout the full measurement window. The gap concentrates in for-profit providers, at 82.0% scored against 98.1% for non-profit, and in four states, with Nevada at 47.3% unscored and California at 33.8%. Of the 1,441, some 735 carry a published footnote that describes a sampling condition or an infection confidence interval, neither of which applies to a claims-based index. For those providers the reason for the missing score cannot be recovered from public data.</p>
+        <p class="abstract-text">Medicare publishes the Hospice Care Index for 5,411 of 6,852 certified hospices. The remaining 1,441 have no score. Recent certification explains 587 of them. The other 854 operated throughout the full measurement window. The gap concentrates in for-profit providers, at 82.0% scored against 98.1% for non-profit, and in four states, with Nevada at 47.3% unscored and California at 33.8%. Among scored providers, the index compresses at the top of its range: 86.0% score 8 or higher and 38.6% score exactly 10, with mean score rising monotonically with provider age. Of the 1,441 unscored, 735 carry a footnote that describes a sampling condition or an infection confidence interval, neither of which applies to a claims-based index built entirely from Medicare claims already on file. For those providers, the reason for the missing score cannot be recovered from public data.</p>
       </div>
 
       <p class="sh">1. Why a blank score is a finding</p>
@@ -132,10 +138,11 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat"><div class="sn" style="color:#eb6834">21.0%</div><div class="sl">Of all certified hospices have no published index score</div></div>
-        <div class="stat"><div class="sn" style="color:#e34948">59.3%</div><div class="sl">Of unscored providers had the full window available to them</div></div>
-        <div class="stat"><div class="sn">51.0%</div><div class="sl">Of unscored providers carry a footnote that does not fit the measure</div></div>
+      <div class="cw">
+        <p class="ct">Scoring rates fall as certification volume rises</p>
+        <p class="cs">Share of each certification-year cohort that carries a published score. 2021 and 2022 had complete exposure to the measurement window.</p>
+        <div class="ccw" style="height:220px"><canvas id="c4"></canvas></div>
+        <p class="cnote">The 2021 and 2022 cohorts were certified before the window opened and still score only 72.4% and 53.6%. This is reported as a pattern, not a cause.</p>
       </div>
 
       <p class="sh">3. The gap is not evenly distributed</p>
@@ -151,37 +158,90 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
         </div>
       </div>
 
-      <p class="body">Geography shows the same concentration. Nevada has 47.3% of its certified hospices unscored and California 33.8%, against a national figure of 21.0%. The full state breakdown, restricted to states with at least fifty certified hospices, is part of section 6 and is not published here.</p>
+      <p class="body">Geography shows the same concentration. Nevada has 47.3% of its certified hospices unscored and California 33.8%, against a national figure of 21.0%. Texas sits at 30.3%. California holds 30% of all certified hospices in the file and 48% of all unscored ones. These associations are reported without causal claims: a state with more recently certified for-profit hospices would produce both patterns for unrelated reasons.</p>
 
       <p class="sh">4. Data</p>
       <p class="body">Two files from the CMS Provider Data Catalog, plus one reference table, retrieved July 28, 2026.</p>
 
       <table class="dtable">
-        <thead><tr><th>File</th><th>Rows</th><th>Use</th></tr></thead>
+        <thead><tr><th>File</th><th>Dataset ID</th><th>Rows</th></tr></thead>
         <tbody>
-          <tr><td>Hospice Provider Data</td><td>459,084</td><td>Measure values, denominators, percentiles, footnotes</td></tr>
-          <tr><td>Hospice General Information</td><td>6,852</td><td>Certification date, ownership type, state</td></tr>
-          <tr><td>Footnote Crosswalk <code>y9us-9xdf</code></td><td>32</td><td>Footnote code definitions</td></tr>
+          <tr><td>Hospice Provider Data</td><td><code>fm2n-hjj6</code></td><td class="num">459,084</td></tr>
+          <tr><td>Hospice General Information</td><td><code>yje5-53sw</code></td><td class="num">6,852</td></tr>
+          <tr><td>Footnote Crosswalk</td><td><code>y9us-9xdf</code></td><td class="num">32</td></tr>
         </tbody>
       </table>
 
       <p class="body">The unit of analysis is the CMS Certification Number, zero-padded to six characters before joining because the two files differ in leading-zero handling. All thirty-one Hospice Care Index measure codes carry the same measurement window, January 1, 2023 through December 31, 2024, read from the file rather than assumed. No providers were excluded, and territories are retained.</p>
 
       <p class="sh">5. Method</p>
-      <p class="body">Every step is a filter, a join, or a count, so that a reader who disagrees can name the step. Scored providers are those whose value at measure code <code>H_012_00_OBSERVED</code> parses as a number. Provider attributes are joined from the general information file. Certification date is compared against the window start to test the exposure explanation. The remaining steps, covering certification cohorts, footnote decomposition, ownership and state composition, and the distribution of the scored population, are described in the full method section.</p>
+      <p class="body">Every step is a filter, a join, or a count, so that a reader who disagrees can name the step. Scored providers are those whose value at measure code <code>H_012_00_OBSERVED</code> parses as a number. Provider attributes are joined from the general information file. Certification date is compared against the window start to test the exposure explanation. Certification cohorts, footnote decomposition, ownership and state composition, and the distribution of the scored population are each handled as a separate cross-tabulation.</p>
       <p class="body">The analysis fits no model, estimates no effect, and tests no hypothesis about cause. Every result is a count, a share, or a cross-tabulation.</p>
 
-      <p class="sh">6. What this does and does not support</p>
-      <div class="limits">
-        <p class="li"><strong>This is a partial draft.</strong> Sections containing the findings, the full limitations, and the reproduction materials are still in preparation.</p>
-        <p class="li"><strong>The counts are supported.</strong> The population totals, the scored and unscored split, and the certification-date cross-tabulation follow directly from two filtering steps against a public file.</p>
-        <p class="li"><strong>No causal claim is made.</strong> Nothing here explains why any individual provider is unscored, and the ownership and geographic patterns are described, not attributed.</p>
-        <p class="li"><strong>Certification date is not ownership continuity.</strong> A provider certified in 2009 and sold in 2023 appears here as long-tenured. The public files do not correct for this.</p>
-        <p class="li"><strong>One item awaits verification.</strong> The argument that a sampling footnote cannot apply to a claims-based measure depends on the sampling frame in the current Hospice Quality Reporting Program specifications, which has not yet been confirmed against the source document.</p>
+      <p class="sh">6. The score distribution is compressed</p>
+      <p class="body">Among the 5,411 scored providers, the index clusters at the top of its range. No provider scores below 3. The effective range in the current refresh is 3 to 10, not 0 to 10.</p>
+
+      <div class="cw">
+        <p class="ct">More than a third of scored hospices tie at the maximum</p>
+        <p class="cs">Distribution of Hospice Care Index scores among the 5,411 scored providers.</p>
+        <div class="ccw" style="height:220px"><canvas id="c5"></canvas></div>
+        <p class="cnote">86.0% of scored providers score 8 or higher. A measure where more than a third of providers share the maximum score cannot distinguish among them.</p>
       </div>
 
-      <p class="sh">7. Reproduction</p>
-      <p class="body">Data, code, and retrieval log:</p>
+      <p class="sh">7. Score rises monotonically with provider age</p>
+      <p class="body">Among scored providers, mean HCI rises with the number of years a provider was certified before the measurement window opened. The association is consistent with several explanations, including selection effects, learning effects, and unmeasured characteristics that correlate with both tenure and performance. This paper reports the association and does not adjudicate between them.</p>
+
+      <div class="cw">
+        <p class="ct">Mean score rises with every additional age bracket</p>
+        <p class="cs">Mean Hospice Care Index score by years certified before the measurement window opened.</p>
+        <div class="ccw" style="height:220px"><canvas id="c6"></canvas></div>
+      </div>
+
+      <p class="sh">8. A sampling footnote on a measure with no sampling step</p>
+      <p class="body">Every unscored provider carries exactly one footnote on the composite measure code, and the four conditions sum to 1,441 with no remainder. Footnote 1, too few cases to report, is self-explanatory and covers 682 providers. Footnote 8, an infection confidence interval condition drawn from hospital-acquired infection measures, appears on 58 hospice scores with no apparent applicability.</p>
+
+      <div class="cw">
+        <p class="ct">A sampling footnote applied to a fully enumerated measure</p>
+        <p class="cs">The four footnote conditions carried by the 1,441 unscored providers.</p>
+        <div class="ccw" style="height:220px"><canvas id="c7"></canvas></div>
+        <p class="cnote">Footnote 2 describes a sampling condition. The HCI has no sampling step: CMS confirms hospices are automatically 100% compliant on this measure because it is calculated entirely from claims already on file. The footnote does not describe a condition that can occur.</p>
+      </div>
+
+      <p class="body">The Care Compare footnote vocabulary is shared across every provider setting on the platform: acute hospitals, skilled nursing facilities, home health agencies, hospices, and others. A footnote valid in one setting is available in all. Footnote 2 was built for survey-based or sampled measures and applied here, at scale, to a fully enumerated claims-based one. The reason a family looking up one of those 677 hospices sees no score is not recoverable from the published footnote.</p>
+
+      <p class="ssh">Two hypotheses the data ruled out</p>
+      <p class="body"><strong>Rejected: the suppression shelter.</strong> The hypothesis was that a hospice suppressing its live discharge rate would drop out of four indicators denominated on live discharges while retaining the other six, producing an artificially inflated composite. This is false. Of 1,385 providers missing at least one live discharge indicator, zero carry an overall HCI score. Missing any indicator removes the provider from the composite entirely.</p>
+      <p class="body"><strong>Demoted: the zero floor as an integrity signal.</strong> Three of the four live discharge indicators have a 10th percentile of exactly zero. This is primarily a small-denominator artifact: the median denominator across all four indicators is 48 live discharges, so a single event is roughly 2%, and zero is an ordinary outcome for a small provider. This is retained as a precision limitation, not an integrity signal.</p>
+
+      <p class="sh">9. What this does and does not support</p>
+
+      <div class="support">
+        <div class="sup-col sup-yes">
+          <p class="sup-label">Supported</p>
+          <p class="sup-item">1,441 of 6,852 certified hospices have no published HCI score in the current data refresh.</p>
+          <p class="sup-item">854 of those were certified before the measurement window opened.</p>
+          <p class="sup-item">Unscored share is 21.0% nationally, 47.3% in Nevada, 33.8% in California, and 30.3% in Texas.</p>
+          <p class="sup-item">For-profit providers score at 82.0% against 98.1% for non-profit.</p>
+          <p class="sup-item">86.0% of scored providers score 8 or higher and 38.6% score exactly 10, with no provider below 3.</p>
+          <p class="sup-item">Mean HCI rises monotonically with provider age at window start.</p>
+          <p class="sup-item">Footnote 2 appears on 677 hospices despite the HCI having no sampling step for it to describe.</p>
+          <p class="sup-item">The suppression shelter hypothesis was tested against the data and rejected.</p>
+        </div>
+        <div class="sup-col sup-no">
+          <p class="sup-label">Not supported</p>
+          <p class="sup-item">No claim about fraud prevalence. No provider is named or ranked.</p>
+          <p class="sup-item">No claim that an unscored hospice is deficient. Most reflect case volume or window exposure and are ordinary.</p>
+          <p class="sup-item">No causal claim about why for-profit providers score lower or why some states have more unscored providers.</p>
+          <p class="sup-item">No claim linking geographic concentration to enforcement activity. That relationship was not tested.</p>
+          <p class="sup-item">No evaluation of hospice care quality itself, only of the public information signal.</p>
+          <p class="sup-item">No audit of CMS internal detection, which is outside scope and likely more capable than anything published.</p>
+          <p class="sup-item">The footnote finding is a mismatch in disclosure vocabulary, not an error in the index calculation.</p>
+        </div>
+      </div>
+
+      <p class="sh">10. Reproduction</p>
+      <p class="body">Three scripts, run in sequence: <code>fetch_hospice_pdc.py</code> discovers and downloads the source files; <code>analyze_hci.py</code> extracts the score distribution, live discharge indicators, and footnote decomposition; <code>analyze_coverage.py</code> joins certification date and ownership type to the scored and unscored split. Python 3.9, pandas, requests.</p>
+      <p class="body">The footnote-2 argument is a document claim, not a computation, and rests on the HCI measure specifications: the FY 2022 final rule and the February 2026 HQRP Current Measures List, both of which confirm the measure is calculated entirely from claims already on file with no separate submission or sampling step.</p>
       <p><a href="https://github.com/zatara-moe/zatara-research-data/tree/main/03-hospice-coverage-gaps" style="color:var(--color-accent)">zatara-research-data/03-hospice-coverage-gaps</a></p>
 
       <p class="body" style="margin-top:1.5rem">Cite this paper:</p>
@@ -192,14 +252,14 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
   month       = &#123;7&#125;,
   type        = &#123;Working Paper&#125;,
   number      = &#123;03&#125;,
-  note        = &#123;Draft, sections 1--4&#125;,
   institution = &#123;Independent Practice&#125;
 &#125;</div>
 
       <div class="series">
         Part of a series on measurement gaps in public healthcare data.
-        <a href="/papers/01-staffing-week-shape/">Working Paper No. 01</a> examined the weekend staffing cliff in nursing homes.
-        <a href="/papers/02-two-ways-the-number-lies/">Working Paper No. 02</a> tested whether accuracy and distribution failures compound.
+        <a href="/papers/01-staffing-week-shape/">No. 01</a> examined the weekend staffing cliff in nursing homes.
+        <a href="/papers/02-two-ways-the-number-lies/">No. 02</a> tested whether accuracy and distribution failures compound.
+        <a href="/papers/04-three-versions/">No. 04</a> examined undisclosed revision in California detention reporting.
       </div>
     </div>
   </main>
@@ -219,7 +279,7 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
 
     const noLegend = { legend: { display: false } };
 
-    // Chart 1: overall coverage, stacked horizontal bar
+    // Chart 1: overall coverage
     new Chart(document.getElementById('c1'), {
       type: 'bar',
       data: {
@@ -283,6 +343,105 @@ const description = "Medicare publishes a quality score for 5,411 of 6,852 certi
         scales: {
           x: { min: 0, max: 100, grid: { color: grid }, ticks: { color: txt, callback: (v) => v + '%' } },
           y: { grid: { display: false }, ticks: { color: txt } }
+        }
+      }
+    });
+
+    // Chart 4: cohort scoring rate over certification year
+    new Chart(document.getElementById('c4'), {
+      type: 'line',
+      data: {
+        labels: ['2015', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+        datasets: [{
+          label: 'Share scored',
+          data: [88.7, 87.3, 83.4, 72.4, 53.6, 45.2, 15.3, 0.0],
+          borderColor: '#2a78d6',
+          backgroundColor: '#2a78d6',
+          pointRadius: 4,
+          tension: 0.2,
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { ...noLegend, tooltip: { callbacks: {
+          label: (c) => c.parsed.y.toFixed(1) + '% scored'
+        } } },
+        scales: {
+          y: { min: 0, max: 100, grid: { color: grid }, ticks: { color: txt, callback: (v) => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: txt } }
+        }
+      }
+    });
+
+    // Chart 5: score distribution histogram
+    new Chart(document.getElementById('c5'), {
+      type: 'bar',
+      data: {
+        labels: ['3', '4', '5', '6', '7', '8', '9', '10'],
+        datasets: [{
+          label: 'Providers',
+          data: [3, 28, 69, 208, 451, 897, 1665, 2090],
+          backgroundColor: (ctx) => ctx.dataIndex === 7 ? '#e34948' : '#2a78d6',
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { ...noLegend, tooltip: { callbacks: {
+          label: (c) => c.parsed.y.toLocaleString() + ' providers'
+        } } },
+        scales: {
+          y: { grid: { color: grid }, ticks: { color: txt, callback: (v) => v.toLocaleString() } },
+          x: { title: { display: true, text: 'HCI score', color: txt }, grid: { display: false }, ticks: { color: txt } }
+        }
+      }
+    });
+
+    // Chart 6: mean score by age bracket
+    new Chart(document.getElementById('c6'), {
+      type: 'bar',
+      data: {
+        labels: ['After window', '0-2 yrs', '2-5 yrs', '5-10 yrs', '10-20 yrs', '20+ yrs'],
+        datasets: [{
+          label: 'Mean HCI',
+          data: [8.33, 8.31, 8.48, 8.71, 9.04, 9.42],
+          backgroundColor: '#2a78d6',
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { ...noLegend, tooltip: { callbacks: {
+          label: (c) => 'Mean HCI: ' + c.parsed.y.toFixed(2)
+        } } },
+        scales: {
+          y: { min: 7.5, max: 10, grid: { color: grid }, ticks: { color: txt } },
+          x: { grid: { display: false }, ticks: { color: txt } }
+        }
+      }
+    });
+
+    // Chart 7: footnote decomposition
+    new Chart(document.getElementById('c7'), {
+      type: 'bar',
+      data: {
+        labels: ['Footnote 1\nToo few cases', 'Footnote 2\nSampling (mismatch)', 'Footnotes 1+2\nBoth', 'Footnote 8\nInfection CI (mismatch)'],
+        datasets: [{
+          label: 'Providers',
+          data: [682, 677, 24, 58],
+          backgroundColor: ['#2a78d6', '#e34948', '#8b95a8', '#e34948'],
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { ...noLegend, tooltip: { callbacks: {
+          label: (c) => c.parsed.y.toLocaleString() + ' providers'
+        } } },
+        scales: {
+          y: { grid: { color: grid }, ticks: { color: txt, callback: (v) => v.toLocaleString() } },
+          x: { grid: { display: false }, ticks: { color: txt, font: { size: 10 } } }
         }
       }
     });

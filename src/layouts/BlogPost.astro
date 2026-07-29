@@ -14,10 +14,18 @@ type Props = CollectionEntry<'blog'>['data'] & { id?: string, headings?: { depth
 
 const {
 	title, description, pubDate, updatedDate, heroImage, authors, tags, id, headings = [], toc,
-	category, formalTitle, paperNumber, repoUrl, datasetName, datasetSource, datasetRetrieved,
+	category, formalTitle, paperNumber, paperSlug, repoUrl, datasetName, datasetSource, datasetRetrieved,
 } = Astro.props;
 const fallbackHero = id ? url(`/blog/${id}.png`) : url('/og.png');
 const canonicalPostUrl = new URL(Astro.url.pathname, Astro.site).toString();
+// Working papers exist at two URLs: this /blog/ rendering (plain prose) and a
+// dedicated /papers/ page (charts, TL;DR, citation block). Both are real,
+// crawlable pages, but only one should be asserted as canonical — otherwise
+// search engines and AI systems see two competing claims to the same paper.
+// The /papers/ page is the richer artifact, so it wins.
+const canonicalTarget = (category === 'working-paper' && paperSlug)
+	? new URL(url(`/papers/${paperSlug}/`), Astro.site).toString()
+	: canonicalPostUrl;
 const heroSrc = typeof fallbackHero === 'string'
 	? new URL(fallbackHero, Astro.site).toString()
 	: fallbackHero;
@@ -25,14 +33,14 @@ const heroSrc = typeof fallbackHero === 'string'
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} canonicalUrl={canonicalTarget} />
 		<ArticleSchema
 			title={title}
 			formalTitle={formalTitle}
 			description={description}
 			pubDate={pubDate}
 			updatedDate={updatedDate}
-			url={canonicalPostUrl}
+			url={canonicalTarget}
 			image={heroSrc}
 			tags={tags}
 			category={category}

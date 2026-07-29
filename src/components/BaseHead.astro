@@ -9,9 +9,15 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string | ImageMetadata;
+	// Override when this page's content is duplicated elsewhere and that
+	// other URL should be treated as canonical (see BlogPost.astro, where a
+	// working paper's /blog/ rendering points canonical at its /papers/ page).
+	canonicalUrl?: string;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = Astro.props.canonicalUrl
+	? new URL(Astro.props.canonicalUrl, Astro.site)
+	: new URL(Astro.url.pathname, Astro.site);
 
 let defaultImg = '/og.png';
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
