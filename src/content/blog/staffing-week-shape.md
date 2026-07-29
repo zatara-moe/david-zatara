@@ -12,6 +12,13 @@ repoUrl: 'https://github.com/zatara-moe/zatara-research-data/tree/main/01-weeken
 datasetName: 'Payroll-Based Journal Public Use Files'
 datasetSource: 'Centers for Medicare & Medicaid Services'
 datasetRetrieved: '2024-09-01'
+featuredStats:
+  - num: '18%'
+    label: 'Weekend staffing drop, every week, nearly every facility'
+  - num: '43%'
+    label: 'Compliant facilities that fail the standard every weekend'
+  - num: '391k'
+    label: 'Residents living in those facilities'
 toc: true
 ---
 

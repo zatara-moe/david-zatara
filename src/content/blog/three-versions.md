@@ -13,6 +13,13 @@ repoUrl: 'https://github.com/zatara-moe/zatara-research-data/tree/main/04-three-
 datasetName: 'California Involuntary Detentions Data Report, FY2019-20 (three versions)'
 datasetSource: 'California Department of Health Care Services'
 datasetRetrieved: '2026-07-28'
+featuredStats:
+  - num: '3'
+    label: 'Documents, same fiscal year, three different official totals'
+  - num: '6.6x'
+    label: 'Difference between the earliest and latest statewide count'
+  - num: '231x'
+    label: 'Difference for Los Angeles County alone'
 toc: true
 ---
 

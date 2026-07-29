@@ -13,6 +13,13 @@ repoUrl: 'https://github.com/zatara-moe/zatara-research-data/tree/main/03-hospic
 datasetName: 'Hospice Provider Data and General Information'
 datasetSource: 'Centers for Medicare & Medicaid Services'
 datasetRetrieved: '2026-07-28'
+featuredStats:
+  - num: '1,441'
+    label: 'Certified hospices with no published quality score'
+  - num: '854'
+    label: 'Of those, certified before the window opened, so newness does not explain it'
+  - num: '735'
+    label: 'Carry a footnote that does not fit a claims-based measure'
 toc: true
 ---
 

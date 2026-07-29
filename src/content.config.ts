@@ -31,6 +31,13 @@ const blog = defineCollection({
 			// 'draft' marks a paper published with sections still in preparation.
 			// Drives the visible status badge on the paper page and homepage.
 			paperStatus: z.enum(['complete', 'draft']).optional(),
+			// Optional stat cards for the homepage featured band. Reuse the same
+			// numbers already stated in the paper's own TL;DR section — never
+			// introduce a figure here that doesn't already appear on the paper page.
+			featuredStats: z.array(z.object({
+				num: z.string(),
+				label: z.string(),
+			})).optional(),
 			repoUrl: z.string().optional(),
 			datasetName: z.string().optional(),
 			datasetSource: z.string().optional(),

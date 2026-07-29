@@ -12,6 +12,13 @@ repoUrl: 'https://github.com/zatara-moe/zatara-research-data/tree/main/02-two-wa
 datasetName: 'Payroll-Based Journal Daily Nurse Staffing Public Use Files'
 datasetSource: 'Centers for Medicare & Medicaid Services'
 datasetRetrieved: '2026-07-01'
+featuredStats:
+  - num: '938k'
+    label: 'Unsupported RN hours found in a single month by federal auditors'
+  - num: '46%'
+    label: 'RN weekend staffing drop, nearly triple the reported average'
+  - num: '2'
+    label: 'Separate problems, needing two separate fixes'
 toc: true
 ---
 
