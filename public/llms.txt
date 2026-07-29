@@ -1,10 +1,9 @@
 # David Zatara
 
-> Independent data analyst and operations consultant. Working papers on healthcare
-> operations, built from public federal data (CMS Payroll-Based Journal, Care
-> Compare, Medicare claims and appeals files). Also consults on cross-functional
-> process failure — the class of operational problem that sits between two
-> departments, where each side accurately reports a failure caused by the other.
+> Public data analyst. Working papers on the gap between what a government
+> metric claims to measure and what it actually captures. Four papers so far,
+> all in healthcare (CMS PBJ, Care Compare, DHCS). The method travels.
+> Also consults on cross-functional process failure.
 
 Based in Flagstaff, Arizona. Available for fractional and project-based
 engagements. Contact: hello@davidzatara.com

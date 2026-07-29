@@ -3,7 +3,7 @@ import { html } from 'satori-html';
 import { Resvg } from '@resvg/resvg-js';
 import { SITE_TITLE } from '../consts';
 
-const OG_TAGLINE = 'Operations Data Analyst and Consultant';
+const OG_TAGLINE = 'Public Data Analyst';
 
 async function loadGoogleFont(font: string, text: string) {
     const API = `https://fonts.googleapis.com/css2?family=${font}&text=${encodeURIComponent(text)}`;
