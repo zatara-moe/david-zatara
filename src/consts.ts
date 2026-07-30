@@ -12,7 +12,7 @@ export const CV_URL = '';
 export const CONTACT = {
   organization: 'David Zatara',
   addressLines: [
-    'Process Analysis & Improvement',
+    'Public Data Analyst',
     'Flagstaff, Arizona',
   ],
   emails: [

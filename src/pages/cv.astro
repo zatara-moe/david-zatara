@@ -4,6 +4,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
 import { url } from '../utils/paths';
+import { getCollection } from 'astro:content';
+
+// Working papers are pulled from the content collection rather than hardcoded,
+// so this section stays current as papers are published without a second edit.
+const workingPapers = (await getCollection('blog'))
+  .filter((p) => p.data.category === 'working-paper')
+  .sort((a, b) => (b.data.paperNumber ?? 0) - (a.data.paperNumber ?? 0));
 
 // CV data lives inline here rather than in a shared JSON file. It is read by
 // exactly one page, and keeping it beside the markup makes the page editable
@@ -140,9 +147,9 @@ const trajectory = [
   {
     year: '2013', label: 'Early-stage startup operations, zero to one', org: 'FastStart Studio, incubator', location: 'Irvine, California',
     sectors: ['ecommerce'],
-    summary: 'Built and ran operations across several early-stage companies inside a tech incubator.',
+    summary: 'Built and ran operations across several early-stage companies inside a tech incubator, each starting from nothing.',
     skills: ['0-to-1 operations', 'Wearing many hats', 'Rapid iteration', 'Founder-adjacent execution'],
-    detail: 'Each startup inside the incubator had a plan but no process yet, so the same few gaps showed up company after company: nobody owned the handoff between marketing and product, onboarding had no single owner, customer follow-up depended on someone remembering. Building the same lightweight systems repeatedly, adjusted to each company\u2019s stage, meant a new team stopped losing its first few months to a problem the last company had already solved.',
+    detail: 'Each startup inside the incubator had a plan but no process yet, so the same few gaps showed up company after company: nobody owned the handoff between marketing and product, onboarding had no single owner, customer follow-up depended on someone remembering. Building the same lightweight systems repeatedly, adjusted to each company\u2019s stage, meant a new team stopped losing its first few months to a problem the last company had already solved. This was the first time the pattern showed up that the rest of this record runs on: the same structural gap appearing in businesses that had nothing else in common.',
   },
   {
     year: '2014\u20132025', label: 'Process design and digital operations', org: 'Sherwood Digital (viasherwood.com), principal', location: 'Los Angeles, California, then remote', continuous: true,
@@ -155,7 +162,7 @@ const trajectory = [
     year: '2015\u20132018', label: 'A six-week trial contract that became three years', org: 'UNICEF WASH, marketing strategy (Sherwood Digital client)', location: 'Global program, New York HQ',
     sectors: ['nonprofit'],
     summary: 'An engineering background, not a marketing one, won the account: reading what actually drove engagement instead of guessing at it.',
-    skills: ['User behavior analytics', 'Cross-cultural coordination', 'Program strategy', 'Feedback-loop design'],
+    skills: ['User behavior analytics', 'Cross-cultural coordination', 'Arabic and English, native', 'Feedback-loop design'],
     detail: 'Most of the other marketers on this account led with creative. The pitch that won it led with data: what content was actually driving engagement across fifteen countries, measured, not guessed at from a deck. That came from an engineering and computer science background, not a marketing one, and it was the edge nobody else on the account had. A six-week trial contract turned into three years. Once inside, the recurring problem turned out to be regional rather than creative: performance gaps traced back to broken feedback paths between regional teams and the center, not weak local execution.',
   },
   {
@@ -210,7 +217,7 @@ const trajectory = [
   {
     year: '2025\u2013present', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Flagstaff, Arizona', mark: true, continuous: true,
     sectors: ['healthcare', 'ecommerce', 'nonprofit', 'recruiting', 'industrial'],
-    summary: 'Sold the practice built since 2014 to work full time on the harder version of the same problem, across any sector.',
+    summary: 'Sold the practice built since 2014 to work full time on the harder version of the same problem. Currently taking fractional, advisory, and project engagements.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
     detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Sherwood Digital, built and run since 2014, was sold in 2025 specifically to take this on full time, without a business to run alongside it. Independent, based in Flagstaff, Arizona, working remotely across many fields.',
   },
@@ -476,6 +483,18 @@ const sectorFilters = [
       .cred .cred-body { flex: 1; }
       .cred .cred-title { font-weight: 700; color: var(--color-text-main); }
       .cred .cred-org { font-size: 0.88rem; color: var(--color-text-muted); margin-top: 0.15rem; }
+      .cred-link {
+        text-decoration: none; border-radius: var(--radius);
+        transition: background-color 0.15s ease;
+        align-items: center;
+      }
+      .cred-link:hover { background: var(--color-bg-offset); text-decoration: none; }
+      .cred-link .cred-title { color: var(--color-accent); }
+      .cred-cue {
+        margin-left: auto; color: var(--color-accent); font-size: 0.95rem;
+        opacity: 0; transition: opacity 0.15s ease; padding-left: 0.75rem;
+      }
+      .cred-link:hover .cred-cue { opacity: 1; }
 
       /* ---- Fit criteria ---- */
       .fit-grid {
@@ -516,6 +535,23 @@ const sectorFilters = [
       }
       @media (prefers-reduced-motion: reduce) {
         .cap-fill, .filtered-out, .cap-row, .expand-cue .plus, .tl-cue { transition: none; }
+      }
+
+      /* Print: produce a clean, complete document. Interactive affordances that
+         mean nothing on paper are removed; everything expanded stays expanded. */
+      @media print {
+        .filter-wrap,
+        .research-callout-actions,
+        .tl-cue,
+        .expand-cue,
+        .cred-cue { display: none !important; }
+        .research-callout { border: none; background: none; padding: 0; margin-bottom: 1rem; }
+        .cv-section { break-inside: avoid; page-break-inside: avoid; }
+        .metric, .tl-node, .cred { break-inside: avoid; page-break-inside: avoid; }
+        .metric-body, .tl-body { display: block !important; }
+        a { text-decoration: none; }
+        .cred-link .cred-title { color: inherit; }
+        body { font-size: 11pt; }
       }
     </style>
   </head>
@@ -558,6 +594,7 @@ const sectorFilters = [
           </div>
           <div class="research-callout-actions">
             <a href={url('/publications')} class="btn btn-outline">See the research</a>
+            <button type="button" class="btn btn-outline" id="printCv">Save as PDF</button>
             <a href="mailto:hello@davidzatara.com" class="btn">Get in touch</a>
           </div>
         </div>
@@ -604,6 +641,11 @@ const sectorFilters = [
       <!-- CAPABILITIES -->
       <section class="cv-section">
         <h2>Capability index</h2>
+        <p class="cv-lede">
+          Relative depth, not a score out of a hundred. A longer bar means more of the
+          fifteen years was spent on it and more of the record above depends on it. The
+          note beside each one says where it was built.
+        </p>
         <div class="cap-list" id="capList">
           {capabilities.map((c) => (
             <div class="cap-row" data-sectors={c.sectors.join(' ')}>
@@ -666,10 +708,25 @@ const sectorFilters = [
         </div>
       </section>
 
-      <!-- CERTIFICATIONS -->
+      <!-- PUBLISHED WORK AND CREDENTIALS -->
       <section class="cv-section">
-        <h2>Certifications</h2>
+        <h2>Published work and credentials</h2>
+        <p class="cv-lede">
+          The working papers below are the independently verifiable half of this record.
+          Each analyzes public government data, states what it does and does not support,
+          and ships with the code to reproduce it.
+        </p>
         <div class="cred-list">
+          {workingPapers.map((p) => (
+            <a class="cred cred-link" href={url(`/papers/${p.data.paperSlug ?? p.id}/`)}>
+              <span class="cred-year">{p.data.pubDate.getFullYear()}</span>
+              <div class="cred-body">
+                <div class="cred-title">{p.data.formalTitle ?? p.data.title}</div>
+                <div class="cred-org">{`Working Paper No. ${String(p.data.paperNumber).padStart(2, '0')}${p.data.datasetSource ? `, ${p.data.datasetSource}` : ''}`}</div>
+              </div>
+              <span class="cred-cue">&rarr;</span>
+            </a>
+          ))}
           {certifications.map((c) => (
             <div class="cred">
               <span class="cred-year">{c.year || '\u00b7'}</span>
@@ -751,6 +808,22 @@ const sectorFilters = [
       }
 
       // ---- Sector filter ----
+      // ---- Save as PDF ----
+      // Expand every collapsed section and clear any active filter first, so the
+      // printed copy contains the full record rather than a page of headers.
+      const printBtn = document.getElementById('printCv');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          document.querySelectorAll<HTMLDetailsElement>('.metric, .tl-item').forEach((d) => {
+            d.open = true;
+          });
+          document.querySelectorAll<HTMLElement>('.filtered-out').forEach((el) => {
+            el.classList.remove('filtered-out');
+          });
+          window.print();
+        });
+      }
+
       const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
       const metricCards = Array.from(document.querySelectorAll<HTMLElement>('.metric[data-sector]'));
       const capRows = Array.from(document.querySelectorAll<HTMLElement>('.cap-row[data-sectors]'));
