@@ -1,7 +1,7 @@
 ---
-title: 'Applied behavior analysis spending grew 4.5 times over four years. Three in four of those dollars ran through the same billing code the whole time.'
+title: 'Federal auditors checked four states for autism therapy billing. In all four, nearly every claim they sampled had something wrong. The national data shows the same pattern in every state they have not checked yet.'
 description: 'Medicaid ABA spending grew from $448 million to $2.03 billion nationally between 2019 and 2023. Four state audits found the same documentation failures independently. National data shows why: one billing code has held 72 to 77 percent of spending every year, and the growth came from new entrants, not consolidation.'
-pubDate: '2026-07-30'
+pubDate: '2026-04-15'
 authors: ['david-zatara']
 tags: ['healthcare', 'medicaid', 'autism', 'aba', 'data-analysis', 'measurement', 'OIG']
 category: working-paper
@@ -12,7 +12,7 @@ formalTitle: 'National concentration in Medicaid applied behavior analysis billi
 repoUrl: 'https://github.com/zatara-moe/zatara-research-data/tree/main/05-one-code-every-year'
 datasetName: 'Medicaid Provider Spending by HCPCS Code'
 datasetSource: 'U.S. Department of Health and Human Services'
-datasetRetrieved: '2026-07-29'
+datasetRetrieved: '2026-04-06'
 featuredStats:
   - num: '4.5x'
     label: 'National ABA spending growth, 2019 to 2023'

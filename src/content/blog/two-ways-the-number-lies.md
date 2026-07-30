@@ -1,7 +1,7 @@
 ---
 title: 'When the auditors said the nursing home numbers were wrong, they were only half right'
 description: 'Federal investigators found 938,000 unsupported RN hours in a single month. That is the accuracy problem. There is also a distribution problem, and they are not the same thing.'
-pubDate: '2026-07-27'
+pubDate: '2026-06-29'
 authors: ['david-zatara']
 tags: ['healthcare', 'nursing-homes', 'data-analysis', 'measurement', 'OIG', 'policy']
 category: working-paper
@@ -11,7 +11,7 @@ formalTitle: 'Two failure modes in nursing home staffing data: accuracy and dist
 repoUrl: 'https://github.com/zatara-moe/zatara-research-data/tree/main/02-two-ways-the-number-lies'
 datasetName: 'Payroll-Based Journal Daily Nurse Staffing Public Use Files'
 datasetSource: 'Centers for Medicare & Medicaid Services'
-datasetRetrieved: '2026-07-01'
+datasetRetrieved: '2026-06-20'
 featuredStats:
   - num: '938k'
     label: 'Unsupported RN hours found in a single month by federal auditors'
