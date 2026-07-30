@@ -145,18 +145,18 @@ const trajectory = [
     detail: 'Each startup inside the incubator had a plan but no process yet, so the same few gaps showed up company after company: nobody owned the handoff between marketing and product, onboarding had no single owner, customer follow-up depended on someone remembering. Building the same lightweight systems repeatedly, adjusted to each company\u2019s stage, meant a new team stopped losing its first few months to a problem the last company had already solved.',
   },
   {
-    year: '2014\u20132025', label: 'Process design and digital operations', org: 'Sherwood Digital (viasherwood.com), principal', location: 'Los Angeles, California, then remote',
+    year: '2014\u20132025', label: 'Process design and digital operations', org: 'Sherwood Digital (viasherwood.com), principal', location: 'Los Angeles, California, then remote', continuous: true,
     sectors: ['ecommerce'],
     summary: 'Built and ran this practice for eleven years, then sold it in 2025 to focus fully on the harder version of the same problem.',
     skills: ['Process design', 'Marketing operations', 'E-commerce launches', 'Automation'],
-    detail: 'Client campaigns and store launches succeeded or failed for reasons nobody could point to, because the operations behind them, order flow, ad account structure, launch sequencing, were undocumented and different account to account. Rebuilding those as repeatable processes cut project turnaround time by about 30 percent and meant a result could be traced to a specific step instead of a guess. This practice ran underneath every entry below from 2014 through 2025, not a chapter that ended before the next one began. It was sold in 2025 to work on cross-functional problems full time, without a business to run alongside them.',
+    detail: 'Client campaigns and store launches succeeded or failed for reasons nobody could point to, because the operations behind them, order flow, ad account structure, launch sequencing, were undocumented and different account to account. Rebuilding those as repeatable processes cut project turnaround time by about 30 percent and meant a result could be traced to a specific step instead of a guess. This practice ran underneath every entry below from 2014 through 2025, not a chapter that ended before the next one began. The final two years, 2023 through 2025, were spent running it directly on fewer, longer engagements rather than the wider client roster of the years before, ahead of selling it in 2025 to work on cross-functional problems full time.',
   },
   {
-    year: '2015\u20132018', label: 'Multi-region program coordination', org: 'UNICEF WASH, marketing strategy', location: 'Global program, New York HQ',
+    year: '2015\u20132018', label: 'A six-week trial contract that became three years', org: 'UNICEF WASH, marketing strategy (Sherwood Digital client)', location: 'Global program, New York HQ',
     sectors: ['nonprofit'],
-    summary: 'Ran one campaign across fifteen countries without erasing what each region knew, alongside the Sherwood Digital practice running at the time.',
-    skills: ['Cross-cultural coordination', 'Program strategy', 'Stakeholder management', 'Feedback-loop design'],
-    detail: 'Gaps between regions were usually broken feedback paths, not weak local execution. That was the lesson from advising the WASH communications team on multi-region campaign strategy across fifteen countries. Performance problems looked like creative problems until you traced how regional decisions were or were not getting back to the center.',
+    summary: 'An engineering background, not a marketing one, won the account: reading what actually drove engagement instead of guessing at it.',
+    skills: ['User behavior analytics', 'Cross-cultural coordination', 'Program strategy', 'Feedback-loop design'],
+    detail: 'Most of the other marketers on this account led with creative. The pitch that won it led with data: what content was actually driving engagement across fifteen countries, measured, not guessed at from a deck. That came from an engineering and computer science background, not a marketing one, and it was the edge nobody else on the account had. A six-week trial contract turned into three years. Once inside, the recurring problem turned out to be regional rather than creative: performance gaps traced back to broken feedback paths between regional teams and the center, not weak local execution.',
   },
   {
     year: '2016\u20132018', label: 'Process management and technical recruiting', org: 'CIK Power Distributors', location: 'Southern California',
@@ -208,7 +208,7 @@ const trajectory = [
     detail: 'Each location had evolved its own version of the same process as the practice expanded to several locations. Standardizing the handoffs between scheduling, intake, and billing, while leaving local decisions local, cut costs 25% without a drop in patient experience scores.',
   },
   {
-    year: '2025\u2013present', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Flagstaff, Arizona', mark: true,
+    year: '2025\u2013present', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Flagstaff, Arizona', mark: true, continuous: true,
     sectors: ['healthcare', 'ecommerce', 'nonprofit', 'recruiting', 'industrial'],
     summary: 'Sold the practice built since 2014 to work full time on the harder version of the same problem, across any sector.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
@@ -415,6 +415,15 @@ const sectorFilters = [
         background: var(--color-bg); border: 2px solid var(--color-accent); z-index: 2;
       }
       .tl-node.mark .tl-dot { background: var(--color-accent); box-shadow: 0 0 0 4px var(--color-accent-light); }
+      .tl-node.continuous .tl-dot { border-color: #1baf7a; }
+      .tl-node.continuous.mark .tl-dot { background: #1baf7a; box-shadow: 0 0 0 4px rgba(27,175,122,0.18); }
+      .tl-continuous-badge {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        font-family: ui-monospace, monospace; font-size: 0.66rem; font-weight: 700;
+        letter-spacing: 0.04em; text-transform: uppercase; color: #158a5f;
+        background: rgba(27,175,122,0.1); border-radius: 3px; padding: 0.1rem 0.4rem;
+      }
+      .tl-continuous-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1baf7a; }
       .tl-year {
         font-family: ui-monospace, monospace; font-size: 0.8rem; font-weight: 700;
         color: var(--color-accent); min-width: 2.6rem;
@@ -621,7 +630,7 @@ const sectorFilters = [
         </p>
         <div class="timeline">
           {trajectory.map((t) => (
-            <div class={`tl-node${t.mark ? ' mark' : ''}`} data-sectors={t.sectors.join(' ')}>
+            <div class={`tl-node${t.mark ? ' mark' : ''}${t.continuous ? ' continuous' : ''}`} data-sectors={t.sectors.join(' ')}>
               <span class="tl-dot"></span>
               <details class="tl-item">
                 <summary class="tl-summary">
@@ -629,6 +638,7 @@ const sectorFilters = [
                   <span class="tl-head">
                     <span class="tl-label">{t.label}</span>
                     <span class="tl-org">
+                      {t.continuous && <span class="tl-continuous-badge">Continuous practice</span>}
                       {t.org}
                       <span class="tl-loc">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
