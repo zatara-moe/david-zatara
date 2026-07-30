@@ -3,6 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
+import { url } from '../utils/paths';
 
 // CV data lives inline here rather than in a shared JSON file. It is read by
 // exactly one page, and keeping it beside the markup makes the page editable
@@ -121,7 +122,7 @@ const capabilities = [
 // what the experience added.
 const trajectory = [
   {
-    year: '2011', label: 'Team leadership and on-site project management', org: 'AESCO, project manager', location: 'Southern California',
+    year: '2011\u20132016', label: 'Team leadership and on-site project management', org: 'AESCO, project manager', location: 'Southern California',
     sectors: ['industrial'],
     summary: 'Ran field projects, crews, and safety programs under regulatory constraint.',
     skills: ['Crew and team leadership', 'Project management', 'Safety and compliance', 'Multi-disciplinary coordination'],
@@ -135,28 +136,28 @@ const trajectory = [
     detail: 'Each startup inside the incubator had a plan but no process yet, so the same few gaps showed up company after company: nobody owned the handoff between marketing and product, onboarding had no single owner, customer follow-up depended on someone remembering. Building the same lightweight systems repeatedly, adjusted to each company\u2019s stage, meant a new team stopped losing its first few months to a problem the last company had already solved.',
   },
   {
-    year: '2014', label: 'Process design and digital operations', org: 'Sherwood Digital', location: 'Los Angeles, California',
+    year: '2014\u2013present', label: 'Process design and digital operations', org: 'Sherwood Digital, principal', location: 'Los Angeles, California, then remote',
     sectors: ['ecommerce'],
-    summary: 'Made marketing and online-store work run in a clear, repeatable way.',
+    summary: 'Started as an independent practice in 2014 and has run continuously since, alongside the engagements below.',
     skills: ['Process design', 'Marketing operations', 'E-commerce launches', 'Automation'],
-    detail: 'Client campaigns and store launches succeeded or failed for reasons nobody could point to, because the operations behind them, order flow, ad account structure, launch sequencing, were undocumented and different account to account. Rebuilding those as repeatable processes cut project turnaround time by about 30 percent and meant a result could be traced to a specific step instead of a guess.',
+    detail: 'Client campaigns and store launches succeeded or failed for reasons nobody could point to, because the operations behind them, order flow, ad account structure, launch sequencing, were undocumented and different account to account. Rebuilding those as repeatable processes cut project turnaround time by about 30 percent and meant a result could be traced to a specific step instead of a guess. This is the practice that has run underneath every entry below since 2014, not a chapter that ended before the next one began.',
   },
   {
-    year: '2015', label: 'Multi-region program coordination', org: 'UNICEF WASH, marketing strategy', location: 'Global program, New York HQ',
+    year: '2015\u20132018', label: 'Multi-region program coordination', org: 'UNICEF WASH, marketing strategy', location: 'Global program, New York HQ',
     sectors: ['nonprofit'],
-    summary: 'Ran one campaign across fifteen countries without erasing what each region knew.',
+    summary: 'Ran one campaign across fifteen countries without erasing what each region knew, alongside the ongoing Sherwood Digital practice.',
     skills: ['Cross-cultural coordination', 'Program strategy', 'Stakeholder management', 'Feedback-loop design'],
     detail: 'Gaps between regions were usually broken feedback paths, not weak local execution. That was the lesson from advising the WASH communications team on multi-region campaign strategy across fifteen countries. Performance problems looked like creative problems until you traced how regional decisions were or were not getting back to the center.',
   },
   {
-    year: '2016', label: 'Process management and technical recruiting', org: 'CIK Power Distributors', location: 'Southern California',
+    year: '2016\u20132018', label: 'Process management and technical recruiting', org: 'CIK Power Distributors', location: 'Southern California',
     sectors: ['industrial', 'recruiting'],
     summary: 'Ran industrial process work and built recruiting pipelines at the same time.',
     skills: ['Process management', 'Technical recruiting', 'Pipeline design', 'Retention strategy'],
     detail: 'Payroll and project coordination broke at the same kind of seam: work handed from one department to the next with no one responsible for the handoff itself. Automating that handoff cut payroll errors by 25 percent and project delays by 20 percent, the same fix applied to two departments that had never been compared to each other before.',
   },
   {
-    year: '2017', label: 'Data analytics and machine learning for operational decisions', org: 'Blackbox AI', location: 'Remote',
+    year: '2017\u20132018', label: 'Data analytics and machine learning for operational decisions', org: 'Blackbox AI', location: 'Remote',
     sectors: ['recruiting'],
     summary: 'Used ML to filter candidates and find patterns in data. The start of the technical work.',
     skills: ['Data mining', 'ML-driven filtering', 'Business analytics', 'Candidate matching algorithms'],
@@ -195,7 +196,7 @@ const trajectory = [
     sectors: ['healthcare', 'ecommerce', 'nonprofit', 'recruiting', 'industrial'],
     summary: 'Focused on problems that sit between departments, across any sector.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
-    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Independent, based in Flagstaff, Arizona, working remotely across many fields. Prior chapters of this work, including Sherwood Digital, were based in Los Angeles.',
+    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Independent, based in Flagstaff, Arizona, working remotely across many fields. Sherwood Digital, which began in 2014, continues alongside this work; the engagements in between were additional chapters running concurrently with it, not a break from it.',
   },
 ];
 
@@ -247,6 +248,22 @@ const sectorFilters = [
 
       /* ---- Filter bar ---- */
       .filter-wrap { margin-top: 2rem; }
+      .research-callout {
+        margin-top: 2rem; padding: 1.25rem 1.5rem;
+        border: 1px solid var(--color-border); border-radius: var(--radius);
+        background: var(--color-bg-offset);
+        display: flex; flex-wrap: wrap; gap: 1.25rem;
+        align-items: center; justify-content: space-between;
+      }
+      .research-callout-text {
+        font-size: 0.9rem; line-height: 1.6; color: var(--color-text-muted);
+        max-width: 40rem;
+      }
+      .research-callout-text strong { color: var(--color-text-main); }
+      .research-callout-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; flex-shrink: 0; }
+      @media (max-width: 600px) {
+        .research-callout { flex-direction: column; align-items: flex-start; }
+      }
       .filter-hint {
         font-family: ui-monospace, monospace; font-size: 0.7rem;
         letter-spacing: 0.1em; text-transform: uppercase;
@@ -507,6 +524,18 @@ const sectorFilters = [
             ))}
           </div>
         </div>
+
+        <div class="research-callout">
+          <div class="research-callout-text">
+            <strong>The record below is client-reported.</strong> For the independently verifiable
+            work, five working papers analyze public government data on healthcare measurement,
+            with full methodology, charts, and reproduction code.
+          </div>
+          <div class="research-callout-actions">
+            <a href={url('/publications')} class="btn btn-outline">See the research</a>
+            <a href="mailto:hello@davidzatara.com" class="btn">Get in touch</a>
+          </div>
+        </div>
       </div>
 
       <!-- OUTCOMES -->
@@ -568,7 +597,9 @@ const sectorFilters = [
         <h2>Trajectory</h2>
         <p class="cv-lede">
           A record of skills acquired, not a list of employers. The company is context.
-          The skill is the part that transfers.
+          The skill is the part that transfers. Several of these ran at the same time;
+          Sherwood Digital, in particular, started in 2014 and has continued underneath
+          everything since.
         </p>
         <div class="timeline">
           {trajectory.map((t) => (
