@@ -60,8 +60,17 @@ const metrics = [
     label: 'Average ROI across 25+ paid campaigns',
     detail: {
       situation: 'No one could say what was working. Paid advertising across client accounts was being bought as a channel rather than run as a system, so spend outran the ability to evaluate it.',
-      finding: 'Spend was being treated as a cost, not a signal. There was no consistent loop connecting what went out to what came back, so the accounts could not tell what was working until it was too late to act on it.',
-      result: 'More than 25 campaigns ran at about 45 percent average return, blended across accounts. Product launches across Amazon, Google, and Walmart were backed by processes that scaled with the traffic.',
+      finding: 'Spend was being treated as a cost, not a signal. Research into which products actually had room to win, an opportunity score weighing demand against existing competition, came before any ad spent, not after. That same research made it possible to bid below where competitors were paying and still win the placement.',
+      result: 'More than 25 campaigns ran at about 45 percent average return, blended across Amazon, Walmart, Meta, and Google accounts. Product launches were backed by processes that scaled with the traffic instead of guessing at it.',
+    },
+  },
+  {
+    value: '100', unit: 'K in 30 days', tag: 'Growth', sector: 'ecommerce',
+    label: 'A new brand\u2019s first month, launched at the start of the pandemic',
+    detail: {
+      situation: 'A new e-commerce brand launched with no track record, no existing traffic, and no time to learn by trial and error. The market it launched into had just changed overnight.',
+      finding: 'The same product-research and campaign process already proven on established accounts applied just as well to a brand starting from zero. The question was not whether the process worked, it was whether it worked fast enough with nothing to build on.',
+      result: 'The brand crossed $100,000 in revenue within its first 30 days.',
     },
   },
   {
@@ -112,7 +121,7 @@ const capabilities = [
   { name: 'Data-first automation design and implementation', note: 'applied across sectors', weight: 90, sectors: ['healthcare','ecommerce','recruiting'] },
   { name: 'Data analytics, ML, and business intelligence', note: 'applied since 2017, IBM certified 2021', weight: 86, sectors: ['ecommerce','healthcare','recruiting'] },
   { name: 'Talent pipeline and retention design', note: '220+ placements', weight: 84, sectors: ['recruiting','healthcare'] },
-  { name: 'Campaign and go-to-market coordination', note: 'UNICEF, e-commerce', weight: 78, sectors: ['nonprofit','ecommerce'] },
+  { name: 'Campaign and go-to-market coordination', note: '100+ clients, UNICEF to e-commerce', weight: 78, sectors: ['nonprofit','ecommerce'] },
 ];
 
 // Trajectory reads as a skills-acquired ledger, not an employer list. Each
@@ -136,16 +145,16 @@ const trajectory = [
     detail: 'Each startup inside the incubator had a plan but no process yet, so the same few gaps showed up company after company: nobody owned the handoff between marketing and product, onboarding had no single owner, customer follow-up depended on someone remembering. Building the same lightweight systems repeatedly, adjusted to each company\u2019s stage, meant a new team stopped losing its first few months to a problem the last company had already solved.',
   },
   {
-    year: '2014\u2013present', label: 'Process design and digital operations', org: 'Sherwood Digital, principal', location: 'Los Angeles, California, then remote',
+    year: '2014\u20132025', label: 'Process design and digital operations', org: 'Sherwood Digital (viasherwood.com), principal', location: 'Los Angeles, California, then remote',
     sectors: ['ecommerce'],
-    summary: 'Started as an independent practice in 2014 and has run continuously since, alongside the engagements below.',
+    summary: 'Built and ran this practice for eleven years, then sold it in 2025 to focus fully on the harder version of the same problem.',
     skills: ['Process design', 'Marketing operations', 'E-commerce launches', 'Automation'],
-    detail: 'Client campaigns and store launches succeeded or failed for reasons nobody could point to, because the operations behind them, order flow, ad account structure, launch sequencing, were undocumented and different account to account. Rebuilding those as repeatable processes cut project turnaround time by about 30 percent and meant a result could be traced to a specific step instead of a guess. This is the practice that has run underneath every entry below since 2014, not a chapter that ended before the next one began.',
+    detail: 'Client campaigns and store launches succeeded or failed for reasons nobody could point to, because the operations behind them, order flow, ad account structure, launch sequencing, were undocumented and different account to account. Rebuilding those as repeatable processes cut project turnaround time by about 30 percent and meant a result could be traced to a specific step instead of a guess. This practice ran underneath every entry below from 2014 through 2025, not a chapter that ended before the next one began. It was sold in 2025 to work on cross-functional problems full time, without a business to run alongside them.',
   },
   {
     year: '2015\u20132018', label: 'Multi-region program coordination', org: 'UNICEF WASH, marketing strategy', location: 'Global program, New York HQ',
     sectors: ['nonprofit'],
-    summary: 'Ran one campaign across fifteen countries without erasing what each region knew, alongside the ongoing Sherwood Digital practice.',
+    summary: 'Ran one campaign across fifteen countries without erasing what each region knew, alongside the Sherwood Digital practice running at the time.',
     skills: ['Cross-cultural coordination', 'Program strategy', 'Stakeholder management', 'Feedback-loop design'],
     detail: 'Gaps between regions were usually broken feedback paths, not weak local execution. That was the lesson from advising the WASH communications team on multi-region campaign strategy across fifteen countries. Performance problems looked like creative problems until you traced how regional decisions were or were not getting back to the center.',
   },
@@ -171,6 +180,13 @@ const trajectory = [
     detail: 'The Blackbox pattern turned out to generalize past recruiting: a model is only as useful as whether its input can be trusted, and that has to be checked before the model is made faster, not after. The same question showed up in inventory forecasting and process automation for new clients. Answering it first avoided the kind of fast, confident, wrong output that costs more to unwind than a slower correct one costs to build.',
   },
   {
+    year: '2019\u20132023', label: 'E-commerce and paid growth, validated across 100+ client engagements', org: 'Sherwood Digital, e-commerce and growth practice', location: 'Remote, US-based clients', mark: true,
+    sectors: ['ecommerce'],
+    summary: 'Built and repeated the same store, research, and paid-growth process across more than 100 clients until it held up at scale.',
+    skills: ['Product opportunity scoring', 'Paid acquisition (Amazon, Walmart, Meta)', 'E-commerce store build-out', 'Process validation at client scale'],
+    detail: 'Building one store and running one set of campaigns proves nothing by itself. The same process, research which products have real opportunity, price below competitors without losing the placement, then scale what holds, ran across more than 100 client engagements in this window. One of them, a new brand launched at the start of the pandemic, crossed $100,000 in its first 30 days. Proving the fix held at that many repetitions was the point. The count of clients was the method, not a symptom of moving around.',
+  },
+  {
     year: '2020', label: 'Root-causing a two-team problem at a medical distributor', org: 'medical e-commerce client', location: 'Remote, US-based client',
     sectors: ['ecommerce', 'healthcare'],
     summary: 'Slow support and frequent stockouts looked like two problems. Tracing a month of tickets showed they were one.',
@@ -192,11 +208,11 @@ const trajectory = [
     detail: 'Each location had evolved its own version of the same process as the practice expanded to several locations. Standardizing the handoffs between scheduling, intake, and billing, while leaving local decisions local, cut costs 25% without a drop in patient experience scores.',
   },
   {
-    year: 'now', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Flagstaff, Arizona', mark: true,
+    year: '2025\u2013present', label: 'Independent practice: problems between departments', org: 'independent practice', location: 'Flagstaff, Arizona', mark: true,
     sectors: ['healthcare', 'ecommerce', 'nonprofit', 'recruiting', 'industrial'],
-    summary: 'Focused on problems that sit between departments, across any sector.',
+    summary: 'Sold the practice built since 2014 to work full time on the harder version of the same problem, across any sector.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
-    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Independent, based in Flagstaff, Arizona, working remotely across many fields. Sherwood Digital, which began in 2014, continues alongside this work; the engagements in between were additional chapters running concurrently with it, not a break from it.',
+    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Sherwood Digital, built and run since 2014, was sold in 2025 specifically to take this on full time, without a business to run alongside it. Independent, based in Flagstaff, Arizona, working remotely across many fields.',
   },
 ];
 
@@ -598,8 +614,10 @@ const sectorFilters = [
         <p class="cv-lede">
           A record of skills acquired, not a list of employers. The company is context.
           The skill is the part that transfers. Several of these ran at the same time;
-          Sherwood Digital, in particular, started in 2014 and has continued underneath
-          everything since.
+          Sherwood Digital, in particular, started in 2014 and ran underneath everything
+          else until it was sold in 2025. The pattern repeats: find a fix, prove it holds
+          across enough clients to trust it, then move to the next problem worth that kind
+          of proof.
         </p>
         <div class="timeline">
           {trajectory.map((t) => (
