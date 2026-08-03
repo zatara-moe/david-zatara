@@ -27,15 +27,6 @@ const workingPapers = (await getCollection('blog'))
 
 const metrics = [
   {
-    value: '30', unit: '%', tag: 'Ops', sector: 'ecommerce',
-    label: 'Operating cost reduction, medical e-commerce',
-    detail: {
-      situation: 'Two failures turned out to be one. A medical supply distributor was treating slow support and frequent stockouts as separate problems and was about to hire for both.',
-      finding: 'A month of tickets traced to one root cause. Stock state was invisible at the moment a customer asked. So staff guessed and over-ordered.',
-      result: 'Response time fell from 24 hours to 2. Stockouts from 30 percent to 5. Operating cost by 30 percent. Neither planned hire happened.',
-    },
-  },
-  {
     value: '220', unit: '+', tag: 'Talent', sector: 'recruiting',
     label: 'Permanent placements at 90 percent 12-month retention',
     detail: {
@@ -45,8 +36,17 @@ const metrics = [
     },
   },
   {
-    value: '65', unit: '%', tag: 'AI', sector: 'healthcare',
-    label: 'Routine admin calls cut 65 percent, AI assistant for a medical practice',
+    value: '30', unit: '\u21925%', tag: 'Ops', sector: 'ecommerce',
+    label: 'Stockouts cut, and operating cost down 30 percent, at one medical distributor',
+    detail: {
+      situation: 'Two failures turned out to be one. A medical supply distributor was treating slow support and frequent stockouts as separate problems and was about to hire for both.',
+      finding: 'A month of tickets traced to one root cause. Stock state was invisible at the moment a customer asked, so staff guessed and over-ordered. A forecasting model reading real sales history replaced the guess.',
+      result: 'Response time fell from 24 hours to 2. Stockouts from 30 percent to under 5. Operating cost by 30 percent. Neither planned hire happened.',
+    },
+  },
+  {
+    value: '65', unit: '%', tag: 'Built', sector: 'healthcare',
+    label: 'Routine admin calls cut, scheduling assistant for a medical practice',
     detail: {
       situation: 'The default answer to too many calls is more staff. A clinic drowning in appointment calls and repeat questions was headed exactly there.',
       finding: 'Most calls were a few predictable requests: scheduling, reminders, status. An assistant could handle those, but only if it read from current data.',
@@ -54,21 +54,12 @@ const metrics = [
     },
   },
   {
-    value: '30', unit: '\u21925%', tag: 'AI', sector: 'ecommerce',
-    label: 'Stockouts cut with a predictive inventory model',
-    detail: {
-      situation: 'An online retailer kept running out of popular items while overstocking slow sellers. Working capital sat in the wrong places.',
-      finding: 'Reorder calls were made on gut feel and lagging reports. Sales patterns were regular enough to forecast. Nobody had turned that signal into a recommendation.',
-      result: 'Stockouts fell from about 30 percent to under 5. A model reading real sales patterns meant reorder amounts were based on real demand, not guesswork.',
-    },
-  },
-  {
     value: '45', unit: '%', tag: 'Growth', sector: 'ecommerce',
-    label: 'Average ROI across 25+ paid campaigns',
+    label: 'Average return across 25+ paid campaigns',
     detail: {
       situation: 'No one could say what was working. Paid advertising across client accounts was being bought as a channel rather than run as a system, so spend outran the ability to evaluate it.',
-      finding: 'Spend was being treated as a cost, not a signal. Research into which products actually had room to win, an opportunity score weighing demand against existing competition, came before any ad spent, not after. That same research made it possible to bid below where competitors were paying and still win the placement.',
-      result: 'More than 25 campaigns ran at about 45 percent average return, blended across Amazon, Walmart, Meta, and Google accounts. Product launches were backed by processes that scaled with the traffic instead of guessing at it.',
+      finding: 'Research into which products actually had room to win, an opportunity score weighing demand against existing competition, came before any ad spend. That same research made it possible to bid below where competitors were paying and still win the placement.',
+      result: 'More than 25 campaigns ran at about 45 percent average return, blended across Amazon, Walmart, Meta, and Google accounts.',
     },
   },
   {
@@ -76,26 +67,17 @@ const metrics = [
     label: 'A new brand\u2019s first month, launched at the start of the pandemic',
     detail: {
       situation: 'A new e-commerce brand launched with no track record, no existing traffic, and no time to learn by trial and error. The market it launched into had just changed overnight.',
-      finding: 'The same product-research and campaign process already proven on established accounts applied just as well to a brand starting from zero. The question was not whether the process worked, it was whether it worked fast enough with nothing to build on.',
+      finding: 'The product-research and campaign process already proven on established accounts applied to a brand starting from zero. The open question was whether it worked fast enough with nothing to build on.',
       result: 'The brand crossed $100,000 in revenue within its first 30 days.',
     },
   },
   {
     value: '35', unit: '%', tag: 'Nonprofit', sector: 'nonprofit',
-    label: 'Engagement lift, UNICEF WASH campaigns',
+    label: 'Engagement lift across 15 UNICEF WASH country programs',
     detail: {
       situation: 'Performance gaps between WASH regions kept appearing with no clear cause. The assumption was creative quality. The real reason was structural.',
-      finding: 'Regional teams were already making good local adaptations. None of it was getting back to central planning. The feedback path did not exist.',
-      result: 'Once a return path existed, engagement rose 35 percent and reach 40 percent. The regional differences that were working stayed intact.',
-    },
-  },
-  {
-    value: '15', unit: '', tag: 'Global', sector: 'nonprofit',
-    label: 'Countries kept coherent as one coordinated campaign',
-    detail: {
-      situation: 'Fifteen countries, each with its own language, channel mix, and local context, coordinated as one campaign.',
-      finding: 'Coordination failed when it tried to standardize the output. It worked when it standardized the handoffs between regions and the center, and left genuinely local calls local.',
-      result: 'Fifteen regional efforts stayed coherent as one campaign. The center never overrode what regions knew about their own audiences.',
+      finding: 'Regional teams were already making good local adaptations. None of it was getting back to central planning, because the feedback path did not exist. Standardizing the handoffs between regions and the center, rather than the output, was what held fifteen countries together as one campaign.',
+      result: 'Once a return path existed, engagement rose 35 percent and reach 40 percent across fifteen country programs. The regional differences that were working stayed intact.',
     },
   },
   {
@@ -118,17 +100,70 @@ const metrics = [
   },
 ];
 
-// Ordered by emphasis, not by a self-assigned proficiency number. The note on
-// the right states how the capability was built, which is more honest than a
-// bar implying precise measurement. `sectors` ties each capability to the
-// filter so selecting a sector dims the ones that do not apply.
+// Things built rather than advised on. This section exists because the record
+// above describes engagements, and engagements are the reconnaissance, not the
+// output. Hope for Americans is unpaid work and belongs here for exactly that
+// reason: it is the clearest evidence of the claim in the summary.
+//
+// Only the Shepherd tools are listed. The wider Hope for Americans collection
+// includes tools outside the healthcare and civic-navigation line, which are
+// live on the site but are not what this page is arguing.
+const built = [
+  {
+    kind: 'Co-founder',
+    icon: 'org',
+    name: 'Hope for Americans',
+    link: 'https://www.hopeforamericans.net/',
+    linkLabel: 'hopeforamericans.net',
+    year: '2025\u2013present',
+    sectors: ['healthcare', 'nonprofit'],
+    detail: 'Free digital tools for everyday life, built with no ads, no trackers, and no paywall, funded by the community. The Shepherd line covers healthcare and social service navigation: a reader for new mothers sorted by a baby\u2019s age, a guide that helps parents of neurodivergent children work out which questions to ask a provider, and a directory of every free local resource in Flagstaff gathered in one place. Seven tools live, more in build.',
+  },
+  {
+    kind: 'Product',
+    icon: 'package',
+    name: 'Productized marketing delivery',
+    year: '2014\u20132025',
+    sectors: ['ecommerce'],
+    detail: 'Packaging the product-research and campaign process into something a small business could actually afford was what made the practice work at volume rather than per client. It ran across more than 100 client engagements before the business was sold in 2025.',
+  },
+  {
+    kind: 'System',
+    icon: 'assistant',
+    name: 'Clinic scheduling assistant',
+    year: '2022',
+    sectors: ['healthcare'],
+    detail: 'A practice facing rising call volume was about to add staff. Most of the calls were a handful of predictable requests, so an assistant reading live practice data took them instead. Routine admin calls fell about 65 percent and no-shows close to half, with no added headcount.',
+  },
+  {
+    kind: 'Model',
+    icon: 'chart',
+    name: 'Demand forecasting for reorder',
+    year: '2020',
+    sectors: ['ecommerce'],
+    detail: 'Reorder decisions at an online retailer were being made on gut feel and lagging reports, which produced stockouts on fast sellers and dead capital in slow ones. Turning real sales history into reorder recommendations cut stockouts from about 30 percent to under 5.',
+  },
+  {
+    kind: 'Model',
+    icon: 'filter',
+    name: 'Candidate screening and matching',
+    year: '2017\u20132018',
+    sectors: ['recruiting'],
+    detail: 'Manual resume review could not keep pace with hiring AI engineers at the rate the company needed. A pattern-matching model took the first pass so recruiters worked the shortlist instead of the pile: 50-plus engineers onboarded in 18 months, and senior retention up 35 percent once matching weighted team fit as heavily as technical skill.',
+  },
+];
+
+// Ordered by emphasis. The note states where the capability was built, which is
+// the honest version of a proficiency claim. An earlier draft rendered these as
+// filled bars; self-assigned scores are unfalsifiable, and on a page arguing for
+// rigor that costs more than it conveys.
 const capabilities = [
-  { name: 'Cross-team process analysis', note: 'core method', weight: 100, sectors: ['healthcare','ecommerce','nonprofit','recruiting','industrial'] },
-  { name: 'Operations standardization and scaling', note: 'healthcare, industrial', weight: 92, sectors: ['healthcare','industrial'] },
-  { name: 'Data-first automation design and implementation', note: 'applied across sectors', weight: 90, sectors: ['healthcare','ecommerce','recruiting'] },
-  { name: 'Data analytics, ML, and business intelligence', note: 'applied since 2017, IBM certified 2021', weight: 86, sectors: ['ecommerce','healthcare','recruiting'] },
-  { name: 'Talent pipeline and retention design', note: '220+ placements', weight: 84, sectors: ['recruiting','healthcare'] },
-  { name: 'Campaign and go-to-market coordination', note: '100+ clients, UNICEF to e-commerce', weight: 78, sectors: ['nonprofit','ecommerce'] },
+  { name: 'Cross-team process analysis', note: 'core method, all sectors', sectors: ['healthcare','ecommerce','nonprofit','recruiting','industrial'] },
+  { name: 'Operations standardization and scaling', note: 'healthcare, industrial', sectors: ['healthcare','industrial'] },
+  { name: 'Data-first automation design and implementation', note: 'applied across sectors', sectors: ['healthcare','ecommerce','recruiting'] },
+  { name: 'Data analytics, ML, and business intelligence', note: 'applied since 2017, IBM certified 2021', sectors: ['ecommerce','healthcare','recruiting'] },
+  { name: 'Talent pipeline and retention design', note: '220+ placements', sectors: ['recruiting','healthcare'] },
+  { name: 'Campaign and go-to-market coordination', note: '100+ clients, UNICEF to e-commerce', sectors: ['nonprofit','ecommerce'] },
 ];
 
 // Trajectory reads as a skills-acquired ledger, not an employer list. Each
@@ -138,7 +173,7 @@ const capabilities = [
 // what the experience added.
 const trajectory = [
   {
-    year: '2011\u20132016', label: 'Making three engineering disciplines agree before submission, not after', org: 'AESCO, project manager', location: 'Southern California',
+    year: '2011\u20132016', label: 'Catching cross-discipline conflicts before the design work moved forward', org: 'AESCO, project manager', location: 'Southern California',
     sectors: ['industrial'],
     summary: 'Ran field projects, crews, and safety programs under regulatory constraint.',
     skills: ['Crew and team leadership', 'Project management', 'Safety and compliance', 'Multi-disciplinary coordination'],
@@ -147,23 +182,23 @@ const trajectory = [
   {
     year: '2013', label: 'The same three gaps in every startup that had a plan but no process', org: 'FastStart Studio, incubator', location: 'Irvine, California',
     sectors: ['ecommerce'],
-    summary: 'Built and ran operations across several early-stage companies inside a tech incubator, each starting from nothing.',
+    summary: 'The first time the same structural gap appeared in companies with nothing else in common. Everything after this runs on that observation.',
     skills: ['0-to-1 operations', 'Wearing many hats', 'Rapid iteration', 'Founder-adjacent execution'],
-    detail: 'Each startup inside the incubator had a plan but no process yet, so the same few gaps showed up company after company: nobody owned the handoff between marketing and product, onboarding had no single owner, customer follow-up depended on someone remembering. Building the same lightweight systems repeatedly, adjusted to each company\u2019s stage, meant a new team stopped losing its first few months to a problem the last company had already solved. This was the first time the pattern showed up that the rest of this record runs on: the same structural gap appearing in businesses that had nothing else in common.',
+    detail: 'Every company in the incubator had a plan and no process, and three gaps repeated across all of them: nobody owned the handoff between marketing and product, onboarding had no single owner, and customer follow-up lived in someone\u2019s memory. Rather than diagnose each company from scratch, the same three fixes went in on arrival, sized to whatever stage that company was at. New teams reached working operations in weeks instead of spending their first months rediscovering a problem the company down the hall had already solved.',
   },
   {
     year: '2014\u20132025', label: 'A digital marketing practice run on analytics instead of instinct', org: 'Sherwood Digital (viasherwood.com), principal', location: 'Los Angeles, California, then remote', continuous: true,
     sectors: ['ecommerce'],
-    summary: 'Eleven years, more than 100 clients, one method: measure what actually moves engagement, then spend against that.',
+    summary: 'Eleven years, more than 100 clients, one method: measure what moves engagement, then spend against that. Sold in 2025.',
     skills: ['Engagement testing and analytics', 'Paid acquisition (Amazon, Walmart, Meta, Google)', 'Product opportunity scoring', 'E-commerce operations'],
-    detail: 'The practice was digital marketing: paid acquisition, e-commerce storefronts, and campaign strategy across Amazon, Walmart, Meta, and Google. What separated it from the agencies competing for the same accounts was where the work started. Campaigns were built as engagement tests, with creative, audience, and placement varied deliberately so a result explained itself instead of just landing well or badly. Product research came before spend, scoring demand against existing competition to find where there was actually room to win, which was also what made it possible to bid under competitors and still take the placement. That method held across more than 100 client engagements: 25-plus campaigns at roughly 45 percent average return, a new brand taken to $100,000 in its first 30 days at the start of the pandemic, and project turnaround down about 30 percent once the operations behind the campaigns were documented rather than improvised. The last two years, 2023 through 2025, ran on fewer and longer engagements before the practice was sold in 2025.',
+    detail: 'Paid acquisition, e-commerce storefronts, and campaign strategy across Amazon, Walmart, Meta, and Google. The method that separated it from the agencies chasing the same accounts started before any spend: score product demand against existing competition to find where there was room to win, which is also what made it possible to bid under competitors and still take the placement. Campaigns then ran as engagement tests, varying creative, audience, and placement deliberately so a result explained why it happened. Over more than 100 client engagements that produced 25-plus campaigns at roughly 45 percent average return, a new brand taken to $100,000 in its first 30 days at the start of the pandemic, and project turnaround down about 30 percent once the operations behind each launch were documented rather than improvised. The practice sold in 2025.',
   },
   {
     year: '2015\u20132018', label: 'A six-week trial contract that became three years', org: 'UNICEF WASH, marketing strategy (Sherwood Digital client)', location: 'Global program, New York HQ',
     sectors: ['nonprofit'],
     summary: 'An engineering background, not a marketing one, won the account: reading what actually drove engagement instead of guessing at it.',
     skills: ['User behavior analytics', 'Cross-cultural coordination', 'Arabic and English, native', 'Feedback-loop design'],
-    detail: 'Most of the other marketers on this account led with creative. The pitch that won it led with data: what content was actually driving engagement across fifteen countries, measured, not guessed at from a deck. That came from an engineering and computer science background, not a marketing one, and it was the edge nobody else on the account had. A six-week trial contract turned into three years. Once inside, the recurring problem turned out to be regional rather than creative: performance gaps traced back to broken feedback paths between regional teams and the center, not weak local execution.',
+    detail: 'Most of the other marketers on this account led with creative. The pitch that won it led with data: what content was actually driving engagement across fifteen countries, measured rather than argued from a deck. That came from an engineering and computer science background, and it was the edge nobody else on the account had. A six-week trial contract turned into three years. The recurring problem turned out to be structural rather than creative, with performance gaps tracing back to broken feedback paths between regional teams and the center. Building that return path lifted engagement 35 percent and reach 40 percent across all fifteen programs.',
   },
   {
     year: '2016\u20132018', label: 'One fix for two departments that had never been compared', org: 'CIK Power Distributors', location: 'Southern California',
@@ -180,11 +215,11 @@ const trajectory = [
     detail: 'Manual resume review could not keep pace with hiring AI teams at the rate the company needed. Building a pattern-matching model to do the first-pass screening let recruiters spend their time on the shortlist instead of the pile: more than 50 engineers and developers were onboarded in 18 months, and senior talent retention rose 35 percent once matching weighted team fit as heavily as technical skill.',
   },
   {
-    year: '2019', label: 'Checking whether the data could be trusted before making it faster', org: 'Sherwood Digital, data and forecasting work', location: 'Remote', mark: true,
+    year: '2019', label: 'An input audit in front of every model', org: 'Sherwood Digital, data and forecasting work', location: 'Remote', mark: true,
     sectors: ['healthcare', 'ecommerce', 'nonprofit', 'recruiting', 'industrial'],
-    summary: 'The ML work from Blackbox generalized past recruiting into inventory forecasting and process automation.',
+    summary: 'The screening model from Blackbox generalized into forecasting and automation work. The habit of trusting its input did not.',
     skills: ['Data science', 'Predictive modeling', 'Workflow automation', 'Business analytics'],
-    detail: 'The Blackbox pattern turned out to generalize past recruiting: a model is only as useful as whether its input can be trusted, and that has to be checked before the model is made faster, not after. The same question showed up in inventory forecasting and process automation for new clients. Answering it first avoided the kind of fast, confident, wrong output that costs more to unwind than a slower correct one costs to build.',
+    detail: 'The pattern-matching approach built at Blackbox carried into inventory forecasting and process automation for other clients. The assumption that came with it, that the source data was sound, did not survive the first few engagements. Checking input completeness and consistency became a fixed step ahead of any model build, and in some cases it ended the build, because the data could not support the question being asked of it. The forecasting work that cleared the audit went on to cut stockouts at one e-commerce client from roughly 30 percent to under 5.',
   },
   {
     year: '2020', label: 'Root-causing a two-team problem at a medical distributor', org: 'medical e-commerce client', location: 'Remote, US-based client',
@@ -377,23 +412,8 @@ const sectorFilters = [
       }
       .metric-body .row-text { font-size: 0.9rem; line-height: 1.5; color: var(--color-text-muted); margin: 0; }
 
-      /* ---- Capability bars ---- */
-      .cap-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.15rem; }
+      /* ---- Capabilities: list, no self-assigned bars ---- */
       .cap-row { transition: opacity 0.3s ease; }
-      .cap-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.45rem; }
-      .cap-name { font-weight: 700; font-size: 1rem; color: var(--color-text-main); }
-      .cap-note {
-        font-family: ui-monospace, monospace; font-size: 0.72rem;
-        letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted);
-        white-space: nowrap;
-      }
-      .cap-track { height: 5px; background: var(--color-bg-offset); border: 1px solid var(--color-border); border-radius: 3px; overflow: hidden; }
-      .cap-fill {
-        height: 100%; width: 0;
-        background: var(--color-accent); border-radius: 3px;
-        transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      [data-theme="dark"] .cap-track { background: #0b1220; }
 
       /* ---- Trajectory: vertical, expandable, articulated location ---- */
       .timeline { margin-top: 1.75rem; position: relative; }
@@ -527,24 +547,86 @@ const sectorFilters = [
         .tl-cue { margin-left: 0.5rem; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .cap-fill, .filtered-out, .cap-row, .expand-cue .plus, .tl-cue { transition: none; }
+        .filtered-out, .cap-row, .expand-cue .plus, .tl-cue { transition: none; }
       }
 
       /* Print: produce a clean, complete document. Interactive affordances that
          mean nothing on paper are removed; everything expanded stays expanded. */
+      .built-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+      .built-card { background: var(--color-bg-offset); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.25rem; transition: opacity .3s ease; }
+      .built-top { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .55rem; }
+      .built-kind { font-family: ui-monospace, monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent); font-weight: 700; }
+      .built-year { font-family: ui-monospace, monospace; font-size: .72rem; color: var(--color-text-muted); }
+      .built-name { margin: 0 0 .5rem; font-size: 1.05rem; font-weight: 700; color: var(--color-text-main); }
+      .built-name a { color: var(--color-text-main); border-bottom: 1px solid var(--color-border); }
+      .built-name a:hover { color: var(--color-accent); }
+      .built-detail { font-size: .9rem; line-height: 1.55; color: var(--color-text-muted); margin: 0; }
+      .built-link { display: inline-block; margin-top: .75rem; font-family: ui-monospace, monospace; font-size: .72rem; color: var(--color-text-muted); }
+      .cap-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--color-border); }
+      .cap-list { border-top: 1px solid var(--color-border); margin-top: 1.5rem; display: block; }
+      .cap-name { font-size: 1rem; color: var(--color-text-main); font-weight: 500; }
+      .cap-note { font-family: ui-monospace, monospace; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-muted); text-align: right; flex-shrink: 0; }
+      .print-header { display: none; }
+      @media (max-width: 600px) { .cap-note { display: none; } }
+
       @media print {
-        .filter-wrap,
-        .research-callout-actions,
-        .tl-cue,
-        .expand-cue,
-        .cred-cue { display: none !important; }
+        @page { size: letter portrait; margin: 0.55in 0.6in; }
+
+        :root, [data-theme='dark'] {
+          --color-bg: #ffffff; --color-bg-offset: #ffffff; --color-bg-header: #ffffff;
+          --color-text-main: #000000; --color-text-muted: #262626;
+          --color-accent: #003366; --color-accent-light: #ffffff; --color-border: #b4b4b4;
+        }
+        html, html[data-theme='dark'], body, html[data-theme='dark'] body {
+          background: #ffffff !important; color: #000000 !important;
+        }
+        [data-theme='dark'] img { filter: none !important; }
+
+        header, .site-footer, #search-overlay, #mobile-menu, .author-modal,
+        .filter-wrap, .research-callout-actions,
+        .expand-cue, .tl-cue, .cred-cue { display: none !important; }
+
+        main { max-width: none; padding: 0; }
+        body { font-size: 10.5pt; line-height: 1.45; }
+
+        .print-header { display: block !important; margin-bottom: 1.1rem; padding-bottom: .6rem; border-bottom: 2px solid #000; }
+        .print-header .pn { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; color: #000; }
+        .print-header .pc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .72rem; color: #333; margin-top: .2rem; }
+        .print-header .pc span + span::before { content: '  \00b7  '; color: #999; }
+
+        details > *:not(summary) { display: block !important; }
+        .filtered-out { opacity: 1 !important; }
+
+        .tl-dot, .tl-continuous-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .tl-dot { background: #ffffff !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+        .tl-node.mark .tl-dot { background: #000000 !important; }
+        .tl-node.continuous .tl-dot { border-color: #000000 !important; }
+        .timeline::before { background: #999999 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .tl-continuous-badge { background: none !important; color: #000 !important; border: 1px solid #666; }
+
+        h1, h2, h3, .cv-lede, .row-label, .tl-skills-label { break-after: avoid; page-break-after: avoid; }
+        .cv-section, .metric, .tl-node, .cred, .fit-col, .cap-row, .built-card { break-inside: avoid; page-break-inside: avoid; }
+        p { orphans: 3; widows: 3; }
+        .cv-section { margin-top: 1.8rem; }
+
+        .metric-grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+        .metric { border: 1px solid #b4b4b4; box-shadow: none !important; }
+        .metric-summary { min-height: 0; padding: .7rem .9rem; }
+        .metric .val { font-size: 1.5rem; }
+        .metric-body { padding: 0 .9rem .9rem; }
+        .metric-body .row { margin-top: .6rem; }
+        .built-grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+        .built-card { border: 1px solid #b4b4b4; padding: .85rem; }
         .research-callout { border: none; background: none; padding: 0; margin-bottom: 1rem; }
-        .cv-section { break-inside: avoid; page-break-inside: avoid; }
-        .metric, .tl-node, .cred { break-inside: avoid; page-break-inside: avoid; }
-        .metric-body, .tl-body { display: block !important; }
-        a { text-decoration: none; }
-        .cred-link .cred-title { color: inherit; }
-        body { font-size: 11pt; }
+        .cv-coords { gap: .4rem 1.4rem; padding: .6rem 0; }
+        .tl-skill { border: 1px solid #999; }
+
+        a { text-decoration: none; color: #000 !important; }
+        .cred-link .cred-title, .built-name a { color: #000 !important; }
+        .cred-link .cred-org::after {
+          content: '  davidzatara.com' attr(href);
+          font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .72rem; color: #555;
+        }
       }
     </style>
   </head>
@@ -553,17 +635,25 @@ const sectorFilters = [
     <main>
       <div class="page-header">
         <p class="cv-eyebrow">Curriculum Vitae</p>
-        <h1>I fix the problems that sit between departments.</h1>
+        <div class="print-header">
+          <div class="pn">David Zatara</div>
+          <div class="pc">
+            <span>Flagstaff, Arizona</span><span>hello@davidzatara.com</span><span>davidzatara.com</span>
+          </div>
+        </div>
+        <h1>I analyze data and processes to find what's worth building, then build it.</h1>
         <p class="page-intro">
-          For fifteen years I've fixed one kind of problem: the work that breaks down
-          between two teams. Each team blames the other, and each is partly right. It
-          happens in operations, marketing, hiring, and AI. This page is organized
-          around that problem, not around job titles.
+          Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and
+          industrial operations, most of it entered to learn an industry well enough
+          to know what it needed. The recurring find is the same: the work that breaks
+          between two teams, where each side can name a real failure the other caused.
+          What comes out of that is usually something built.
         </p>
         <div class="cv-coords">
           <span><b>BASED IN</b>&nbsp;&nbsp;Flagstaff, Arizona</span>
           <span><b>WORKS</b>&nbsp;&nbsp;Remotely, US and global clients</span>
           <span><b>ENGAGES</b>&nbsp;&nbsp;Fractional, advisory, or project</span>
+          <span><b>BUILDS</b>&nbsp;&nbsp;Free civic tools at Hope for Americans</span>
           <span><b>EXPERIENCE</b>&nbsp;&nbsp;15+ years, ML and data work since 2017</span>
           <span><b>LANGUAGES</b>&nbsp;&nbsp;English and Arabic, native</span>
         </div>
@@ -581,9 +671,10 @@ const sectorFilters = [
 
         <div class="research-callout">
           <div class="research-callout-text">
-            <strong>The record below is client-reported.</strong> For the independently verifiable
-            work, five working papers analyze public government data on healthcare measurement,
-            with full methodology, charts, and reproduction code.
+            <strong>The client record below is self-reported by those clients.</strong> The
+            independently verifiable half is the research: five working papers analyzing public
+            government data on healthcare measurement, with full methodology, charts, and
+            reproduction code.
           </div>
           <div class="research-callout-actions">
             <a href={url('/publications')} class="btn btn-outline">See the research</a>
@@ -631,22 +722,43 @@ const sectorFilters = [
         </div>
       </section>
 
+      <!-- BUILT -->
+      <section class="cv-section">
+        <h2>Built</h2>
+        <p class="cv-lede">
+          Products, ventures, and systems, kept separate from the client engagements
+          above. The first one is unpaid and is the clearest evidence of the line at
+          the top of this page.
+        </p>
+        <div class="built-grid">
+          {built.map((b) => (
+            <article class="built-card" data-sectors={b.sectors.join(' ')}>
+              <div class="built-top">
+                <span class="built-kind">{b.kind}</span>
+                <span class="built-year">{b.year}</span>
+              </div>
+              <h3 class="built-name">
+                {b.link ? <a href={b.link} rel="noopener">{b.name}</a> : b.name}
+              </h3>
+              <p class="built-detail">{b.detail}</p>
+              {b.linkLabel && <span class="built-link">{b.linkLabel}</span>}
+            </article>
+          ))}
+        </div>
+      </section>
+
       <!-- CAPABILITIES -->
       <section class="cv-section">
-        <h2>Capability index</h2>
+        <h2>Capabilities</h2>
         <p class="cv-lede">
-          Relative depth, not a score out of a hundred. A longer bar means more of the
-          fifteen years was spent on it and more of the record above depends on it. The
-          note beside each one says where it was built.
+          Ordered by emphasis, with a note on where each one was built. No scores: a
+          self-assigned number out of a hundred is not something a reader can check.
         </p>
         <div class="cap-list" id="capList">
           {capabilities.map((c) => (
             <div class="cap-row" data-sectors={c.sectors.join(' ')}>
-              <div class="cap-top">
-                <span class="cap-name">{c.name}</span>
-                <span class="cap-note">{c.note}</span>
-              </div>
-              <div class="cap-track"><div class="cap-fill" data-weight={c.weight}></div></div>
+              <span class="cap-name">{c.name}</span>
+              <span class="cap-note">{c.note}</span>
             </div>
           ))}
         </div>
@@ -781,52 +893,50 @@ const sectorFilters = [
     <Footer />
 
     <script>
-      // ---- Capability bars: fill on first view ----
-      const fills = document.querySelectorAll<HTMLElement>('.cap-fill');
-      const paint = () =>
-        fills.forEach((f) => {
-          const row = f.closest('.cap-row') as HTMLElement | null;
-          f.style.width = row && row.classList.contains('filtered-out') ? '0' : (f.dataset.weight || '70') + '%';
-        });
-      const capList = document.getElementById('capList');
-      if (capList && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) { paint(); io.disconnect(); }
-          });
-        }, { threshold: 0.2 });
-        io.observe(capList);
-      } else {
-        paint();
-      }
-
       // ---- Sector filter ----
       // ---- Save as PDF ----
-      // Expand every collapsed section and clear any active filter first, so the
-      // printed copy contains the full record rather than a page of headers.
-      const printBtn = document.getElementById('printCv');
-      if (printBtn) {
-        printBtn.addEventListener('click', () => {
-          document.querySelectorAll<HTMLDetailsElement>('.metric, .tl-item').forEach((d) => {
-            d.open = true;
-          });
-          document.querySelectorAll<HTMLElement>('.filtered-out').forEach((el) => {
-            el.classList.remove('filtered-out');
-          });
-          window.print();
+      // Bound to beforeprint rather than the button, so Cmd+P produces the same
+      // document as the button does. State is recorded and restored afterwards,
+      // leaving the page as the reader left it.
+      const expandForPrint = () => {
+        document.querySelectorAll<HTMLDetailsElement>('.metric, .tl-item').forEach((d) => {
+          if (!d.open) { d.dataset.wasClosed = 'true'; d.open = true; }
         });
-      }
+        document.querySelectorAll<HTMLElement>('.filtered-out').forEach((el) => {
+          el.dataset.wasFiltered = 'true';
+          el.classList.remove('filtered-out');
+        });
+      };
+      const restoreAfterPrint = () => {
+        document.querySelectorAll<HTMLDetailsElement>('[data-was-closed]').forEach((d) => {
+          d.open = false; delete d.dataset.wasClosed;
+        });
+        document.querySelectorAll<HTMLElement>('[data-was-filtered]').forEach((el) => {
+          el.classList.add('filtered-out'); delete el.dataset.wasFiltered;
+        });
+      };
+      window.addEventListener('beforeprint', expandForPrint);
+      window.addEventListener('afterprint', restoreAfterPrint);
+
+      const printBtn = document.getElementById('printCv');
+      if (printBtn) printBtn.addEventListener('click', () => window.print());
 
       const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
       const metricCards = Array.from(document.querySelectorAll<HTMLElement>('.metric[data-sector]'));
       const capRows = Array.from(document.querySelectorAll<HTMLElement>('.cap-row[data-sectors]'));
       const tlNodes = Array.from(document.querySelectorAll<HTMLElement>('.tl-node[data-sectors]'));
+      const builtCards = Array.from(document.querySelectorAll<HTMLElement>('.built-card[data-sectors]'));
 
       function applyFilter(key: string) {
         metricCards.forEach((card) => {
           const match = key === 'all' || card.dataset.sector === key;
           card.classList.toggle('filtered-out', !match);
           if (!match) (card as HTMLDetailsElement).open = false;
+        });
+        builtCards.forEach((card) => {
+          const list = (card.dataset.sectors || '').split(' ');
+          const match = key === 'all' || list.includes(key);
+          card.classList.toggle('filtered-out', !match);
         });
         capRows.forEach((row) => {
           const list = (row.dataset.sectors || '').split(' ');
@@ -842,7 +952,6 @@ const sectorFilters = [
             if (item) item.open = false;
           }
         });
-        paint();
       }
 
       chips.forEach((chip) => {

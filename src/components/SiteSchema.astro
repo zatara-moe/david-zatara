@@ -40,8 +40,18 @@ const graph = {
 				'Process analysis',
 				'Data analysis',
 				'Operations consulting',
+				'Civic technology',
 			],
-			sameAs: [] as string[], // Add LinkedIn / GitHub / Google Scholar URLs here once set.
+			// Co-founded organization. Declaring it here rather than only in CV prose
+			// gives answer engines a resolvable entity to attach the work to.
+			affiliation: {
+				'@type': 'Organization',
+				name: 'Hope for Americans',
+				url: 'https://www.hopeforamericans.net/',
+				description:
+					'Free digital tools for everyday life, built without ads or trackers and funded by the community. Based in Flagstaff, Arizona.',
+			},
+			sameAs: ['https://www.hopeforamericans.net/'], // Add LinkedIn / GitHub / Google Scholar URLs here as they are set.
 		},
 		{
 			'@type': 'WebSite',
