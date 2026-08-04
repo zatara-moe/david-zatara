@@ -35,24 +35,8 @@ const metrics = [
       result: 'Across these engagements the approach produced 220-plus permanent placements at 90 percent retention at twelve months. The count is cumulative across several years, not a single role.',
     },
   },
-  {
-    value: '30', unit: '\u21925%', tag: 'Ops', sector: 'ecommerce',
-    label: 'Stockouts cut, and operating cost down 30 percent, at one medical distributor',
-    detail: {
-      situation: 'Two failures turned out to be one. A medical supply distributor was treating slow support and frequent stockouts as separate problems and was about to hire for both.',
-      finding: 'A month of tickets traced to one root cause. Stock state was invisible at the moment a customer asked, so staff guessed and over-ordered. A forecasting model reading real sales history replaced the guess.',
-      result: 'Response time fell from 24 hours to 2. Stockouts from 30 percent to under 5. Operating cost by 30 percent. Neither planned hire happened.',
-    },
-  },
-  {
-    value: '65', unit: '%', tag: 'Built', sector: 'healthcare',
-    label: 'Routine admin calls cut, scheduling assistant for a medical practice',
-    detail: {
-      situation: 'The default answer to too many calls is more staff. A clinic drowning in appointment calls and repeat questions was headed exactly there.',
-      finding: 'Most calls were a few predictable requests: scheduling, reminders, status. An assistant could handle those, but only if it read from current data.',
-      result: 'Routine admin calls dropped about 65 percent. No-shows fell close to half. No new headcount. It ran on current data, so it never gave confident answers from old records.',
-    },
-  },
+
+
   {
     value: '45', unit: '%', tag: 'Growth', sector: 'ecommerce',
     label: 'Average return across 25+ paid campaigns',
@@ -90,12 +74,12 @@ const metrics = [
     },
   },
   {
-    value: '25', unit: '%', tag: 'Industrial', sector: 'industrial',
-    label: 'Payroll errors cut, industrial distribution operations',
+    value: '20', unit: '%', tag: 'Industrial', sector: 'industrial',
+    label: 'Project delays cut when the handoff between field and office got a single owner',
     detail: {
-      situation: 'An industrial power distributor ran payroll and project coordination the way it always had. Errors were treated as a training problem.',
-      finding: 'The errors clustered at handoffs between HR, payroll, and project management, not inside any one team\u2019s work. The process itself had no single owner across that boundary.',
-      result: 'Automating the handoff cut payroll errors by 25 percent and project delays by 20 percent. Same people, same tools, a process that no longer dropped work at the seam.',
+      situation: 'An industrial power distributor ran payroll and project coordination the way it always had. A hundred field technicians reported hours by email. Errors were treated as a training problem.',
+      finding: 'The errors clustered at the handoff between HR, payroll, and project management, not inside any one team. No single person owned the boundary where work crossed between them.',
+      result: 'Automating that handoff cut payroll errors by 25 percent and project delays by 20 percent. Same people, same tools, the same work finally arriving where it needed to go.',
     },
   },
 ];
@@ -173,18 +157,18 @@ const capabilities = [
 // what the experience added.
 const trajectory = [
   {
-    year: '2011\u20132016', label: 'Catching cross-discipline conflicts before the design work moved forward', org: 'AESCO, project manager', location: 'Southern California',
+    year: '2011\u20132016', label: 'Verifying what the ground was doing before anyone built on it', org: 'AESCO, staff engineer and project manager', location: 'Southern California',
     sectors: ['industrial'],
-    summary: 'Ran field projects, crews, and safety programs under regulatory constraint.',
-    skills: ['Crew and team leadership', 'Project management', 'Safety and compliance', 'Multi-disciplinary coordination'],
-    detail: 'Grading and foundation projects moved through geotechnical, structural, and environmental review in sequence, and a calculation that did not match the next discipline\u2019s assumptions meant a redo after submission, not before. Checking cross-discipline assumptions before design work moved forward kept projects passing regulatory review the first time instead of the second.',
+    summary: 'Geotechnical and safety work on public infrastructure: a rail undercrossing, a high-voltage transmission line, and a countywide emergency communications buildout.',
+    skills: ['Geotechnical analysis', 'Foundation design', 'Field inspection', 'Quality control and assurance', 'Multi-agency coordination'],
+    detail: 'Soil analysis, foundation work, and field inspection across three public infrastructure programs. The largest was LA-RICS, a Los Angeles County emergency communications network planned across roughly 231 sites, most of them sheriff and police stations, where I ran soil analysis, drilling oversight, and safety inspection on more than 100 sites as a subcontractor to General Dynamics. The same years covered the Sand Canyon Avenue grade separation in Irvine, a $55.6 million OCTA and Metrolink undercrossing, and Southern California Edison\u2019s Tehachapi transmission project through the Antelope Valley. Smaller work too: a Huntington Beach street closure over a bump in the road, where pulling up the asphalt found a shifted manhole and a void in the soil underneath. Different clients, different scales, one job underneath all of it. Find out what the ground is actually doing before anyone commits to building on top of it.',
   },
   {
     year: '2013', label: 'The same three gaps in every startup that had a plan but no process', org: 'FastStart Studio, incubator', location: 'Irvine, California',
     sectors: ['ecommerce'],
     summary: 'The first time the same structural gap appeared in companies with nothing else in common. Everything after this runs on that observation.',
     skills: ['0-to-1 operations', 'Wearing many hats', 'Rapid iteration', 'Founder-adjacent execution'],
-    detail: 'Every company in the incubator had a plan and no process, and three gaps repeated across all of them: nobody owned the handoff between marketing and product, onboarding had no single owner, and customer follow-up lived in someone\u2019s memory. Rather than diagnose each company from scratch, the same three fixes went in on arrival, sized to whatever stage that company was at. New teams reached working operations in weeks instead of spending their first months rediscovering a problem the company down the hall had already solved.',
+    detail: 'Every company in the incubator had a plan and no process, and three gaps repeated across all of them: nobody owned the handoff between marketing and product, onboarding had no single owner, and customer follow-up lived in someone\u2019s memory. Rather than diagnose each company from scratch, the same three fixes went in on arrival, sized to whatever stage that company was at. New teams reached working operations in weeks rather than months. The pattern that showed up here, the same structural gap appearing in companies with nothing else in common, is the same one that showed up in every industry after it.',
   },
   {
     year: '2014\u20132025', label: 'A digital marketing practice run on analytics instead of instinct', org: 'Sherwood Digital (viasherwood.com), principal', location: 'Los Angeles, California, then remote', continuous: true,
@@ -201,11 +185,11 @@ const trajectory = [
     detail: 'Most of the other marketers on this account led with creative. The pitch that won it led with data: what content was actually driving engagement across fifteen countries, measured rather than argued from a deck. That came from an engineering and computer science background, and it was the edge nobody else on the account had. A six-week trial contract turned into three years. The recurring problem turned out to be structural rather than creative, with performance gaps tracing back to broken feedback paths between regional teams and the center. Building that return path lifted engagement 35 percent and reach 40 percent across all fifteen programs.',
   },
   {
-    year: '2016\u20132018', label: 'One fix for two departments that had never been compared', org: 'CIK Power Distributors', location: 'Southern California',
+    year: '2016\u20132018', label: 'A hundred people in the field and no way to see what any of them were doing', org: 'CIK Power Distributors', location: 'Orange County, California',
     sectors: ['industrial', 'recruiting'],
-    summary: 'Ran industrial process work and built recruiting pipelines at the same time.',
-    skills: ['Process management', 'Technical recruiting', 'Pipeline design', 'Retention strategy'],
-    detail: 'Payroll and project coordination broke at the same kind of seam: work handed from one department to the next with no one responsible for the handoff itself. Automating that handoff cut payroll errors by 25 percent and project delays by 20 percent, the same fix applied to two departments that had never been compared to each other before.',
+    summary: 'Came in through the General Dynamics work. Same instinct as the soil work, applied to information instead of ground.',
+    skills: ['Process management', 'Systems implementation', 'Technical recruiting', 'Pipeline design'],
+    detail: 'CIK installed carrier equipment on cell towers for T-Mobile, Sprint, and Verizon, and I came to them through the General Dynamics work. Roughly a hundred field technicians were reporting hours by email. Budget reports and payroll ran the same way, so a project manager holding all the real information was permanently being chased by billing and HR for numbers that existed nowhere but in their inbox. Nothing was centralized because nobody had ever built the place to centralize it. Putting in tracking that both the field and the back office could see cut payroll errors by 25 percent and project delays by 20 percent, with the same people and the same tools. The parallel to the soil work was not obvious to me at the time: on the towers I was verifying what was actually underneath before anyone built on it, and here nobody could see what was actually happening before they billed for it.',
   },
   {
     year: '2017\u20132018', label: 'Screening 50+ engineering hires with a model instead of a reading pile', org: 'Blackbox AI', location: 'Remote',
@@ -247,7 +231,7 @@ const trajectory = [
     sectors: ['healthcare', 'ecommerce', 'nonprofit', 'recruiting', 'industrial'],
     summary: 'Sold the practice built since 2014 to work full time on the harder version of the same problem. Currently taking fractional, advisory, and project engagements.',
     skills: ['Cross-team diagnosis', 'Systems thinking', 'Fractional leadership', 'Advisory'],
-    detail: 'Each team can point to a real failure caused by the other. That exact situation is what this practice focuses on. Sherwood Digital, built and run since 2014, was sold in 2025 specifically to take this on full time, without a business to run alongside it. Independent, based in Flagstaff, Arizona, working remotely across many fields.',
+    detail: 'Sherwood Digital, built and run since 2014, was sold in 2025 to do this full time. A typical engagement starts with both sides of a broken handoff already visible and already blamed on each other. The work is finding what is actually causing it, most often something structural that neither team owns, and building or redesigning whatever fixes it at the seam rather than on one side of it. Fractional, advisory, or project scope depending on what the problem calls for. Independent, based in Flagstaff, working remotely.',
   },
 ];
 
@@ -277,7 +261,7 @@ const sectorFilters = [
   <head>
     <BaseHead
       title={`Curriculum Vitae | ${SITE_TITLE}`}
-      description="David Zatara. Public data analyst. Working papers on what government figures capture and what they miss. Also consults on operational problems that stall between departments."
+      description="David Zatara. Fifteen years across infrastructure, e-commerce, healthcare, and nonprofit operations, building what analysis points to. Independent consultant and public data analyst based in Flagstaff, Arizona."
     />
     <style>
       /* .cv max-width handled by global main rule */
@@ -641,13 +625,17 @@ const sectorFilters = [
             <span>Flagstaff, Arizona</span><span>hello@davidzatara.com</span><span>davidzatara.com</span>
           </div>
         </div>
-        <h1>I analyze data and processes to find what's worth building, then build it.</h1>
+        <h1>I find where things break, then build what fixes it.</h1>
         <p class="page-intro">
-          Fifteen years across healthcare, e-commerce, nonprofit, recruiting, and
-          industrial operations, most of it entered to learn an industry well enough
-          to know what it needed. The recurring find is the same: the work that breaks
-          between two teams, where each side can name a real failure the other caused.
-          What comes out of that is usually something built.
+          My first job was in civil engineering, on soil and foundation work for
+          public infrastructure across Southern California. What that work taught
+          was less about engineering than about verifying what was actually underneath
+          before anyone committed to building on top of it. That instinct transferred
+          across industries, healthcare, e-commerce, nonprofit, recruiting, and
+          industrial operations, and into information: finding where a process breaks
+          between two teams, understanding the real cause, and building the fix rather
+          than describing it. That is the through line. The industries are where it has
+          been tested.
         </p>
         <div class="cv-coords">
           <span><b>BASED IN</b>&nbsp;&nbsp;Flagstaff, Arizona</span>
@@ -690,7 +678,8 @@ const sectorFilters = [
         <p class="cv-lede">
           Every number here comes from the client's own before-and-after reporting, not
           a formal study. I say that once, here, so I don't repeat it on every card. Open
-          a card to see what changed and why.
+          a card to see what changed and why. Two results that came from building something
+          rather than advising on it are in the Built section below.
         </p>
         <div class="metric-grid" id="metricGrid">
           {metrics.map((m) => (
@@ -847,6 +836,12 @@ const sectorFilters = [
       <!-- EDUCATION -->
       <section class="cv-section">
         <h2>Education</h2>
+        <p class="cv-lede">
+          The Architectural Engineering degree is the formal credential behind the
+          AESCO work and the instinct that transferred into everything after it:
+          a trained eye for where structure meets reality, and what happens at that
+          boundary when one side does not know what the other is doing.
+        </p>
         <div class="cred-list">
           {education.map((c) => (
             <div class="cred">
