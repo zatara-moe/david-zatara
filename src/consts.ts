@@ -3,7 +3,7 @@
 
 export const SITE_TITLE = 'David Zatara';
 export const SITE_DESCRIPTION =
-  'Working papers on what public healthcare data does and does not measure.';
+  'Public data analyst and operations consultant based in Flagstaff, Arizona. Working papers on what government figures capture and what they miss.';
 
 // Set to '' to hide the CV link in the header and footer. To publish a CV,
 // drop the PDF in public/ and set this to '/cv.pdf'.
