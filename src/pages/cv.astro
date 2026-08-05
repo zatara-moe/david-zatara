@@ -85,59 +85,6 @@ const metrics = [
   },
 ];
 
-// Things built rather than advised on. This section exists because the record
-// above describes engagements, and engagements are the reconnaissance, not the
-// output. Hope for Americans is unpaid work and belongs here for exactly that
-// reason: it is the clearest evidence of the claim in the summary.
-//
-// Only the Shepherd tools are listed. The wider Hope for Americans collection
-// includes tools outside the healthcare and civic-navigation line, which are
-// live on the site but are not what this page is arguing.
-const built = [
-  {
-    kind: 'Co-founder',
-    icon: 'org',
-    name: 'Hope for Americans',
-    link: 'https://www.hopeforamericans.net/',
-    linkLabel: 'hopeforamericans.net',
-    year: '2025\u2013present',
-    sectors: ['healthcare', 'nonprofit'],
-    detail: 'Free digital tools for everyday life, built with no ads, no trackers, and no paywall, funded by the community. The Shepherd line covers healthcare and social service navigation: a reader for new mothers sorted by a baby\u2019s age, a guide that helps parents of neurodivergent children work out which questions to ask a provider, and a directory of every free local resource in Flagstaff gathered in one place. Seven tools live, more in build.',
-  },
-  {
-    kind: 'Product',
-    icon: 'package',
-    name: 'Productized marketing delivery',
-    year: '2014\u20132025',
-    sectors: ['ecommerce'],
-    detail: 'Packaging the product-research and campaign process into something a small business could actually afford was what made the practice work at volume rather than per client. It ran across more than 100 client engagements before the business was sold in 2025.',
-  },
-  {
-    kind: 'System',
-    icon: 'assistant',
-    name: 'Clinic scheduling assistant',
-    year: '2022',
-    sectors: ['healthcare'],
-    detail: 'A practice facing rising call volume was about to add staff. Most of the calls were a handful of predictable requests, so an assistant reading live practice data took them instead. Routine admin calls fell about 65 percent and no-shows close to half, with no added headcount.',
-  },
-  {
-    kind: 'Model',
-    icon: 'chart',
-    name: 'Demand forecasting for reorder',
-    year: '2020',
-    sectors: ['ecommerce'],
-    detail: 'Reorder decisions at an online retailer were being made on gut feel and lagging reports, which produced stockouts on fast sellers and dead capital in slow ones. Turning real sales history into reorder recommendations cut stockouts from about 30 percent to under 5.',
-  },
-  {
-    kind: 'Model',
-    icon: 'filter',
-    name: 'Candidate screening and matching',
-    year: '2017\u20132018',
-    sectors: ['recruiting'],
-    detail: 'Manual resume review could not keep pace with hiring AI engineers at the rate the company needed. A pattern-matching model took the first pass so recruiters worked the shortlist instead of the pile: 50-plus engineers onboarded in 18 months, and senior retention up 35 percent once matching weighted team fit as heavily as technical skill.',
-  },
-];
-
 // Ordered by emphasis. The note states where the capability was built, which is
 // the honest version of a proficiency claim. An earlier draft rendered these as
 // filled bars; self-assigned scores are unfalsifiable, and on a page arguing for
@@ -537,16 +484,6 @@ const sectorFilters = [
 
       /* Print: produce a clean, complete document. Interactive affordances that
          mean nothing on paper are removed; everything expanded stays expanded. */
-      .built-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-      .built-card { background: var(--color-bg-offset); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.25rem; transition: opacity .3s ease; }
-      .built-top { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .55rem; }
-      .built-kind { font-family: ui-monospace, monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent); font-weight: 700; }
-      .built-year { font-family: ui-monospace, monospace; font-size: .72rem; color: var(--color-text-muted); }
-      .built-name { margin: 0 0 .5rem; font-size: 1.05rem; font-weight: 700; color: var(--color-text-main); }
-      .built-name a { color: var(--color-text-main); border-bottom: 1px solid var(--color-border); }
-      .built-name a:hover { color: var(--color-accent); }
-      .built-detail { font-size: .9rem; line-height: 1.55; color: var(--color-text-muted); margin: 0; }
-      .built-link { display: inline-block; margin-top: .75rem; font-family: ui-monospace, monospace; font-size: .72rem; color: var(--color-text-muted); }
       .cap-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--color-border); }
       .cap-list { border-top: 1px solid var(--color-border); margin-top: 1.5rem; display: block; }
       .cap-name { font-size: 1rem; color: var(--color-text-main); font-weight: 500; }
@@ -708,31 +645,6 @@ const sectorFilters = [
                 </div>
               </div>
             </details>
-          ))}
-        </div>
-      </section>
-
-      <!-- BUILT -->
-      <section class="cv-section">
-        <h2>Built</h2>
-        <p class="cv-lede">
-          Products, ventures, and systems, kept separate from the client engagements
-          above. The first one is unpaid and is the clearest evidence of the line at
-          the top of this page.
-        </p>
-        <div class="built-grid">
-          {built.map((b) => (
-            <article class="built-card" data-sectors={b.sectors.join(' ')}>
-              <div class="built-top">
-                <span class="built-kind">{b.kind}</span>
-                <span class="built-year">{b.year}</span>
-              </div>
-              <h3 class="built-name">
-                {b.link ? <a href={b.link} rel="noopener">{b.name}</a> : b.name}
-              </h3>
-              <p class="built-detail">{b.detail}</p>
-              {b.linkLabel && <span class="built-link">{b.linkLabel}</span>}
-            </article>
           ))}
         </div>
       </section>
@@ -930,18 +842,12 @@ const sectorFilters = [
       const metricCards = Array.from(document.querySelectorAll<HTMLElement>('.metric[data-sector]'));
       const capRows = Array.from(document.querySelectorAll<HTMLElement>('.cap-row[data-sectors]'));
       const tlNodes = Array.from(document.querySelectorAll<HTMLElement>('.tl-node[data-sectors]'));
-      const builtCards = Array.from(document.querySelectorAll<HTMLElement>('.built-card[data-sectors]'));
 
       function applyFilter(key: string) {
         metricCards.forEach((card) => {
           const match = key === 'all' || card.dataset.sector === key;
           card.classList.toggle('filtered-out', !match);
           if (!match) (card as HTMLDetailsElement).open = false;
-        });
-        builtCards.forEach((card) => {
-          const list = (card.dataset.sectors || '').split(' ');
-          const match = key === 'all' || list.includes(key);
-          card.classList.toggle('filtered-out', !match);
         });
         capRows.forEach((row) => {
           const list = (row.dataset.sectors || '').split(' ');
