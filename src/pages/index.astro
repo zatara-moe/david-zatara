@@ -82,17 +82,6 @@ const fmtDate = (d: Date) =>
       border-top:1px solid var(--color-border);
     }
     .finding-card:hover .finding-src { opacity:1; }
-    .prior-papers { margin-bottom:2rem; }
-    .prior-papers-label { font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-muted);margin:2rem 0 0; }
-    .draft-tag { display:inline-block;font-size:0.62rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.1rem 0.4rem;border-radius:3px;background:rgba(237,161,0,.15);color:#8a6000;margin-left:0.5rem; }
-    .second-paper { border-top:1px solid var(--color-border);padding:1.25rem 0 0.5rem;margin-bottom:0; }
-    .second-paper-label { font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.4rem; }
-    .second-paper-title { font-size:1.05rem;font-weight:600;color:var(--color-accent);line-height:1.3;display:block;margin-bottom:0.5rem;text-decoration:none; }
-    .second-paper-title:hover { opacity:0.75; text-decoration:none; }
-    .second-paper-desc { font-size:0.88rem;color:var(--color-text-muted);line-height:1.6;margin:0;max-width:60ch; }
-    /* Pull-quote beneath the stat row */
-    .featured-finding { font-family:var(--font-sans);font-size:1rem;line-height:1.7;color:var(--color-text-main);border-left:2px solid var(--color-border);padding:0.6rem 0 0.6rem 1rem;margin:0 0 1.25rem;max-width:52rem; }
-    .featured-finding strong { color:var(--color-accent); }
 
     /* Main grid */
     .main-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:0; }
@@ -129,12 +118,12 @@ const fmtDate = (d: Date) =>
         <h1>David Zatara</h1>
         <p class="standfirst">Public Data Analyst<br/>Flagstaff, Arizona</p>
         <p class="hero-lede">
-          There's always a number everyone quotes and nobody checks. I find it, pull the data underneath it, and see if it actually holds up.
+          There's always a number everyone quotes and nobody checks. I find it, pull the data underneath it, and see if it actually holds up. Where the data points to something worth fixing, I build it.
         </p>
         <div class="hero-credentials">
-          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Public government data</span>
-          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>Reproducible code</span>
-          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>Full citations</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>5 working papers, public data only</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>15 years, 5 industries</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Flagstaff, AZ &middot; remote</span>
         </div>
         <div class="hero-buttons">
           <a href={url(featuredPaper ? `/papers/${featuredPaper.data.paperSlug ?? featuredPaper.id}/` : '/publications')} class="btn">Read the research</a>
@@ -183,23 +172,6 @@ const fmtDate = (d: Date) =>
           })}
         </div>
       </section>
-    )}
-
-    <!-- PRIOR PAPERS — every working paper below the featured one -->
-    {priorPapers.length > 0 && (
-      <div class="prior-papers">
-        <p class="prior-papers-label">Earlier papers</p>
-        {priorPapers.map((p) => (
-          <div class="second-paper">
-            <div class="second-paper-label">
-              Working Paper No. {p.data.paperNumber?.toString().padStart(2, '0')} · {p.data.pubDate.getFullYear()}
-              {p.data.paperStatus === 'draft' && <span class="draft-tag">Draft</span>}
-            </div>
-            <a href={url(`/papers/${p.data.paperSlug ?? p.id}/`)} class="second-paper-title">{p.data.title}</a>
-            <p class="second-paper-desc">{p.data.description}</p>
-          </div>
-        ))}
-      </div>
     )}
 
     <!-- METHODS NOTES + PRACTICE -->
