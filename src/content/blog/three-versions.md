@@ -16,10 +16,10 @@ datasetRetrieved: '2026-07-28'
 featuredStats:
   - num: '3'
     label: 'Documents, same fiscal year, three different official totals'
-  - num: '6.6x'
-    label: 'Difference between the earliest and latest statewide count'
-  - num: '231x'
-    label: 'Difference for Los Angeles County alone'
+  - num: '17,736 → 117,620'
+    label: 'Statewide count across three versions of the same fiscal year (6.6x)'
+  - num: '168 → 38,849'
+    label: 'Los Angeles County count across the same three versions (231x)'
 toc: true
 ---
 

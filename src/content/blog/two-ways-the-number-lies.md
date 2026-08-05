@@ -14,9 +14,9 @@ datasetSource: 'Centers for Medicare & Medicaid Services'
 datasetRetrieved: '2026-06-20'
 featuredStats:
   - num: '938k'
-    label: 'Unsupported RN hours found in a single month by federal auditors'
+    label: 'Unsupported RN hours in one month, about 1 in 20 hours reported, across 40%+ of facilities'
   - num: '46%'
-    label: 'RN weekend staffing drop, nearly triple the reported average'
+    label: 'RN weekend staffing drop (0.66 to 0.35 hours per resident), before any of the unsupported hours are removed'
   - num: '2'
     label: 'Separate problems, needing two separate fixes'
 toc: true

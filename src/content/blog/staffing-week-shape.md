@@ -14,11 +14,11 @@ datasetSource: 'Centers for Medicare & Medicaid Services'
 datasetRetrieved: '2024-09-01'
 featuredStats:
   - num: '18%'
-    label: 'Weekend staffing drop, every week, nearly every facility'
+    label: 'Weekend staffing drop vs. the same facility''s weekday average'
   - num: '43%'
-    label: 'Compliant facilities that fail the standard every weekend'
+    label: 'Facilities that meet the federal minimum on weekdays and fail it every weekend'
   - num: '391k'
-    label: 'Residents living in those facilities'
+    label: 'Residents in the 4,421 facilities with that weekday-pass, weekend-fail pattern'
 toc: true
 ---
 

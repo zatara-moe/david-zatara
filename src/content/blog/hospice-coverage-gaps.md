@@ -14,12 +14,12 @@ datasetName: 'Hospice Provider Data and General Information'
 datasetSource: 'Centers for Medicare & Medicaid Services'
 datasetRetrieved: '2026-07-28'
 featuredStats:
-  - num: '1,441'
-    label: 'Certified hospices with no published quality score'
-  - num: '854'
-    label: 'Of those, certified before the window opened, so newness does not explain it'
-  - num: '735'
-    label: 'Carry a footnote that does not fit a claims-based measure'
+  - num: '1,441 of 6,852'
+    label: 'Certified hospices with no published quality score (21% of the total)'
+  - num: '854 of 1,441'
+    label: 'Unscored hospices open the full measurement window, so recent certification does not explain them'
+  - num: '735 of 1,441'
+    label: 'Unscored hospices carrying a footnote that does not fit a claims-based measure'
 toc: true
 ---
 

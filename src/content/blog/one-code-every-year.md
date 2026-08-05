@@ -18,8 +18,8 @@ featuredStats:
     label: 'National ABA spending growth, 2019 to 2023'
   - num: '72-77%'
     label: 'Share of all spending on one billing code, every year'
-  - num: '6x'
-    label: 'Growth in billing providers, with concentration barely moving'
+  - num: '322 → 1,933'
+    label: 'Billing providers, 2018 to 2023 (6x), while spending share of the top 10% stayed flat'
 toc: true
 ---
 
