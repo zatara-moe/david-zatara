@@ -49,14 +49,14 @@ const fmtDate = (d: Date) =>
     .hero-buttons { display:flex;gap:1rem;flex-wrap:wrap; }
 
     /* Featured paper band — full width, no chart */
-    .featured-band { background:var(--color-bg-offset);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);margin:2rem -1.5rem 2.5rem;padding:2.25rem 1.5rem; }
-    .featured-label { font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-muted);font-weight:600;margin:0 0 0.5rem; }
+    .featured-band { background:var(--color-bg-offset);border-left:3px solid var(--color-accent);border-top:1px solid var(--color-border);border-right:1px solid var(--color-border);border-bottom:1px solid var(--color-border);border-radius:0 var(--radius) var(--radius) 0;margin:2rem 0 2.5rem;padding:2.25rem 1.5rem; }
+    .featured-label { font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);font-weight:600;margin:0 0 0.5rem; }
     .featured-title { font-family:var(--font-sans);font-size:1.4rem;font-weight:600;line-height:1.2;color:var(--color-text-main);margin:0 0 0.65rem;max-width:42rem;text-wrap:balance; }
     .featured-deck { font-size:0.93rem;line-height:1.65;color:var(--color-text-muted);margin:0 0 1.5rem;max-width:52rem; }
     /* Four stats in a row — horizontal sweep of the finding */
     .featured-stats { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;margin-bottom:1.4rem; }
     .fstat { background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:1rem 1.1rem; }
-    .fstat-num { font-size:1.65rem;font-weight:700;color:var(--color-text-main);line-height:1; }
+    .fstat-num { font-size:1.65rem;font-weight:700;color:var(--color-accent);line-height:1; }
     .fstat-label { font-size:0.72rem;color:var(--color-text-muted);margin-top:0.3rem;line-height:1.45; }
     .findings-band { margin: 2rem 0 2.5rem; }
     .findings-label { font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 1rem; }
@@ -71,20 +71,22 @@ const fmtDate = (d: Date) =>
     .finding-card:hover { border-color:var(--color-accent);text-decoration:none; }
     .finding-num {
       font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:700;
-      color:var(--color-text-main);line-height:1.2;word-break:break-word;
+      color:var(--color-accent);line-height:1.2;word-break:break-word;
     }
     .finding-label {
       font-size:0.82rem;line-height:1.6;color:var(--color-text-muted);margin:0;
     }
     .finding-src {
       font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.7rem;
-      font-weight:600;color:var(--color-accent);opacity:0.85;padding-top:0.15rem;
-      border-top:1px solid var(--color-border);
+      font-weight:600;color:var(--color-text-muted);padding-top:0.15rem;
+      border-top:1px solid var(--color-border);transition:color .15s ease;
     }
-    .finding-card:hover .finding-src { opacity:1; }
+    .finding-card:hover .finding-src { color:var(--color-accent); }
 
     /* Main grid */
     .main-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:0; }
+    .main-grid section:first-child h2 { border-left:3px solid var(--color-accent);padding-left:0.75rem;margin-left:-0.75rem; }
+    .main-grid section:last-child h2 { border-left:3px solid #1baf7a;padding-left:0.75rem;margin-left:-0.75rem; }
     .idx-list { list-style:none;padding:0;margin:0 0 1.5rem; }
     .idx-list li { margin-bottom:1.35rem;padding-bottom:1.35rem;border-bottom:1px dashed var(--color-border); }
     .idx-list li:last-child { border-bottom:none; }
@@ -105,7 +107,7 @@ const fmtDate = (d: Date) =>
       .featured-stats { grid-template-columns:1fr 1fr; }
       .main-grid { grid-template-columns:1fr; }
       .findings-grid { grid-template-columns:1fr 1fr; }
-      .featured-band { margin:2rem -1rem 2rem;padding:1.5rem 1rem; }
+      .featured-band { margin:2rem 0 2rem;padding:1.5rem 1rem; }
     }
   </style>
 </head>
