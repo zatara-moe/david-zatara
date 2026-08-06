@@ -16,7 +16,15 @@ export default defineConfig({
 	},
 	integrations: [
 		mdx(),
-		sitemap()
+		sitemap({
+			// Dashboards are static HTML in public/, not Astro pages, so the
+			// sitemap integration never sees them on its own. The ecommerce
+			// demo stays out on purpose: noindex is still set in that file,
+			// and this list should match that decision.
+			customPages: [
+				'https://davidzatara.com/work/staffing-compliance/',
+			],
+		})
 	],
 	markdown: {
 		shikiConfig: {
