@@ -82,10 +82,11 @@ const graph = [person, website, ...schema];
   <footer class="foot">
     <div class="wrap fgrid">
       <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>Free websites and plain, sourced answers for neighbors.</p></div></div>
-      <nav aria-label="Footer"><b>Pages</b>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/how-numbers-are-checked/">How a number gets checked</a></nav>
-      <div class="fmail"><b>Contact</b><span>{SITE.email}</span></div>
+      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/">Home</a><a href="/work/">Work</a><a href="/story/">Story</a></nav>
+      <nav class="fcol" aria-label="For partners"><b>For partners</b><a href="/how-he-works/">How he works</a><a href="/press/">Press</a><a href="/how-numbers-are-checked/">Sources</a></nav>
+      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="https://hopeforamericans.net/" target="_blank" rel="noopener">Hope for Americans</a></nav>
     </div>
-    <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara</span><a href="#main" id="toTop">Back to top ↑</a></div>
+    <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara<span class="fplace"> · Flagstaff, Arizona</span></span><span class="fmailtext">{SITE.email}</span><a href="#main" id="toTop">Back to top ↑</a></div>
   </footer>
   <script is:inline>
     (function(){var $=function(i){return document.getElementById(i)},r=document.documentElement;

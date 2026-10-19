@@ -34,7 +34,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     </section>
     <section class="block" aria-labelledby="h-logos">
       <h2 class="h3" id="h-logos">Project logos</h2>
-      <p class="sub">Each one links to its case study. Right-click to save.</p>
+      <p class="sub">Tap one to see the site. Right-click to save the logo.</p>
       <ul class="logos">{PROJECTS.map((p) => <li><a href={`/work/${p.slug}/`}><SiteIcon src={p.icon} size={56} alt={`${p.name} logo`} /><span>{p.name}</span></a></li>)}</ul>
     </section>
     <section class="block" aria-labelledby="h-cite">

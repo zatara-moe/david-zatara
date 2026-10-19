@@ -63,7 +63,7 @@ const title = `${p.name}: ${st?.hook ?? p.seo} · David Zatara`;
         )}
         {(st?.built ?? p.did ?? []).length > 0 && <section class="cs-sec"><h2>What was built</h2><ol class="steps">{(st?.built ?? p.did ?? []).map((d) => <li class="card"><span>{d}</span></li>)}</ol></section>}
         {st?.note && <section class="cs-sec"><h2>In his words</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>David, from the page about {p.name} on hopeforamericans.net</cite></blockquote></section>}
-        {st?.hood && <section class="cs-sec"><h2>Under the hood</h2><ul class="hood">{st.hood.map((h) => <li class="card"><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
+        {st?.hood && <section class="cs-sec"><h2>Under the hood</h2><ul class="hood">{st.hood.map((h) => <li><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
         <section class="cs-sec"><h2>What changed</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{st?.result ?? p.result}</span></div></section>
       </>
     ) : (

@@ -1,0 +1,22 @@
+---
+/* A made-up headline with the four questions pinned to the parts they test. */
+import { CHECKS } from '../data/site';
+---
+<div class="claim">
+  <figure class="clip" aria-label="An example headline, Visits up 40 percent, says a new report, with four numbered pins on the parts each question tests">
+    <div class="clip-paper">
+      <p class="clip-k">Example headline</p>
+      <p class="clip-h">Visits<span class="pin pin-i">3</span> up 40%<span class="pin pin-i">2</span></p>
+      <p class="clip-s">says a new report<span class="pin pin-i">1</span></p>
+      <svg class="clip-chart" viewBox="0 0 240 110" aria-hidden="true">
+        <path d="M10 100 H230" class="ax"/>
+        <rect x="40" y="62" width="56" height="38" rx="4" class="b1"/>
+        <rect x="134" y="20" width="56" height="80" rx="4" class="b2"/>
+        <text x="68" y="56" text-anchor="middle">Last year</text>
+        <text x="162" y="14" text-anchor="middle">This year</text>
+      </svg>
+      <span class="pin p4 p4-pos">4</span>
+    </div>
+  </figure>
+  <ol class="claim-q">{CHECKS.map(([q, a], i) => <li><span class="pin">{i + 1}</span><div><b>{q}</b><p>{a}</p></div></li>)}</ol>
+</div>

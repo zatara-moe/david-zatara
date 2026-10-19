@@ -337,7 +337,7 @@ export const PROJECTS: Project[] = [
   "question": "Our church has something to share, but we can't afford to publish it.",
   "need": "learning",
   "seo": "Free publishing for churches",
-  "short": "Free help for congregations publishing a book, podcast, course or shop.",
+  "short": "Free building and publishing for congregations and community groups that can't buy it.",
   "name": "Sherwood Digital",
   "domain": "sherwooddigital.org",
   "shelf": "learn",
@@ -711,8 +711,8 @@ export const PARTS = [
    {
     "date": "Now",
     "title": "Sherwood Digital, the charity",
-    "line": "The same skills, offered free to congregations.",
-    "story": "The agency spent eleven years helping more than 100 healthcare clients. David carried its name and skills into a charity, Sherwood Digital at sherwooddigital.org. It helps congregations turn what they know into a book, a podcast, a course or a shop, for free.",
+    "line": "The same skills, offered free to congregations and communities who can't buy them.",
+    "story": "The agency spent eleven years helping more than 100 healthcare clients. David carried its name and skills into a charity, Sherwood Digital at sherwooddigital.org. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is deliberately for them, not for everyone: a small team can serve its own neighbors well, not the whole internet.",
     "note": "",
     "mark": true,
     "link": "",
@@ -755,9 +755,9 @@ export const IDEAS = [
  },
  {
   "from": "From where he is now",
-  "title": "Some things should already be free",
-  "text": "A plain answer for a tired parent. A Bible story for a child. A clear count of who lives next door. David's earlier work already covered the cost.",
-  "takeaway": "Nothing to sign up for and nothing to buy. Open it and use it.",
+  "title": "Help you need right now shouldn't come with a bill",
+  "text": "Somewhere along the way, nearly everything online became a subscription, even the sites people reach for in a hard moment: a prayer, a parenting answer, help after a diagnosis. Those are the moments when nobody should need a credit card or good credit to get in.",
+  "takeaway": "If someone needs it today, it should open today, free.",
   "svg": "<svg viewBox=\"0 0 400 170\" aria-hidden=\"true\">\n      <g fill=\"var(--hi)\" stroke=\"var(--ink)\" stroke-width=\"2\"><ellipse cx=\"80\" cy=\"128\" rx=\"34\" ry=\"9\"/><ellipse cx=\"80\" cy=\"114\" rx=\"34\" ry=\"9\"/><ellipse cx=\"80\" cy=\"100\" rx=\"34\" ry=\"9\"/><ellipse cx=\"80\" cy=\"86\" rx=\"34\" ry=\"9\"/></g>\n      <text x=\"80\" y=\"160\" text-anchor=\"middle\" font-family=\"Plus Jakarta Sans,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink-2)\">Earlier work</text>\n      <path d=\"M134 100 H246\" stroke=\"var(--ink)\" stroke-width=\"2\" marker-end=\"url(#ah3)\"/>\n      <defs><marker id=\"ah3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--ink)\"/></marker></defs>\n      <text x=\"190\" y=\"90\" text-anchor=\"middle\" font-family=\"Plus Jakarta Sans,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink-2)\">already paid</text>\n      <path d=\"M268 84 L320 44 L372 84 V140 H268z\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"306\" y=\"100\" width=\"28\" height=\"40\" rx=\"3\" fill=\"var(--p4)\" stroke=\"var(--ink)\" stroke-width=\"2\"/>\n      <text x=\"320\" y=\"160\" text-anchor=\"middle\" font-family=\"Plus Jakarta Sans,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink-2)\">Open to neighbors</text></svg>"
  }
 ];
@@ -772,7 +772,7 @@ export const FAQ = [
  },
  {
   "q": "Why is everything free?",
-  "a": "His earlier work already paid the bills, so he builds for need instead of payment. Some things should never cost money: a plain answer for a tired parent, a Bible story for a child, a clear count of who lives next door."
+  "a": "Because of what he watched happen online. After years building and marketing websites, he saw nearly all of them turn into subscriptions, including the ones for faith and mental health, which people need most in the moment they can least afford a bill. So he builds the kind that open for anyone, with nothing to pay and nothing to sign up for."
  },
  {
   "q": "Where do the facts on Neighbor Radio come from?",
@@ -1021,7 +1021,7 @@ export const STORY: Record<string, Story> = {
    ["bulb", "Something you know how to teach", "A course, built and hosted"],
    ["home", "Something your congregation makes", "A storefront, set up and handed over"]
   ],
-  problem: "Most publishing services are built for people who already have a platform and a budget. Almost nobody has $3,000 to publish.",
+  problem: "Congregations and community groups often have the most worth sharing and the least to spend on it. Publishing services are priced for people who already have a platform and a budget.",
   insight: "We are just the hands. The work is always yours.",
   built: ["Every project ships in the client's name, at no cost, funded by the community.","One form to start: tell us what you have.","The same skills from eleven years of agency work, now offered free to congregations."],
   result: "What you carry reaches the people it was meant for."
@@ -1110,7 +1110,7 @@ export const STORY: Record<string, Story> = {
 export const DOORS = [
  { id: "hire", icon: "brief", title: "I'm hiring or looking for a partner", line: "See how he works, then the proof.", href: "/how-he-works/", cta: "How he works" },
  { id: "press", icon: "book", title: "I'm writing about David or his work", line: "Bio, headshot, logos and how to cite.", href: "/press/", cta: "Press and partners" },
- { id: "need", icon: "home", title: "I need a free website to share something", line: "Sherwood Digital builds it with you, in your name.", href: "https://sherwooddigital.org/", cta: "Open Sherwood Digital", out: true },
+ { id: "need", icon: "home", title: "Our church can't afford a website", line: "Sherwood Digital builds it with you, free, in your name.", href: "https://sherwooddigital.org/", cta: "Sherwood Digital", out: true },
  { id: "curious", icon: "radio", title: "I came from Neighbor Radio", line: "Who David is, in three lines, then the full story.", href: "#who", cta: "Who he is" }
 ];
 
@@ -1137,7 +1137,7 @@ export const SKILLS = [
 export const BIO = {
  short: "David Zatara is an engineer and data scientist in Flagstaff, Arizona, who builds free websites that answer the questions his neighbors ask.",
  medium: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Today he builds free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture, each one started by a question a neighbor asked.",
- long: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He began on drill sites as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside, a habit he still applies to every number he publishes. He founded Sherwood Digital in 2014 and grew it past 100 healthcare clients over eleven years, then carried its name into a charity that helps congregations publish for free. Along the way he lined up clean-water data across fifteen countries for UNICEF and fixed how work moved between teams at a telecom company. Since 2024 he has built free websites with the volunteers behind Hope for Americans, including Neighbor Radio, plain and sourced answers about the faiths, cultures and holidays of the people next door. Every site he builds starts with a question a neighbor asked, and none of them cost anything to use."
+ long: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He began on drill sites as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside, a habit he still applies to every number he publishes. He founded Sherwood Digital in 2014 and grew it past 100 healthcare clients over eleven years, then carried its name into a charity that helps congregations publish for free. Along the way he lined up clean-water data across fifteen countries for UNICEF and fixed how work moved between teams at a telecom company. Since 2024 he has built free websites with the volunteers behind Hope for Americans, including Neighbor Radio, plain and sourced answers about the faiths, cultures and holidays of the people next door. Every site he builds starts with a question a neighbor asked. He builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment, and he thinks help you need today should open today, with no bill attached."
 };
 
 /* The three disciplines the site is about, and the projects that prove each one. */
@@ -1168,7 +1168,7 @@ export const CREDENTIALS = [
 
 /* What David says yes to. The kind of work, and the values behind it. */
 export const YES = [
- ["Free tools for neighbors", "A website that answers the one question a congregation, a nonprofit or a town keeps getting asked. Free to the people who use it."],
+ ["Free tools for neighbors", "A website that answers the one question a congregation, a nonprofit or a town keeps getting asked. Free to open, with no account and no bill, for the people who need it that day."],
  ["Numbers a newsroom can check", "Plain-language answers and data for shows, reporters and teachers, with every source named."],
  ["Finding where work goes missing", "A process that's slow for no reason anyone can see. He watches the handoffs and writes down the fix."]
 ] as [string, string][];

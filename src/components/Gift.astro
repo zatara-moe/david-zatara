@@ -1,0 +1,25 @@
+---
+/* The agency becomes a gift: an estimate made out to a congregation, every line $0. */
+const lines = [
+  ['Website', 'designed and built'],
+  ['Book', 'cover, listing, readers'],
+  ['Podcast', 'on any phone, any hour'],
+  ['Course', 'from what you already teach'],
+  ['Shopfront', 'so a neighbor can find you'],
+];
+---
+<figure class="bill" aria-label="An estimate from Sherwood Digital to a congregation. Every line is zero dollars. Publishing usually costs about three thousand dollars; the total due is zero, freely given.">
+  <div class="bill-paper">
+    <header class="bill-head">
+      <img src="/icons/sherwood-digital.png" alt="" width="36" height="36" />
+      <div><b>Sherwood Digital</b><span>Estimate for your congregation</span></div>
+    </header>
+    <ul class="bill-lines">
+      {lines.map(([k, v]) => <li><span><b>{k}</b><span class="bill-d">, {v}</span></span><i></i><em>$0</em></li>)}
+    </ul>
+    <div class="bill-usual"><span>Publishing usually costs</span><s>$3,000</s></div>
+    <div class="bill-total"><span>Total due</span><strong>$0</strong></div>
+    <p class="bill-note">Paid for by eleven years of agency work.</p>
+  </div>
+  <div class="stamp" aria-hidden="true"><span>Freely given</span><small>Matthew 10:8</small></div>
+</figure>

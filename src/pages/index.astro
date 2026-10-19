@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
+import Gift from '../components/Gift.astro';
+import Closing from '../components/Closing.astro';
 import Sources from '../components/Sources.astro';
 import Showcase from '../components/Showcase.astro';
 import StatCard from '../components/StatCard.astro';
@@ -9,18 +11,15 @@ import LessonCard from '../components/LessonCard.astro';
 import { SITE, PROJECTS, IDEAS, LESSONS, GROUPS, FAQ, DOORS, YES } from '../data/site';
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`, mainEntity: { '@id': `${SITE.url}/#david` } };
-const mission = IDEAS[3];
 ---
 <Base title="David Zatara · Engineer, data scientist and product builder" description="David Zatara is an engineer and data scientist in Flagstaff, Arizona. He builds free websites that answer his neighbors' questions, including Neighbor Radio." schema={[profile, faqSchema]}>
   <div class="wrap">
     <section class="hero" aria-labelledby="h1">
       <div>
-        <img class="avatar" src="/david-zatara.jpg" alt="" width="76" height="76" />
         <h1 id="h1">He finds the <em class="hl">real problem</em>, then builds what helps.</h1>
         <p class="lede">David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years learning where things break. Now he builds free tools for the questions his neighbors ask most.</p>
         <div class="ctas"><a class="btn" href="#start">Start the story <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
       </div>
-      <div class="face"><img src="/david-zatara.jpg" alt="David Zatara" width="250" height="312" fetchpriority="high" /></div>
     </section>
   </div>
   <div class="wrap wide-wrap"><Showcase /></div>
@@ -32,11 +31,12 @@ const mission = IDEAS[3];
 
     <section class="who" id="who" aria-label="Who David is">
       <div class="card who-card">
-        <div><p class="kick">Who he is</p><h2>An engineer who checks the count, in Flagstaff, Arizona.</h2></div>
+        <img class="who-photo" src="/david-zatara.jpg" alt="David Zatara" width="300" height="375" loading="eager" />
+        <div class="who-text"><p class="kick">Who he is</p><h2>An engineer who checks the count, in Flagstaff, Arizona.</h2></div>
         <ul>
           <li><b>Then</b><span>Drill sites, a 100-client agency, water data for UNICEF, operations at a telecom.</span></li>
           <li><b>Now</b><span>Free websites with the Hope for Americans volunteers, including Neighbor Radio.</span></li>
-          <li><b>Why</b><span>His earlier work paid the bills. Some things should already be free.</span></li>
+          <li><b>Why</b><span>He watched the web turn into subscriptions. Help you need today should open today, free.</span></li>
         </ul>
         <a class="go" href="/story/">Read the full story <Icon name="arrow" stroke={2} /></a>
       </div>
@@ -50,17 +50,14 @@ const mission = IDEAS[3];
 
     <section class="block" aria-labelledby="h-turn">
       <p class="chapter">Part 2 · The turn</p>
-      <div class="turn">
-        <div>
-          <h2 id="h-turn">Then the question changed</h2>
-          <p>For eleven years, Sherwood Digital helped healthcare professionals in Orange County grow, and the question was "who will pay for this?" That work paid the bills. So David started asking a different question: "who needs this?" The answers became the free websites below, and a charity that carries the Sherwood Digital name.</p>
-          <div class="bubble" style="margin-top:18px;background:var(--card)"><Icon name="bulb" /><span><b>The idea behind it</b>{mission.title}. {mission.takeaway}</span></div>
+      <div class="gift-panel">
+        <div class="gift-text">
+          <h2 id="h-turn">Freely you received. Freely give.</h2>
+          <p>For eleven years, Sherwood Digital built and marketed websites for healthcare professionals. In that time David watched nearly everything online turn into a subscription, even the sites people reach for in a hard moment: a prayer, a parenting answer, help after a diagnosis. Nobody should need a credit card to get in.</p>
+          <p>So the agency's skills became a gift. Sherwood Digital now builds and publishes for church congregations and community groups that have something worth sharing and no budget for it, in their name, at no cost.</p>
+          <a class="btn gift-btn" href="https://sherwooddigital.org/" target="_blank" rel="noopener">See Sherwood Digital <Icon name="out" stroke={2} /></a>
         </div>
-        <div class="shift">
-          <div><small>Then</small><b>viasherwood.com</b><em>Marketing for healthcare professionals</em></div>
-          <Icon name="arrow" stroke={2} />
-          <div><small>Now</small><b>sherwooddigital.org</b><em>Free help for congregations</em></div>
-        </div>
+        <Gift />
       </div>
     </section>
 
@@ -73,7 +70,7 @@ const mission = IDEAS[3];
     <section class="block" aria-labelledby="h-data">
       <p class="chapter">Part 4 · Checking the count</p>
       <div class="sec-title"><div><h2 class="h3" id="h-data">The drill-site habit, put to work</h2><p class="sub">Before you trust a number, ask who got counted. Every answer David publishes names the sources it was checked against.</p></div><a class="go" href="/how-numbers-are-checked/">How a number gets checked <Icon name="arrow" stroke={2} /></a></div>
-      <Sources />
+      <Sources compact />
     </section>
 
     <section class="block" aria-labelledby="h-faq">
@@ -82,12 +79,7 @@ const mission = IDEAS[3];
     </section>
 
     <section class="block" id="contact" aria-labelledby="h-contact">
-      <div class="sec-title"><div><h2 class="h3">What he says yes to</h2><p class="sub">Three kinds of work, one way of working: start from a real person's question, name the sources, give it away.</p></div></div>
-      <div class="yes">{YES.map(([t, d]) => <div class="card"><b>{t}</b><p>{d}</p></div>)}</div>
-      <div class="contact" style="margin-top:20px">
-        <div><h2 id="h-contact">Have a question of your own?</h2><p>Ask about his work, suggest a project, or point out a mistake. David reads every message.</p></div>
-        <div class="mail"><span id="mailAddr">{SITE.email}</span><button class="btn" id="copyMail" type="button">Copy email</button></div>
-      </div>
+      <Closing />
     </section>
   </div>
 </Base>

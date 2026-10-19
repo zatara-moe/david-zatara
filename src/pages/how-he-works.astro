@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Crumbs from '../components/Crumbs.astro';
 import SiteIcon from '../components/SiteIcon.astro';
+import Closing from '../components/Closing.astro';
 import { SITE, PROJECTS, HABITS, SKILLS, CREDENTIALS } from '../data/site';
 const by = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -19,12 +20,12 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     <ol class="habits">{HABITS.map((h, i) => (
       <li class="card habit-card">
         <div class="hb-text"><small>{i + 1} · {h.from}</small><h2>{h.title}</h2><p>{h.text}</p></div>
-        <ul class="hb-shows">{h.shows.map(([slug, line]) => { const p = by(slug); return <li><a href={`/work/${p.slug}/`}><SiteIcon src={p.icon} size={44} /><span><b>{p.name}</b><em>{line}</em></span><Icon name="arrow" stroke={2} /></a></li>; })}</ul>
+        <ul class="hb-shows">{h.shows.map(([slug, line]) => { const p = by(slug); return <li><a href={`/work/${p.slug}/`}>{p.shots?.[0] ? <img class="hb-shot" src={p.shots[0].src} alt="" width="320" height="200" loading="lazy" decoding="async" /> : <SiteIcon src={p.icon} size={44} />}<span><b>{p.name}</b><em>{line}</em></span><Icon name="arrow" stroke={2} /></a></li>; })}</ul>
       </li>
     ))}</ol>
     <section class="block" aria-labelledby="h-cred">
       <h2 class="h3" id="h-cred">On paper</h2>
-      <p class="sub">The short version. The <a href="/story/">Story</a> page has it in time order.</p>
+      <p class="sub">The short version. The Story page has it in time order.</p>
       <dl class="facts" style="margin-top:16px">{CREDENTIALS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
     <section class="block" aria-labelledby="h-skills">
@@ -32,15 +33,8 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
       <p class="sub">No list of buzzwords. Each skill names the work where you can see it.</p>
       <ul class="skills">{SKILLS.map(([skill, slugs]) => <li class="card"><b>{skill}</b><span>{slugs.map((s) => { const p = by(s); return <a href={`/work/${p.slug}/`} title={p.name}><SiteIcon src={p.icon} size={36} alt={p.name} /></a>; })}</span></li>)}</ul>
     </section>
-    <section class="block" aria-labelledby="h-with">
-      <h2 class="h3" id="h-with">Who he works with</h2>
-      <p class="sub">Three kinds of partner, one way of working: start from a real person's sentence, ship something free, name the sources.</p>
-      <div class="with">
-        <div class="card"><b>Nonprofits and congregations</b><p>A free site that answers the one question your people ask most, built with the Hope for Americans volunteers.</p></div>
-        <div class="card"><b>Newsrooms and shows</b><p>Sourced, plain-language answers and data you can cite. Every number names who counted it.</p></div>
-        <div class="card"><b>Teams with a process problem</b><p>Fifteen years of finding where work goes missing between people, and writing down the fix.</p></div>
-      </div>
-      <div class="contact" style="margin-top:24px"><div><h2>Have a question for David?</h2><p>One email. He reads every message.</p></div><div class="mail"><span>{SITE.email}</span><a class="btn" href={`mailto:${SITE.email}`}>Email David</a></div></div>
+    <section class="block" aria-label="Contact">
+      <Closing />
     </section>
   </div>
 </Base>
