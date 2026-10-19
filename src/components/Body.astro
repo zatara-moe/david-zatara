@@ -1,0 +1,16 @@
+---
+/* The whole body of work, as pictures: every site with a screenshot, every other one as its icon. */
+import Icon from './Icon.astro';
+import SiteIcon from './SiteIcon.astro';
+import { PROJECTS, FEATURED, ALSO } from '../data/site';
+const featured = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
+const rest = ALSO.map(([name, slug, icon]) => ({ name, slug, icon, shots: PROJECTS.find((p) => p.slug === slug)?.shots, domain: PROJECTS.find((p) => p.slug === slug)?.domain }));
+const all = [...featured.map((p) => ({ name: p.name, slug: p.slug, icon: p.icon, shots: p.shots, domain: p.domain, href: `/work/${p.slug}/`, out: false })), ...rest.map((r) => ({ ...r, href: `https://hopeforamericans.net/tools/${r.slug}/`, out: true }))];
+---
+<div class="body-h"><div><h2 class="h3">Everything so far</h2><p class="sub">Free websites and a radio show, built with the Hope for Americans volunteers. Every one is free to open, and more are on the way.</p></div><a class="go" href="https://hopeforamericans.net/" target="_blank" rel="noopener">The full library <Icon name="out" stroke={2} /></a></div>
+<ul class="mosaic">{all.map((x) => (
+  <li><a href={x.href} target={x.out ? '_blank' : undefined} rel={x.out ? 'noopener' : undefined}>
+    {x.shots?.[0] ? <span class="mshot"><img src={x.shots[0].src} alt="" width="640" height="400" loading="lazy" decoding="async" /></span> : <span class="mshot micon"><SiteIcon src={x.icon} size={64} alt="" /></span>}
+    <span class="mname"><SiteIcon src={x.icon} size={28} alt="" /><b>{x.name}</b>{x.out && <Icon name="out" stroke={2} />}</span>
+  </a></li>
+))}</ul>

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import SiteIcon from './SiteIcon.astro';
+import { ALSO } from '../data/site';
+---
+<div class="also">
+  <div class="also-h"><div><h2 class="h3">Also built with the Hope for Americans volunteers</h2><p class="sub">Free websites for faith, family and local help. The full library, with a page for each, lives at hopeforamericans.net.</p></div><a class="go" href="https://hopeforamericans.net/" target="_blank" rel="noopener">See every free site <Icon name="out" stroke={2} /></a></div>
+  <ul>{ALSO.map(([name, slug, icon]) => <li><a href={`https://hopeforamericans.net/tools/${slug}/`} target="_blank" rel="noopener"><SiteIcon src={icon} size={44} alt="" /><span>{name}</span></a></li>)}</ul>
+</div>

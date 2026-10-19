@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Sources from '../components/Sources.astro';
+import { SITE, CHECKS } from '../data/site';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'How a number gets checked', item: `${SITE.url}/how-numbers-are-checked/` }] };
+---
+<Base title="How a number gets checked · David Zatara" description="The four questions David Zatara asks before trusting any number, the sources his work is checked against, and how to report a mistake." schema={[crumbs]}>
+  <div class="wrap">
+    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'How a number gets checked', href: '/how-numbers-are-checked/' }]} />
+    <section class="page-head">
+      <p class="kick">Sources and corrections</p>
+      <h1>How a number gets checked</h1>
+      <p class="lede">The habit comes from drill sites: one thin tube of soil speaks for a whole hillside, so you check the sample before you trust the map. Every number David publishes gets the same four questions.</p>
+    </section>
+    <section class="block" style="padding-top:20px" aria-labelledby="h-four">
+      <h2 class="h3" id="h-four">Four questions before trusting any number</h2>
+      <div class="checks" style="margin-top:16px">{CHECKS.map((c) => <div><b>{c[0]}</b><p>{c[1]}</p></div>)}</div>
+    </section>
+    <section class="block" aria-labelledby="h-how">
+      <h2 class="h3" id="h-how">What "checked" means</h2>
+      <div class="policy">
+        <div class="card"><b>Every answer names its sources.</b><p>On Neighbor Radio, each answer ends with the sources it was checked against, with a link to each one. A number without a source does not go on the page.</p></div>
+        <div class="card"><b>Primary first.</b><p>Government counts, peer-reviewed research and the institutions a community runs for itself come before news coverage of them. A news story can be the start of a check, never the end of one.</p></div>
+        <div class="card"><b>Every answer carries a review date.</b><p>Each page says when it was last reviewed. If a source updates its figures, the page gets updated and the date moves.</p></div>
+        <div class="card"><b>Free to use, with the original named.</b><p>Anyone can use these numbers. Please cite the original source listed with each one, not this site.</p></div>
+      </div>
+    </section>
+    <section class="block" aria-label="Sources"><Sources compact /></section>
+    <section class="block" aria-labelledby="h-fix">
+      <h2 class="h3" id="h-fix">Found a mistake?</h2>
+      <div class="contact" style="margin-top:16px"><div><p>Email the page link and what's wrong. David reads every message. A confirmed error is fixed on the page, the source is updated, and the review date moves, so the correction is visible, not quiet.</p></div><div class="mail"><span>{SITE.email}</span><a class="btn" href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a></div></div>
+    </section>
+  </div>
+</Base>

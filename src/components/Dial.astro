@@ -1,0 +1,8 @@
+---
+interface Props { stations: [string, string][]; on?: string }
+const { stations, on = '102.9' } = Astro.props;
+---
+<div class="dial" role="img" aria-label={`Topics, like stations on a dial: ${stations.map((s) => `${s[0]} ${s[1]}`).join(', ')}`}>
+  <div class="dial-track" aria-hidden="true">{Array.from({ length: 41 }, (_, i) => <i class:list={[i % 5 === 0 && 'long']}></i>)}</div>
+  <ol aria-hidden="true">{stations.map(([f, n]) => <li class:list={[f === on && 'on']}><b>{f}</b><span>{n}</span></li>)}</ol>
+</div>

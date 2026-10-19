@@ -1,0 +1,10 @@
+---
+import { SOURCES } from '../data/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<div class:list={['srcwall', compact && 'compact']}>
+  <p class="srcwall-h">Among the sources every answer is checked against</p>
+  <ul>{SOURCES.map((s) => <li>{s}</li>)}</ul>
+  {!compact && <a class="go" href="/how-numbers-are-checked/">How a number gets checked, and how to report a mistake →</a>}
+</div>

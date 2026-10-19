@@ -1,214 +1,93 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { Image } from 'astro:assets';
-import portrait from '../assets/david-zatara.jpg';
-import { getCollection } from 'astro:content';
-import { url } from '../utils/paths';
-
-const allPosts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
-
-// Working papers sorted by paperNumber descending.
-// papers[0] = latest (featured band), papers[1] = second (compact row).
-const papers = allPosts
-	.filter((p) => p.data.category === 'working-paper')
-	.sort((a, b) => (b.data.paperNumber ?? 0) - (a.data.paperNumber ?? 0));
-const featuredPaper = papers[0];
-const priorPapers   = papers.slice(1);
-
-const allNotes = allPosts.filter((p) => p.data.category === 'note');
-const notes = [
-	...allNotes.filter((p) => p.id !== 'nonprofit-global-ai-outlook').slice(0, 2),
-	...allNotes.filter((p) => p.id === 'nonprofit-global-ai-outlook'),
-].slice(0, 3);
-const practice = allPosts.filter((p) => p.data.category === 'practice').slice(0, 3);
-
-const fmtDate = (d: Date) =>
-	d.toLocaleDateString('en-us', { year: 'numeric', month: 'short', day: 'numeric' });
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FeaturedGrid from '../components/FeaturedGrid.astro';
+import Sources from '../components/Sources.astro';
+import Showcase from '../components/Showcase.astro';
+import StatCard from '../components/StatCard.astro';
+import LessonCard from '../components/LessonCard.astro';
+import { SITE, PROJECTS, IDEAS, LESSONS, GROUPS, FAQ, DOORS, YES } from '../data/site';
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`, mainEntity: { '@id': `${SITE.url}/#david` } };
+const mission = IDEAS[3];
 ---
-
-<!doctype html>
-<html lang="en">
-<head>
-  <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-  <style>
-    /* top padding removed — global main padding-top (2.5rem) handles it */
-    .hero { display:flex;align-items:center;gap:4rem;padding:1.5rem 0 2rem;margin-bottom:0; }
-    .hero-content { flex:3; }
-    .hero-content h1 { margin-bottom:0.5rem; }
-    .hero-lede { font-size:1.1rem;line-height:1.7;margin-bottom:1.5rem;max-width:46rem;text-wrap:balance; }
-    .hero-credentials { display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;font-size:0.8rem;color:var(--color-text-muted);margin-bottom:2rem; }
-    .hero-credentials span { display:flex;align-items:center;gap:0.4rem; }
-    .hero-credentials svg { flex-shrink:0;opacity:0.7; }
-    .hero-image { flex:2;text-align:center;position:relative; }
-    .hero-image img { width:200px;height:200px;object-fit:cover;border-radius:8px;box-shadow:var(--shadow-sm); }
-    .hero-buttons { display:flex;gap:1rem;flex-wrap:wrap; }
-
-    /* Featured paper band — full width, no chart */
-    .featured-band { background:var(--color-bg-offset);border-left:3px solid var(--color-accent);border-top:1px solid var(--color-border);border-right:1px solid var(--color-border);border-bottom:1px solid var(--color-border);border-radius:0 var(--radius) var(--radius) 0;margin:2rem 0 2.5rem;padding:2.25rem 1.5rem; }
-    .featured-label { font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);font-weight:600;margin:0 0 0.5rem; }
-    .featured-title { font-family:var(--font-sans);font-size:1.4rem;font-weight:600;line-height:1.2;color:var(--color-text-main);margin:0 0 0.65rem;max-width:42rem;text-wrap:balance; }
-    .featured-deck { font-size:0.93rem;line-height:1.65;color:var(--color-text-muted);margin:0 0 1.5rem;max-width:52rem; }
-    /* Four stats in a row — horizontal sweep of the finding */
-    .featured-stats { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;margin-bottom:1.4rem; }
-    .fstat { background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);padding:1rem 1.1rem; }
-    .fstat-num { font-size:1.65rem;font-weight:700;color:var(--color-accent);line-height:1; }
-    .fstat-label { font-size:0.72rem;color:var(--color-text-muted);margin-top:0.3rem;line-height:1.45; }
-    .findings-band { margin: 2rem 0 2.5rem; }
-    .findings-label { font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 1rem; }
-    .findings-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.85rem;align-items:stretch; }
-    .finding-card {
-      display:grid;
-      grid-template-rows:auto 1fr auto;
-      gap:0.55rem;
-      background:var(--color-bg-offset);border:1px solid var(--color-border);border-radius:var(--radius);
-      padding:1.1rem 1.2rem 1rem;text-decoration:none;transition:border-color .15s ease;
-    }
-    .finding-card:hover { border-color:var(--color-accent);text-decoration:none; }
-    .finding-num {
-      font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:700;
-      color:var(--color-accent);line-height:1.2;word-break:break-word;
-    }
-    .finding-label {
-      font-size:0.82rem;line-height:1.6;color:var(--color-text-muted);margin:0;
-    }
-    .finding-src {
-      font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.7rem;
-      font-weight:600;color:var(--color-text-muted);padding-top:0.15rem;
-      border-top:1px solid var(--color-border);transition:color .15s ease;
-    }
-    .finding-card:hover .finding-src { color:var(--color-accent); }
-
-    /* Main grid */
-    .main-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:0; }
-    .main-grid section:first-child h2 { border-left:3px solid var(--color-accent);padding-left:0.75rem;margin-left:-0.75rem; }
-    .main-grid section:last-child h2 { border-left:3px solid #1baf7a;padding-left:0.75rem;margin-left:-0.75rem; }
-    .idx-list { list-style:none;padding:0;margin:0 0 1.5rem; }
-    .idx-list li { margin-bottom:1.35rem;padding-bottom:1.35rem;border-bottom:1px dashed var(--color-border); }
-    .idx-list li:last-child { border-bottom:none; }
-    .idx-title { display:block;font-family:var(--font-sans);font-size:1rem;font-weight:600;color:var(--color-text-main);line-height:1.35;margin-bottom:0.35rem;text-decoration:none; }
-    .idx-title:hover { color:var(--color-accent); }
-    .idx-desc { font-size:0.88rem;line-height:1.55;color:var(--color-text-muted);margin:0 0 0.4rem; }
-    .idx-date { color:var(--color-text-muted);text-transform:uppercase;font-size:0.72rem;letter-spacing:0.04em; }
-    .pub-item { margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--color-border); }
-    .pub-item:last-child { border-bottom:none;margin-bottom:0; }
-    .pub-title { font-weight:700;color:var(--color-text-main);display:block;margin-bottom:0.25rem;font-family:var(--font-sans);font-size:1rem;line-height:1.35; }
-    .pub-meta { font-size:0.85rem;color:var(--color-text-muted); }
-    .pub-badge { display:inline-block;font-size:0.7rem;padding:0.15rem 0.5rem;border-radius:3px;background:var(--color-accent-light);color:var(--color-accent);margin-right:0.4rem;vertical-align:middle; }
-
-    @media(max-width:768px) {
-      .hero { flex-direction:column-reverse;text-align:center;padding:2rem 0;gap:2rem; }
-      .hero-image img { width:180px;height:180px; }
-      .hero-buttons { justify-content:center; }
-      .featured-stats { grid-template-columns:1fr 1fr; }
-      .main-grid { grid-template-columns:1fr; }
-      .findings-grid { grid-template-columns:1fr 1fr; }
-      .featured-band { margin:2rem 0 2rem;padding:1.5rem 1rem; }
-    }
-  </style>
-</head>
-<body>
-  <Header />
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-content">
-        <h1>David Zatara</h1>
-        <p class="standfirst">Public Data Analyst<br/>Flagstaff, Arizona</p>
-        <p class="hero-lede">
-          There's always a number everyone quotes and nobody checks. I find it, pull the data underneath it, and see if it actually holds up. Where the data points to something worth fixing, I build it.
-        </p>
-        <div class="hero-credentials">
-          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>5 working papers, public data only</span>
-          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>15 years, 5 industries</span>
-          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Flagstaff, AZ &middot; remote</span>
-        </div>
-        <div class="hero-buttons">
-          <a href={url(featuredPaper ? `/papers/${featuredPaper.data.paperSlug ?? featuredPaper.id}/` : '/publications')} class="btn">Read the research</a>
-          <a href={url('/cv')} class="btn btn-outline">See the experience</a>
-        </div>
+<Base title="David Zatara · Engineer, data scientist and product builder" description="David Zatara is an engineer and data scientist in Flagstaff, Arizona. He builds free websites that answer his neighbors' questions, including Neighbor Radio." schema={[profile, faqSchema]}>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1">
+      <div>
+        <img class="avatar" src="/david-zatara.jpg" alt="" width="76" height="76" />
+        <h1 id="h1">He finds the <em class="hl">real problem</em>, then builds what helps.</h1>
+        <p class="lede">David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years learning where things break. Now he builds free tools for the questions his neighbors ask most.</p>
+        <div class="ctas"><a class="btn" href="#start">Start the story <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
       </div>
-      <div class="hero-image">
-        <Image src={portrait} width={520} height={520} densities={[1,2]} alt="David Zatara" loading="eager" fetchpriority="high" decoding="async" />
+      <div class="face"><img src="/david-zatara.jpg" alt="David Zatara" width="250" height="312" fetchpriority="high" /></div>
+    </section>
+  </div>
+  <div class="wrap wide-wrap"><Showcase /></div>
+  <div class="wrap">
+    <section class="doors" aria-label="Start where you are">
+      <p class="kick">Start where you are</p>
+      <ul>{DOORS.map((d) => <li><a class="card door" href={d.href} target={d.out ? "_blank" : undefined} rel={d.out ? "noopener" : undefined}><span class="mi"><Icon name={d.icon} /></span><b>{d.title}</b><em>{d.line}</em><span class="go">{d.cta} <Icon name={d.out ? "out" : "arrow"} stroke={2} /></span></a></li>)}</ul>
+    </section>
+
+    <section class="who" id="who" aria-label="Who David is">
+      <div class="card who-card">
+        <div><p class="kick">Who he is</p><h2>An engineer who checks the count, in Flagstaff, Arizona.</h2></div>
+        <ul>
+          <li><b>Then</b><span>Drill sites, a 100-client agency, water data for UNICEF, operations at a telecom.</span></li>
+          <li><b>Now</b><span>Free websites with the Hope for Americans volunteers, including Neighbor Radio.</span></li>
+          <li><b>Why</b><span>His earlier work paid the bills. Some things should already be free.</span></li>
+        </ul>
+        <a class="go" href="/story/">Read the full story <Icon name="arrow" stroke={2} /></a>
       </div>
     </section>
 
-    <!-- FEATURED PAPER BAND — driven by highest paperNumber in the collection -->
-    {featuredPaper && (
-      <div class="featured-band">
-        <p class="featured-label">Latest research · Working Paper No. {featuredPaper.data.paperNumber?.toString().padStart(2, '0')} · {featuredPaper.data.paperStatus === 'draft' ? 'Draft, sections in progress' : 'Preprint, not peer-reviewed'}</p>
-        <h2 class="featured-title">{featuredPaper.data.title}</h2>
-        <p class="featured-deck">{featuredPaper.data.description}</p>
-        {featuredPaper.data.featuredStats && (
-          <div class="featured-stats">
-            {featuredPaper.data.featuredStats.map((s) => (
-              <div class="fstat">
-                <div class="fstat-num">{s.num}</div>
-                <div class="fstat-label">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        )}
-        <a href={url(`/papers/${featuredPaper.data.paperSlug ?? featuredPaper.id}/`)} style="font-weight:700;color:var(--color-accent)">Read the paper with all charts →</a>
-      </div>
-    )}
+    <section class="block" id="start" aria-labelledby="h-lessons">
+      <p class="chapter">Part 1 · Where it started</p>
+      <div class="sec-title"><div><h2 class="h3" id="h-lessons">Fifteen years, three lessons</h2><p class="sub">Each job taught him one habit he still uses on every project.</p></div><a class="go" href="/story/">Read the full story <Icon name="arrow" stroke={2} /></a></div>
+      <div class="lessons">{LESSONS.map((l, i) => <LessonCard l={l} idea={IDEAS[l.idea]} n={i + 1} />)}</div>
+    </section>
 
-    <!-- FINDINGS — one anchored stat per paper, pulled from real featuredStats -->
-    {papers.length > 1 && (
-      <section class="findings-band">
-        <p class="findings-label">Findings, with the number they compare against</p>
-        <div class="findings-grid">
-          {papers.slice(0, 6).map((p) => {
-            const stat = p.data.featuredStats?.[0];
-            return stat && (
-              <a href={url(`/papers/${p.data.paperSlug ?? p.id}/`)} class="finding-card">
-                <div class="finding-num">{stat.num}</div>
-                <p class="finding-label">{stat.label}</p>
-                <div class="finding-src">Paper {String(p.data.paperNumber).padStart(2, '0')} &rarr;</div>
-              </a>
-            );
-          })}
+    <section class="block" aria-labelledby="h-turn">
+      <p class="chapter">Part 2 · The turn</p>
+      <div class="turn">
+        <div>
+          <h2 id="h-turn">Then the question changed</h2>
+          <p>For eleven years, Sherwood Digital helped healthcare professionals in Orange County grow, and the question was "who will pay for this?" That work paid the bills. So David started asking a different question: "who needs this?" The answers became the free websites below, and a charity that carries the Sherwood Digital name.</p>
+          <div class="bubble" style="margin-top:18px;background:var(--card)"><Icon name="bulb" /><span><b>The idea behind it</b>{mission.title}. {mission.takeaway}</span></div>
         </div>
-      </section>
-    )}
+        <div class="shift">
+          <div><small>Then</small><b>viasherwood.com</b><em>Marketing for healthcare professionals</em></div>
+          <Icon name="arrow" stroke={2} />
+          <div><small>Now</small><b>sherwooddigital.org</b><em>Free help for congregations</em></div>
+        </div>
+      </div>
+    </section>
 
-    <!-- METHODS NOTES + PRACTICE -->
-    <div class="main-grid">
-      <section>
-        <h2 style="margin-top:0">Research notes</h2>
-        <ul class="idx-list">
-          {notes.map((post) => (
-            <li>
-              <a href={url(`/blog/${post.id}/`)} class="idx-title">{post.data.title}</a>
-              <p class="idx-desc">{post.data.description}</p>
-              <small class="idx-date">{fmtDate(post.data.pubDate)}</small>
-            </li>
-          ))}
-        </ul>
-        <a href={url('/publications')} style="font-weight:700">All research &rarr;</a>
-      </section>
+    <section class="block" aria-labelledby="h-needs">
+      <p class="chapter">Part 3 · The work</p>
+      <div class="sec-title"><div><h2 class="h3" id="h-needs">Featured work</h2><p class="sub">Each one started with a question a neighbor asked. Data you can check, engineering that holds up, and websites people can use at 3 a.m.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
+      <FeaturedGrid />
+    </section>
 
-      <section>
-        <h2 style="margin-top:0">Working with me</h2>
-        <ul class="idx-list">
-          {practice.map((post) => (
-            <li>
-              <a href={url(`/blog/${post.id}/`)} class="idx-title">{post.data.title}</a>
-              <p class="idx-desc">{post.data.description}</p>
-              <small class="idx-date">{fmtDate(post.data.pubDate)}</small>
-            </li>
-          ))}
-        </ul>
-        <a href={url('/cv')} style="font-weight:700">Full trajectory &rarr;</a>
-      </section>
-    </div>
-  </main>
-  <Footer />
+    <section class="block" aria-labelledby="h-data">
+      <p class="chapter">Part 4 · Checking the count</p>
+      <div class="sec-title"><div><h2 class="h3" id="h-data">The drill-site habit, put to work</h2><p class="sub">Before you trust a number, ask who got counted. Every answer David publishes names the sources it was checked against.</p></div><a class="go" href="/how-numbers-are-checked/">How a number gets checked <Icon name="arrow" stroke={2} /></a></div>
+      <Sources />
+    </section>
 
+    <section class="block" aria-labelledby="h-faq">
+      <div class="sec-title"><div><h2 class="h3" id="h-faq">Questions</h2><p class="sub">Quick answers about David and his work.</p></div></div>
+      <div class="faq">{FAQ.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div>
+    </section>
 
-</body>
-</html>
+    <section class="block" id="contact" aria-labelledby="h-contact">
+      <div class="sec-title"><div><h2 class="h3">What he says yes to</h2><p class="sub">Three kinds of work, one way of working: start from a real person's question, name the sources, give it away.</p></div></div>
+      <div class="yes">{YES.map(([t, d]) => <div class="card"><b>{t}</b><p>{d}</p></div>)}</div>
+      <div class="contact" style="margin-top:20px">
+        <div><h2 id="h-contact">Have a question of your own?</h2><p>Ask about his work, suggest a project, or point out a mistake. David reads every message.</p></div>
+        <div class="mail"><span id="mailAddr">{SITE.email}</span><button class="btn" id="copyMail" type="button">Copy email</button></div>
+      </div>
+    </section>
+  </div>
+</Base>

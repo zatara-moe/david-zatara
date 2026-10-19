@@ -1,0 +1,20 @@
+---
+import SiteIcon from './SiteIcon.astro';
+import Icon from './Icon.astro';
+import { PROJECTS, STORY, FEATURED, type Project } from '../data/site';
+interface Props { p: Project }
+const { p } = Astro.props;
+const order = ['mental', 'radio', 'community', 'learning', 'faith'];
+const rest = PROJECTS.filter((x) => x.slug !== p.slug).sort((a, b) => order.indexOf(a.need) - order.indexOf(b.need));
+---
+<article class="banner">
+  <div class="btext">
+    <div class="bname"><SiteIcon src={p.icon} size={64} /><div><h3>{p.name}</h3><span>{p.domain}</span></div></div>
+    <p class="hook">{STORY[p.slug]?.hook ?? `“${p.question}”`}</p>
+    <p class="bd">{STORY[p.slug]?.promise ?? p.challenge}</p>
+    <div class="bacts"><a class="btn" href={`/work/${p.slug}/`}>Read the case study <Icon name="arrow" stroke={2} /></a><a class="btn line" href={`https://${p.domain}`} target="_blank" rel="noopener">Open site <Icon name="out" stroke={2} /></a></div>
+  </div>
+  <div class="bmap" aria-label="Free websites it points to">
+    <ul>{rest.map((x) => <li><a href={FEATURED.includes(x.slug) ? `/work/${x.slug}/` : `https://hopeforamericans.net/tools/${x.slug}/`} target={FEATURED.includes(x.slug) ? undefined : '_blank'} rel={FEATURED.includes(x.slug) ? undefined : 'noopener'}><SiteIcon src={x.icon} size={40} /><span>{x.name}</span></a></li>)}</ul>
+  </div>
+</article>

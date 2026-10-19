@@ -1,0 +1,175 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/cv",
+      "destination": "/story/",
+      "permanent": true
+    },
+    {
+      "source": "/cv/",
+      "destination": "/story/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/publications",
+      "destination": "/story/",
+      "permanent": true
+    },
+    {
+      "source": "/publications/",
+      "destination": "/story/",
+      "permanent": true
+    },
+    {
+      "source": "/papers/:path*",
+      "destination": "/story/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/archive",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/archive/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tags/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tags",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/staffing-compliance/:path*",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/work/ecommerce-analytics/:path*",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/path",
+      "destination": "/story/",
+      "permanent": true
+    },
+    {
+      "source": "/path/",
+      "destination": "/story/",
+      "permanent": true
+    },
+    {
+      "source": "/data",
+      "destination": "/work/neighbor-radio/",
+      "permanent": false
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "/work/neighbor-radio/",
+      "permanent": false
+    },
+    {
+      "source": "/work/fable-pixels",
+      "destination": "https://hopeforamericans.net/tools/fable-pixels/",
+      "permanent": false
+    },
+    {
+      "source": "/work/fable-pixels/",
+      "destination": "https://hopeforamericans.net/tools/fable-pixels/",
+      "permanent": false
+    },
+    {
+      "source": "/work/digital-lutheran-church",
+      "destination": "https://hopeforamericans.net/tools/digital-lutheran-church/",
+      "permanent": false
+    },
+    {
+      "source": "/work/digital-lutheran-church/",
+      "destination": "https://hopeforamericans.net/tools/digital-lutheran-church/",
+      "permanent": false
+    },
+    {
+      "source": "/work/free-scripture",
+      "destination": "https://hopeforamericans.net/tools/free-scripture/",
+      "permanent": false
+    },
+    {
+      "source": "/work/free-scripture/",
+      "destination": "https://hopeforamericans.net/tools/free-scripture/",
+      "permanent": false
+    },
+    {
+      "source": "/work/luthers-world",
+      "destination": "https://hopeforamericans.net/tools/luthers-world/",
+      "permanent": false
+    },
+    {
+      "source": "/work/luthers-world/",
+      "destination": "https://hopeforamericans.net/tools/luthers-world/",
+      "permanent": false
+    },
+    {
+      "source": "/work/mama-shepherd",
+      "destination": "https://hopeforamericans.net/tools/mama-shepherd/",
+      "permanent": false
+    },
+    {
+      "source": "/work/mama-shepherd/",
+      "destination": "https://hopeforamericans.net/tools/mama-shepherd/",
+      "permanent": false
+    },
+    {
+      "source": "/work/shepherd-flagstaff",
+      "destination": "https://hopeforamericans.net/tools/shepherd-flagstaff/",
+      "permanent": false
+    },
+    {
+      "source": "/work/shepherd-flagstaff/",
+      "destination": "https://hopeforamericans.net/tools/shepherd-flagstaff/",
+      "permanent": false
+    },
+    {
+      "source": "/work/sherwood-digital",
+      "destination": "https://hopeforamericans.net/tools/sherwood-digital/",
+      "permanent": false
+    },
+    {
+      "source": "/work/sherwood-digital/",
+      "destination": "https://hopeforamericans.net/tools/sherwood-digital/",
+      "permanent": false
+    }
+  ]
+}

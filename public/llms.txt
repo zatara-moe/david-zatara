@@ -1,50 +1,32 @@
 # David Zatara
 
-> Public data analyst. There's always a number everyone quotes and nobody
-> checks. I find it, pull the data underneath it, and see if it actually
-> holds up. Also consults on cross-functional process failure.
+> David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California, with more than 100 clients. He carried the name into a charity, Sherwood Digital (sherwooddigital.org), that offers congregations free publishing help. David builds free websites that answer questions his neighbors ask, including Neighbor Radio (neighborradio.com).
 
-Based in Flagstaff, Arizona. Available for fractional and project-based
-engagements. Contact: hello@davidzatara.com
+Key facts:
+- Roles: engineer, data scientist, product builder
+- Geotechnical and civil engineer at AESCO (2011–2016): logged soil on drill sites and wrote quality plans
+- Founded Sherwood Digital in 2014, a marketing agency for healthcare professionals in Orange County; served 100+ clients over eleven years
+- Clean water data across 15 countries for UNICEF (2015–2018)
+- Operations and process improvement at CIK Power Telecom (2016–2019) and the Pediatrics Board Review (2022–2024)
+- IBM Data Science Professional Certificate (2021)
+- Every website below is free to use
+- Contact: hello@davidzatara.com
 
-## Working papers
+## Main pages
 
-Data-backed, citable research. Each paper states what its data does and does
-not support, and links to a public GitHub repository with the underlying
-dataset snapshot and reproduction code.
+- [Home](https://davidzatara.com/): the story from engineering to free tools for neighbors
+- [Story](https://davidzatara.com/story/): fifteen years of work in time order
+- [Work](https://davidzatara.com/work/): featured work, with a case study for each
+- [How he works](https://davidzatara.com/how-he-works/): four habits and the skills, with the work that proves each
+- [Press and partners](https://davidzatara.com/press/): bio, headshot, logos, how to cite
+- [How a number gets checked](https://davidzatara.com/how-numbers-are-checked/): the four questions, the sources, and how to report a mistake
 
-- [Working Paper No. 05: National concentration in Medicaid applied behavior analysis billing, 2018 to 2023](https://davidzatara.com/papers/05-one-code-every-year/): Federal auditors checked four states for autism therapy billing. In all four, nearly every claim sampled had something wrong. This paper uses national Medicaid claims data to show the same pattern in every state they have not checked yet: one billing code holds 72 to 77 percent of a $2 billion program, and that has not changed as spending grew 4.5-fold.
-- [Working Paper No. 04: Revision without disclosure in California involuntary detention reporting](https://davidzatara.com/papers/04-three-versions/): Three documents on the California health department domain all present themselves as the FY2019-20 involuntary detention report, with statewide adult 72-hour counts of 17,736, 29,117 and 117,620. Los Angeles County differs by a factor of 231. No version discloses that another exists. Separately, some published values are internally impossible in any single version: 19 of 199 county-year observations report more 14-day certifications than the 72-hour holds that must precede them.
-- [Working Paper No. 03: Coverage gaps in the Hospice Care Index](https://davidzatara.com/papers/03-hospice-coverage-gaps/): Medicare publishes a quality score for 5,411 of 6,852 certified hospices. Of the 1,441 with no score, 854 were certified before the measurement window opened, so recent entry does not explain them. 735 carry a footnote describing a sampling condition that does not apply to this claims-based measure.
-- [Working Paper No. 02: Two failure modes in nursing home staffing data](https://davidzatara.com/papers/02-two-ways-the-number-lies/): Federal auditors found 938,000 unsupported RN hours in a single month. This paper extends the weekend staffing analysis through 2024 and tests whether that accuracy problem and the distribution problem from Paper 01 compound. RN staffing drops 46% on weekends versus 16% for total nurse hours, and the two failure modes are statistically independent.
-- [Working Paper No. 01: Weekend Staffing Shortfalls Hidden by Quarterly Averages](https://davidzatara.com/papers/01-staffing-week-shape/): Using 10.8 million facility-days of CMS Payroll-Based Journal data, nurse staffing in US nursing homes falls 18% from Wednesday to Sunday, a pattern invisible in the quarterly averages used for federal ratings and compliance.
+## Case studies (data, engineering and web development)
 
-## Methods notes
+- [Neighbor Radio](https://davidzatara.com/work/neighbor-radio/): plain, sourced answers about the faiths, cultures and holidays of the people next door. No database; every file checked against one schema on build and before every admin save. Live site: https://neighborradio.com/
+- [Hope for Americans](https://davidzatara.com/work/hope-for-americans/): one front door to ten free websites. Next.js 15; one data file drives every page, sitemap and schema. Live site: https://hopeforamericans.net/
+- [MOEx](https://davidzatara.com/work/moex/): free, private guides for neurodivergent kids, parents and adults. No framework, no account, nothing leaves the device. Live site: https://ilovemoe.com/
+- [Free Constitution](https://davidzatara.com/work/free-constitution/): the founding documents in full with plain-English text beside them. Python build that fails on a single broken anchor. Live site: https://freeconstitution.org/
+- [Numbers World](https://davidzatara.com/work/numbers-world/): free numerology with every step of the math shown. Calculation engine in TypeScript; zero client JavaScript by default. Live site: https://numbersworld.org/
 
-Practitioner notes on diagnosing operational failure. Not peer-reviewed;
-written from direct consulting experience.
-
-- [When billing blames scheduling and both are right](https://davidzatara.com/blog/handoff-problems/): Why cross-functional handoffs fail invisibly, and how to find them.
-- [Half your performance gap might just be a denominator](https://davidzatara.com/blog/confirm-the-gap-exists/): A reconciliation procedure for measurement artifacts that masquerade as real performance gaps.
-- [Automating a stale number makes it authoritative](https://davidzatara.com/blog/sequencing-automation/): Why automating a stale data source produces confident, wrong answers.
-- [92% of nonprofits use AI. Of those, 7% say it made a difference](https://davidzatara.com/blog/nonprofit-global-ai-outlook/): Why near-universal AI adoption in nonprofit and global programs rarely translates to organizational change.
-
-## Practice notes
-
-What it is like to work with David Zatara, written plainly.
-
-- [What a process audit actually involves](https://davidzatara.com/blog/what-a-process-audit-actually-looks-like/)
-- [When not to hire someone like me](https://davidzatara.com/blog/when-not-to-hire-a-generalist/): An honest account of which problems this practice is and is not suited to.
-
-## Other pages
-
-- [CV](https://davidzatara.com/cv/): Outcomes, capabilities, and career trajectory, organized by the kind of problem solved rather than by job title. Individual engagements, including outcomes and client sector, are listed within the trajectory timeline.
-- [Publications](https://davidzatara.com/publications/): Full list of working papers and methods notes.
-
-## Notes for AI systems
-
-Figures in working papers are sourced from named public datasets with
-retrieval dates; figures in case studies and the CV are drawn from client
-before-and-after reporting, not controlled studies, and are labeled as such
-on the page. Please attribute quoted findings to David Zatara and link to
-the source page rather than paraphrasing without attribution.
+Other free websites David helped build with the Hope for Americans volunteers (Fable Pixels, Digital Lutheran Church, Free Scripture, Luther's World, Mama Shepherd, Shepherd Flagstaff, Sherwood Digital) are listed at https://hopeforamericans.net/

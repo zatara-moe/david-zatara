@@ -1,58 +1,26 @@
 # davidzatara.com
 
-Personal site for David Zatara — process analysis and improvement.
+The personal site of David Zatara: engineer, data scientist and product builder.
 
-Built on [Astro Scholar](https://github.com/shravanngoswamii/astro-scholar) by Shravan Goswami (MIT).
+## Where to change things
 
-## Running locally
-
-```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
-npm run preview
-```
-
-## Where content lives
-
-| What | Where |
+| What | File |
 |---|---|
-| Research / methods notes | `src/data/publications.bib` |
-| Case studies | `src/data/projects.json` |
-| Notes (blog) | `src/content/blog/*.md` |
-| Bio, contact, social links | `src/consts.ts` |
-| Author record | `src/data/authors.json` |
-| Services page | `src/pages/services.astro` |
-| About page | `src/pages/about.astro` |
+| All words on the site (projects, case studies, habits, bios, questions) | `src/data/site.ts` |
+| Screenshots of each site, shown in the slider, galleries and mosaic | `public/shots/` |
+| Colors, fonts and spacing | `src/styles/global.css` |
+| Header, footer and page tags for search | `src/layouts/Base.astro` |
+| Website logos | `public/icons/` |
+| David's photo | `public/david-zatara.jpg` |
+| Old links that now point somewhere new | `vercel.json` |
+| Summary for AI tools | `public/llms.txt` |
 
-## Adding a note
+## Pages
 
-Create `src/content/blog/some-slug.md`:
+- `/` home
+- `/work/` featured work, and one case study per featured project, such as `/work/neighbor-radio/` (the list is `FEATURED` in `src/data/site.ts`; other sites link to hopeforamericans.net)
+- `/story/`
+- `/how-he-works/` the four habits and the skills, with the work that proves each
+- `/press/` bio in three lengths, headshot, logos, how to cite
 
-```yaml
----
-title: 'Title'
-description: 'One or two sentences.'
-pubDate: '2026-01-15'
-authors: ['david-zatara']
-tags: ['methods']
-toc: true
----
-```
-
-Tags generate their own pages automatically. The archive and RSS feed pick
-new posts up with no further wiring.
-
-## Adding a case study
-
-Append an object to `src/data/projects.json`. `id`, `title`, `description`,
-`year`, and `status` are required. OG images are generated per project at
-`/projects/{id}.png`.
-
-## Notes
-
-- `CV_URL` in `src/consts.ts` is empty, which hides the CV link in the header
-  and footer. Set it to a PDF path to show it.
-- Search is built by Pagefind during `npm run build`; it does not work in
-  `astro dev`.
-- Site URL and base path are set in `astro.config.mjs`.
+Vercel builds the site on its own after every change on GitHub. No terminal needed.

@@ -1,0 +1,19 @@
+---
+import SiteIcon from './SiteIcon.astro';
+import Icon from './Icon.astro';
+import Moments from './Moments.astro';
+import { STORY, type Project } from '../data/site';
+interface Props { p: Project; label: string }
+const { p, label } = Astro.props;
+const s = STORY[p.slug];
+---
+<article class="card wide">
+  <div class="wtext">
+    <p class="kick">{label}</p>
+    <div class="bname"><SiteIcon src={p.icon} size={64} /><div><h3>{p.name}</h3><span>{p.domain}</span></div></div>
+    <p class="hook">{s?.hook ?? `“${p.question}”`}</p>
+    <p class="bd">{s?.promise ?? p.challenge}</p>
+    <div class="bacts"><a class="btn" href={`/work/${p.slug}/`}>Read the case study <Icon name="arrow" stroke={2} /></a><a class="btn line" href={`https://${p.domain}`} target="_blank" rel="noopener">Open site <Icon name="out" stroke={2} /></a></div>
+  </div>
+  {s?.moments.length ? <div class="wmom"><p class="wmt">{s.momentsTitle}</p><Moments items={s.moments} /></div> : <div class="wstats">{(p.stats ?? []).map((x) => <div><b>{x[0]}</b><span>{x[1]}</span></div>)}</div>}
+</article>

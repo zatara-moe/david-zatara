@@ -1,0 +1,11 @@
+---
+import SiteIcon from './SiteIcon.astro';
+import { DISCIPLINES, PROJECTS } from '../data/site';
+const by = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+---
+<div class="disc">{DISCIPLINES.map((d) => (
+  <div class="card disc-card">
+    <h3>{d.title}</h3><p>{d.line}</p>
+    <ul>{d.proofs.map(([slug, line]) => { const p = by(slug); return <li><a href={`/work/${p.slug}/`}><SiteIcon src={p.icon} size={36} alt={p.name} /><span><b>{p.name}</b><em>{line}</em></span></a></li>; })}</ul>
+  </div>
+))}</div>

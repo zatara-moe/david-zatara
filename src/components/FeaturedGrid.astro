@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import SiteIcon from './SiteIcon.astro';
+import { PROJECTS, FEATURED, STORY } from '../data/site';
+const shown = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
+---
+<ul class="fgrid2">{shown.map((p) => (
+  <li><a class="card fcase" href={`/work/${p.slug}/`}>
+    {p.shots?.[0] && <span class="fshot"><img src={p.shots[0].src} alt="" width="800" height="500" loading="lazy" decoding="async" /></span>}
+    <span class="fbody"><span class="bname"><SiteIcon src={p.icon} size={40} /><span><b>{p.name}</b><small>{p.domain}</small></span></span>
+    <em>{STORY[p.slug]?.hook ?? `“${p.question}”`}</em>
+    <span class="go">Read the case study <Icon name="arrow" stroke={2} /></span></span>
+  </a></li>
+))}</ul>

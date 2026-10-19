@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+interface Props { d: { slug: string; title: string; icon: string; source: string; summary: string; shows: string } }
+const { d } = Astro.props;
+---
+<li>
+  <div class="rhead">
+    <h4><span class="si" style="width:52px;height:52px;background:var(--sky);color:var(--cobalt)"><Icon name={d.icon} /></span><span><a href={`/data/${d.slug}/`}>{d.title}</a><small>{d.source}</small></span></h4>
+    <p class="desc">{d.summary}</p>
+  </div>
+  <div class="acts">
+    <a class="btn" href={`/data/${d.slug}/`}>See the topic <Icon name="arrow" stroke={2} /></a>
+  </div>
+  <div class="pf one"><div><b>What it shows</b>{d.shows}</div></div>
+</li>

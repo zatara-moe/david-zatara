@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+interface Props { d: { slug: string; shelf: string; title: string; big: string; caption: string; source: string } }
+const { d } = Astro.props;
+---
+<a class="card statc" href={`/data/${d.slug}/`}>
+  <small>{d.shelf}</small>
+  <b class="big">{d.big}</b>
+  <p>{d.caption}</p>
+  <span class="src">{d.source}</span>
+  <span class="go">Open the entry <Icon name="arrow" stroke={2} /></span>
+</a>

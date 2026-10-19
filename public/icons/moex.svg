@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- MOEx mark for small sizes: the sky-blue M from the MOEx share image, with its red superscript x. -->
+  <rect width="64" height="64" rx="14" fill="#E3F3FC"/>
+  <path d="M11 52V17h9l10 15 10-15h9v35h-9V33l-10 14-10-14v19z" fill="#5BC8F5" stroke="#1B1B2F" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 6l8 8M58 6l-8 8" stroke="#1B1B2F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M50 6l8 8M58 6l-8 8" stroke="#FF4757" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

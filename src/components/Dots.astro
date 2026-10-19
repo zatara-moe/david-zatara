@@ -1,0 +1,8 @@
+---
+interface Props { value: number; guess?: number; label: string }
+const { value, guess, label } = Astro.props;
+const v = Math.round(value);
+---
+<div class="dots" role="img" aria-label={label}>
+  {Array.from({ length: 100 }, (_, i) => <i class:list={[i < v && 'r', guess !== undefined && i < guess && 'g']}></i>)}
+</div>

@@ -1,0 +1,14 @@
+---
+import SiteIcon from './SiteIcon.astro';
+import Icon from './Icon.astro';
+import type { Project } from '../data/site';
+interface Props { p: Project }
+const { p } = Astro.props;
+---
+<article class="card fcard">
+  <div class="fbanner"><SiteIcon src={p.icon} size={64} /><div><b>{p.name}</b><small>{p.domain}</small></div></div>
+  <p class="ftext"><strong>The problem:</strong> {p.problem} <strong>The fix:</strong> {p.fix}</p>
+  <div class="fchips">{(p.stats ?? []).slice(0, 2).map((s) => <div><b>{s[0]}</b><span>{s[1]}</span></div>)}</div>
+  <div></div>
+  <div class="fact"><a class="btn" href={`/work/${p.slug}/`}>Read the case study <Icon name="arrow" stroke={2} /></a><a class="btn line" href={`https://${p.domain}`} target="_blank" rel="noopener">Open site <Icon name="out" stroke={2} /></a></div>
+</article>

@@ -1,129 +1,26 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import { SITE_TITLE } from '../../consts';
-import { url } from '../../utils/paths';
-
-const demos = [
-  {
-    slug: 'staffing-compliance',
-    stat: '37%',
-    statCaption: 'of days fell below the CMS staffing minimum, at a facility whose quarterly average passed',
-    name: 'Nursing home staffing compliance',
-    summary:
-      'Quarterly filings show 3.59 hours per resident day against a 3.48 minimum. Compliant on paper. But 130 of 351 individual days fell short, and 77 percent of those were weekends, which are only 28 percent of days. Averaging hides the pattern. CMS surveys sample individual days.',
-    built: 'CMS Payroll-Based Journal file structure',
-    related: { label: 'Paper 02', href: '/papers/02-two-ways-the-number-lies/' },
-  },
-  {
-    slug: 'ecommerce-analytics',
-    stat: '30 pts',
-    statCaption: 'gap between the naive growth number and the honest one, caused by a two-week data gap',
-    name: 'Ecommerce store analytics',
-    summary:
-      'A straight period-over-period comparison reports 65 percent revenue growth. Adjusting for a fourteen-day tracking outage in the prior period and a one-off promotional spike brings it to 35 percent. Both numbers come from the same dataset. Only one is defensible.',
-    built: 'GA4 ecommerce event schema',
-    related: null as { label: string; href: string } | null,
-  },
-];
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import SiteIcon from '../../components/SiteIcon.astro';
+import FeaturedGrid from '../../components/FeaturedGrid.astro';
+import Body from '../../components/Body.astro';
+import { SITE, PROJECTS, FEATURED } from '../../data/site';
+const shown = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
+const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Work by David Zatara', url: `${SITE.url}/work/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/work/${p.slug}/`, name: p.name })) } };
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work/` }] };
 ---
-
-<!doctype html>
-<html lang="en">
-<head>
-  <BaseHead
-    title={`Dashboards | ${SITE_TITLE}`}
-    description="Interactive dashboards built on public data. Each one starts from a finding, not a feature list."
-  />
-  <style>
-    .page-intro { font-size: 1.05rem; line-height: 1.7; color: var(--color-text-muted); max-width: 46rem; margin-bottom: 2.5rem; }
-
-    .demo-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 3rem; }
-
-    .demo { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; padding: 1.75rem 0; border-top: 1px solid var(--color-border); }
-    .demo:last-child { border-bottom: 1px solid var(--color-border); }
-
-    .demo-stat { display: flex; flex-direction: column; gap: 0.5rem; }
-    .demo-stat-num { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--color-accent); }
-    .demo-stat-cap { font-size: 0.8rem; line-height: 1.45; color: var(--color-text-muted); }
-
-    .demo-body h2 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
-    .demo-body h2 a { color: var(--color-text-main); text-decoration: none; }
-    .demo-body h2 a:hover { color: var(--color-accent); }
-
-    .demo-body p { font-size: 0.92rem; line-height: 1.65; color: var(--color-text-main); margin: 0 0 0.85rem; max-width: 40rem; }
-
-    .demo-meta { font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.85rem; }
-    .demo-sep { margin: 0 0.5rem; }
-    .demo-related { color: var(--color-accent); }
-
-    .demo-cta { display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--color-accent); text-decoration: none; }
-    .demo-cta:hover { text-decoration: underline; }
-
-    .note { max-width: 42rem; padding-top: 0.5rem; }
-    .note h2 { font-size: 1rem; font-weight: 600; margin: 0 0 0.75rem; color: var(--color-text-main); }
-    .note p { font-size: 0.92rem; line-height: 1.65; color: var(--color-text-muted); margin: 0 0 0.85rem; }
-
-    @media (max-width: 600px) {
-      .demo { grid-template-columns: 1fr; gap: 1rem; }
-      .demo-stat { flex-direction: row; align-items: baseline; gap: 0.875rem; }
-      .demo-stat-num { font-size: 2rem; }
-    }
-  </style>
-</head>
-<body>
-  <Header />
-  <main>
-    <div class="page-header">
-      <h1>Dashboards</h1>
-      <p class="page-intro">
-        Each of these starts from a finding, not a feature list. The interface exists to make
-        one specific thing visible. Everything runs on synthetic data structured to match the
-        real public source it is built on.
-      </p>
-    </div>
-
-    <div class="demo-list">
-      {demos.map((d) => (
-        <article class="demo">
-          <div class="demo-stat">
-            <span class="demo-stat-num">{d.stat}</span>
-            <span class="demo-stat-cap">{d.statCaption}</span>
-          </div>
-
-          <div class="demo-body">
-            <h2><a href={url(`/work/${d.slug}/`)}>{d.name}</a></h2>
-            <p>{d.summary}</p>
-            <div class="demo-meta">
-              <span>Built on {d.built}</span>
-              {d.related && (
-                <>
-                  <span class="demo-sep">·</span>
-                  <a href={url(d.related.href)} class="demo-related">Related research: {d.related.label}</a>
-                </>
-              )}
-            </div>
-            <a href={url(`/work/${d.slug}/`)} class="demo-cta">Open the dashboard →</a>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <div class="note">
-      <h2>On the data</h2>
-      <p>
-        These use synthetic data, labeled as such inside each dashboard. The structure, field
-        names, quirks, and failure modes are taken from the real sources: submission gaps,
-        partial reporting periods, and inconsistent identifiers are present because they are
-        present in the originals. Thresholds and definitions are real.
-      </p>
-      <p>
-        Working with someone else's live data is a different engagement. These exist to show
-        what the output looks like and how the reasoning is handled, not to stand in for it.
-      </p>
-    </div>
-  </main>
-  <Footer />
-</body>
-</html>
+<Base title="Work · David Zatara" description="Featured work by David Zatara: free websites and a radio show, each built from a question a neighbor asked, with the data, engineering and design behind it." schema={[list, crumbs]}>
+  <div class="wrap">
+    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }]} />
+    <section class="page-head">
+      <p class="kick">Work</p>
+      <h1>Featured work</h1>
+      <p class="lede">Each project started with a question a neighbor asked. Each case study opens with the moment it was built for, then shows what's under the hood: the data, the engineering and the design.</p>
+    </section>
+    <section class="block" style="padding-top:20px" aria-label="Featured work"><FeaturedGrid /></section>
+    <section class="block" aria-label="Everything so far"><Body /></section>
+  </div>
+</Base>

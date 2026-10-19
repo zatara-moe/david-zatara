@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+interface Props { l: { years: string; era: string; part: string }; idea: { title: string; text: string; takeaway: string; svg: string }; n: number }
+const { l, idea, n } = Astro.props;
+---
+<article class="idea lesson-card">
+  <div class="pic" set:html={idea.svg} />
+  <div class="ihead"><span class="num">{n}</span><small>{l.years} · {l.era}</small></div>
+  <h3>{idea.title}</h3>
+  <p class="say">{idea.text}</p>
+  <div class="bubble"><Icon name="bulb" /><span><b>The lesson</b>{idea.takeaway}</span></div>
+</article>

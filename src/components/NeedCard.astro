@@ -1,0 +1,12 @@
+---
+import SiteIcon from './SiteIcon.astro';
+import Icon from './Icon.astro';
+import type { Project } from '../data/site';
+interface Props { p: Project }
+const { p } = Astro.props;
+---
+<a class="card need" href={`/work/${p.slug}/`}>
+  <p class="q">“{p.question}”</p>
+  <div class="ans"><SiteIcon src={p.icon} size={44} /><div><b>{p.name}</b><span>{p.short}</span></div></div>
+  <span class="go">{p.featured ? 'Read the case study' : 'See how it helps'} <Icon name="arrow" stroke={2} /></span>
+</a>

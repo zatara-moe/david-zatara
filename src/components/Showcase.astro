@@ -1,0 +1,50 @@
+---
+/* Featured banner: an auto-advancing slider of the work, each slide a real screenshot in a browser frame.
+   Pauses on hover, focus and when "reduce motion" is on. Works without script as a scroll-snap row. */
+import Icon from './Icon.astro';
+import SiteIcon from './SiteIcon.astro';
+import { PROJECTS, STORY, FEATURED } from '../data/site';
+const slides = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!).filter((p) => p.shots?.length);
+---
+{slides.length > 0 && (
+<section class="show" aria-roledescription="carousel" aria-label="Featured work">
+  <div class="show-track" id="showTrack">
+    {slides.map((p, i) => (
+      <article class="slide" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${p.name}`}>
+        <div class="slide-text">
+          <div class="bname"><SiteIcon src={p.icon} size={48} /><div><h3>{p.name}</h3><span>{p.domain}</span></div></div>
+          <p class="hook">{STORY[p.slug]?.hook ?? `“${p.question}”`}</p>
+          <p class="bd">{STORY[p.slug]?.promise ?? p.short}</p>
+          <div class="bacts"><a class="btn" href={`/work/${p.slug}/`}>Read the case study <Icon name="arrow" stroke={2} /></a><a class="btn line" href={`https://${p.domain}`} target="_blank" rel="noopener">Open site <Icon name="out" stroke={2} /></a></div>
+        </div>
+        <a class="frame" href={`/work/${p.slug}/`} aria-label={`${p.name} case study`}>
+          <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>{p.domain}</b></span>
+          <img src={p.shots![0].src} alt={p.shots![0].alt} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        </a>
+      </article>
+    ))}
+  </div>
+  {slides.length > 1 && (
+    <div class="show-ui">
+      <button type="button" class="show-btn" data-dir="-1" aria-label="Previous"><Icon name="arrow" stroke={2} /></button>
+      <div class="dots-ui" role="tablist" aria-label="Choose a slide">{slides.map((p, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={p.name} data-i={i}></button>)}</div>
+      <button type="button" class="show-btn" data-dir="1" aria-label="Next"><Icon name="arrow" stroke={2} /></button>
+      <button type="button" class="show-pause" id="showPause" aria-pressed="false">Pause</button>
+    </div>
+  )}
+</section>
+)}
+<script is:inline>
+(function(){var t=document.getElementById('showTrack');if(!t)return;var s=t.children,n=s.length;if(n<2)return;
+var dots=document.querySelectorAll('.dots-ui [role=tab]'),pause=document.getElementById('showPause');
+var i=0,timer=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches,held=false;
+function go(k,smooth){i=(k+n)%n;t.scrollTo({left:s[i].offsetLeft,behavior:smooth===false?'auto':'smooth'});dots.forEach(function(d,j){d.setAttribute('aria-selected',String(j===i))});}
+function start(){stop();if(still||held)return;timer=setInterval(function(){go(i+1)},6000)}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+document.querySelectorAll('.show-btn').forEach(function(b){b.onclick=function(){go(i+ +b.dataset.dir);start()}});
+dots.forEach(function(d){d.onclick=function(){go(+d.dataset.i);start()}});
+pause.onclick=function(){held=!held;pause.setAttribute('aria-pressed',String(held));pause.textContent=held?'Play':'Pause';start()};
+var sec=t.closest('.show');sec.addEventListener('mouseenter',stop);sec.addEventListener('mouseleave',start);sec.addEventListener('focusin',stop);sec.addEventListener('focusout',start);
+var st;t.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var k=Math.round(t.scrollLeft/s[0].offsetWidth);if(k!==i){i=k;dots.forEach(function(d,j){d.setAttribute('aria-selected',String(j===i))})}},80)});
+document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});start();})();
+</script>

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import type { Moment } from '../data/site';
+interface Props { items: Moment[]; size?: 'sm' | 'lg' }
+const { items, size = 'sm' } = Astro.props;
+---
+<ul class:list={['moments', size]}>
+  {items.map(([icon, m, g]) => <li><span class="mi"><Icon name={icon} /></span><span><b>{m}</b><em>{g}</em></span></li>)}
+</ul>
