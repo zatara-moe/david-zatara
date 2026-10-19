@@ -17,7 +17,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <section class="hero" aria-labelledby="h1">
       <div>
         <h1 id="h1">He finds the <em class="hl">real problem</em>, then builds what helps.</h1>
-        <p class="lede">David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years learning where things break. Now he builds free tools for the questions his neighbors ask most.</p>
+        <p class="lede">David Zatara is an engineer and data scientist in Flagstaff, Arizona. He started on drill sites, reading the ground one thin tube of soil at a time. Fifteen years later he works the same way: find the real problem, then build what helps. Today that means free websites for the questions his neighbors ask most.</p>
         <div class="ctas"><a class="btn" href="#start">Start the story <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
       </div>
     </section>
@@ -32,11 +32,11 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <section class="who" id="who" aria-label="Who David is">
       <div class="card who-card">
         <img class="who-photo" src="/david-zatara.jpg" alt="David Zatara" width="300" height="375" loading="eager" />
-        <div class="who-text"><p class="kick">Who he is</p><h2>An engineer who checks the count, in Flagstaff, Arizona.</h2></div>
+        <div class="who-text"><p class="kick">Who he is</p><h2>David is an engineer who always checks the count.</h2></div>
         <ul>
-          <li><b>Then</b><span>Drill sites, a 100-client agency, water data for UNICEF, operations at a telecom.</span></li>
-          <li><b>Now</b><span>Free websites with the Hope for Americans volunteers, including Neighbor Radio.</span></li>
-          <li><b>Why</b><span>He watched the web turn into subscriptions. Help you need today should open today, free.</span></li>
+          <li><b>Then</b><span>He worked on drill sites, built a 100-client agency, lined up water data for UNICEF and ran operations at a telecom company.</span></li>
+          <li><b>Now</b><span>He builds free websites with the Hope for Americans volunteers, including Neighbor Radio.</span></li>
+          <li><b>Why</b><span>He watched the web turn into subscriptions. He believes help you need today should open today, for free.</span></li>
         </ul>
         <a class="go" href="/story/">Read the full story <Icon name="arrow" stroke={2} /></a>
       </div>
@@ -54,7 +54,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
         <div class="gift-text">
           <h2 id="h-turn">Freely you received. Freely give.</h2>
           <p>For eleven years, Sherwood Digital built and marketed websites for healthcare professionals. In that time David watched nearly everything online turn into a subscription, even the sites people reach for in a hard moment: a prayer, a parenting answer, help after a diagnosis. Nobody should need a credit card to get in.</p>
-          <p>So the agency's skills became a gift. Sherwood Digital now builds and publishes for church congregations and community groups that have something worth sharing and no budget for it, in their name, at no cost.</p>
+          <p>So the agency's skills became a gift. Sherwood Digital now builds and publishes for church congregations and community groups that have something worth sharing but can't afford to publish it. The work carries their name and costs them nothing.</p>
           <a class="btn gift-btn" href="https://sherwooddigital.org/" target="_blank" rel="noopener">See Sherwood Digital <Icon name="out" stroke={2} /></a>
         </div>
         <Gift />
@@ -63,7 +63,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
 
     <section class="block" aria-labelledby="h-needs">
       <p class="chapter">Part 3 · The work</p>
-      <div class="sec-title"><div><h2 class="h3" id="h-needs">Featured work</h2><p class="sub">Each one started with a question a neighbor asked. Data you can check, engineering that holds up, and websites people can use at 3 a.m.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
+      <div class="sec-title"><div><h2 class="h3" id="h-needs">Featured work</h2><p class="sub">Each one started with a question a neighbor asked. Open any of them to see the data, the engineering and the design behind the answer.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
       <FeaturedGrid />
     </section>
 
@@ -74,7 +74,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     </section>
 
     <section class="block" aria-labelledby="h-faq">
-      <div class="sec-title"><div><h2 class="h3" id="h-faq">Questions</h2><p class="sub">Quick answers about David and his work.</p></div></div>
+      <div class="sec-title"><div><h2 class="h3" id="h-faq">Questions</h2><p class="sub">Here are quick answers about David and his work.</p></div></div>
       <div class="faq">{FAQ.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div>
     </section>
 

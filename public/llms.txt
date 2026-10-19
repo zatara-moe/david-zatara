@@ -9,7 +9,7 @@ Key facts:
 - Clean water data across 15 countries for UNICEF (2015–2018)
 - Operations and process improvement at CIK Power Telecom (2016–2019) and the Pediatrics Board Review (2022–2024)
 - IBM Data Science Professional Certificate (2021)
-- Every website below is free to open: no account, no subscription. David builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment
+- Every website below is free to open and use right away. David builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment.
 - Contact: hello@davidzatara.com
 
 ## Main pages
@@ -23,10 +23,10 @@ Key facts:
 
 ## Case studies (data, engineering and web development)
 
-- [Neighbor Radio](https://davidzatara.com/work/neighbor-radio/): plain, sourced answers about the faiths, cultures and holidays of the people next door. No database; every file checked against one schema on build and before every admin save. Live site: https://neighborradio.com/
-- [Hope for Americans](https://davidzatara.com/work/hope-for-americans/): one front door to ten free websites. Next.js 15; one data file drives every page, sitemap and schema. Live site: https://hopeforamericans.net/
-- [MOEx](https://davidzatara.com/work/moex/): free, private guides for neurodivergent kids, parents and adults. No framework, no account, nothing leaves the device. Live site: https://ilovemoe.com/
-- [Free Constitution](https://davidzatara.com/work/free-constitution/): the founding documents in full with plain-English text beside them. Python build that fails on a single broken anchor. Live site: https://freeconstitution.org/
-- [Numbers World](https://davidzatara.com/work/numbers-world/): free numerology with every step of the math shown. Calculation engine in TypeScript; zero client JavaScript by default. Live site: https://numbersworld.org/
+- [Neighbor Radio](https://davidzatara.com/work/neighbor-radio/): plain, sourced answers about the faiths, cultures and holidays of the people next door. Every file is checked against one schema on each build and before every admin save. Live site: https://neighborradio.com/
+- [Hope for Americans](https://davidzatara.com/work/hope-for-americans/): one front door to free websites for faith, family and local help. Built with Next.js 15, where one data file drives every page, the sitemap and the schema. Live site: https://hopeforamericans.net/
+- [MOEx](https://davidzatara.com/work/moex/): free, private guides for neurodivergent kids, parents and adults. It runs on plain code, and everything stays on the visitor's device. Live site: https://ilovemoe.com/
+- [Free Constitution](https://davidzatara.com/work/free-constitution/): the founding documents in full with plain-English text beside them. A Python build stops if a single link breaks. Live site: https://freeconstitution.org/
+- [Numbers World](https://davidzatara.com/work/numbers-world/): free numerology with every step of the math shown. The calculation engine is written in TypeScript, and pages send no JavaScript to the browser by default. Live site: https://numbersworld.org/
 
 Other free websites David helped build with the Hope for Americans volunteers (Fable Pixels, Digital Lutheran Church, Free Scripture, Luther's World, Mama Shepherd, Shepherd Flagstaff, Sherwood Digital) are listed at https://hopeforamericans.net/

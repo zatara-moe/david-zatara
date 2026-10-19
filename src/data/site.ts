@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
  "question": "What does that number mean?",
  "need": "data",
  "seo": "Case study",
- "short": "Free numerology, honestly done. Every step of the math shown, described, never predicted.",
+ "short": "Free numerology that shows every step of the math, so you can read your own chart.",
  "name": "Numbers World",
  "domain": "numbersworld.org",
  "shelf": "learn",
@@ -57,9 +57,9 @@ export const PROJECTS: Project[] = [
    "alt": "Your blueprint: where your Life Path meets the year you are in"
   }
  ],
- "summary": "Build your birth chart, explore the nine numbers and decode any date. The whole Pythagorean system, every step explained.",
+ "summary": "Build your birth chart, explore the nine numbers and decode any date. The site teaches the whole Pythagorean system and explains every step.",
  "problem": "Most numerology sites are built to sell readings.",
- "fix": "Teach the system so you can read it yourself, with every step of the math on screen.",
+ "fix": "It teaches the system so you can read it yourself, with every step of the math on screen.",
  "who": "Anyone curious about numerology who wants to see the method, not buy a fortune.",
  "part": "",
  "featured": true
@@ -70,14 +70,14 @@ export const PROJECTS: Project[] = [
  "question": "What do my neighbors believe, and what do they wish I'd just ask?",
  "need": "radio",
  "seo": "Case study",
- "short": "Plain, sourced answers about the faiths, cultures and holidays of the people next door.",
+ "short": "Neighbor Radio gives plain, sourced answers about the faiths, cultures and holidays of the people next door.",
  "name": "Neighbor Radio",
  "domain": "neighborradio.com",
  "shelf": "family",
  "icon": "/icons/neighbor-radio.svg",
- "summary": "Plain, sourced answers about the faiths, cultures and holidays of the people next door, with recorded conversations.",
+ "summary": "Neighbor Radio shares plain, sourced answers about the faiths, cultures and holidays of the people next door, along with recorded conversations.",
  "problem": "Most people never hear their neighbors' stories, so headlines and guesses fill the gap.",
- "fix": "Plain answers, recorded conversations and a holiday calendar, with the sources named in every answer.",
+ "fix": "It offers plain answers, recorded conversations and a holiday calendar, and every answer names its sources.",
  "who": "Anyone curious about the people next door, plus reporters, teachers and congregations who need a plain answer they can check.",
  "part": "",
  "featured": true,
@@ -103,9 +103,9 @@ export const PROJECTS: Project[] = [
  "did": [
   "Every answer follows one shape: a short answer, what people believe and how they know it, what it feels like, and how to be a good neighbor.",
   "Every answer names its sources, such as the U.S. Constitution, the Census Bureau and Pew Research Center, so any number in it can be checked.",
-  "A page for each of 10 communities, with a timeline of the moments that shaped them.",
-  "A holiday calendar with dates for the next few years, and 70 plain-word meanings matched inside every answer.",
-  "Recorded conversations in neighbors' own words. Nothing autoplays, and there are no computer voices."
+  "Each community has its own page, with a timeline of the moments that shaped it.",
+  "A holiday calendar shows dates for the next few years, and hard words are explained right inside each answer.",
+  "Neighbors share recorded conversations in their own words. Audio plays only when you press play, and every voice belongs to a real person."
  ],
  "result": "A neighbor gets a plain, sourced answer to the question they were afraid to ask out loud."
 },
@@ -116,12 +116,12 @@ export const PROJECTS: Project[] = [
   "question": "Which of these free websites is for me?",
   "need": "front",
   "seo": "Case study",
-  "short": "One front door that points each visitor to the right free website.",
+  "short": "Hope for Americans is one front door that points each visitor to the right free website.",
   "name": "Hope for Americans",
   "domain": "hopeforamericans.net",
   "shelf": "family",
   "icon": "/icons/hope-for-americans.svg",
-  "summary": "One home page that points to free websites for faith, family and neighbors.",
+  "summary": "It is one home page that points to free websites for faith, family and neighbors.",
   "problem": "Visitors couldn't tell which free site was theirs.",
   "fix": "Pick the sentence that fits you, and get one site and a first step.",
   "who": "Anyone looking for a free website for faith, family or local help.",
@@ -149,7 +149,7 @@ export const PROJECTS: Project[] = [
    "Gave every website the same row layout: what it does, a first step, and one button to open it.",
    "Made one shared set of colors, type and page parts that every site in the group can reuse."
   ],
-  "result": "One clear front door. Each visitor sees one website and one first step instead of ten choices."
+  "result": "Now there is one clear front door. Each visitor sees one website and one first step instead of a long list of choices."
  },
  {
   "slug": "moex",
@@ -158,14 +158,14 @@ export const PROJECTS: Project[] = [
   "question": "I think my child might be autistic. Where do I start?",
   "need": "mental",
   "seo": "Case study",
-  "short": "Free, private guides for neurodivergent kids, parents and adults.",
+  "short": "MOEx offers free, private guides for neurodivergent kids, their parents and adults.",
   "name": "MOEx",
   "domain": "ilovemoe.com",
   "shelf": "family",
   "icon": "/icons/moex.svg",
-  "summary": "Guides for parents of neurodivergent kids and for adults diagnosed late.",
+  "summary": "It has guides for parents of neurodivergent kids and for adults diagnosed later in life.",
   "problem": "Families face a flood of confusing advice.",
-  "fix": "Short guides for each step, in English and Spanish, plus calm tools.",
+  "fix": "It offers short guides for each step in English and Spanish, plus calm tools.",
   "who": "Parents of neurodivergent kids, and adults diagnosed later in life.",
   "part": "",
   "featured": true,
@@ -190,10 +190,10 @@ export const PROJECTS: Project[] = [
   "challenge": "Parents of autistic and ADHD kids, and adults who find out later in life, often face a flood of advice at their hardest moment. Most of it is long, confusing, or behind a sign-up.",
   "did": [
    "Every visitor starts with one sentence, like \"I'm starting to wonder,\" \"We just got a diagnosis,\" or \"We're in a hard moment.\"",
-   "Separate paths for parents, adults, teens and loved ones, so each person only sees what fits them.",
-   "Short guides for each step, plus a toolkit for routines, appointments and hard days.",
-   "Calm games for any age, and a full Spanish version.",
-   "Private by design: no account, and nothing a visitor does leaves their device. Sources and corrections are published."
+   "Parents, adults, teens and loved ones each get their own path, so every person sees only what fits them.",
+   "Short guides walk through each step, and a toolkit helps with routines, appointments and hard days.",
+   "Calm games work for any age, and the whole site comes in Spanish too.",
+   "It is private by design. Visitors never sign up, and everything they do stays on their own device. Sources and corrections are published on the site."
   ],
   "result": "Families and adults get one plain next step instead of a flood of advice."
  },
@@ -204,14 +204,14 @@ export const PROJECTS: Project[] = [
   "question": "Where do I even start with the Bible?",
   "need": "faith",
   "seo": "Bible in readable scenes",
-  "short": "The Bible in short, readable scenes, with the verse beside each one.",
+  "short": "Read the Bible in short scenes, with the verse right beside each one.",
   "name": "Free Scripture",
   "domain": "freescripture.org",
   "shelf": "faith",
   "icon": "/icons/free-scripture.svg",
-  "summary": "The Bible in plain, readable scenes, with a timeline of the whole story.",
+  "summary": "It tells the Bible in plain, readable scenes, with a timeline of the whole story.",
   "problem": "The full Bible feels like a wall of text.",
-  "fix": "Each story is split into short scenes, with the verse right beside it.",
+  "fix": "Each story is split into short scenes, with the verse right beside each one.",
   "who": "Adults who want to read the Bible but find it hard to know where to start.",
   "part": "Product direction, story structure and the reading design.",
   "featured": false
@@ -223,12 +223,12 @@ export const PROJECTS: Project[] = [
   "question": "How do I help my kids remember Bible stories?",
   "need": "faith",
   "seo": "Bible stories for kids",
-  "short": "Bible stories kids step inside, with the real ending read aloud.",
+  "short": "Kids step inside Bible stories, then hear the real ending read aloud.",
   "name": "Fable Pixels",
   "domain": "fablepixels.com",
   "shelf": "faith",
   "icon": "/icons/fable-pixels.svg",
-  "summary": "Bible stories kids step inside, read aloud.",
+  "summary": "Kids step inside Bible stories and hear them read aloud.",
   "problem": "Kids hear Bible stories but forget them fast.",
   "fix": "Kids make a choice inside the story, then hear what really happened.",
   "who": "Children, and the parents and teachers who read with them.",
@@ -242,14 +242,14 @@ export const PROJECTS: Project[] = [
   "question": "How do I teach my kids the basics of our faith?",
   "need": "faith",
   "seo": "Faith lessons for kids",
-  "short": "Faith basics for kids in everyday words, with puzzles and stamps.",
+  "short": "Kids learn the basics of the faith in everyday words, with puzzles and stamps.",
   "name": "Luther's World",
   "domain": "luthersworld.com",
   "shelf": "faith",
   "icon": "/icons/luthers-world.png",
-  "summary": "Lessons on the catechism (the basics of the Christian faith) in everyday words, with puzzles and stamps to collect.",
+  "summary": "It teaches the catechism (the basics of the Christian faith) in everyday words, with puzzles and stamps to collect.",
   "problem": "The catechism can feel like a long list to memorize, especially for kids.",
-  "fix": "Short lessons in everyday words, with puzzles along the way.",
+  "fix": "It breaks the catechism into short lessons in everyday words, with puzzles along the way.",
   "who": "Kids and families learning the basics of the Christian faith.",
   "part": "",
   "featured": false
@@ -261,14 +261,14 @@ export const PROJECTS: Project[] = [
   "question": "I can't get to church today. Where can I pray?",
   "need": "faith",
   "seo": "Daily prayer online",
-  "short": "A short daily prayer and the day's readings, on any phone.",
+  "short": "Pray a short daily prayer and read the day's readings on any phone.",
   "name": "Digital Lutheran Church",
   "domain": "digitallutheranchurch.com",
   "shelf": "faith",
   "icon": "/icons/digital-lutheran-church.png",
-  "summary": "A short daily prayer with the day's readings, plus an open library.",
+  "summary": "It offers a short daily prayer with the day's readings, plus an open library.",
   "problem": "Not everyone can get to a church on any given day.",
-  "fix": "A daily prayer and readings that open on any phone.",
+  "fix": "The daily prayer and readings open on any phone.",
   "who": "Anyone who wants a short daily prayer, wherever they are.",
   "part": "",
   "featured": false
@@ -280,14 +280,14 @@ export const PROJECTS: Project[] = [
   "question": "It's 3 a.m. and I have a question about my baby.",
   "need": "community",
   "seo": "Plain answers for moms",
-  "short": "Plain answers for moms, from pregnancy through the school years.",
+  "short": "Moms get plain answers from pregnancy through the school years.",
   "name": "Mama Shepherd",
   "domain": "mamashepherd.com",
   "shelf": "family",
   "icon": "/icons/mama-shepherd.svg",
-  "summary": "Plain answers for mothers from pregnancy through the school years.",
+  "summary": "It gives mothers plain answers from pregnancy through the school years.",
   "problem": "Moms get mixed advice, often at 3 a.m.",
-  "fix": "Clear answers, one topic at a time, easy to read with one hand.",
+  "fix": "It answers one topic at a time, on pages that are easy to read with one hand.",
   "who": "Mothers, from pregnancy through the school years.",
   "part": "",
   "featured": false
@@ -299,14 +299,14 @@ export const PROJECTS: Project[] = [
   "question": "Where can I get help near Flagstaff?",
   "need": "community",
   "seo": "Help in Flagstaff",
-  "short": "Food, shelter, money and health help around Flagstaff, in one list.",
+  "short": "Find food, shelter, money and health help around Flagstaff in one list.",
   "name": "Shepherd Flagstaff",
   "domain": "shepherdflagstaff.com",
   "shelf": "family",
   "icon": "/icons/shepherd-flagstaff.png",
-  "summary": "Food, shelter, money help and health care around Flagstaff, Arizona.",
+  "summary": "It lists food, shelter, money help and health care around Flagstaff, Arizona.",
   "problem": "Local help was spread across dozens of offices and pages.",
-  "fix": "Every kind of help nearby, in one plain list.",
+  "fix": "It puts every kind of help nearby into one plain list.",
   "who": "People in and around Flagstaff, Arizona, who need help with food, shelter, money or health care.",
   "part": "",
   "featured": false
@@ -318,14 +318,14 @@ export const PROJECTS: Project[] = [
   "question": "What does the Constitution actually say?",
   "need": "learning",
   "seo": "Founding documents",
-  "short": "The founding documents in full, searchable and easy to read.",
+  "short": "Read the founding documents in full, and search them in seconds.",
   "name": "Free Constitution",
   "domain": "freeconstitution.org",
   "shelf": "learn",
   "icon": "/icons/free-constitution.svg",
-  "summary": "The founding documents in full, searchable, in the order they were written.",
+  "summary": "It has the founding documents in full, searchable, in the order they were written.",
   "problem": "The founding documents are easy to quote and hard to read in full.",
-  "fix": "The complete texts, searchable, in the order they were written.",
+  "fix": "It shows the complete texts, searchable, in the order they were written.",
   "who": "Students, teachers and anyone who wants to read the founding documents for themselves.",
   "part": "",
   "featured": false
@@ -337,7 +337,7 @@ export const PROJECTS: Project[] = [
   "question": "Our church has something to share, but we can't afford to publish it.",
   "need": "learning",
   "seo": "Free publishing for churches",
-  "short": "Free building and publishing for congregations and community groups that can't buy it.",
+  "short": "Sherwood Digital builds and publishes for free for congregations and community groups that can't pay for it.",
   "name": "Sherwood Digital",
   "domain": "sherwooddigital.org",
   "shelf": "learn",
@@ -565,7 +565,7 @@ export const PARTS = [
    {
     "date": "2011\u20132016",
     "title": "Engineer on drill sites",
-    "line": "Logged soil, rock and water as it came out of the ground.",
+    "line": "He logged soil, rock and water as it came out of the ground.",
     "story": "On a drill site, the ground comes up a few feet at a time: clay, then sand, then rock, then water. David wrote down every layer. Builders used those notes to decide how deep and how strong a foundation needed to be.",
     "note": "He worked on hundreds of these site checks for AESCO.",
     "mark": true,
@@ -575,7 +575,7 @@ export const PARTS = [
    {
     "date": "2011\u20132016",
     "title": "Engineer in the office",
-    "line": "Wrote the plans that catch problems before concrete is poured.",
+    "line": "He wrote the plans that catch problems before concrete is poured.",
     "story": "Back in the office, David wrote quality plans for foundations, ground leveling, concrete and paving. A good plan says what to check, when to check it, and what to do if something looks wrong.",
     "note": "Some early plans missed things. Fixing them taught him more than getting them right the first time.",
     "mark": false,
@@ -597,7 +597,7 @@ export const PARTS = [
    {
     "date": "2014\u20132025",
     "title": "Started Sherwood Digital",
-    "line": "Did every job himself before hiring anyone.",
+    "line": "He did every job himself before hiring anyone.",
     "story": "David started Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California. He did each job himself first: branding, ads and data reports. Once a job worked, he wrote down the steps so the next person could follow them.",
     "note": "Those written steps helped the company grow past 100 clients.",
     "mark": true,
@@ -607,7 +607,7 @@ export const PARTS = [
    {
     "date": "2015\u20132018",
     "title": "Clean water data for UNICEF",
-    "line": "Lined up water data from 15 countries.",
+    "line": "He lined up water data from 15 countries.",
     "story": "Fifteen countries counted clean water fifteen different ways. David helped line the numbers up so they could be compared fairly.",
     "note": "",
     "mark": false,
@@ -617,7 +617,7 @@ export const PARTS = [
    {
     "date": "2016\u20132019",
     "title": "Operations at CIK Power Telecom",
-    "line": "Found where work slipped between teams.",
+    "line": "He found where work slipped between teams.",
     "story": "Each team at the phone company did its part, but jobs still stalled when they passed from one team to the next. David mapped those handoffs and fixed the slow spots.",
     "note": "",
     "mark": false,
@@ -627,7 +627,7 @@ export const PARTS = [
    {
     "date": "2017\u20132018",
     "title": "Hiring software at Blackbox AI",
-    "line": "Checked the data a computer used to sort job applicants.",
+    "line": "He checked the data a computer used to sort job applicants.",
     "story": "Software was sorting job applicants using data nobody had checked. David asked a simple question: is this data fair and complete enough to trust?",
     "note": "",
     "mark": false,
@@ -649,7 +649,7 @@ export const PARTS = [
    {
     "date": "2019\u20132022",
     "title": "Online store consulting",
-    "line": "Helped online shops find where orders got stuck.",
+    "line": "He helped online shops find where orders got stuck.",
     "story": "Online stores lose sales in small, hidden places: a slow step, a missed email, a confusing page. David tracked orders from start to finish to find those spots.",
     "note": "",
     "mark": false,
@@ -659,7 +659,7 @@ export const PARTS = [
    {
     "date": "2021",
     "title": "Data science training",
-    "line": "Earned the IBM Data Science certificate.",
+    "line": "He earned the IBM Data Science certificate.",
     "story": "The training gave him a step-by-step method for something he already did: take a process apart, find where it breaks, and build a tool that holds it together.",
     "note": "",
     "mark": true,
@@ -669,7 +669,7 @@ export const PARTS = [
    {
     "date": "2022\u20132024",
     "title": "Pediatrics Board Review",
-    "line": "Smoothed the steps behind a medical exam prep company.",
+    "line": "He smoothed the steps behind a medical exam prep company.",
     "story": "At a company that helps doctors prepare for their pediatrics board exam, David improved the steps behind the scenes so work moved smoothly from team to team.",
     "note": "",
     "mark": false,
@@ -691,7 +691,7 @@ export const PARTS = [
    {
     "date": "2024\u20132026",
     "title": "Studied public health data",
-    "line": "Read the government's own health numbers closely.",
+    "line": "He read the government's own health numbers closely.",
     "story": "David read public health spending data line by line. He found patterns the totals hid, like fewer staff working on weekends.",
     "note": "",
     "mark": false,
@@ -711,8 +711,8 @@ export const PARTS = [
    {
     "date": "Now",
     "title": "Sherwood Digital, the charity",
-    "line": "The same skills, offered free to congregations and communities who can't buy them.",
-    "story": "The agency spent eleven years helping more than 100 healthcare clients. David carried its name and skills into a charity, Sherwood Digital at sherwooddigital.org. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is deliberately for them, not for everyone: a small team can serve its own neighbors well, not the whole internet.",
+    "line": "He offers the same skills for free to congregations and community groups that can't afford them.",
+    "story": "The agency spent eleven years helping more than 100 healthcare clients. David carried its name and skills into a charity, Sherwood Digital at sherwooddigital.org. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
     "note": "",
     "mark": true,
     "link": "",
@@ -721,8 +721,8 @@ export const PARTS = [
    {
     "date": "Now",
     "title": "Neighbor Radio",
-    "line": "Plain, sourced answers about the people next door.",
-    "story": "150 plain answers about the faiths, cultures and holidays of the people next door, with recorded conversations. Every answer names its sources, so any number in it can be checked.",
+    "line": "It gives plain, sourced answers about the people next door.",
+    "story": "Neighbor Radio answers questions about the faiths, cultures and holidays of the people next door, in plain words and recorded conversations. Every answer names its sources, so anyone can check the numbers in it.",
     "note": "",
     "mark": false,
     "link": "/work/neighbor-radio/",
@@ -764,19 +764,19 @@ export const IDEAS = [
 export const FAQ = [
  {
   "q": "Who is David Zatara?",
-  "a": "An engineer who became a data scientist, based in Flagstaff, Arizona. He worked fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals in Orange County."
+  "a": "David is an engineer who became a data scientist. He lives in Flagstaff, Arizona. He worked fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals in Orange County."
  },
  {
   "q": "What does he build?",
-  "a": "Free websites that answer the questions his neighbors ask about family, mental health, local help, learning and faith. The newest is Neighbor Radio, plain and sourced answers about the faiths, cultures and holidays of the people next door."
+  "a": "He builds free websites that answer the questions his neighbors ask about family, mental health, local help, learning and faith. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door."
  },
  {
   "q": "Why is everything free?",
-  "a": "Because of what he watched happen online. After years building and marketing websites, he saw nearly all of them turn into subscriptions, including the ones for faith and mental health, which people need most in the moment they can least afford a bill. So he builds the kind that open for anyone, with nothing to pay and nothing to sign up for."
+  "a": "Because of what he watched happen online. After years building and marketing websites, he saw nearly all of them turn into subscriptions, including the ones for faith and mental health, which people need most in the moment they can least afford a bill. So he builds sites that anyone can open and use right away, for free."
  },
  {
   "q": "Where do the facts on Neighbor Radio come from?",
-  "a": "Public sources such as the U.S. Census Bureau, Pew Research Center and the founding documents, plus the communities themselves. Every answer lists its sources at the bottom."
+  "a": "They come from public sources such as the U.S. Census Bureau, Pew Research Center and the founding documents, and from the communities themselves. Every answer lists its sources at the bottom."
  },
  {
   "q": "How do I reach him?",
@@ -895,23 +895,23 @@ export type Story = {
 };
 export const STORY: Record<string, Story> = {
  "neighbor-radio": {
-  hood: ["No database. Every answer, holiday, word and timeline is a text file checked against one schema on every build.", "An admin that commits to GitHub: anyone can change any word from a form, and the same schema check runs before it saves, so a form can't break the site.", "Audio uploads straight from the browser to Vercel Blob, at any length. Nothing autoplays and there are no computer voices."],
-  hook: "For the moment you don't know what to say.",
-  promise: "Plain answers about the faiths, cultures and holidays of the people next door, so you know what to say, what to bring and how to show up.",
+  hood: ["Every answer, holiday, word and timeline lives in a plain text file. Each build checks every file against one schema, a single set of rules for what a page must contain.", "Editors can change any word through a simple form that saves to GitHub. The same schema check runs before anything saves, so a slip in the form can't break the site.", "Audio of any length uploads straight from the browser to Vercel Blob. Recordings play only when a listener presses play, and every voice belongs to a real person."],
+  hook: "Know what to say to the people next door.",
+  promise: "Neighbor Radio gives plain answers about the faiths, cultures and holidays of the people next door, so you know what to say, what to bring and how to show up.",
   momentsTitle: "Made for these moments",
   moments: [
    ["home", "Someone new moved in next door", "“Is it rude to ask ‘Where are you from?’”"],
    ["star", "Their holiday is coming up", "“What is Ramadan, and how do I wish a Muslim neighbor well?”"],
-   ["church", "You're invited to a service", "What to expect at a church, mosque, synagogue, gurdwara or powwow"],
+   ["church", "You're invited to a service", "Learn what to expect at a church, mosque, synagogue, gurdwara or powwow."],
    ["heart", "Someone just lost someone", "“What is shiva, and should I visit?”"]
   ],
   problem: "Most people want to be good neighbors. They just don't want to say the wrong thing. So they don't ask, and headlines and guesses fill the gap.",
   insight: "People don't need a course on world religions. They need the one right thing to say at the door.",
   built: [
    "Start from your situation. Pick the sentence that fits, like “My neighbor's holiday is coming up,” and get the few answers that matter right now.",
-   "First-visit guides for eight places, from a church to a powwow: what to wear, what to bring and what not to do.",
-   "A holiday calendar with dates for the next few years, and a plain way to wish anyone well.",
-   "Recorded conversations in neighbors' own words, sorted by topic like stations on a dial."
+   "First-visit guides cover places from a church to a powwow, with what to wear, what to bring and what to avoid.",
+   "A holiday calendar shows dates for the next few years, along with a simple way to wish anyone well.",
+   "Recorded conversations in neighbors' own words are sorted by topic, like stations on a radio dial."
   ],
   result: "You walk in knowing what to wear, what to bring and what to say.",
   dial: [["88.5","Understanding each other"],["91.7","Family"],["95.1","Heritage and identity"],["98.7","Faith and beliefs"],["100.7","Minds next door"],["102.9","Why we're here"],["105.3","Holidays and customs"],["107.3","Doubt and hard days"]],
@@ -933,173 +933,173 @@ export const STORY: Record<string, Story> = {
   }
  },
  "moex": {
-  note: "Your child processes deeper, questions longer, notices what everyone else scrolled past. That is not a deficit. That is a frequency most people cannot pick up. When the environment fits the mind, the output is extraordinary. That is not despite how your child is built. It is because of it.",
-  hood: ["Plain HTML, CSS and a little JavaScript. No framework, no build step, no account.", "Nothing a visitor does leaves their device. Sources and corrections are published on the site.", "A full Spanish edition, kept in step with the English."],
-  hook: "For the day you start to wonder.",
+  note: "Your child may think more deeply than most, ask one more question than most, and notice the thing everyone else scrolled past. In the wrong room, those traits get called problems. In the right room, they become the very things people admire. Change the room, and the same mind shines.",
+  hood: ["It runs on plain HTML, CSS and a little JavaScript. That keeps it fast, simple to maintain and hard to break.", "Visitors never sign up, and everything they do stays on their own device. Sources and corrections are published on the site.", "A full Spanish edition stays in step with the English one."],
+  hook: "Start here on the day you begin to wonder.",
   promise: "Every visitor starts with one sentence and gets one plain next step, not a flood of advice.",
   momentsTitle: "Start with the sentence that fits",
   moments: [
-   ["eye", "“I'm starting to wonder.”", "Short guides for each step, in plain words"],
-   ["check", "“We just got a diagnosis.”", "A path for parents, teens, adults or loved ones"],
-   ["heart", "“We're in a hard moment.”", "Calm games and a toolkit for hard days"],
-   ["bulb", "“I found out as an adult.”", "A path made for adults diagnosed later in life"]
+   ["eye", "“I'm starting to wonder.”", "Read short guides for each step, in plain words."],
+   ["check", "“We just got a diagnosis.”", "Choose a path for parents, teens, adults or loved ones."],
+   ["heart", "“We're in a hard moment.”", "Use calm games and a toolkit made for hard days."],
+   ["bulb", "“I found out as an adult.”", "Follow a path made for adults diagnosed later in life."]
   ],
   built: [
-   "Separate paths for parents, adults, teens and loved ones, so each person only sees what fits them.",
-   "Short guides for each step, plus a toolkit for routines, appointments and hard days.",
-   "Calm games for any age, and a full Spanish version.",
-   "Private by design: no account, and nothing a visitor does leaves their device. Sources and corrections are published."
+   "Parents, adults, teens and loved ones each get their own path, so every person sees only what fits them.",
+   "Short guides walk through each step, and a toolkit helps with routines, appointments and hard days.",
+   "Calm games work for any age, and the whole site comes in Spanish too.",
+   "It is private by design. Visitors never sign up, and everything they do stays on their own device."
   ]
  },
  "hope-for-americans": {
-  hood: ["Everything that changes lives in one file. Add one object and the tile, its page, the sitemap, the structured data and the FAQ schema all update.", "Next.js 15 with TypeScript strict. Static pages; the only client code is the text-size control and the shelf index.", "Build fails if an internal link or a page's meta tags break, so a renamed page never ships half-connected."],
+  hood: ["Everything that changes lives in one file. Add one entry, and the tile, its page, the sitemap, the structured data and the FAQ schema all update on their own.", "It is built with Next.js 15 and strict TypeScript. Pages are static, and the only code that runs in the browser is the text-size control and the shelf index.", "The build stops if an internal link or a page's meta tags break, so a renamed page never goes live half-connected."],
   hook: "Say what's going on. Get one website and one first step.",
-  promise: "Ten free websites for faith, family and local help, behind one front door.",
+  promise: "Free websites for faith, family and local help all sit behind one front door.",
   momentsTitle: "Pick the sentence that fits",
   moments: [
-   ["heart", "“I have a new baby.”", "Mama Shepherd, plain answers from pregnancy on"],
-   ["eye", "“My child thinks or learns differently.”", "MOEx, guides for parents of neurodivergent kids"],
-   ["home", "“I need food, housing or bill help.”", "Shepherd Flagstaff, local help in one list"],
-   ["book", "“I want to read the Bible.”", "Free Scripture, in short readable scenes"]
+   ["heart", "“I have a new baby.”", "Mama Shepherd answers your questions from pregnancy on."],
+   ["eye", "“My child thinks or learns differently.”", "MOEx guides parents of neurodivergent kids."],
+   ["home", "“I need food, housing or bill help.”", "Shepherd Flagstaff lists local help in one place."],
+   ["book", "“I want to read the Bible.”", "Free Scripture tells the Bible in short scenes."]
   ],
   problem: "Each free website was built for a different need: family, mental health, local help, learning and faith. As the list grew, visitors arrived with no idea which one was theirs, and a page of logos did not help them choose.",
   insight: "Nobody is looking for a website by name. They're looking for the sentence that sounds like their day.",
-  result: "One clear front door. Each visitor sees one website and one first step instead of ten choices."
+  result: "Now there is one clear front door. Each visitor sees one website and one first step instead of a long list of choices."
  }, "fable-pixels": {
-  hook: "For the child who wants to choose what happens next.",
-  promise: "Bible stories kids step inside. Your child picks what they would do, then hears what really happened. Every word read aloud, with puzzles after each story.",
+  hook: "Let your child choose what happens next.",
+  promise: "Kids step inside Bible stories. Your child picks what they would do, then hears what really happened. Every word can be read aloud, and puzzles follow each story.",
   momentsTitle: "What do you want to explore?",
   moments: [
    ["star", "Being brave", "Daniel and the Lions: would you keep praying if it were against the rules?"],
-   ["heart", "Big feelings", "Jonah and the Big Fish, for the days when running away sounds easier"],
+   ["heart", "Big feelings", "Jonah and the Big Fish is for the days when running away sounds easier."],
    ["home", "Coming home", "The Lost Sheep: why go looking for just one?"],
-   ["globe", "In English and Spanish", "Switch the language of every story with one tap"]
+   ["globe", "In English and Spanish", "Switch the language of every story with one tap."]
   ],
   problem: "Kids' apps are built to keep a child tapping and a parent paying.",
   insight: "A child can finish a story, feel good, and put the tablet down.",
-  built: ["Four choices in every story, then the real ending read aloud.","Calm mode makes the scary parts gentler, and every word can be read aloud.","Puzzles after each story, and paths that sort stories by what a child is feeling.","Every story in English and Spanish."],
+  built: ["Every story offers four choices, then reads the real ending aloud.","Calm mode makes the scary parts gentler, and every word can be read aloud.","Puzzles follow each story, and paths sort the stories by what a child is feeling.","Every story comes in English and Spanish."],
   result: "A child chooses, listens, and learns what really happened, without being kept on the screen."
  },
  "digital-lutheran-church": {
-  hook: "For the hour you need a prayer and there's no church nearby.",
-  promise: "A quiet place to pray each day, with this hour's prayer, this Sunday's Gospel and plain answers about the faith. No account needed.",
+  hook: "Pray at any hour, even when there's no church nearby.",
+  promise: "It is a quiet place to pray each day, with this hour's prayer, this Sunday's Gospel and plain answers about the faith. Anyone can open it and begin.",
   momentsTitle: "Pray at any hour",
   moments: [
-   ["star", "Morning", "Morning Prayer (Matins): psalms, a reading and the Song of Zechariah, about 15 minutes"],
-   ["heart", "Evening", "Evening Prayer (Vespers): light, thanks for the day, and the Song of Mary"],
-   ["home", "Bedtime", "Night Prayer (Compline): confession, a psalm and a blessing"],
-   ["check", "Four minutes", "One psalm, one reading, one prayer, for the days when that's all there is"]
+   ["star", "Morning", "Morning Prayer (Matins) brings psalms, a reading and the Song of Zechariah in about 15 minutes."],
+   ["heart", "Evening", "Evening Prayer (Vespers) welcomes the evening light, gives thanks for the day and sings the Song of Mary."],
+   ["home", "Bedtime", "Night Prayer (Compline) closes the day with confession, a psalm and a blessing."],
+   ["check", "Four minutes", "One psalm, one reading and one prayer fit the days when four minutes is all you have."]
   ],
   problem: "A congregation's website has to serve its own building. Someone far from one, or between Sundays, has nowhere to go.",
   insight: "The church has prayed at these hours for over a thousand years. Put them on any phone.",
-  built: ["The day's prayer and readings, matched to the church year, on the home page.","Four set prayers, each one readable or read aloud.","What Jesus said about everyday things: short studies from the Gospels.","A church finder, for the day you want to walk in somewhere."],
+  built: ["The home page shows the day's prayer and readings, matched to the church year.","Four set prayers can each be read on screen or heard aloud.","Short studies from the Gospels show what Jesus said about everyday things.","A church finder helps on the day you want to walk into a service in person."],
   result: "Anyone can walk with Jesus between Sundays, one short step at a time."
  },
  "free-constitution": {
-  hood: ["A Python build script and Markdown, no framework. The output is a plain folder that hosts anywhere.", "Every homepage jump point is validated against the generated section anchors. A renamed heading fails the build loudly, not silently.", "Plain-English text beside every article and amendment, with the original always in view."],
-  hook: "For the moment you need to know your rights.",
-  promise: "Every word of the Constitution, plus a plain-English version you can read anytime. Nothing steering you.",
+  hood: ["A short Python script turns Markdown files into the site. The result is a plain folder of pages that can be hosted anywhere.", "Every jump link on the home page is checked against the real section headings. If someone renames a heading, the build stops and says so.", "Every article and amendment has plain-English text beside it, and the original stays in view."],
+  hook: "Know your rights by reading them yourself.",
+  promise: "Read every word of the Constitution, with a plain-English version beside it, and decide for yourself what it means.",
   momentsTitle: "Questions people are asking right now",
   moments: [
-   ["eye", "“Can police search my phone?”", "The Fourth Amendment, in the original and in plain English"],
-   ["book", "“Do I have to answer police questions?”", "A situation card with the amendment behind it"],
-   ["globe", "“What are my rights at a protest?”", "The First Amendment, with what it does and doesn't cover"],
-   ["check", "Start with the Preamble", "The documents in full, searchable and in plain order"]
+   ["eye", "“Can police search my phone?”", "Read the Fourth Amendment in the original and in plain English."],
+   ["book", "“Do I have to answer police questions?”", "A situation card points you to the amendment behind the answer."],
+   ["globe", "“What are my rights at a protest?”", "See what the First Amendment covers, and where it stops."],
+   ["check", "Start with the Preamble", "Read the documents in full, in order, and search any word."]
   ],
   problem: "Most sites about the Constitution want to tell you what it means. Few just let you read it.",
   insight: "The text stands on its own. Read the documents and decide what they say.",
-  built: ["Every article and amendment, with a plain-English version beside the original.","Situation cards that start from a real moment and point to the right amendment.","Full search across the Constitution, the Declaration and the Bill of Rights."],
-  result: "A citizen reads the document itself, in minutes, with nothing in the way."
+  built: ["Every article and amendment sits beside a plain-English version.","Situation cards start from a real moment and point to the right amendment.","Search covers the full Constitution, the Declaration of Independence and the Bill of Rights."],
+  result: "A citizen can read the document itself in a few minutes and form their own view."
  },
  "sherwood-digital": {
-  hook: "For the person with something worth sharing and no budget to publish it.",
-  promise: "Free help turning what you know into a book, podcast, course or shop. The work ships in your name.",
+  hook: "Share what you know, even with no budget to publish it.",
+  promise: "Sherwood Digital helps you turn what you know into a book, podcast, course or shop, for free. The finished work carries your name.",
   momentsTitle: "Tell us what you have",
   moments: [
-   ["book", "A story only you can tell", "A book, edited, designed and published"],
-   ["radio", "A voice people should hear", "A podcast, recorded and released"],
-   ["bulb", "Something you know how to teach", "A course, built and hosted"],
-   ["home", "Something your congregation makes", "A storefront, set up and handed over"]
+   ["book", "A story only you can tell", "We edit, design and publish it as a book."],
+   ["radio", "A voice people should hear", "We record it and release it as a podcast."],
+   ["bulb", "Something you know how to teach", "We build it into a course and host it."],
+   ["home", "Something your congregation makes", "We set up a storefront and hand it to you."]
   ],
   problem: "Congregations and community groups often have the most worth sharing and the least to spend on it. Publishing services are priced for people who already have a platform and a budget.",
   insight: "We are just the hands. The work is always yours.",
-  built: ["Every project ships in the client's name, at no cost, funded by the community.","One form to start: tell us what you have.","The same skills from eleven years of agency work, now offered free to congregations."],
-  result: "What you carry reaches the people it was meant for."
+  built: ["Every project carries the client's name, costs them nothing and is funded by the community.","It all starts with one form that asks what you have.","Congregations get the same skills from eleven years of agency work, for free."],
+  result: "Your book, podcast or course reaches the people you made it for."
  },
  "mama-shepherd": {
-  hook: "For the hard hours, from pregnancy through the school years.",
-  promise: "Plain answers sorted by your child's age, with a verse when you need one and help near you.",
+  hook: "Get plain answers in the hard hours, from pregnancy through the school years.",
+  promise: "Mama Shepherd sorts plain answers by your child's age, with a Bible verse when you need one and help near you.",
   momentsTitle: "Choose your child's age, then your question",
   moments: [
-   ["heart", "Expecting", "What's normal, what isn't, and when to call"],
-   ["home", "Newborn", "The 3 a.m. questions, answered plainly"],
-   ["star", "Toddler and preschool", "Sleep, food, tantrums and the rest"],
-   ["book", "School years", "Friends, screens, worries and growing up"]
+   ["heart", "Expecting", "Learn what's normal, what isn't and when to call the doctor."],
+   ["home", "Newborn", "Get the 3 a.m. questions answered in plain words."],
+   ["star", "Toddler and preschool", "Find help with sleep, food, tantrums and more."],
+   ["book", "School years", "Work through friends, screens, worries and growing up."]
   ],
   problem: "A parenting app makes its money off knowing you are awake.",
   insight: "With nothing to sell, a site can simply answer the question and point you to real help.",
   result: "A tired parent gets one plain answer and a next step."
  },
  "shepherd-flagstaff": {
-  hook: "For the day you need help near Flagstaff.",
-  promise: "Food, shelter, money help and health care in Flagstaff. Each entry is current and ready to call.",
+  hook: "Find help near Flagstaff today.",
+  promise: "Find food, shelter, money help and health care in Flagstaff. Each listing has its hours and a number you can call.",
   momentsTitle: "Pick what you need",
   moments: [
-   ["home", "Food", "Pantries and meals, with hours"],
-   ["star", "Shelter", "Where to sleep tonight"],
-   ["check", "Money help", "Rent, bills and emergency aid"],
-   ["heart", "Health care", "Clinics that see you without insurance"]
+   ["home", "Food", "Find pantries and free meals, with their hours."],
+   ["star", "Shelter", "Find a safe place to sleep tonight."],
+   ["check", "Money help", "Get help with rent, bills and emergencies."],
+   ["heart", "Health care", "Find clinics that will see you without insurance."]
   ],
   problem: "A search engine sells the top spot to whoever pays.",
   insight: "This list answers to the town, not to advertisers.",
-  result: "One list, current, and ready to call."
+  result: "People find the help they need in one list and can call right away."
  },
  "free-scripture": {
-  hook: "For anyone who wants to read the Bible and not be sold to.",
-  promise: "A calm Bible reader with three translations and full search. Just the words.",
+  hook: "Read the Bible without anyone selling you something.",
+  promise: "Free Scripture is a calm Bible reader with three translations and full search, and it keeps the focus on the words.",
   momentsTitle: "Start anywhere",
   moments: [
-   ["book", "Pick a book", "Short, readable scenes, with the verse beside each one"],
-   ["eye", "Search any word", "Every verse that uses it, across three translations"],
-   ["star", "Read a scene", "The story in plain words, then the text itself"],
-   ["check", "Keep your place", "Come back to where you left off, on any device"]
+   ["book", "Pick a book", "Read short scenes with the verse beside each one."],
+   ["eye", "Search any word", "See every verse that uses it in three translations."],
+   ["star", "Read a scene", "Read the story in plain words, then the text itself."],
+   ["check", "Keep your place", "Come back to where you left off, on any device."]
   ],
   problem: "Most Bible apps make money from your attention, so they are built to keep you tapping, not reading.",
-  insight: "A reader should be calm. Just the words.",
+  insight: "Reading the Bible should feel calm, with only the words on the page.",
   result: "Someone opens the Bible and reads, with nothing pulling at them."
  },
  "numbers-world": {
-  note: "Numerology has been around since ancient Greece. Most sites that teach it are built to keep you guessing, not to hand you the system. This one teaches you the whole thing, step by step, so you can read any chart yourself.",
-  hook: "For the number you keep catching on the clock.",
-  promise: "Free numerology, honestly done. Type what you saw and read what it reflects, described, never predicted, with every step of the math shown.",
+  note: "Numerology goes back to ancient Greece. Most sites that teach it keep the method hidden so you keep coming back. This one hands you the whole system, step by step, so you can read any chart yourself.",
+  hook: "Look up the number you keep seeing on the clock.",
+  promise: "Numbers World is free numerology, done honestly. Type in a number you saw, and the site shows what the tradition says it reflects, with every step of the math. It explains the number and leaves the future to you.",
   momentsTitle: "Start with what you noticed",
   moments: [
-   ["eye", "A repeating number", "11:11, 333, 444: what the tradition says it reflects"],
-   ["star", "Your birth date", "Life Path, planes and grid, with every step of the reduction on screen"],
-   ["check", "Your blueprint", "Where your Life Path meets the year you're in"],
-   ["book", "The method itself", "Chaldean vs. Pythagorean, a glossary and a bibliography"]
+   ["eye", "A repeating number", "See what the tradition says about 11:11, 333 or 444."],
+   ["star", "Your birth date", "Get your Life Path, planes and grid, with every step of the math on screen."],
+   ["check", "Your blueprint", "See where your Life Path meets the year you're in."],
+   ["book", "The method itself", "Compare the Chaldean and Pythagorean methods, with a glossary and a reading list."]
   ],
   problem: "Most numerology sites are built to sell readings. The method stays hidden so the reading stays for sale.",
-  insight: "Show every step of the math, and the reader can do it themselves. A way to learn it, not a fortune.",
+  insight: "Show every step of the math, and readers can do it themselves. They leave with a skill instead of a fortune.",
   result: "A reader sees the whole system, step by step, and decides for themselves what to make of it.",
   hood: [
    "The calculation engine is ported to TypeScript and reproduces the acceptance cases exactly, including hidden master numbers and the full reduction ladder.",
-   "Zero client JavaScript by default. The reveal is one framework-free custom element that loads only when it scrolls into view.",
-   "Static output, dual light and dark themes, with plane colors identical across themes because they carry meaning."
+   "Pages send no JavaScript to the browser by default. The one animated reveal is a small custom element that loads only when it scrolls into view.",
+   "The site is static, with light and dark themes. The plane colors stay the same in both themes because each color carries meaning."
   ]
  },
  "luthers-world": {
-  hook: "For faith basics at your own pace, at any age.",
-  promise: "Gentle, plain lessons on the Lord's Prayer, the Creeds and the Small Catechism. Tap any church word and it explains itself.",
+  hook: "Learn the basics of the faith at your own pace, at any age.",
+  promise: "Luther's World offers gentle, plain lessons on the Lord's Prayer, the Creeds and the Small Catechism. Tap any church word, and it explains itself.",
   momentsTitle: "Pick a lesson",
   moments: [
-   ["book", "The Lord's Prayer", "One line at a time, in everyday words"],
-   ["star", "The Creeds", "What the church believes, and why it says it out loud"],
-   ["check", "The Small Catechism", "Luther's short answers, with puzzles and stamps"],
-   ["bulb", "Any church word", "Tap it and it explains itself"]
+   ["book", "The Lord's Prayer", "Learn it one line at a time, in everyday words."],
+   ["star", "The Creeds", "See what the church believes, and why it says it out loud."],
+   ["check", "The Small Catechism", "Read Luther's short answers, with puzzles and stamps."],
+   ["bulb", "Any church word", "Tap any church word, and it explains itself."]
   ],
   problem: "Confirmation classes are designed for a room full of teenagers with a pastor and a schedule.",
-  insight: "No room, no calendar, no age requirement. The text is there when you are ready for it.",
+  insight: "Here, anyone can start on any day, at any age, and the lessons wait until they're ready.",
   result: "A kid, or a grown-up, learns the basics in everyday words."
  }
 };
@@ -1108,10 +1108,10 @@ export const STORY: Record<string, Story> = {
 
 /* Audience doors on the home page: one path per kind of visitor. */
 export const DOORS = [
- { id: "hire", icon: "brief", title: "I'm hiring or looking for a partner", line: "See how he works, then the proof.", href: "/how-he-works/", cta: "How he works" },
- { id: "press", icon: "book", title: "I'm writing about David or his work", line: "Bio, headshot, logos and how to cite.", href: "/press/", cta: "Press and partners" },
+ { id: "hire", icon: "brief", title: "I'm hiring or looking for a partner", line: "Start with how he works, then see the proof.", href: "/how-he-works/", cta: "How he works" },
+ { id: "press", icon: "book", title: "I'm writing about David or his work", line: "Get his bio, headshot, logos and how to cite his work.", href: "/press/", cta: "Press and partners" },
  { id: "need", icon: "home", title: "Our church can't afford a website", line: "Sherwood Digital builds it with you, free, in your name.", href: "https://sherwooddigital.org/", cta: "Sherwood Digital", out: true },
- { id: "curious", icon: "radio", title: "I came from Neighbor Radio", line: "Who David is, in three lines, then the full story.", href: "#who", cta: "Who he is" }
+ { id: "curious", icon: "radio", title: "I came from Neighbor Radio", line: "Meet David in three lines, then read the full story.", href: "#who", cta: "Who he is" }
 ];
 
 /* How he works: four habits, each tied to the work that shows it. */
@@ -1119,7 +1119,7 @@ export const HABITS = [
  { title: "Read what's underneath", from: "Drill sites, 2011–2016", text: "One thin tube of soil speaks for a whole hillside. So before trusting a number, he asks who got counted and who got missed.", shows: [["neighbor-radio", "Every answer on Neighbor Radio lists the sources it was checked against."]] },
  { title: "Do the job before you teach it", from: "Sherwood Digital, 2014–2025", text: "He never hired someone for a job he hadn't done himself. He did it, wrote the steps down, then handed them off.", shows: [["neighbor-radio", "Anyone can change any word from a form, and the same check he wrote runs before it saves."]] },
  { title: "Watch the handoff, not the people", from: "CIK Power Telecom, 2016–2019", text: "Every team did its job and work still went missing. The problem lives in the space between teams.", shows: [["hope-for-americans", "One front door hands each visitor to the right site with one first step."]] },
- { title: "Start from the person, not the product", from: "Hope for Americans, 2024–now", text: "Every site opens with a sentence a real person would say, like \"We just got a diagnosis,\" and gives one next step.", shows: [["moex", "Four starting sentences, four paths."], ["neighbor-radio", "Pick your moment: a new neighbor, a holiday, an invitation, a loss."]] }
+ { title: "Start from the person, not the product", from: "Hope for Americans, 2024–now", text: "Every site opens with a sentence a real person would say, like \"We just got a diagnosis,\" and gives one next step.", shows: [["moex", "Visitors pick one of four starting sentences, and each one opens its own path."], ["neighbor-radio", "Pick your moment: a new neighbor, a holiday, an invitation, a loss."]] }
 ];
 export const SKILLS = [
  ["Data and sources", ["neighbor-radio", "numbers-world"]],
@@ -1137,14 +1137,14 @@ export const SKILLS = [
 export const BIO = {
  short: "David Zatara is an engineer and data scientist in Flagstaff, Arizona, who builds free websites that answer the questions his neighbors ask.",
  medium: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Today he builds free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture, each one started by a question a neighbor asked.",
- long: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He began on drill sites as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside, a habit he still applies to every number he publishes. He founded Sherwood Digital in 2014 and grew it past 100 healthcare clients over eleven years, then carried its name into a charity that helps congregations publish for free. Along the way he lined up clean-water data across fifteen countries for UNICEF and fixed how work moved between teams at a telecom company. Since 2024 he has built free websites with the volunteers behind Hope for Americans, including Neighbor Radio, plain and sourced answers about the faiths, cultures and holidays of the people next door. Every site he builds starts with a question a neighbor asked. He builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment, and he thinks help you need today should open today, with no bill attached."
+ long: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He began on drill sites as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. He founded Sherwood Digital in 2014 and grew it past 100 healthcare clients over eleven years, then carried its name into a charity that helps congregations publish for free. Along the way he lined up clean-water data across fifteen countries for UNICEF and fixed how work moved between teams at a telecom company. Since 2024 he has built free websites with the volunteers behind Hope for Americans, including Neighbor Radio, plain and sourced answers about the faiths, cultures and holidays of the people next door. Every site he builds starts with a question a neighbor asked. He builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment, and he thinks help you need today should open today, with no bill attached."
 };
 
 /* The three disciplines the site is about, and the projects that prove each one. */
 export const DISCIPLINES = [
- { id: "data", title: "Data", line: "Numbers you can check. Every one names who counted it.", proofs: [["neighbor-radio", "Every answer lists the sources it was checked against."], ["numbers-world", "Every step of the math on screen."]] },
- { id: "engineering", title: "Engineering", line: "Systems that fail loudly and can't be broken by a form.", proofs: [["neighbor-radio", "No database. One schema checks every file on build and before every save."], ["free-constitution", "A Python build that fails on a single broken anchor."], ["hope-for-americans", "One data file drives every page, sitemap and schema."]] },
- { id: "web", title: "Web development", line: "Free, fast, accessible sites people can use at 3 a.m.", proofs: [["hope-for-americans", "Next.js 15, static, mobile first."], ["moex", "No framework, no account, nothing leaves the device."], ["numbers-world", "Zero client JavaScript by default."]] }
+ { id: "data", title: "Data", line: "Every number he publishes names who counted it, so you can check it.", proofs: [["neighbor-radio", "Every answer lists the sources it was checked against."], ["numbers-world", "Every step of the math is on screen."]] },
+ { id: "engineering", title: "Engineering", line: "His systems stop and warn you when something breaks, and a form can't break them.", proofs: [["neighbor-radio", "One schema checks every file on each build and before every save."], ["free-constitution", "The build stops if a single link breaks."], ["hope-for-americans", "One data file drives every page, the sitemap and the schema."]] },
+ { id: "web", title: "Web development", line: "His sites are free, fast and easy to use at 3 a.m. on a phone.", proofs: [["hope-for-americans", "It is built with Next.js 15 and designed for phones first."], ["moex", "It runs on plain code, and everything stays on the visitor's device."], ["numbers-world", "Pages send no JavaScript to the browser by default."]] }
 ];
 /* Built with the Hope for Americans volunteers; full catalog on hopeforamericans.net */
 export const ALSO = [
@@ -1159,16 +1159,16 @@ export const SOURCES = [
  "Sefaria", "My Jewish Learning", "Quran.com", "Hindu American Foundation", "Sikh Coalition", "National Congress of American Indians"
 ];
 export const CREDENTIALS = [
- ["Geotechnical and civil engineering", "AESCO, 2011–2016. Drill sites and quality plans."],
- ["IBM Data Science Professional Certificate", "2021"],
- ["Founder, Sherwood Digital", "2014–2025. A marketing agency for healthcare professionals, 100+ clients."],
- ["Clean-water data for UNICEF", "2015–2018, across fifteen countries."],
- ["Operations and process improvement", "CIK Power Telecom, 2016–2019; Pediatrics Board Review, 2022–2024."]
+ ["Geotechnical and civil engineering", "AESCO, 2011–2016. He worked on drill sites and wrote quality plans."],
+ ["IBM Data Science Professional Certificate", "He earned it in 2021."],
+ ["Founder, Sherwood Digital", "2014–2025. He built a marketing agency for healthcare professionals and grew it past 100 clients."],
+ ["Clean-water data for UNICEF", "2015–2018. He lined up clean-water data from fifteen countries."],
+ ["Operations and process improvement", "He did this work at CIK Power Telecom from 2016 to 2019 and at Pediatrics Board Review from 2022 to 2024."]
 ] as [string, string][];
 
 /* What David says yes to. The kind of work, and the values behind it. */
 export const YES = [
- ["Free tools for neighbors", "A website that answers the one question a congregation, a nonprofit or a town keeps getting asked. Free to open, with no account and no bill, for the people who need it that day."],
- ["Numbers a newsroom can check", "Plain-language answers and data for shows, reporters and teachers, with every source named."],
- ["Finding where work goes missing", "A process that's slow for no reason anyone can see. He watches the handoffs and writes down the fix."]
+ ["Free tools for neighbors", "He likes building a website that answers the one question a congregation, a nonprofit or a town keeps hearing. It should open for free, right away, for whoever needs it that day."],
+ ["Numbers a newsroom can check", "He shares plain answers and data with shows, reporters and teachers, and he names every source."],
+ ["Finding where work goes missing", "Some processes are slow for no reason anyone can see. He watches the handoffs and writes down the fix."]
 ] as [string, string][];

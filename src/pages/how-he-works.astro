@@ -9,7 +9,7 @@ const by = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'How he works', item: `${SITE.url}/how-he-works/` }] };
 ---
-<Base title="How he works · David Zatara" description="Four habits David Zatara learned on drill sites, in business and in operations, and the free websites where each one shows. Skills, with the work that proves them." schema={[crumbs]}>
+<Base title="How he works · David Zatara" description="Four habits David Zatara learned on drill sites, in business and in operations, and the free websites where each one shows. Each skill links to the work that proves it." schema={[crumbs]}>
   <div class="wrap">
     <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'How he works', href: '/how-he-works/' }]} />
     <section class="page-head">
@@ -25,12 +25,12 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     ))}</ol>
     <section class="block" aria-labelledby="h-cred">
       <h2 class="h3" id="h-cred">On paper</h2>
-      <p class="sub">The short version. The Story page has it in time order.</p>
+      <p class="sub">This is the short version. The Story page tells it in time order.</p>
       <dl class="facts" style="margin-top:16px">{CREDENTIALS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
     <section class="block" aria-labelledby="h-skills">
       <h2 class="h3" id="h-skills">Skills, with the proof</h2>
-      <p class="sub">No list of buzzwords. Each skill names the work where you can see it.</p>
+      <p class="sub">Each skill links to the work where you can see it.</p>
       <ul class="skills">{SKILLS.map(([skill, slugs]) => <li class="card"><b>{skill}</b><span>{slugs.map((s) => { const p = by(s); return <a href={`/work/${p.slug}/`} title={p.name}><SiteIcon src={p.icon} size={36} alt={p.name} /></a>; })}</span></li>)}</ul>
     </section>
     <section class="block" aria-label="Contact">
