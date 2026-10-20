@@ -599,16 +599,16 @@ export const PARTS = [
     "title": "Started Sherwood Digital",
     "line": "He did every job himself before hiring anyone.",
     "story": "David started Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California. He did each job himself first: branding, ads and data reports. Once a job worked, he wrote down the steps so the next person could follow them.",
-    "note": "Those written steps helped the company grow past 100 clients.",
+    "note": "Over eleven years, those written steps helped the agency consult for more than 100 clients.",
     "mark": true,
     "link": "",
     "label": ""
    },
    {
     "date": "2015\u20132018",
-    "title": "Clean water data for UNICEF",
-    "line": "He lined up water data from 15 countries.",
-    "story": "Fifteen countries counted clean water fifteen different ways. David helped line the numbers up so they could be compared fairly.",
+    "title": "Global campaigns for UNICEF",
+    "line": "He worked on UNICEF's global marketing campaigns.",
+    "story": "David worked on UNICEF's global marketing campaigns for World Water Week, climate change and WASH. WASH stands for water, sanitation and hygiene.",
     "note": "",
     "mark": false,
     "link": "",
@@ -619,16 +619,6 @@ export const PARTS = [
     "title": "Operations at CIK Power Telecom",
     "line": "He found where work slipped between teams.",
     "story": "Each team at the phone company did its part, but jobs still stalled when they passed from one team to the next. David mapped those handoffs and fixed the slow spots.",
-    "note": "",
-    "mark": false,
-    "link": "",
-    "label": ""
-   },
-   {
-    "date": "2017\u20132018",
-    "title": "Hiring software at Blackbox AI",
-    "line": "He checked the data a computer used to sort job applicants.",
-    "story": "Software was sorting job applicants using data nobody had checked. David asked a simple question: is this data fair and complete enough to trust?",
     "note": "",
     "mark": false,
     "link": "",
@@ -690,9 +680,9 @@ export const PARTS = [
   "rows": [
    {
     "date": "2024\u20132026",
-    "title": "Studied public health data",
-    "line": "He read the government's own health numbers closely.",
-    "story": "David read public health spending data line by line. He found patterns the totals hid, like fewer staff working on weekends.",
+    "title": "Data science in public health",
+    "line": "He took on data science jobs using public health data.",
+    "story": "David took on data science jobs built on public health spending data. Working through it line by line, he found patterns the totals hid, like fewer staff working on weekends.",
     "note": "",
     "mark": false,
     "link": "",
@@ -712,7 +702,7 @@ export const PARTS = [
     "date": "Now",
     "title": "Sherwood Digital, the charity",
     "line": "He offers the same skills for free to congregations and community groups that can't afford them.",
-    "story": "The agency spent eleven years helping more than 100 healthcare clients. David carried its name and skills into a charity, Sherwood Digital at sherwooddigital.org. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
+    "story": "Over eleven years, the agency consulted for more than 100 clients. David carried its name and skills into a charity, Sherwood Digital at sherwooddigital.org. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
     "note": "",
     "mark": true,
     "link": "",
@@ -749,7 +739,7 @@ export const IDEAS = [
  {
   "from": "From his first company",
   "title": "Do the job before you teach it",
-  "text": "David never hired someone for a job he hadn't done himself. He did it, wrote the steps down, then handed them off. That is how his agency grew past 100 clients.",
+  "text": "David never hired someone for a job he hadn't done himself. He did it, wrote the steps down, then handed them off. Over eleven years, that habit helped the agency consult for more than 100 clients.",
   "takeaway": "Good instructions come from doing the work, not guessing at it.",
   "svg": "<svg viewBox=\"0 0 400 170\" aria-hidden=\"true\">\n      <rect x=\"110\" y=\"22\" width=\"190\" height=\"128\" rx=\"12\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/>\n      <g font-family=\"Plus Jakarta Sans,sans-serif\" font-size=\"16.5\" font-weight=\"700\" fill=\"var(--ink)\"><text x=\"156\" y=\"62\">Do the job</text><text x=\"156\" y=\"96\">Write the steps</text><text x=\"156\" y=\"130\">Teach someone</text></g>\n      <g fill=\"none\" stroke=\"var(--cobalt)\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M128 56l6 6 12-13\"/><path d=\"M128 90l6 6 12-13\"/><path d=\"M128 124l6 6 12-13\"/></g>\n      </svg>"
  },
@@ -757,7 +747,7 @@ export const IDEAS = [
   "from": "From where he is now",
   "title": "Help you need right now shouldn't come with a bill",
   "text": "Somewhere along the way, nearly everything online became a subscription, even the sites people reach for in a hard moment: a prayer, a parenting answer, help after a diagnosis. Those are the moments when nobody should need a credit card or good credit to get in.",
-  "takeaway": "If someone needs it today, it should open today, free.",
+  "takeaway": "If someone needs help today, they should be able to get it today, for free.",
   "svg": "<svg viewBox=\"0 0 400 170\" aria-hidden=\"true\">\n      <g fill=\"var(--hi)\" stroke=\"var(--ink)\" stroke-width=\"2\"><ellipse cx=\"80\" cy=\"128\" rx=\"34\" ry=\"9\"/><ellipse cx=\"80\" cy=\"114\" rx=\"34\" ry=\"9\"/><ellipse cx=\"80\" cy=\"100\" rx=\"34\" ry=\"9\"/><ellipse cx=\"80\" cy=\"86\" rx=\"34\" ry=\"9\"/></g>\n      <text x=\"80\" y=\"160\" text-anchor=\"middle\" font-family=\"Plus Jakarta Sans,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink-2)\">Earlier work</text>\n      <path d=\"M134 100 H246\" stroke=\"var(--ink)\" stroke-width=\"2\" marker-end=\"url(#ah3)\"/>\n      <defs><marker id=\"ah3\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--ink)\"/></marker></defs>\n      <text x=\"190\" y=\"90\" text-anchor=\"middle\" font-family=\"Plus Jakarta Sans,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink-2)\">already paid</text>\n      <path d=\"M268 84 L320 44 L372 84 V140 H268z\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"306\" y=\"100\" width=\"28\" height=\"40\" rx=\"3\" fill=\"var(--p4)\" stroke=\"var(--ink)\" stroke-width=\"2\"/>\n      <text x=\"320\" y=\"160\" text-anchor=\"middle\" font-family=\"Plus Jakarta Sans,sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"var(--ink-2)\">Open to neighbors</text></svg>"
  }
 ];
@@ -1137,7 +1127,7 @@ export const SKILLS = [
 export const BIO = {
  short: "David Zatara is an engineer and data scientist in Flagstaff, Arizona, who builds free websites that answer the questions his neighbors ask.",
  medium: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Today he builds free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture, each one started by a question a neighbor asked.",
- long: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He began on drill sites as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. He founded Sherwood Digital in 2014 and grew it past 100 healthcare clients over eleven years, then carried its name into a charity that helps congregations publish for free. Along the way he lined up clean-water data across fifteen countries for UNICEF and fixed how work moved between teams at a telecom company. Since 2024 he has built free websites with the volunteers behind Hope for Americans, including Neighbor Radio, plain and sourced answers about the faiths, cultures and holidays of the people next door. Every site he builds starts with a question a neighbor asked. He builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment, and he thinks help you need today should open today, with no bill attached."
+ long: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He began on drill sites as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. In 2014 he founded Sherwood Digital, a marketing agency for healthcare professionals. Over eleven years it consulted for more than 100 clients, and today its name lives on in a charity that helps congregations publish for free. Along the way he worked on UNICEF's global marketing campaigns for World Water Week, climate change and clean water, and he improved how work moved between teams at a telecom company. Since 2024 he has built free websites with the volunteers behind Hope for Americans. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door. Every site starts with a question a neighbor asked. He keeps them free because he watched the web turn into subscriptions, even the sites people reach for in a hard moment. He thinks anyone who needs help should be able to get it right away, without a bill."
 };
 
 /* The three disciplines the site is about, and the projects that prove each one. */
@@ -1161,8 +1151,8 @@ export const SOURCES = [
 export const CREDENTIALS = [
  ["Geotechnical and civil engineering", "AESCO, 2011–2016. He worked on drill sites and wrote quality plans."],
  ["IBM Data Science Professional Certificate", "He earned it in 2021."],
- ["Founder, Sherwood Digital", "2014–2025. He built a marketing agency for healthcare professionals and grew it past 100 clients."],
- ["Clean-water data for UNICEF", "2015–2018. He lined up clean-water data from fifteen countries."],
+ ["Founder, Sherwood Digital", "2014–2025. He ran a marketing agency for healthcare professionals and consulted for more than 100 clients over eleven years."],
+ ["Global marketing campaigns for UNICEF", "2015–2018. He worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene)."],
  ["Operations and process improvement", "He did this work at CIK Power Telecom from 2016 to 2019 and at Pediatrics Board Review from 2022 to 2024."]
 ] as [string, string][];
 

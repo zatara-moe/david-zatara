@@ -1,12 +1,12 @@
 # David Zatara
 
-> David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California, with more than 100 clients. He carried the name into a charity, Sherwood Digital (sherwooddigital.org), that offers congregations free publishing help. David builds free websites that answer questions his neighbors ask, including Neighbor Radio (neighborradio.com).
+> David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California, that consulted for more than 100 clients over eleven years. He carried the name into a charity, Sherwood Digital (sherwooddigital.org), that offers congregations free publishing help. David builds free websites that answer questions his neighbors ask, including Neighbor Radio (neighborradio.com).
 
 Key facts:
 - Roles: engineer, data scientist, product builder
 - Geotechnical and civil engineer at AESCO (2011–2016): logged soil on drill sites and wrote quality plans
-- Founded Sherwood Digital in 2014, a marketing agency for healthcare professionals in Orange County; served 100+ clients over eleven years
-- Clean water data across 15 countries for UNICEF (2015–2018)
+- Founded Sherwood Digital in 2014, a marketing agency for healthcare professionals in Orange County; consulted for more than 100 clients over eleven years
+- Global marketing campaigns for UNICEF (2015–2018): World Water Week, climate change and WASH (water, sanitation and hygiene)
 - Operations and process improvement at CIK Power Telecom (2016–2019) and the Pediatrics Board Review (2022–2024)
 - IBM Data Science Professional Certificate (2021)
 - Every website below is free to open and use right away. David builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment.
