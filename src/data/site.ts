@@ -8,6 +8,9 @@ export const SITE = {
   tagline: 'He finds the real problem, then builds what helps.',
   summary: 'David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Now he builds free websites that answer the questions his neighbors ask, including Neighbor Radio.',
   place: 'Flagstaff, Arizona',
+  /* Pages on other websites that are about David (for example, his profile on hopeforamericans.net).
+     Add each full address here once it is live, like: ['https://hopeforamericans.net/...']. Search engines and AI tools use these to confirm who he is. */
+  sameAs: [] as string[],
   };
 
 export type Project = { shots?: { src: string; alt: string }[]; slug: string; question: string; need: string; seo: string; short: string; name: string; domain: string; shelf: string; icon: string; summary: string; problem: string; fix: string; who: string; part: string; featured: boolean; stats?: string[][]; challenge?: string; did?: string[]; result?: string };

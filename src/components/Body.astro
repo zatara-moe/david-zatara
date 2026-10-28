@@ -10,7 +10,7 @@ const all = [...featured.map((p) => ({ name: p.name, slug: p.slug, icon: p.icon,
 <div class="body-h"><div><h2 class="h3">Everything so far</h2><p class="sub">David built these free websites and a radio show with the Hope for Americans volunteers. Every one is free to open, and more are on the way.</p></div><a class="go" href="https://hopeforamericans.net/" target="_blank" rel="noopener">The full library <Icon name="out" stroke={2} /></a></div>
 <ul class="mosaic">{all.map((x) => (
   <li><a href={x.href} target={x.out ? '_blank' : undefined} rel={x.out ? 'noopener' : undefined}>
-    {x.shots?.[0] ? <span class="mshot"><img src={x.shots[0].src} alt="" width="640" height="400" loading="lazy" decoding="async" /></span> : <span class="mshot micon"><SiteIcon src={x.icon} size={64} alt="" /></span>}
+    {x.shots?.[0] ? <span class="mshot"><img src={x.shots[0].src} alt={x.shots[0].alt} width="640" height="400" loading="lazy" decoding="async" /></span> : <span class="mshot micon"><SiteIcon src={x.icon} size={64} alt="" /></span>}
     <span class="mname"><SiteIcon src={x.icon} size={28} alt="" /><b>{x.name}</b>{x.out && <Icon name="out" stroke={2} />}</span>
   </a></li>
 ))}</ul>

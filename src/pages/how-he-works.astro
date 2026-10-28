@@ -20,7 +20,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
     <ol class="habits">{HABITS.map((h, i) => (
       <li class="card habit-card">
         <div class="hb-text"><small>{i + 1} · {h.from}</small><h2>{h.title}</h2><p>{h.text}</p></div>
-        <ul class="hb-shows">{h.shows.map(([slug, line]) => { const p = by(slug); return <li><a href={`/work/${p.slug}/`}>{p.shots?.[0] ? <img class="hb-shot" src={p.shots[0].src} alt="" width="320" height="200" loading="lazy" decoding="async" /> : <SiteIcon src={p.icon} size={44} />}<span><b>{p.name}</b><em>{line}</em></span><Icon name="arrow" stroke={2} /></a></li>; })}</ul>
+        <ul class="hb-shows">{h.shows.map(([slug, line]) => { const p = by(slug); return <li><a href={`/work/${p.slug}/`}>{p.shots?.[0] ? <img class="hb-shot" src={p.shots[0].src} alt={p.shots[0].alt} width="320" height="200" loading="lazy" decoding="async" /> : <SiteIcon src={p.icon} size={44} />}<span><b>{p.name}</b><em>{line}</em></span><Icon name="arrow" stroke={2} /></a></li>; })}</ul>
       </li>
     ))}</ol>
     <section class="block" aria-labelledby="h-cred">

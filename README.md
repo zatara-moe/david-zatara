@@ -10,6 +10,9 @@ The personal site of David Zatara: engineer, data scientist and product builder.
 | Screenshots of each site, shown in the slider, galleries and mosaic | `public/shots/` |
 | Colors, fonts and spacing | `src/styles/global.css` |
 | Header, footer and page tags for search | `src/layouts/Base.astro` |
+| Search titles, descriptions and the three questions on each case study | `src/data/seo.ts` |
+| Pages on other sites about David (his profile links, `sameAs`) | `SITE.sameAs` in `src/data/site.ts` |
+| Which crawlers may read the site | `public/robots.txt` |
 | Website logos | `public/icons/` |
 | David's photo | `public/david-zatara.jpg` |
 | Old links that now point somewhere new | `vercel.json` |

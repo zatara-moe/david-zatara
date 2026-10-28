@@ -3,9 +3,10 @@ import '../styles/global.css';
 import { SITE } from '../data/site';
 import Mark from '../components/Mark.astro';
 interface Props { title: string; description: string; schema?: object[]; image?: string; noindex?: boolean }
-const { title, description, schema = [], image = '/og.png', noindex = false } = Astro.props;
+const { title, description, schema = [], image, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const ogImage = new URL(image, SITE.url).href;
+const ogImage = new URL(image || '/og.png', SITE.url).href;
+const ogSize = image ? { w: 1600, h: 1000 } : { w: 1200, h: 630 };
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Home' },
@@ -19,7 +20,11 @@ const person = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.url}/#david`, name: SITE.name, url: `${SITE.url}/`,
   image: `${SITE.url}/david-zatara.jpg`, jobTitle: 'Data scientist', description: SITE.summary, email: `mailto:${SITE.email}`,
   knowsAbout: ['Data science', 'Public data', 'U.S. demographics', 'Process improvement', 'Geotechnical engineering', 'Product design', 'Accessible web design'],
-  homeLocation: { '@type': 'Place', name: SITE.place },
+  homeLocation: { '@type': 'Place', name: SITE.place, address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' } },
+  hasOccupation: { '@type': 'Occupation', name: 'Data scientist' },
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'IBM Data Science Professional Certificate', credentialCategory: 'certificate', dateCreated: '2021', recognizedBy: { '@type': 'Organization', name: 'IBM' } },
+  founder: { '@type': 'Organization', name: 'Sherwood Digital', url: 'https://viasherwood.com/', foundingDate: '2014', description: 'Marketing agency for healthcare professionals in Orange County, California.' },
+  ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#david` } };
 const graph = [person, website, ...schema];
@@ -33,7 +38,7 @@ import { TIP_PAGE } from '../components/tips/tips';
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="author" content="David Zatara" />
   <meta name="theme-color" content="#fbf9f5" />
@@ -45,8 +50,8 @@ import { TIP_PAGE } from '../components/tips/tips';
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content={String(ogSize.w)} />
+  <meta property="og:image:height" content={String(ogSize.h)} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -68,7 +73,7 @@ import { TIP_PAGE } from '../components/tips/tips';
         <span><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span></span>
       </a>
       <nav class="menu" aria-label="Main">
-        {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm">{n.short}</span></> : n.label}</a>)}
+        {nav.map((n) => <a href={n.href} aria-label={n.short ? n.label : undefined} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm" data-t={n.short} aria-hidden="true"></span></> : n.label}</a>)}
         <a class="btn mail-btn" href={`mailto:${SITE.email}`}>Email David</a>
         <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
         <a class="tip-chip" href={TIP_PAGE} target="_blank" rel="noopener" data-tip-open title="Tips go to the Digital Lutheran Church team"><svg class="tip-cup" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3"/></svg><span class="tip-l">Tip jar</span><span class="sr-only">: tips go to the Digital Lutheran Church team</span></a>

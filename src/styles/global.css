@@ -886,7 +886,7 @@ a.card:hover,.related a:hover,.pager a:hover,.tile:hover{box-shadow:var(--shadow
 .menu a{padding:10px 10px}
 @media (max-width:980px){.menu a{padding:10px 8px;font-size:.95rem}}
 @media (max-width:860px){.top .wrap{flex-wrap:wrap;padding-block:10px}.menu{width:100%;justify-content:space-between}.menu a{padding:8px 4px}}
-.menu .sm{display:none}@media (max-width:560px){.menu .lg{display:none}.menu .sm{display:inline}}
+.menu .sm{display:none}.menu .sm::before{content:attr(data-t)}@media (max-width:560px){.menu .lg{display:none}.menu .sm{display:inline}}
 /* Who he is strip */
 .who{padding-top:44px}
 .who-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 40px;align-items:center;padding:28px 32px}

@@ -8,6 +8,7 @@ import Dial from '../../components/Dial.astro';
 import Gallery from '../../components/Gallery.astro';
 import Sources from '../../components/Sources.astro';
 import { SITE, GROUPS, PROJECTS, STORY, FEATURED, type Project } from '../../data/site';
+import { CASE_SEO } from '../../data/seo';
 const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 export function getStaticPaths() {
   const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
@@ -19,15 +20,23 @@ const group = { title: 'Case study' };
 const pool = SHOWN.filter((x) => x.slug !== p.slug);
 const others = pool.slice(0, 4);
 const url = `${SITE.url}/work/${p.slug}/`;
-const work = { '@context': 'https://schema.org', '@type': 'WebSite', name: p.name, url: `https://${p.domain}/`, description: p.summary, inLanguage: 'en-US',
+const work = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `https://${p.domain}/#site`, name: p.name, url: `https://${p.domain}/`, description: p.summary, inLanguage: 'en-US',
   isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: p.who }, creator: { '@id': `${SITE.url}/#david` }, subjectOf: { '@type': 'WebPage', url } };
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work/` },
   { '@type': 'ListItem', position: 3, name: p.name, item: url }] };
 const st = STORY[p.slug];
-const title = `${p.name}: ${st?.hook ?? p.seo} · David Zatara`;
+const seo = CASE_SEO[p.slug];
+const title = `${seo?.title ?? p.name} · David Zatara`;
+const description = seo?.description ?? `${p.short} A case study by David Zatara.`;
+const shot = p.shots?.[0]?.src;
+const built = new Date().toISOString().slice(0, 10);
+const page = { '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#page`, headline: `${p.name} case study`, description, url,
+  mainEntityOfPage: url, inLanguage: 'en-US', author: { '@id': `${SITE.url}/#david` }, publisher: { '@id': `${SITE.url}/#david` },
+  about: { '@id': `https://${p.domain}/#site` }, dateModified: built, ...(shot ? { image: `${SITE.url}${shot}` } : {}) };
+const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
 ---
-<Base title={title} description={`${p.short} ${p.problem}`} schema={[work, crumbs]}>
+<Base title={title} description={description} schema={[page, work, crumbs, ...(faq ? [faq] : [])]} image={shot}>
   <div class="wrap">
     <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }, { name: p.name, href: `/work/${p.slug}/` }]} />
     <section class="phero">
@@ -73,6 +82,7 @@ const title = `${p.name}: ${st?.hook ?? p.seo} · David Zatara`;
       <div><dt>Who it's for</dt><dd>{p.who}</dd></div>
       <div><dt>Cost</dt><dd>Free to use</dd></div>
     </dl>
+    {seo && <section class="cs-sec" aria-labelledby="h-faq"><h2 id="h-faq">Questions about {p.name}</h2><div class="faq">{seo.faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div></section>}
     <section class="block" aria-labelledby="h-more">
       <h2 class="h3" id="h-more">More case studies</h2>
       <p class="sub">These projects show more of how he works.</p>

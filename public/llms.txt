@@ -1,6 +1,6 @@
 # David Zatara
 
-> David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California, that consulted for more than 100 clients over eleven years. He carried the name into a charity, Sherwood Digital (sherwooddigital.org), that offers congregations free publishing help. David builds free websites that answer questions his neighbors ask, including Neighbor Radio (neighborradio.com).
+> David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California, that consulted for more than 100 clients. He carried the name into a charity, Sherwood Digital (sherwooddigital.org), that offers congregations free publishing help. David builds free websites that answer questions his neighbors ask, including Neighbor Radio (neighborradio.com).
 
 Key facts:
 - Roles: engineer, data scientist, product builder
@@ -29,4 +29,4 @@ Key facts:
 - [Free Constitution](https://davidzatara.com/work/free-constitution/): the founding documents in full with plain-English text beside them. A Python build stops if a single link breaks. Live site: https://freeconstitution.org/
 - [Numbers World](https://davidzatara.com/work/numbers-world/): free numerology with every step of the math shown. The calculation engine is written in TypeScript, and pages send no JavaScript to the browser by default. Live site: https://numbersworld.org/
 
-Other free websites David helped build with the Hope for Americans volunteers (Fable Pixels, Digital Lutheran Church, Free Scripture, Luther's World, Mama Shepherd, Shepherd Flagstaff, Sherwood Digital) are listed at https://hopeforamericans.net/
+Other free websites David helped create with the Hope for Americans volunteers (Fable Pixels, Digital Lutheran Church, Free Scripture, Luther's World, Mama Shepherd, Shepherd Flagstaff, Sherwood Digital) are listed at https://hopeforamericans.net/

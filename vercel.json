@@ -2,6 +2,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
       "source": "/cv",
       "destination": "/story/",
       "permanent": true
@@ -104,72 +109,72 @@
     {
       "source": "/work/fable-pixels",
       "destination": "https://hopeforamericans.net/tools/fable-pixels/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/fable-pixels/",
       "destination": "https://hopeforamericans.net/tools/fable-pixels/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/digital-lutheran-church",
       "destination": "https://hopeforamericans.net/tools/digital-lutheran-church/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/digital-lutheran-church/",
       "destination": "https://hopeforamericans.net/tools/digital-lutheran-church/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/free-scripture",
       "destination": "https://hopeforamericans.net/tools/free-scripture/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/free-scripture/",
       "destination": "https://hopeforamericans.net/tools/free-scripture/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/luthers-world",
       "destination": "https://hopeforamericans.net/tools/luthers-world/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/luthers-world/",
       "destination": "https://hopeforamericans.net/tools/luthers-world/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/mama-shepherd",
       "destination": "https://hopeforamericans.net/tools/mama-shepherd/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/mama-shepherd/",
       "destination": "https://hopeforamericans.net/tools/mama-shepherd/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/shepherd-flagstaff",
       "destination": "https://hopeforamericans.net/tools/shepherd-flagstaff/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/shepherd-flagstaff/",
       "destination": "https://hopeforamericans.net/tools/shepherd-flagstaff/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/sherwood-digital",
       "destination": "https://hopeforamericans.net/tools/sherwood-digital/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/work/sherwood-digital/",
       "destination": "https://hopeforamericans.net/tools/sherwood-digital/",
-      "permanent": false
+      "permanent": true
     }
   ]
 }
