@@ -11,6 +11,7 @@ const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name
   mainEntity: { '@type': 'ItemList', itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/work/${p.slug}/`, name: p.name })) } };
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work/` }] };
+import TipBand from '../../components/tips/TipBand.astro';
 ---
 <Base title="Work · David Zatara" description="Featured work by David Zatara: free websites and a radio show, each built from a question a neighbor asked, with the data, engineering and design behind it." schema={[list, crumbs]}>
   <div class="wrap">
@@ -20,7 +21,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
       <h1>Featured work</h1>
       <p class="lede">Each project started with a question a neighbor asked. Each case study opens with the moment it was built for, then shows how it was built: the data, the engineering and the design.</p>
     </section>
-    <section class="block sec-first" aria-label="Featured work"><FeaturedGrid /></section>
+    <section class="block sec-first" aria-label="Featured work"><FeaturedGrid /><TipBand /></section>
     <section class="block" aria-label="Everything so far"><Body /></section>
   </div>
 </Base>

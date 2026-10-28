@@ -1,0 +1,76 @@
+---
+/**
+ * TIP PANEL: one per page, opened by any [data-tip-open].
+ * Mo, 2026-10-28: the same message on every site: a tip goes to the
+ * Digital Lutheran Church team, which keeps these sites running (option B:
+ * David stays the builder). Not to David personally, not to one site. The panel names Digital
+ * Lutheran Church (and shows its Luther Rose) before any money.
+ * David's look: warm paper, a thin gold frame, cobalt ink, Plus Jakarta Sans.
+ * The form inside loads only when the panel first opens.
+ */
+import { TIP_PAGE, TIP_EMBED, TIP_EXPLAINER } from './tips';
+---
+<dialog class="tipp" aria-labelledby="tipp-h" data-tip-dialog>
+  <div class="tipp-frame" aria-hidden="true"></div>
+  <div class="tipp-head">
+    <img src="/icons/digital-lutheran-church.png" alt="" width="36" height="36" />
+    <div>
+      <p class="tipp-kick">Coffee hour</p>
+      <h2 id="tipp-h">Tip the Digital Lutheran Church team</h2>
+    </div>
+    <button type="button" class="tipp-x" data-tip-close aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+  <p class="tipp-line">Every tip goes to the Digital Lutheran Church team, which keeps these sites running. Thank you.</p>
+  <div class="tipp-well">
+    <div class="tipp-wait">
+      <p>Loading the tip form&hellip;</p>
+      <p>If it doesn&rsquo;t appear, use <b>Open in a new tab</b> just below.</p>
+    </div>
+    <iframe title="Leave a tip for the Digital Lutheran Church team" data-src={TIP_EMBED} allow="payment"></iframe>
+  </div>
+  <p class="tipp-alt"><a href={TIP_PAGE} target="_blank" rel="noopener">Open in a new tab&nbsp;&#8599;</a><span>Best for Apple Pay</span></p>
+  <p class="tipp-more"><a href={TIP_EXPLAINER} target="_blank" rel="noopener">Where a tip goes&nbsp;&#8599;</a><span>A tip, not a church offering</span></p>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dlg = document.querySelector("[data-tip-dialog]");
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    var frame = dlg.querySelector("iframe"), opener = null;
+    window.tipOpen = function (from) { opener = from || document.activeElement; if (!frame.src) frame.src = frame.getAttribute("data-src"); dlg.showModal(); };
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-tip-open]"); if (!a) return;
+      e.preventDefault(); window.tipOpen(a);
+    });
+    dlg.querySelector("[data-tip-close]").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { if (opener && opener.focus) opener.focus(); });
+  })();
+</script>
+
+<style>
+  .tipp { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+    padding: 0; border: 0; border-radius: var(--rc); background: #fbf5e8; color: #1d3a5f; box-shadow: 0 18px 48px #0b162a59; overflow: auto; font-family: var(--f); }
+  .tipp::backdrop { background: #0b162aa6; }
+  .tipp-frame { position: absolute; inset: 9px; border: 1px solid #d4a85399; border-radius: 10px; pointer-events: none; }
+  .tipp-head { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) 44px; gap: 14px; align-items: center; padding: 26px 18px 0 26px; }
+  .tipp-head img { display: block; border-radius: 50%; }
+  .tipp-kick { margin: 0 0 2px; font-size: .8rem; font-weight: 700; color: #94661a; }
+  .tipp-head h2 { margin: 0; font-size: 1.3rem; line-height: 1.2; font-weight: 750; letter-spacing: -.01em; color: #1d3a5f; }
+  .tipp-x { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #46505c; cursor: pointer; }
+  .tipp-x:hover { background: #1d3a5f12; }
+  .tipp-line { position: relative; margin: 12px 26px 16px; font-size: .98rem; line-height: 1.55; color: #46505c; }
+  .tipp-well { position: relative; margin: 0 18px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #ece5d9; }
+  .tipp-well iframe { position: relative; z-index: 1; display: block; width: 100%; height: 560px; border: 0; background: transparent; }
+  .tipp-wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center; }
+  .tipp-wait p { margin: 0; max-width: 24em; font-size: .92rem; line-height: 1.5; color: #6f685e; }
+  .tipp-wait p:first-child { font-size: 1.05rem; font-weight: 700; color: #46505c; }
+  .tipp-wait b { color: #1d3a5f; }
+  .tipp-alt, .tipp-more { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 14px 26px 0; font-size: .92rem; }
+  .tipp-more { margin: 8px 26px 26px; }
+  .tipp-alt a, .tipp-more a { font-weight: 700; color: #1d3a5f; text-decoration: none; box-shadow: inset 0 -2px 0 #d4a853; }
+  .tipp-alt span, .tipp-more span { color: #6f685e; font-size: .85rem; }
+  @media (max-width: 599px) { .tipp-well iframe { height: 520px; } .tipp-head { padding: 22px 14px 0 22px; } }
+</style>

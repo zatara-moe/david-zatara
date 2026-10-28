@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
 import Gift from '../components/Gift.astro';
 import Closing from '../components/Closing.astro';
+import TipBand from '../components/tips/TipBand.astro';
 import Sources from '../components/Sources.astro';
 import Showcase from '../components/Showcase.astro';
 import StatCard from '../components/StatCard.astro';
@@ -65,6 +66,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       <p class="chapter">Part 3 · The work</p>
       <div class="sec-title"><div><h2 class="h3" id="h-needs">Featured work</h2><p class="sub">Each one started with a question a neighbor asked. Open any of them to see the data, the engineering and the design behind the answer.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
       <FeaturedGrid />
+      <TipBand />
     </section>
 
     <section class="block" aria-labelledby="h-data">

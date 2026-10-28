@@ -23,6 +23,8 @@ const person = {
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#david` } };
 const graph = [person, website, ...schema];
+import TipPanel from '../components/tips/TipPanel.astro';
+import { TIP_PAGE } from '../components/tips/tips';
 ---
 <!doctype html>
 <html lang="en">
@@ -69,6 +71,7 @@ const graph = [person, website, ...schema];
         {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm">{n.short}</span></> : n.label}</a>)}
         <a class="btn mail-btn" href={`mailto:${SITE.email}`}>Email David</a>
         <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+        <a class="tip-chip" href={TIP_PAGE} target="_blank" rel="noopener" data-tip-open title="Tips go to the Digital Lutheran Church team"><svg class="tip-cup" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3"/></svg><span class="tip-l">Tip jar</span><span class="sr-only">: tips go to the Digital Lutheran Church team</span></a>
       </nav>
       <div class="comfort" id="comfort" hidden>
         <div class="row"><button id="s1" type="button" data-size="" aria-pressed="true" aria-label="Normal text">A</button><button id="s2" type="button" data-size="t2" style="font-size:1.15em" aria-pressed="false" aria-label="Larger text">A</button><button id="s3" type="button" data-size="t3" style="font-size:1.35em" aria-pressed="false" aria-label="Largest text">A</button></div>
@@ -84,10 +87,11 @@ const graph = [person, website, ...schema];
       <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David builds free websites and plain, sourced answers for his neighbors.</p></div></div>
       <nav class="fcol" aria-label="The site"><b>The site</b><a href="/">Home</a><a href="/work/">Work</a><a href="/story/">Story</a></nav>
       <nav class="fcol" aria-label="For partners"><b>For partners</b><a href="/how-he-works/">How he works</a><a href="/press/">Press</a><a href="/how-numbers-are-checked/">Sources</a></nav>
-      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="https://hopeforamericans.net/" target="_blank" rel="noopener">Hope for Americans</a></nav>
+      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="https://hopeforamericans.net/" target="_blank" rel="noopener">Hope for Americans</a><a href={TIP_PAGE} target="_blank" rel="noopener" data-tip-open>Tip the Digital Lutheran Church team</a></nav>
     </div>
     <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara<span class="fplace"> · Flagstaff, Arizona</span></span><span class="fmailtext">{SITE.email}</span><a href="#main" id="toTop">Back to top ↑</a></div>
   </footer>
+  <TipPanel />
   <script is:inline>
     (function(){var $=function(i){return document.getElementById(i)},r=document.documentElement;
     function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}

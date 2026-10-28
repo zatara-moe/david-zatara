@@ -1,0 +1,34 @@
+---
+/**
+ * The tip ask on davidzatara.com: one quiet band after the work. David stays
+ * the builder (Mo, Oct 28: option B); the band names the Digital Lutheran
+ * Church team as who receives tips, before the button; the button opens the panel
+ * in place. Gold is a line and a cup, never a big fill; cobalt is the button.
+ */
+import { TIP_PAGE } from './tips';
+---
+<aside class="tipband" aria-labelledby="tipband-h">
+  <div class="tipband-art" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><path d="M16 26h26v12a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12z" fill="#fff" stroke="#b07a24" stroke-width="2.2" stroke-linejoin="round" /><path d="M42 30h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#b07a24" stroke-width="2.2" stroke-linecap="round" /><path d="M24 14c-2 2.5 2 4.5 0 7M30 12c-2 2.5 2 4.5 0 7M36 14c-2 2.5 2 4.5 0 7" fill="none" stroke="#d4a853" stroke-width="2" stroke-linecap="round" /><path d="M10 54h44" stroke="#d4a853" stroke-width="2" stroke-linecap="round" /></svg>
+  </div>
+  <div>
+    <p class="tipband-k">Coffee hour</p>
+    <h2 id="tipband-h">Every site here is free.</h2>
+    <p class="tipband-p">If one has helped you, you can leave a tip. Tips go to the Digital Lutheran Church team, which keeps these sites running.</p>
+  </div>
+  <a class="btn tipband-btn" href={TIP_PAGE} target="_blank" rel="noopener" data-tip-open>
+    <img src="/icons/digital-lutheran-church.png" alt="" width="22" height="22" />Pour a cup
+  </a>
+</aside>
+
+<style>
+  .tipband { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-top: 40px; padding: 28px 32px;
+    border-radius: var(--rc); background: var(--hi-soft); box-shadow: inset 0 0 0 1px #d4a85566; }
+  .tipband-art svg { display: block; width: 72px; height: 72px; }
+  .tipband-k { margin: 0 0 6px; font-size: .82rem; font-weight: 700; color: var(--gold-ink, #94661a); }
+  .tipband h2 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.25; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+  .tipband-p { margin: 8px 0 0; max-width: 38rem; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+  .tipband-btn img { display: block; border-radius: 50%; background: #fff; }
+  @media (max-width: 860px) { .tipband { grid-template-columns: 56px minmax(0, 1fr); } .tipband-art svg { width: 56px; height: 56px; } .tipband-btn { grid-column: 1 / -1; width: 100%; white-space: normal; } }
+  @media (max-width: 560px) { .tipband { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px 22px; } .tipband-art svg { width: 48px; height: 48px; } .tipband-btn { justify-content: center; text-align: center; } }
+</style>
