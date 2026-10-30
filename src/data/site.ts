@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
  "shots": [
   {
    "src": "/shots/numbers-world.jpg",
-   "alt": "Numbers World home page: what does that number mean?"
+   "alt": "Numbers World home page: your birth date holds a story, with a sample Life Path reading"
   },
   {
    "src": "/shots/numbers-world-calculator.jpg",
@@ -316,7 +316,7 @@ export const PROJECTS: Project[] = [
  },
  {
   "slug": "free-constitution",
-  "shots": [{"src": "/shots/free-constitution.jpg", "alt": "Free Constitution home page: read your Constitution, know your rights"}, {"src": "/shots/free-constitution-amendments.jpg", "alt": "The First Amendment, with a plain-English version beside it"}],
+  "shots": [{"src": "/shots/free-constitution.jpg", "alt": "Free Constitution home page: know your rights, the Constitution in plain English"}, {"src": "/shots/free-constitution-amendments.jpg", "alt": "The First Amendment in one line, then in plain English"}],
 
   "question": "What does the Constitution actually say?",
   "need": "learning",
