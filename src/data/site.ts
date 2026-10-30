@@ -3,9 +3,9 @@
 export const SITE = {
   url: 'https://davidzatara.com',
   name: 'David Zatara',
-  roles: ['Engineer', 'Data scientist', 'Product builder'],
+  roles: ['Engineer', 'Data scientist', 'Product owner'],
   email: 'hello@davidzatara.com',
-  tagline: 'He finds the real problem, then builds what helps.',
+  tagline: 'He removes what stands between people and the help they need.',
   summary: 'David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Now he builds free websites that answer the questions his neighbors ask, including Neighbor Radio.',
   place: 'Flagstaff, Arizona',
   /* Pages on other websites that are about David (for example, his profile on hopeforamericans.net).
@@ -114,7 +114,7 @@ export const PROJECTS: Project[] = [
 },
  {
   "slug": "hope-for-americans",
-  "shots": [{"src": "/shots/hope-for-americans.jpg", "alt": "Hope for Americans home page: For every neighbor. Faith, family, and the life in between."}, {"src": "/shots/hope-for-americans-tools.jpg", "alt": "Every free website, sorted by need"}, {"src": "/shots/hope-for-americans-how.jpg", "alt": "How we work"}],
+  "shots": [{"src": "/shots/hope-for-americans.jpg", "alt": "Hope for Americans home page: For every neighbor. Faith, family, and the life in between."}, {"src": "/shots/hope-for-americans-choose.jpg", "alt": "Help me choose: pick the sentence that is true for you right now"}, {"src": "/shots/hope-for-americans-tools.jpg", "alt": "Every free website sorted by need, each with one first step"}, {"src": "/shots/hope-for-americans-how.jpg", "alt": "How we work: some things should belong to the town, not be sold to it"}],
 
   "question": "Which of these free websites is for me?",
   "need": "front",

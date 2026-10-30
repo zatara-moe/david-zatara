@@ -6,7 +6,7 @@ export const CASE_SEO: Record<string, { title: string; description: string; faq:
     description: 'How David Zatara created Neighbor Radio, a free site with plain, sourced answers about the faiths, cultures and holidays of the people next door.',
     faq: [
       { q: 'What is Neighbor Radio?', a: 'Neighbor Radio (neighborradio.com) is a free website with plain, sourced answers about the faiths, cultures and holidays of the people next door, along with recorded conversations and a holiday calendar.' },
-      { q: 'Who created Neighbor Radio, and why?', a: "David Zatara noticed that most people never actually hear their neighbors' stories, so headlines and guesses fill in what they know about the people next door. He came up with Neighbor Radio to give plain answers about their faiths, cultures and holidays, and set one rule: every answer names its source, so anyone can check it." },
+      { q: 'Who created Neighbor Radio, and why?', a: "David Zatara noticed that most people want to be good neighbors but don't know what to say, so they say nothing, and headlines fill the silence. He came up with Neighbor Radio so anyone can learn the faiths, cultures and holidays of the people next door and hear them in their own words, then know what to say, what to bring and how to show up." },
     ],
   },
   'hope-for-americans': {
@@ -22,7 +22,7 @@ export const CASE_SEO: Record<string, { title: string; description: string; faq:
     description: 'How David Zatara created MOEx, free and private guides for neurodivergent kids, their parents and adults diagnosed later in life.',
     faq: [
       { q: 'What is MOEx?', a: 'MOEx (ilovemoe.com) offers free, private guides for neurodivergent kids, their parents and adults diagnosed later in life, in English and Spanish, plus calm tools. Everything stays on the visitor\'s device.' },
-      { q: 'Who created MOEx, and why?', a: "David Zatara noticed that the day a family begins to wonder whether their child is neurodivergent, a flood of confusing advice arrives all at once. He came up with MOEx as short guides for one step at a time, in English and Spanish, and decided everything should stay private on the family's own device." },
+      { q: 'Who created MOEx, and why?', a: "David Zatara noticed that most practical autism help starts only after a diagnosis, and the wait for one can run for months. Adults diagnosed later in life, often after years of being told it was something else, find little written for them, and there is no pill for autism itself, so the path forward runs through phone calls, counseling and appointments. He came up with MOEx so parents and adults can learn at home, at their own pace, with nothing to call, book or sign up for." },
     ],
   },
   'free-constitution': {

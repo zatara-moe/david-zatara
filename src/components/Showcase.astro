@@ -4,6 +4,7 @@
 import Icon from './Icon.astro';
 import SiteIcon from './SiteIcon.astro';
 import { PROJECTS, STORY, FEATURED } from '../data/site';
+import { EVIDENCE } from '../data/evidence';
 const slides = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!).filter((p) => p.shots?.length);
 ---
 {slides.length > 0 && (
@@ -14,6 +15,7 @@ const slides = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!).filter((
         <div class="slide-text">
           <div class="bname"><SiteIcon src={p.icon} size={48} /><div><h3>{p.name}</h3><span>{p.domain}</span></div></div>
           <p class="hook">{STORY[p.slug]?.hook ?? `“${p.question}”`}</p>
+          {EVIDENCE[p.slug] && <p class="sstat"><b>{EVIDENCE[p.slug].headline.value}</b><span>{EVIDENCE[p.slug].headline.label}<small>{EVIDENCE[p.slug].headline.source}</small></span></p>}
           <p class="bd">{STORY[p.slug]?.promise ?? p.short}</p>
           <div class="bacts"><a class="btn" href={`/work/${p.slug}/`}>Read the case study <Icon name="arrow" stroke={2} /></a><a class="btn line" href={`https://${p.domain}`} target="_blank" rel="noopener">Open site <Icon name="out" stroke={2} /></a></div>
         </div>

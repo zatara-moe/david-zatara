@@ -9,6 +9,8 @@ import Gallery from '../../components/Gallery.astro';
 import Sources from '../../components/Sources.astro';
 import { SITE, GROUPS, PROJECTS, STORY, FEATURED, type Project } from '../../data/site';
 import { CASE_SEO } from '../../data/seo';
+import { EVIDENCE } from '../../data/evidence';
+import Evidence from '../../components/Evidence.astro';
 const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 export function getStaticPaths() {
   const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
@@ -26,6 +28,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work/` },
   { '@type': 'ListItem', position: 3, name: p.name, item: url }] };
 const st = STORY[p.slug];
+const ev = EVIDENCE[p.slug];
 const seo = CASE_SEO[p.slug];
 const title = `${seo?.title ?? p.name} · David Zatara`;
 const description = seo?.description ?? `${p.short} A case study by David Zatara.`;
@@ -54,15 +57,16 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     ) : null}
     {(p.featured || st) ? (
       <>
+        {ev ? <Evidence e={ev} name={p.name} insight={st?.insight} /> : (
         <section class="cs-sec"><h2>The real problem</h2><p>{st?.problem ?? p.challenge}</p>
-          {st?.insight && <div class="bubble insight"><Icon name="bulb" /><span><b>The insight</b>{st.insight}</span></div>}</section>
+          {st?.insight && <div class="bubble insight"><Icon name="bulb" /><span><b>The insight</b>{st.insight}</span></div>}</section>)}
         {st?.answer && (
           <section class="cs-sec"><h2>How one answer works</h2><p>Every answer follows the same shape. Here is how it works for “{st.answer.q}”</p>
             <ol class="shape">{st.answer.steps.map(([k, t, x], i) => <li class="card"><small>{i + 1} · {k}</small><b>{t}</b><p>{x}</p></li>)}</ol>
             <div class="tryit"><small>Every answer ends with a question to take with you</small><p>“{st.answer.checked}”</p></div>
           </section>
         )}
-        {st?.proof && (
+        {st?.proof && !ev && (
           <section class="cs-sec"><h2>Where the numbers come from</h2><p>It is the drill-site habit again. Before you trust a number, ask who got counted. {st.proof.note}</p>
             <div class="card chart"><h3>{st.proof.title}</h3>
               {st.proof.rows.map(([l, v]) => <div class="brow"><span>{l}</span><div class="track"><i style={`width:${v}%`}></i></div><b>{v} in 100</b></div>)}
@@ -70,10 +74,10 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
             <div style="margin-top:16px"><Sources /></div>
           </section>
         )}
-        {(st?.built ?? p.did ?? []).length > 0 && <section class="cs-sec"><h2>What was built</h2><ol class="steps">{(st?.built ?? p.did ?? []).map((d) => <li class="card"><span>{d}</span></li>)}</ol></section>}
+        {(st?.built ?? p.did ?? []).length > 0 && <section class="cs-sec"><h2>What's inside</h2><ol class="steps">{(st?.built ?? p.did ?? []).map((d) => <li class="card"><span>{d}</span></li>)}</ol></section>}
         {st?.note && <section class="cs-sec"><h2>In his words</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>David, from the page about {p.name} on hopeforamericans.net</cite></blockquote></section>}
-        {st?.hood && <section class="cs-sec"><h2>How it's built</h2><ul class="hood">{st.hood.map((h) => <li><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
-        <section class="cs-sec"><h2>What changed</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{st?.result ?? p.result}</span></div></section>
+        {st?.hood && <section class="cs-sec"><h2>Under the hood</h2><ul class="hood">{st.hood.map((h) => <li><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
+        <section class="cs-sec"><h2>What a visitor walks away with</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{ev?.walkaway ?? st?.result ?? p.result}</span></div></section>
       </>
     ) : (
       <div class="pf2"><div><b>The need</b><p>{p.problem}</p></div><div><b>The answer</b><p>{p.fix}</p></div></div>

@@ -1,0 +1,47 @@
+---
+/* The problem in numbers, then what the site does about it. Data lives in src/data/evidence.ts. */
+import Icon from './Icon.astro';
+import type { Evidence } from '../data/evidence';
+interface Props { e: Evidence; name: string; insight?: string }
+const { e, name, insight } = Astro.props;
+const cols = e.stats.length;
+---
+<section class="cs-sec ev" aria-labelledby="h-problem">
+  <h2 id="h-problem">The real problem</h2>
+  <p class="ev-lead">{e.problem}</p>
+  <div class={`ev-grid s${Math.min(cols, 3)}`}>
+    {e.stats.map((s) => (
+      <figure class="card ev-stat">
+        <b class="ev-num">{s.value}</b>
+        <figcaption>{s.label}</figcaption>
+        <div class="ev-bars" aria-hidden="true">
+          {s.meter !== undefined && <span class="ev-bar"><i style={`width:${s.meter}%`}></i></span>}
+          {s.compare && <span class="ev-bar cmp"><i style={`width:${s.compare.meter}%`}></i></span>}
+        </div>
+        <small class="ev-cmp">{s.compare?.label ?? '\u00a0'}</small>
+        <a class="ev-src" href={s.url} target="_blank" rel="noopener">{s.source}</a>
+      </figure>
+    ))}
+    {e.chart && (
+      <figure class="card ev-chart">
+        <b class="ev-ctitle">{e.chart.title}</b>
+        <ul>{e.chart.rows.map(([l, v]) => <li><span>{l}</span><span class="ev-bar"><i style={`width:${v}%`}></i></span><b>{v}%</b></li>)}</ul>
+        <div class="ev-foot"><a class="ev-src" href={e.chart.url} target="_blank" rel="noopener">{e.chart.source}</a></div>
+      </figure>
+    )}
+  </div>
+  {e.more && <p class="ev-more">Also: {e.more.map((m, i) => <>{i > 0 && ' · '}<a href={m.url} target="_blank" rel="noopener">{m.source}</a></>)}</p>}
+  {insight && <div class="bubble insight"><Icon name="bulb" /><span><b>The insight</b>{insight}</span></div>}
+</section>
+<section class="cs-sec ev" aria-labelledby="h-fix">
+  <h2 id="h-fix">What {name} does about it</h2>
+  <ol class="ev-fixes">
+    {e.fixes.map(([prob, fix]) => (
+      <li class="card">
+        <span class="ev-was"><small>The barrier</small>{prob}</span>
+        <span class="ev-arrow" aria-hidden="true">→</span>
+        <span class="ev-now"><small>{name}</small>{fix}</span>
+      </li>
+    ))}
+  </ol>
+</section>

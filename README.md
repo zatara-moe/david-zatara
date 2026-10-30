@@ -1,6 +1,6 @@
 # davidzatara.com
 
-The personal site of David Zatara: engineer, data scientist and product builder.
+The personal site of David Zatara: engineer, data scientist and product owner.
 
 ## Where to change things
 
