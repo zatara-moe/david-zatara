@@ -1,0 +1,37 @@
+# Old links that now point somewhere new (moved from vercel.json, Nov 2026).
+# Format: old-address  new-address  status (301 permanent, 302 temporary).
+/sitemap.xml /sitemap-index.xml 301
+/cv /story/ 301
+/cv/ /story/ 301
+/projects /work/ 301
+/projects/ /work/ 301
+/publications /story/ 301
+/publications/ /story/ 301
+/papers/* /story/ 301
+/blog/* / 301
+/blog / 301
+/archive / 301
+/archive/ / 301
+/tags/* / 301
+/tags / 301
+/rss.xml / 301
+/work/staffing-compliance/* /work/ 301
+/work/ecommerce-analytics/* /work/ 301
+/path /story/ 301
+/path/ /story/ 301
+/data /work/neighbor-radio/ 302
+/data/* /work/neighbor-radio/ 302
+/work/fable-pixels https://hopeforamericans.net/tools/fable-pixels/ 301
+/work/fable-pixels/ https://hopeforamericans.net/tools/fable-pixels/ 301
+/work/digital-lutheran-church https://hopeforamericans.net/tools/digital-lutheran-church/ 301
+/work/digital-lutheran-church/ https://hopeforamericans.net/tools/digital-lutheran-church/ 301
+/work/free-scripture https://hopeforamericans.net/tools/free-scripture/ 301
+/work/free-scripture/ https://hopeforamericans.net/tools/free-scripture/ 301
+/work/luthers-world https://hopeforamericans.net/tools/luthers-world/ 301
+/work/luthers-world/ https://hopeforamericans.net/tools/luthers-world/ 301
+/work/mama-shepherd https://hopeforamericans.net/tools/mama-shepherd/ 301
+/work/mama-shepherd/ https://hopeforamericans.net/tools/mama-shepherd/ 301
+/work/shepherd-flagstaff https://hopeforamericans.net/tools/shepherd-flagstaff/ 301
+/work/shepherd-flagstaff/ https://hopeforamericans.net/tools/shepherd-flagstaff/ 301
+/work/sherwood-digital https://hopeforamericans.net/tools/sherwood-digital/ 301
+/work/sherwood-digital/ https://hopeforamericans.net/tools/sherwood-digital/ 301

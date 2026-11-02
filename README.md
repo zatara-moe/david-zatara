@@ -15,7 +15,8 @@ The personal site of David Zatara: engineer, data scientist and product owner.
 | Which crawlers may read the site | `public/robots.txt` |
 | Website logos | `public/icons/` |
 | David's photo | `public/david-zatara.jpg` |
-| Old links that now point somewhere new | `vercel.json` |
+| Old links that now point somewhere new | `public/_redirects` |
+| Cloudflare hosting settings (keep this file, or the deploy breaks) | `wrangler.jsonc` |
 | Summary for AI tools | `public/llms.txt` |
 
 ## Pages

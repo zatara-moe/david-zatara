@@ -1,0 +1,18 @@
+// Cloudflare Workers config for davidzatara.com.
+// This is a fully static site: every page is a file in dist/ and there is no
+// server code, so this Worker only serves files ("assets"). Having this file
+// in the repo stops `wrangler deploy` from running its auto-config, which tried
+// to add a server adapter and failed the deploy (Nov 2026).
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "david-zatara",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "dist",
+    // /story -> /story/, matching trailingSlash: 'always' in astro.config.mjs.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses show the site's own 404 page.
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}
