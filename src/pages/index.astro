@@ -13,7 +13,7 @@ import { SITE, PROJECTS, IDEAS, LESSONS, GROUPS, FAQ, DOORS, YES } from '../data
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`, mainEntity: { '@id': `${SITE.url}/#david` } };
 ---
-<Base title="David Zatara · Engineer, data scientist and product owner" description="David Zatara is a product designer and data scientist in Flagstaff, Arizona. He creates free websites that answer his neighbors' questions, including Neighbor Radio." schema={[profile, faqSchema]}>
+<Base title="David Zatara · Engineer, data scientist and product designer" description="David Zatara is a product designer and data scientist in Flagstaff, Arizona. He creates free websites that answer his neighbors' questions, including Neighbor Radio." schema={[profile, faqSchema]}>
   <div class="wrap">
     <section class="hero" aria-labelledby="h1">
       <div>

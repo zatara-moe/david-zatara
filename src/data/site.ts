@@ -3,7 +3,7 @@
 export const SITE = {
   url: 'https://davidzatara.com',
   name: 'David Zatara',
-  roles: ['Engineer', 'Data scientist', 'Product owner'],
+  roles: ['Engineer', 'Data scientist', 'Product designer'],
   email: 'hello@davidzatara.com',
   tagline: 'He removes what stands between people and the help they need.',
   summary: 'David Zatara is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Now he creates free websites that answer the questions his neighbors ask, including Neighbor Radio.',
