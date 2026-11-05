@@ -18,7 +18,7 @@ const nav = [
 const isCurrent = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.url}/#david`, name: SITE.name, url: `${SITE.url}/`,
-  image: `${SITE.url}/david-zatara.jpg`, jobTitle: 'Data scientist', description: SITE.summary, email: `mailto:${SITE.email}`,
+  image: `${SITE.url}/david-zatara.jpg`, jobTitle: 'Product designer and data scientist', description: SITE.summary, email: `mailto:${SITE.email}`,
   knowsAbout: ['Data science', 'Public data', 'U.S. demographics', 'Process improvement', 'Geotechnical engineering', 'Product design', 'Accessible web design'],
   homeLocation: { '@type': 'Place', name: SITE.place, address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' } },
   hasOccupation: { '@type': 'Occupation', name: 'Data scientist' },

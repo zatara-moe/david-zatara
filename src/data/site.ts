@@ -6,7 +6,7 @@ export const SITE = {
   roles: ['Engineer', 'Data scientist', 'Product owner'],
   email: 'hello@davidzatara.com',
   tagline: 'He removes what stands between people and the help they need.',
-  summary: 'David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Now he builds free websites that answer the questions his neighbors ask, including Neighbor Radio.',
+  summary: 'David Zatara is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Now he creates free websites that answer the questions his neighbors ask, including Neighbor Radio.',
   place: 'Flagstaff, Arizona',
   /* Pages on other websites that are about David (for example, his profile on hopeforamericans.net).
      Add each full address here once it is live, like: ['https://hopeforamericans.net/...']. Search engines and AI tools use these to confirm who he is. */
@@ -757,7 +757,7 @@ export const IDEAS = [
 export const FAQ = [
  {
   "q": "Who is David Zatara?",
-  "a": "David is an engineer who became a data scientist. He lives in Flagstaff, Arizona. He worked fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals in Orange County."
+  "a": "David is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and worked fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals in Orange County."
  },
  {
   "q": "What does he build?",
@@ -1128,9 +1128,9 @@ export const SKILLS = [
 
 /* Press kit */
 export const BIO = {
- short: "David Zatara is an engineer and data scientist in Flagstaff, Arizona, who builds free websites that answer the questions his neighbors ask.",
- medium: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Today he builds free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture, each one started by a question a neighbor asked.",
- long: "David Zatara is an engineer and data scientist in Flagstaff, Arizona. He began on drill sites as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. In 2014 he founded Sherwood Digital, a marketing agency for healthcare professionals. Over eleven years it consulted for more than 100 clients, and today its name lives on in a charity that helps congregations publish for free. Along the way he worked on UNICEF's global marketing campaigns for World Water Week, climate change and clean water, and he improved how work moved between teams at a telecom company. Since 2024 he has built free websites with the volunteers behind Hope for Americans. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door. Every site starts with a question a neighbor asked. He keeps them free because he watched the web turn into subscriptions, even the sites people reach for in a hard moment. He thinks anyone who needs help should be able to get it right away, without a bill."
+ short: "David Zatara is a product designer and data scientist in Flagstaff, Arizona, who creates free websites that answer the questions his neighbors ask.",
+ medium: "David Zatara is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Today he creates free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture, each one started by a question a neighbor asked.",
+ long: "David Zatara is a product designer and data scientist in Flagstaff, Arizona. He began on drill sites in Southern California as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. In 2014 he founded Sherwood Digital, a marketing agency for healthcare professionals. Over eleven years it consulted for more than 100 clients, and today its name lives on in a charity that helps congregations publish for free. Along the way he worked on UNICEF's global marketing campaigns for World Water Week, climate change and clean water, and he improved how work moved between teams at a telecom company. Since 2024 he has created free websites with the volunteers behind Hope for Americans. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door. Every site starts with a question a neighbor asked. He keeps them free because he watched the web turn into subscriptions, even the sites people reach for in a hard moment. He thinks anyone who needs help should be able to get it right away, without a bill."
 };
 
 /* The three disciplines the site is about, and the projects that prove each one. */
@@ -1152,7 +1152,7 @@ export const SOURCES = [
  "Sefaria", "My Jewish Learning", "Quran.com", "Hindu American Foundation", "Sikh Coalition", "National Congress of American Indians"
 ];
 export const CREDENTIALS = [
- ["Geotechnical and civil engineering", "AESCO, 2011–2016. He worked on drill sites and wrote quality plans."],
+ ["Geotechnical and civil engineering", "AESCO, Southern California, 2011–2016. He worked on drill sites and wrote quality plans."],
  ["IBM Data Science Professional Certificate", "He earned it in 2021."],
  ["Founder, Sherwood Digital", "2014–2025. He ran a marketing agency for healthcare professionals and consulted for more than 100 clients over eleven years."],
  ["Global marketing campaigns for UNICEF", "2015–2018. He worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene)."],
