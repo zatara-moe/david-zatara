@@ -44,7 +44,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }, { name: p.name, href: `/work/${p.slug}/` }]} />
     <section class="phero">
       <SiteIcon src={p.icon} size={88} alt={`${p.name} logo`} />
-      <div><p class="kick">{group.title}</p><h1 style="margin-top:8px">{p.name}</h1><p class="dom">{p.domain}</p><p class="cs-own">His own product: designed, built and launched end to end.</p></div>
+      <div><p class="kick">{group.title}</p><h1 style="margin-top:8px">{p.name}</h1><p class="dom">{p.domain}</p><p class="cs-own">Built for {p.client ?? p.who.charAt(0).toLowerCase() + p.who.slice(1).replace(/\.$/, '')}</p></div>
       <div class="phero-acts"><a class="btn" href={`https://${p.domain}`} target="_blank" rel="noopener">Open {p.name} <Icon name="out" stroke={2} /></a></div>
       {st ? <p class="lede"><span class="hook big">{st.hook}</span>{st.promise}</p> : <p class="lede"><span class="quote-h">“{p.question}”</span><br />{p.summary}</p>}
     </section>
@@ -91,7 +91,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     )}
     <dl class="facts" style="margin-top:44px">
       <div><dt>Who it's for</dt><dd>{p.who}</dd></div>
-      <div><dt>Cost</dt><dd>Free to use</dd></div>
+      {!p.client && <div><dt>Cost</dt><dd>Free to use</dd></div>}
     </dl>
     {seo && <section class="cs-sec" aria-labelledby="h-faq"><h2 id="h-faq">Questions about {p.name}</h2><div class="faq">{seo.faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div></section>}
     <section class="block" aria-labelledby="h-more">

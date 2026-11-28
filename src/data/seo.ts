@@ -1,6 +1,15 @@
 /* Search and AI-answer text for each case study. Titles stay under 60 characters with " · David Zatara" added; descriptions under 155. */
 
 export const CASE_SEO: Record<string, { title: string; description: string; faq: { q: string; a: string }[] }> = {
+  'amallana': {
+    title: 'Amal Lana: a website for a healer and author',
+    description: 'How David Zatara designed and built amallana.com, a calm personal site for an aquatic healer and author: her story, her dream and ways to invite her.',
+    faq: [
+      { q: 'What is amallana.com?', a: 'amallana.com is the personal website of Amal Lana, an aquatic healer and author in Flagstaff, Arizona. It shares her story, her warm-water sessions, her dream of the Waves of Hope retreat, a community photo wall and ways to invite her.' },
+      { q: 'Who built amallana.com?', a: "David Zatara designed and built it with Amal Lana as a home of its own, separate from her book's site, thewellbeingofwater.com, so readers, swimmers and hosts can get to know her first." },
+      { q: 'How is amallana.com built?', a: 'Plain HTML, CSS and a little JavaScript, published by Cloudflare Pages, with one settings file for her links, photo wall and shop.' },
+    ],
+  },
   'neighbor-radio': {
     title: 'Neighbor Radio: plain answers about neighbors',
     description: 'How David Zatara created Neighbor Radio, a free site with plain, sourced answers about the faiths, cultures and holidays of the people next door.',

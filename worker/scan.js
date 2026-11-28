@@ -27,6 +27,24 @@ export const PLAIN = {
   'tap-targets': 'Buttons and links are too small or too close together to tap',
   'meta-viewport': "The page blocks zooming on phones",
   'aria-allowed-attr': 'Some accessibility labels are set up incorrectly',
+  'aria-prohibited-attr': 'Some accessibility labels are set up incorrectly',
+  'aria-required-attr': 'Some accessibility labels are missing required details',
+  'aria-valid-attr-value': 'Some accessibility labels have invalid values',
+  'aria-hidden-focus': 'Hidden parts of the page can still be reached with the keyboard',
+  'link-in-text-block': 'Links in text are only shown by color, so some visitors miss them',
+  'duplicate-id-aria': 'Some page elements share the same ID, which confuses screen readers',
+  'landmark-one-main': 'The page has no main area marked for screen readers',
+  'skip-link': "The skip-to-content link doesn't work",
+  'tabindex': 'The keyboard order through the page is out of sequence',
+  'select-name': 'Drop-down menus are missing labels',
+  'input-image-alt': 'Image buttons are missing descriptions',
+  'mainthread-work-breakdown': 'The browser has too much work to do while loading',
+  'bootup-time': 'Scripts take too long to start up',
+  'dom-size': 'The page is built from too many elements',
+  'font-display': 'Text stays invisible while fonts load',
+  'third-party-summary': 'Outside scripts slow the page down',
+  'uses-text-compression': 'Files are sent without compression',
+  'uses-long-cache-ttl': 'Returning visitors download the same files again',
   'list': 'Some lists are built in a way screen readers misread',
   'frame-title': 'Embedded frames are missing titles',
   'video-caption': 'Videos are missing captions',
@@ -71,7 +89,7 @@ export function normalizeSite(input) {
   return host;
 }
 
-const strip = (t) => String(t || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').trim();
+const strip = (t) => String(t || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').trim().replace(/\.$/, '');
 const pct = (x) => (typeof x === 'number' ? Math.round(x * 100) : null);
 
 // Reduces Google's large Lighthouse report to what the page shows. Exported for tests.

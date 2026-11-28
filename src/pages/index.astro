@@ -4,38 +4,41 @@ import Icon from '../components/Icon.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
 import Closing from '../components/Closing.astro';
 import HeroCollage from '../components/HeroCollage.astro';
-import ProjectStrip from '../components/ProjectStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
 import SiteScan from '../components/SiteScan.astro';
-import { SITE, FAQ, PROOF, SERVICES, HOME_FEATURED, UPWORK, AVAILABILITY, UPWORK_PROOF, CREDENTIALS } from '../data/site';
-const faq = FAQ.filter((f) => !f.q.startsWith('Where do the facts') && !f.q.startsWith('Is he still part of the agency'));
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+import { SITE, PROOF, SERVICES, HOME_FEATURED, UPWORK, AVAILABILITY, UPWORK_PROOF } from '../data/site';
 const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`, mainEntity: { '@id': `${SITE.url}/#david` } };
 ---
-<Base title="David Zatara · Product designer and developer" description="David Zatara designs and builds web apps, AI tools and websites in Flagstaff, Arizona, with eleven years of agency work for physicians behind him." schema={[profile, faqSchema]}>
+<Base title="David Zatara · Product designer and developer" description="David Zatara is a product designer and developer in Flagstaff, Arizona. He designs and builds web apps, AI tools and websites, with a fixed quote before any work starts." schema={[profile]}>
   <div class="wrap">
     <section class="hero hero2" aria-labelledby="h1">
       <div class="hero-text">
         <div class="byline">
           <img src="/david-zatara.jpg" alt="David Zatara" width="56" height="56" loading="eager" decoding="async" />
-          <p><b>Product designer and developer</b><span>Flagstaff, Arizona · Mountain Time</span></p>
+          <p><b>David Zatara</b><span>Flagstaff, Arizona · Mountain Time</span></p>
           {AVAILABILITY.open && <p class="avail"><span class="dot" aria-hidden="true"></span><span>{AVAILABILITY.text}</span><small>Updated {AVAILABILITY.updated}</small></p>}
         </div>
         <h1 id="h1">Your idea, built. Your website, fixed. <em class="hl">Your busywork, automated.</em></h1>
-        <p class="lede">David Zatara is a product designer and developer who takes you from first conversation to launch, with a fixed quote before any work starts. Fifteen years in engineering, operations and his own agency stand behind it.</p>
+        <p class="lede">David Zatara is a product designer and developer who takes you from first conversation to launch, with a fixed quote before any work starts.</p>
         <div class="hero-cta"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
-        <p class="hero-alt">From Upwork? <a href={UPWORK} target="_blank" rel="noopener">Hire him there</a> so your contract stays protected. Want to check your site first? <a href="/tools/">Get your free score</a>.</p>
       </div>
       <HeroCollage />
     </section>
-    <ul class="proof" aria-label="At a glance">{PROOF.map(([big, label, href]) => <li><a href={href}><b>{big}</b><span>{label}</span></a></li>)}</ul>
-    {UPWORK_PROOF.show ? (
+    <section class="why" aria-labelledby="h-why">
+      <img class="why-photo" src="/david-zatara.jpg" alt="David Zatara" width="300" height="375" loading="eager" decoding="async" />
+      <div>
+        <p class="kick">Why he works this way</p>
+        <h2 id="h-why">Build it well for paying clients. Then offer the same craft free to the people who need it most.</h2>
+        <p>Client projects pay for his time and tools, and for free websites for faith, family, mental health and local help, with no ads, trackers or sign-ups.</p>
+        <ul class="why-facts" aria-label="At a glance">{[PROOF[0], PROOF[2], PROOF[3]].map(([big, label, href]) => <li><a href={href}><b>{big}</b><span>{label}</span></a></li>)}</ul>
+        <a class="go" href="/about/">Read his story <Icon name="arrow" stroke={2} /></a>
+      </div>
+    </section>
+    {UPWORK_PROOF.show && (
       <section class="upw" aria-label="On Upwork">
         <div class="upw-stats"><span><b>{UPWORK_PROOF.rating}</b> rating</span><span><b>{UPWORK_PROOF.jss}</b> Job Success</span><span><b>{UPWORK_PROOF.earned}</b> earned</span><a class="go" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a></div>
         <ul class="upw-quotes">{UPWORK_PROOF.reviews.slice(0, 3).map((r) => <li><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul>
       </section>
-    ) : (
-      <ul class="creds" aria-label="Credentials">{CREDENTIALS.slice(0, 4).map(([k, v]) => <li><b>{k}</b><span>{(v.match(/\d{4}(?:–\d{4})?/) || [''])[0]}</span></li>)}</ul>
     )}
 
     <section class="block home-feat" aria-labelledby="h-feat">
@@ -45,11 +48,6 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
 
     <Testimonials from={0} count={3} />
 
-    <section class="block testsite" aria-labelledby="h-test">
-      <div class="sec-title"><div><p class="kick">Free site check</p><h2 class="h3" id="h-test">How does your website score?</h2><p class="sub">Enter your address for a free accessibility, speed and search score, with the top things to fix.</p></div><a class="go" href="/files/sample-wcag-audit.pdf">See a sample audit <Icon name="down" stroke={2} /></a></div>
-      <SiteScan compact id="scan-home" />
-    </section>
-
     <section class="block" aria-labelledby="h-svc">
       <div class="sec-title"><div><p class="kick">Services</p><h2 class="h3" id="h-svc">What he builds</h2><p class="sub">The same five services he offers on Upwork, each with a fixed quote before work starts.</p></div><a class="go" href="/services/">All services <Icon name="arrow" stroke={2} /></a></div>
       <ul class="svc-tiles svc-tiles2">{SERVICES.map((v) => <li><a class="card svc-tile" href={`/services/#${v.id}`}><span class="mi"><Icon name={v.icon} /></span><b>{v.title}</b><span>{v.line}</span><small class="svc-time">{v.time}</small></a></li>)}
@@ -57,16 +55,10 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       </ul>
     </section>
 
-
-
-
-    <ProjectStrip />
-
-    <section class="block" aria-labelledby="h-faq">
-      <div class="sec-title"><div><p class="kick">Questions</p><h2 class="h3" id="h-faq">Common questions</h2></div></div>
-      <div class="faq">{faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div>
+    <section class="block testsite" aria-labelledby="h-test">
+      <div class="sec-title"><div><p class="kick">Free site check</p><h2 class="h3" id="h-test">How does your website score?</h2><p class="sub">Enter your address for a free accessibility, speed and search score, with the top things to fix.</p></div><a class="go" href="/files/sample-wcag-audit.pdf">See a sample audit <Icon name="down" stroke={2} /></a></div>
+      <SiteScan compact id="scan-home" />
     </section>
-
 
     <section class="block" id="contact" aria-labelledby="h-contact">
       <Closing />

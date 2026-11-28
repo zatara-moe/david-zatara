@@ -1,0 +1,23 @@
+---
+// Filter the case studies by what kind of build they are. /work/?kind=app opens with that kind picked.
+import { KINDS } from '../data/site';
+---
+<div class="tf" id="filter" data-wf>
+  <p class="tf-q" id="wf-q">Show</p>
+  <div class="tf-chips" role="group" aria-labelledby="wf-q">
+    <button type="button" class="tf-chip" data-kind="" aria-pressed="true">All</button>
+    {KINDS.map(([id, label]) => <button type="button" class="tf-chip" data-kind={id} aria-pressed="false">{label}</button>)}
+  </div>
+  <p class="sr-only" aria-live="polite" data-wf-status></p>
+</div>
+<script is:inline>
+(function () { var r = document.querySelector('[data-wf]'); if (!r) return;
+  var chips = r.querySelectorAll('.tf-chip'), items = document.querySelectorAll('[data-kinds]'), st = r.querySelector('[data-wf-status]');
+  function pick(k) { chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.kind === k)); });
+    var n = 0; items.forEach(function (li) { var on = !k || li.dataset.kinds.split(' ').indexOf(k) > -1; li.hidden = !on; if (on) n++; });
+    var g = document.querySelector('.fgrid3'); if (g) g.classList.toggle('odd', n % 2 === 1);
+    st.textContent = n + (n === 1 ? ' project' : ' projects') + ' shown.';
+    var u = new URL(location.href); if (k) u.searchParams.set('kind', k); else u.searchParams.delete('kind'); history.replaceState(null, '', u); }
+  chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.dataset.kind); }); });
+  var q = new URLSearchParams(location.search).get('kind'); if (q && r.querySelector('.tf-chip[data-kind="' + q + '"]')) pick(q); })();
+</script>

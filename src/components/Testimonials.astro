@@ -10,7 +10,6 @@ const items = TESTIMONIALS.slice(from, from + count);
   <ul class="said-list">
     {items.map((t) => (
       <li class="card said-card">
-        <span class="said-stars" aria-label="Five out of five stars">★★★★★</span>
         <blockquote>“{t.quote}”</blockquote>
         <cite><b>{t.who}</b><span>{t.role}</span></cite>
       </li>

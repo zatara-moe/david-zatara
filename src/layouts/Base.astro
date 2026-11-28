@@ -37,8 +37,7 @@ const graph = [person, website, ...schema];
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="author" content="David Zatara" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:type" content="website" />
@@ -58,7 +57,7 @@ const graph = [person, website, ...schema];
   <script is:inline>
     (function(){var r=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
     var s=g('dz-size');if(s==='t2'||s==='t3')r.classList.add(s);if(g('dz-easy')==='1')r.classList.add('easy');
-    var d=g('dz-dark');if(d==='1')r.dataset.theme='dark';else if(d==='0')r.dataset.theme='light';})();
+    var d=g('dz-dark');r.dataset.theme=d==='1'?'dark':'light';})();
   </script>
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 </head>
@@ -73,8 +72,8 @@ const graph = [person, website, ...schema];
       <nav class="menu" aria-label="Main">
         {nav.map((n) => <a class={n.minor ? 'nav-minor' : n.href === '/' ? 'nav-home' : undefined} href={n.href} aria-label={n.short ? n.label : undefined} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm" data-t={n.short} aria-hidden="true"></span></> : n.label}</a>)}
         <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Display settings: text size, reading and theme" title="Display settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><span class="mb-ico" aria-hidden="true"></span>Menu</button>
-        <a class="btn mail-btn" href="/start/">Start a project</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><span class="mb-ico" aria-hidden="true"></span><span class="mb-t">Menu</span></button>
+        <a class="btn mail-btn" href="/start/">Start<span class="cta-long">&nbsp;a project</span></a>
       </nav>
       <nav class="mnav" id="mnav" aria-label="All pages" hidden>
         <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>

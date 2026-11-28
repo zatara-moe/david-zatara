@@ -23,7 +23,7 @@ export const GITHUB = 'https://github.com/zatara-moe';
 export const PROOF: [string, string, string][] = [
  ['15 years', 'in engineering, data and business', '/about/#timeline'],
  ['100+', 'agency clients, mostly physicians across Southern California', '/about/#part-build'],
- ['14', 'live products and websites you can open today', '/#h-shipped'],
+ ['15', 'live products and websites you can open today', '/work/'],
  ['ADA checks', 'accessibility audits (WCAG 2.2 AA) with a fix for every issue. See a sample', '/files/sample-wcag-audit.pdf'],
 ];
 
@@ -81,7 +81,7 @@ export const SERVICES: Service[] = [
  { id: 'speed', icon: 'chart', title: 'Fix a slow or broken website', line: 'Slow pages, broken phone layouts and forms that stop sending, on WordPress, Wix, Shopify or custom sites.', who: 'Sites that are slow, broken or hard to change', gets: ['A diagnosis with before numbers', 'The fixes, and what each one changed', 'After numbers you can compare', 'A short list of what to watch next'], time: '2 to 7 days', proof: [] },
 ];
 
-export type Project = { shots?: { src: string; alt: string }[]; slug: string; question: string; need: string; seo: string; short: string; name: string; domain: string; shelf: string; icon: string; summary: string; problem: string; fix: string; who: string; part: string; featured: boolean; stats?: string[][]; challenge?: string; did?: string[]; result?: string };
+export type Project = { client?: string; shots?: { src: string; alt: string }[]; slug: string; question: string; need: string; seo: string; short: string; name: string; domain: string; shelf: string; icon: string; summary: string; problem: string; fix: string; who: string; part: string; featured: boolean; stats?: string[][]; challenge?: string; did?: string[]; result?: string };
 export const SHELVES = [
  {
   "id": "faith",
@@ -102,18 +102,25 @@ export const SHELVES = [
   "icon": "book"
  }
 ];
-export const FEATURED = ["churpie", "neighbor-radio", "neighbortable", "hope-for-americans", "moex", "numbers-world", "free-constitution"];
+export const FEATURED = ["churpie", "neighbor-radio", "neighbortable", "amallana", "hope-for-americans", "moex", "numbers-world", "free-constitution"];
 // Studio bright: each project keeps its own brand colour on its card. c = colour, t = text on it (checked for 4.5:1).
 export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[] }> = {
   "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"] },
   "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"] },
   "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"] },
   "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Help finder", did: ["A network of free sites", "One first step", "No trackers"] },
+  "amallana": { c: "#2B2A63", t: "#ffffff", tag: "Personal site", did: ["Her story", "Photo wall", "Invite forms"] },
   "moex": { c: "#FF4757", t: "#1B1B2F", tag: "Autism guides", did: ["Plain-language guides", "Private by design"] },
   "numbers-world": { c: "#6B4FBB", t: "#ffffff", tag: "Numerology, shown step by step", did: ["Calculator", "Shows every step"] },
   "free-constitution": { c: "#B85436", t: "#ffffff", tag: "Know your rights", did: ["Full text", "Search", "Plain English"] },
 };
-export const HOME_FEATURED = ["churpie", "neighbortable", "neighbor-radio", "hope-for-americans"];
+/* What kind of build each featured project is, for the filter on /work. A project can be more than one. */
+export const KINDS: [string, string][] = [['app', 'Web apps'], ['site', 'Websites'], ['auto', 'Automation']];
+export const PROJECT_KINDS: Record<string, string[]> = {
+  'churpie': ['app', 'auto'], 'neighbortable': ['app'], 'numbers-world': ['app'],
+  'neighbor-radio': ['site', 'auto'], 'amallana': ['site'], 'hope-for-americans': ['site'], 'moex': ['site'], 'free-constitution': ['site', 'auto'],
+};
+export const HOME_FEATURED = ["churpie", "neighbortable", "amallana", "neighbor-radio"];
 export const PROJECTS: Project[] = [
 {
  "slug": "churpie",
@@ -341,6 +348,47 @@ export const PROJECTS: Project[] = [
   ],
   "result": "Families and adults get one plain next step instead of a flood of advice."
  },
+{
+ "slug": "amallana",
+ "client": "Amal Lana, an aquatic healer and author in Flagstaff, and the people who swim, read and gather with her",
+ "shots": [
+  {
+   "src": "/shots/amallana.jpg",
+   "alt": "amallana.com home page: Amal Lana, aquatic healer, author and dreamer, pouring water from a clay jar at a spring"
+  },
+  {
+   "src": "/shots/amallana-waves.jpg",
+   "alt": "Waves of Hope: the dream is still becoming, from a drawing to a pool to a vision"
+  },
+  {
+   "src": "/shots/amallana-drops.jpg",
+   "alt": "Drops of Hope: a wall of nature photographs shared by people who love the water"
+  }
+ ],
+ "question": "How do I share decades of water work, a book and a dream in one place?",
+ "need": "community",
+ "seo": "Case study",
+ "short": "A personal site for an aquatic healer and author: her story, her dream, her community and how to invite her.",
+ "name": "Amal Lana",
+ "domain": "amallana.com",
+ "shelf": "family",
+ "icon": "/icons/amallana.png",
+ "summary": "Amal Lana's own home on the web, separate from her book's site: who she is, her warm-water sessions, the Waves of Hope retreat she dreams of, a photo wall from her community, and simple ways to invite her.",
+ "problem": "Her book had a site, but she did not: her sessions, her community and her dream had no single home.",
+ "fix": "One calm site about the person, linked to the book's own site, with forms that go straight to her inbox.",
+ "who": "Amal Lana, an aquatic healer and author in Flagstaff, and the people who swim, read and gather with her.",
+ "part": "Design, page structure, build and launch: pages, forms, the photo wall and the shop setup.",
+ "featured": true,
+ "challenge": "Amal Lana has spent four decades in the water as a healer, wrote a memoir, and has dreamed for years of a warm-water retreat. Her book had its own site, but she, the person, did not.",
+ "did": [
+  "Drew one clear line between two sites: amallana.com is the person, and the book keeps its own site. Each links to the other.",
+  "Gave her story, her sessions, her dream and her community each their own page, with a gentle path from one to the next.",
+  "Built Drops of Hope, a photo wall where people who love the water share nature photographs, with an upload form and permission built in.",
+  "Made invitations simple: readings, conversations and time in warm water, through one form that lands in her inbox.",
+  "Kept her voice and look: watercolor, script lettering and her name in Arabic, أمل لنا, which means hope for us."
+ ],
+ "result": "Amal Lana has one home on the web that looks and sounds like her, and anyone who finds her can book a session, read the book, share a photo or invite her in a few taps."
+},
  {
   "slug": "free-scripture",
   "shots": [{"src": "/shots/free-scripture.jpg", "alt": "Free Scripture home page: Bible stories, one scene at a time"}, {"src": "/shots/free-scripture-read.jpg", "alt": "John 3 in the World English Bible, with the story told scene by scene beside it"}],
@@ -1043,6 +1091,27 @@ export type Story = {
   proof?: { title: string; rows: [string, number][]; note: string; source: string; url: string };
 };
 export const STORY: Record<string, Story> = {
+ "amallana": {
+  hook: "One home for the healer, the author and the dreamer.",
+  promise: "amallana.com tells Amal Lana's story and gives everyone who finds her a clear next step: book a session, read the book, share a photo or invite her.",
+  momentsTitle: "Made for the people who find her",
+  moments: [
+   ["heart", "Someone wants time in warm water", "Sessions link straight to her booking site."],
+   ["book", "A reader finishes her book", "They meet the author and the rest of her work."],
+   ["home", "A friend wants to help her dream", "Waves of Hope tells the story and three ways to help."],
+   ["star", "A host wants her to speak", "One invite form for readings, talks and sessions."]
+  ],
+  problem: "Her book had its own site, but Amal Lana herself had no home on the web. Her sessions, her community and her dream were scattered or missing.",
+  insight: "Readers, swimmers and hosts all want the same thing first: to know the person. Give her a site about her, and let the book keep its own.",
+  built: [
+   "amallana.com is the person and the book keeps its own site, and each links to the other.",
+   "Her story, her sessions, her dream and her community each have their own page, with a gentle path from one to the next.",
+   "Drops of Hope is a photo wall where people who love the water share nature photographs, with an upload form and permission built in.",
+   "One invite form covers readings, conversations and time in warm water, and lands in her inbox."
+  ],
+  hood: ["Plain HTML, CSS and a little JavaScript, with no build step to break. Cloudflare Pages publishes every push from GitHub Desktop.", "One small Python script writes the menu and footer into every page, so a change happens in one place.", "One settings file holds her email, links, photo wall and shop items. Add a product and Shop appears in the menu on its own.", "Forms go straight to her inbox, and a short privacy page says exactly what is collected."],
+  result: "Amal Lana has one home on the web that looks and sounds like her."
+ },
  "churpie": {
   video: { src: "/media/churpie-reel.mp4", poster: "/media/churpie-reel-poster.jpg", title: "A finished reel", text: "This is what the recipient gets: every clip framed, leveled and labeled with a name, stitched into one reel. The host didn't edit a thing. (Demo clips, shown without sound.)" },
   hook: "One link. Everyone records. The reel edits itself.",
@@ -1404,6 +1473,7 @@ export const PROJECT_TOOLS: Record<string, string[]> = {
   'neighbor-radio': ['astro', 'typescript', 'vercel', 'github'],
   'hope-for-americans': ['nextdotjs', 'react', 'typescript', 'tailwindcss', 'cloudflare'],
   'moex': ['html5', 'css', 'javascript', 'pwa'],
+  'amallana': ['html5', 'css', 'javascript', 'python', 'cloudflarepages', 'github'],
   'numbers-world': ['astro', 'typescript', 'cloudflare'],
   'free-constitution': ['html5', 'css', 'javascript'],
 };

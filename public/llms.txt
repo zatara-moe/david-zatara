@@ -30,6 +30,7 @@ Key facts:
 
 - [Neighbor Radio](https://davidzatara.com/work/neighbor-radio/): plain, sourced answers about the faiths, cultures and holidays of the people next door. Every file is checked against one schema on each build and before every admin save. Live site: https://neighborradio.com/
 - [Hope for Americans](https://davidzatara.com/work/hope-for-americans/): one front door to free websites for faith, family and local help. Built with Next.js 15, where one data file drives every page, the sitemap and the schema. Live site: https://hopeforamericans.net/
+- [Amal Lana](https://davidzatara.com/work/amallana/): the personal website of an aquatic healer and author: her story, her warm-water sessions, her Waves of Hope dream, a community photo wall and ways to invite her. Plain HTML published by Cloudflare Pages. Live site: https://amallana.com/
 - [MOEx](https://davidzatara.com/work/moex/): free, private guides for neurodivergent kids, parents and adults. It runs on plain code, and everything stays on the visitor's device. Live site: https://ilovemoe.com/
 - [Free Constitution](https://davidzatara.com/work/free-constitution/): the founding documents in full with plain-English text beside them. A Python build stops if a single link breaks. Live site: https://freeconstitution.org/
 - [Numbers World](https://davidzatara.com/work/numbers-world/): free numerology with every step of the math shown. The calculation engine is written in TypeScript, and pages send no JavaScript to the browser by default. Live site: https://numbersworld.org/
