@@ -7,7 +7,7 @@ import Moments from '../../components/Moments.astro';
 import Dial from '../../components/Dial.astro';
 import Gallery from '../../components/Gallery.astro';
 import Sources from '../../components/Sources.astro';
-import { SITE, GROUPS, PROJECTS, STORY, FEATURED, type Project } from '../../data/site';
+import { BRAND, SITE, GROUPS, PROJECTS, STORY, FEATURED, type Project } from '../../data/site';
 import { CASE_SEO } from '../../data/seo';
 import { EVIDENCE } from '../../data/evidence';
 import Evidence from '../../components/Evidence.astro';
@@ -48,7 +48,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <a class="btn" href={`https://${p.domain}`} target="_blank" rel="noopener">Open {p.name} <Icon name="out" stroke={2} /></a>
       {st ? <p class="lede"><span class="hook big">{st.hook}</span>{st.promise}</p> : <p class="lede"><span class="quote-h">“{p.question}”</span><br />{p.summary}</p>}
     </section>
-    {p.shots?.length ? <Gallery shots={p.shots} name={p.name} /> : null}
+    {p.shots?.length ? <Gallery shots={p.shots} name={p.name} color={BRAND[p.slug]?.c} /> : null}
     {st?.dial && <Dial stations={st.dial} />}
     {st?.moments.length ? (
       <section class="cs-sec"><h2>{st.momentsTitle}</h2><Moments items={st.moments} size="lg" /></section>

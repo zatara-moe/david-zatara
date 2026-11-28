@@ -1,18 +1,22 @@
 ---
+// Featured work as Studio bright tiles: each card carries its project's own colour (--pc) and a sticker for what kind of build it is.
 import Icon from './Icon.astro';
 import SiteIcon from './SiteIcon.astro';
-import { PROJECTS, FEATURED, STORY } from '../data/site';
-import { EVIDENCE } from '../data/evidence';
-const shown = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
-const lead = shown[0]?.slug;
+import { PROJECTS, FEATURED, STORY, BRAND } from '../data/site';
+interface Props { slugs?: string[] }
+const { slugs = FEATURED } = Astro.props;
+const shown = slugs.map((f) => PROJECTS.find((p) => p.slug === f)!).filter(Boolean);
+const odd = shown.length % 2 === 1;
 ---
-<ul class="fgrid2">{shown.map((p) => (
-  <li><a class="card fcase" href={`/work/${p.slug}/`}>
-    {p.shots?.[0] && <span class="fshot"><img src={p.shots[0].src.replace('/shots/', '/shots/sm/')} srcset={`${p.shots[0].src.replace('/shots/', '/shots/sm/')} 800w, ${p.shots[0].src} 1600w`} sizes="(max-width: 760px) 100vw, 50vw" alt={p.shots[0].alt} width="800" height="500" loading="lazy" decoding="async" /></span>}
-    <span class="fbody"><span class="bname"><SiteIcon src={p.icon} size={40} /><span><b>{p.name}</b><small>{p.domain}</small></span></span>
-    <em>{STORY[p.slug]?.hook ?? `“${p.question}”`}</em>
-    {p.slug === lead && STORY[p.slug]?.promise && <span class="fpromise">{STORY[p.slug].promise}</span>}
-    {EVIDENCE[p.slug] && <span class="fstat"><b>{EVIDENCE[p.slug].headline.value}</b><span>{EVIDENCE[p.slug].headline.label}<small>{EVIDENCE[p.slug].headline.source}</small></span></span>}
-    <span class="go">Read the case study <Icon name="arrow" stroke={2} /></span></span>
+<ul class={`fgrid3${odd ? ' odd' : ''}`}>{shown.map((p) => { const b = BRAND[p.slug]; const sm = p.shots?.[0]?.src.replace('/shots/', '/shots/sm/'); return (
+  <li><a class="ftile" href={`/work/${p.slug}/`} style={b ? `--pc:${b.c};--pt:${b.t}` : undefined}>
+    {p.shots?.[0] && <span class="ftile-shot"><span class="ftile-win"><span class="ftile-bar" aria-hidden="true"><i></i><i></i><i></i><small>{p.domain}</small></span><img src={sm} srcset={`${sm} 800w, ${p.shots[0].src} 1600w`} sizes="(max-width: 760px) 100vw, 50vw" alt={p.shots[0].alt} width="800" height="500" loading="lazy" decoding="async" /></span></span>}
+    <span class="ftile-body">
+      {b && <span class="sticker">{b.tag}</span>}
+      <span class="bname"><SiteIcon src={p.icon} size={40} /><span><b>{p.name}</b><small>{p.domain}</small></span></span>
+      <em>{STORY[p.slug]?.hook ?? p.short}</em>
+      {b && <span class="ftile-did">{b.did.map((d) => <span>{d}</span>)}</span>}
+      <span class="go">Read the case study <Icon name="arrow" stroke={2} /></span>
+    </span>
   </a></li>
-))}</ul>
+); })}</ul>

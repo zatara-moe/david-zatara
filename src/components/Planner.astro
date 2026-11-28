@@ -12,6 +12,7 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
   <p class="kick">Project planner</p>
   <h2 id="plan-h">Plan it in under a minute</h2>
   <p class="plan-sub">Answer four quick questions. You'll get a written brief to send to David, copy, or bring to Upwork.</p>
+  <div class="plan-grid">
   <form class="plan-form" id="planForm" onsubmit="return false">
     <fieldset><legend><span>1</span> What do you need?</legend>
       <div class="plan-opts">{SERVICES.map((v) => <label><input type="radio" name="type" value={v.id} required /><span><Icon name={v.icon} />{v.title}</span></label>)}
@@ -34,16 +35,18 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     </div>
   </form>
 
-  <div class="plan-out" id="planOut" hidden aria-live="polite">
+  <aside class="plan-out is-empty" id="planOut" aria-label="Your project brief">
     <h3>Your project brief</h3>
-    <dl class="plan-brief" id="planBrief"></dl>
+    <p class="plan-empty">Pick what you need and the brief writes itself here as you answer.</p>
+    <div aria-live="polite"><dl class="plan-brief" id="planBrief"></dl></div>
     <div class="plan-gets" id="planGets"></div>
-    <div class="plan-actions">
+    <div class="plan-actions" id="planActions" hidden>
       <a class="btn" id="planSend" href={`mailto:${SITE.email}`}>Send this brief to David <Icon name="arrow" stroke={2} /></a>
       <button type="button" class="btn line" id="planCopy">Copy the brief</button>
       <a class="go" href={UPWORK} target="_blank" rel="noopener">Or hire on Upwork <Icon name="out" stroke={2} /></a>
     </div>
     <p class="plan-note">Nothing is sent until you press send. Your answers stay on this page.</p>
+  </aside>
   </div>
   <script type="application/json" id="planData" set:html={JSON.stringify({ services: data, email: SITE.email })}></script>
 </section>
@@ -66,7 +69,7 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     return lines.join('\n');
   }
   function update() {
-    var t = form.querySelector('input[name="type"]:checked'); if (!t) { out.hidden = true; return; }
+    var t = form.querySelector('input[name="type"]:checked'); if (!t) { out.classList.add('is-empty'); document.getElementById('planActions').hidden = true; return; }
     var s = D.services.find(function (x) { return x.id === t.value; });
     var rows = [['Need', label('type')], ['Starting point', label('stage')], ['Timing', label('timing')], ['Budget', label('budget')], ['What it is', form.elements.what.value.trim()], ['Link', form.elements.link.value.trim()]];
     if (s) rows.splice(1, 0, ['Typical timeline', s.time]);
@@ -74,7 +77,8 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     gets.innerHTML = s ? '<b>What you would get</b><ul>' + s.gets.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>'
       : '<b>Next step</b><ul><li>Send the brief anyway. David will reply with the options that fit.</li></ul>';
     document.getElementById('planSend').href = 'mailto:' + D.email + '?subject=' + encodeURIComponent('Project brief: ' + (label('type') || 'new project')) + '&body=' + encodeURIComponent('Hi David,\n\n' + text() + '\n\nThanks,\n');
-    out.hidden = false;
+    out.classList.remove('is-empty'); document.getElementById('planActions').hidden = false;
+    out.classList.remove('pulse'); void out.offsetWidth; out.classList.add('pulse');
   }
   form.addEventListener('change', update);
   form.addEventListener('input', update);

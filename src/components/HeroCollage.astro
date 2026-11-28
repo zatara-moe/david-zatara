@@ -1,0 +1,35 @@
+---
+// Hero collage: his recent product screens in their own colours. The screen on top links to its case study;
+// the dots show which screen is up and jump to any of them. It advances every 5 seconds, pauses on hover,
+// focus or the pause button, and stays still for visitors who ask for less motion.
+import { PROJECTS, BRAND } from '../data/site';
+const picks = ['churpie', 'neighbortable', 'neighbor-radio', 'moex'].map((s) => PROJECTS.find((p) => p.slug === s)!).filter(Boolean);
+---
+<div class="hc" data-hc>
+  <ul class="hc-stack">{picks.map((p, i) => { const b = BRAND[p.slug]; return (
+    <li class={i === 0 ? 'on' : undefined} style={`--pc:${b.c};--pt:${b.t}`} aria-hidden={i === 0 ? undefined : 'true'}>
+      <a class="hc-link" href={`/work/${p.slug}/`} tabindex={i === 0 ? undefined : '-1'}>
+        <span class="hc-win"><span class="hc-bar" aria-hidden="true"><i></i><i></i><i></i><small>{p.domain}</small></span><img src={p.shots![0].src.replace('/shots/', '/shots/sm/')} alt="" width="800" height="500" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : undefined} /></span>
+        <span class="hc-name">{p.name} <span>· {b.tag}</span><span class="sr-only">, see the case study</span></span>
+      </a>
+    </li>); })}
+  </ul>
+  <div class="hc-ctrl">
+    <button type="button" class="hc-pause" aria-pressed="false" aria-label="Pause the screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/><path class="i-play" d="M4 2l10 6-10 6z" fill="currentColor" hidden/></svg></button>
+    <div class="hc-dots" role="group" aria-label="Choose a screen">{picks.map((p, i) => <button type="button" class="hc-dot" aria-label={`Show ${p.name}`} aria-pressed={i === 0 ? 'true' : 'false'} style={`--pc:${BRAND[p.slug].c}`}></button>)}</div>
+  </div>
+  <span class="hc-avail"><span class="dot" aria-hidden="true"></span>Taking new projects</span>
+  <button type="button" class="hc-audit" data-run-audit>Audit this page live <span aria-hidden="true">↓</span></button>
+</div>
+<script is:inline>
+  (function () { var hc = document.querySelector('[data-hc]'); if (!hc) return;
+    var items = hc.querySelectorAll('.hc-stack li'), dots = hc.querySelectorAll('.hc-dot'), pb = hc.querySelector('.hc-pause'), n = items.length, cur = 0, t = null, hold = false, paused = false;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) { paused = true; pb.hidden = true; }
+    function show(i) { cur = (i + n) % n; items.forEach(function (li, k) { var on = k === cur; li.classList.toggle('on', on); on ? li.removeAttribute('aria-hidden') : li.setAttribute('aria-hidden', 'true'); var a = li.querySelector('a'); on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'); dots[k].setAttribute('aria-pressed', String(on)); }); }
+    function tick() { clearInterval(t); t = setInterval(function () { if (!paused && !hold && !document.hidden) show(cur + 1); }, 5000); }
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); tick(); }); });
+    pb.addEventListener('click', function () { paused = !paused; pb.setAttribute('aria-pressed', String(paused)); pb.setAttribute('aria-label', paused ? 'Play the screens' : 'Pause the screens'); pb.querySelector('.i-pause').toggleAttribute('hidden', paused); pb.querySelector('.i-play').toggleAttribute('hidden', !paused); });
+    hc.addEventListener('mouseenter', function () { hold = true; }); hc.addEventListener('mouseleave', function () { hold = false; });
+    hc.addEventListener('focusin', function () { hold = true; }); hc.addEventListener('focusout', function () { hold = false; });
+    tick(); })();
+</script>

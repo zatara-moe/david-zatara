@@ -2,47 +2,47 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
-import Gift from '../components/Gift.astro';
 import Closing from '../components/Closing.astro';
-import Sources from '../components/Sources.astro';
 import PathPicker from '../components/PathPicker.astro';
 import LiveAudit from '../components/LiveAudit.astro';
-import StatCard from '../components/StatCard.astro';
-import LessonCard from '../components/LessonCard.astro';
-import { SITE, PROJECTS, IDEAS, LESSONS, GROUPS, FAQ, YES, PROOF, SERVICES } from '../data/site';
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+import HeroCollage from '../components/HeroCollage.astro';
+import ProjectStrip from '../components/ProjectStrip.astro';
+import { SITE, FAQ, PROOF, SERVICES, HOME_FEATURED, UPWORK } from '../data/site';
+const faq = FAQ.filter((f) => !f.q.startsWith('Where do the facts'));
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`, mainEntity: { '@id': `${SITE.url}/#david` } };
 ---
 <Base title="David Zatara · Product designer and developer" description="David Zatara designs and builds web apps, AI tools and websites in Flagstaff, Arizona, with eleven years of agency work for physicians behind him." schema={[profile, faqSchema]}>
   <div class="wrap">
-    <section class="hero" aria-labelledby="h1">
-      <div>
+    <section class="hero hero2" aria-labelledby="h1">
+      <div class="hero-text">
+        <p class="kick">Product designer and developer · Flagstaff, Arizona</p>
         <h1 id="h1">David Zatara designs and builds <em class="hl">web apps, AI tools and websites</em> people actually use.</h1>
-        <p class="lede">He is a product designer and developer in Flagstaff, Arizona, with fifteen years in engineering, data and business, including eleven years building websites for physicians across Southern California. He takes products from first sketch to launch, and fixes the ones already live.</p>
+        <p class="lede">Fifteen years in engineering, data and business, including eleven years building websites for physicians across Southern California. He takes products from first sketch to launch, and fixes the ones already live.</p>
         <PathPicker />
       </div>
+      <HeroCollage />
     </section>
-  </div>
-  <div class="wrap">
     <ul class="proof" aria-label="At a glance">{PROOF.map(([big, label]) => <li><b>{big}</b><span>{label}</span></li>)}</ul>
 
-
     <section class="block" aria-labelledby="h-feat">
-      <div class="sec-title"><div><h2 class="h3" id="h-feat">Featured work</h2><p class="sub">Products and websites he designed and built. Open any of them to see the problem, the build and the result.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
-      <FeaturedGrid />
+      <div class="sec-title"><div><p class="kick">Work</p><h2 class="h3" id="h-feat">Featured work</h2><p class="sub">Products and websites he designed and built. Open any of them to see the problem, the build and the result.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
+      <FeaturedGrid slugs={HOME_FEATURED} />
     </section>
 
     <LiveAudit />
 
     <section class="block" aria-labelledby="h-svc">
-      <div class="sec-title"><div><h2 class="h3" id="h-svc">What he builds</h2><p class="sub">The same five services he offers on Upwork, each with a fixed quote before work starts.</p></div><a class="go" href="/services/">All services <Icon name="arrow" stroke={2} /></a></div>
-      <ul class="svc-tiles">{SERVICES.map((v) => <li><a class="card svc-tile" href={`/services/#${v.id}`}><span class="mi"><Icon name={v.icon} /></span><b>{v.title}</b><span>{v.line}</span></a></li>)}</ul>
+      <div class="sec-title"><div><p class="kick">Services</p><h2 class="h3" id="h-svc">What he builds</h2><p class="sub">The same five services he offers on Upwork, each with a fixed quote before work starts.</p></div><a class="go" href="/services/">All services <Icon name="arrow" stroke={2} /></a></div>
+      <ul class="svc-tiles svc-tiles2">{SERVICES.map((v) => <li><a class="card svc-tile" href={`/services/#${v.id}`}><span class="mi"><Icon name={v.icon} /></span><b>{v.title}</b><span>{v.line}</span><small class="svc-time">{v.time}</small></a></li>)}
+        <li><a class="svc-tile svc-tile-cta" href="/start/"><b>Not sure which?</b><span>Answer four quick questions and get a written brief to send.</span><span class="go">Plan it in a minute <Icon name="arrow" stroke={2} /></span></a></li>
+      </ul>
     </section>
 
-    <section class="who" id="who" aria-label="Who David is">
+    <section class="block who" id="who" aria-labelledby="h-who">
       <div class="card who-card">
-        <img class="who-photo" src="/david-zatara.jpg" alt="David Zatara" width="300" height="375" loading="eager" />
-        <div class="who-text"><p class="kick">Who he is</p><h2>David is an engineer who always checks the count.</h2></div>
+        <img class="who-photo" src="/david-zatara.jpg" alt="David Zatara" width="300" height="375" loading="lazy" />
+        <div class="who-text"><p class="kick">Who he is</p><h2 id="h-who">David is an engineer who always checks the count.</h2></div>
         <ul>
           <li><b>Then</b><span>He worked on drill sites, ran a marketing agency for physicians for eleven years, worked on UNICEF campaigns and improved operations at a telecom company.</span></li>
           <li><b>Now</b><span>He designs and builds web apps, AI tools and websites for clients, and free websites with the Hope for Americans volunteers, including Neighbor Radio.</span></li>
@@ -52,35 +52,19 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       </div>
     </section>
 
-    <section class="block" id="start" aria-labelledby="h-lessons">
-      <p class="chapter">Part 1 · Where it started</p>
-      <div class="sec-title"><div><h2 class="h3" id="h-lessons">Fifteen years, three lessons</h2><p class="sub">Each job taught him one habit he still uses on every project.</p></div><a class="go" href="/story/">Read the full story <Icon name="arrow" stroke={2} /></a></div>
-      <div class="lessons">{LESSONS.map((l, i) => <LessonCard l={l} idea={IDEAS[l.idea]} n={i + 1} />)}</div>
-    </section>
-
-    <section class="block" aria-labelledby="h-turn">
-      <p class="chapter">Part 2 · The turn</p>
-      <div class="gift-panel">
-        <div class="gift-text">
-          <h2 id="h-turn">Freely you received. Freely give.</h2>
-          <p>For eleven years, David's agency built and marketed websites for physicians. In that time he watched nearly everything online turn into a subscription, even the sites people reach for in a hard moment: a prayer, a parenting answer, help after a diagnosis. Nobody should need a credit card to get in.</p>
-          <p>So he builds two kinds of things. Client work is paid. That is his job, and it pays for his time and tools. The free work is for those hard moments: scripture, family and mental health, local help, the founding documents. No ads, no trackers, no sign-ups, because they aren't businesses.</p>
-          <p>Through Sherwood Digital, the tech corner of Digital Lutheran Church, he also helps congregations publish in their own name. It runs on volunteers and tips through the church, and it never sends a bill.</p>
-          <a class="btn gift-btn" href="https://sherwooddigital.org/" target="_blank" rel="noopener">See Sherwood Digital <Icon name="out" stroke={2} /></a>
-        </div>
-        <Gift />
+    <section class="block" id="h-turn" aria-labelledby="h-two">
+      <div class="two-kinds">
+        <div><p class="kick">How it works</p><h2 class="h3" id="h-two">Two kinds of work</h2><p class="sub">Paid client work pays for his time and tools. It also makes the free work possible.</p></div>
+        <div class="card two-k paid"><span class="sticker">Paid</span><b>Client work</b><p>Web apps, AI tools, websites, accessibility and speed fixes, with a written plan and a fixed quote. Hire him directly or on Upwork.</p><a class="go" href="/services/">See the services <Icon name="arrow" stroke={2} /></a></div>
+        <div class="card two-k free"><span class="sticker">Free</span><b>Websites for hard moments</b><p>Scripture, family and mental health, local help and the founding documents. No ads, no trackers, no sign-ups, because they aren't businesses. Through Sherwood Digital, the tech corner of Digital Lutheran Church, he also helps congregations publish in their own name.</p><a class="go" href="https://sherwooddigital.org/" target="_blank" rel="noopener">See Sherwood Digital <Icon name="out" stroke={2} /></a></div>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="h-data">
-      <p class="chapter">Part 3 · Checking the count</p>
-      <div class="sec-title"><div><h2 class="h3" id="h-data">The drill-site habit, put to work</h2><p class="sub">Before you trust a number, ask who got counted. Every answer David publishes names the sources it was checked against.</p></div><a class="go" href="/how-numbers-are-checked/">How a number gets checked <Icon name="arrow" stroke={2} /></a></div>
-      <Sources compact />
-    </section>
+    <ProjectStrip />
 
     <section class="block" aria-labelledby="h-faq">
-      <div class="sec-title"><div><h2 class="h3" id="h-faq">Questions</h2><p class="sub">Here are quick answers about David and his work.</p></div></div>
-      <div class="faq">{FAQ.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div>
+      <div class="sec-title"><div><p class="kick">Questions</p><h2 class="h3" id="h-faq">Quick answers</h2></div></div>
+      <div class="faq">{faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div>
     </section>
 
     <section class="block" id="contact" aria-labelledby="h-contact">

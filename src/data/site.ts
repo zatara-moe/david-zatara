@@ -65,6 +65,17 @@ export const SHELVES = [
  }
 ];
 export const FEATURED = ["churpie", "neighbor-radio", "neighbortable", "hope-for-americans", "moex", "numbers-world", "free-constitution"];
+// Studio bright: each project keeps its own brand colour on its card. c = colour, t = text on it (checked for 4.5:1).
+export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[] }> = {
+  "churpie": { c: "#D4266A", t: "#ffffff", tag: "Web app", did: ["Product design", "Video recording", "Auto-edited reels"] },
+  "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Web app", did: ["Product design", "Giving board", "Direct gifts"] },
+  "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Free site", did: ["Audio stories", "Plain answers", "Sourced"] },
+  "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Free sites", did: ["A network of free sites", "One first step", "No trackers"] },
+  "moex": { c: "#FF4757", t: "#1B1B2F", tag: "Free site", did: ["Plain-language guides", "Private by design"] },
+  "numbers-world": { c: "#6B4FBB", t: "#ffffff", tag: "Free site", did: ["Calculator", "Shows every step"] },
+  "free-constitution": { c: "#B85436", t: "#ffffff", tag: "Free site", did: ["Full text", "Search", "Plain English"] },
+};
+export const HOME_FEATURED = ["churpie", "neighbortable", "neighbor-radio", "hope-for-americans"];
 export const PROJECTS: Project[] = [
 {
  "slug": "churpie",
@@ -654,7 +665,7 @@ export const PARTS = [
   "years": "2011\u20132016",
   "from": 2011,
   "to": 2014,
-  "color": "--p1",
+  "color": "--era1",
   "idea": "A few samples stand in for ground you never see. Learn how far to trust them.",
   "rows": [
    {
@@ -686,7 +697,7 @@ export const PARTS = [
   "years": "2014\u20132019",
   "from": 2014,
   "to": 2019,
-  "color": "--p2",
+  "color": "--era2",
   "idea": "You can't write good steps for a job you've never done.",
   "rows": [
    {
@@ -728,7 +739,7 @@ export const PARTS = [
   "years": "2019\u20132024",
   "from": 2019,
   "to": 2024,
-  "color": "--p3",
+  "color": "--era3",
   "idea": "Measure what happens between teams, not only inside them.",
   "rows": [
    {
@@ -770,7 +781,7 @@ export const PARTS = [
   "years": "2024\u2013now",
   "from": 2024,
   "to": 2027,
-  "color": "--p4",
+  "color": "--era4",
   "idea": "Build it well. Then offer it free to the people who need it most.",
   "rows": [
    {

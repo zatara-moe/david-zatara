@@ -6,11 +6,11 @@ import Icon from './Icon.astro';
 import { SERVICES, UPWORK, PROJECTS, BIO } from '../data/site';
 const churpie = PROJECTS.find((p) => p.slug === 'churpie');
 const paths = [
-  { id: 'new', icon: 'home', label: "I'm new here", href: '/story/' },
-  { id: 'test', icon: 'eye', label: 'Test my website', href: '/tools/' },
-  { id: 'upwork', icon: 'check', label: 'I found David on Upwork', href: '/services/' },
-  { id: 'project', icon: 'brief', label: 'I have a project', href: '/start/' },
-  { id: 'press', icon: 'book', label: "I'm writing about David", href: '/press/' },
+  { id: 'new', icon: 'home', label: 'New here', href: '/story/' },
+  { id: 'test', icon: 'eye', label: 'Test my site', href: '/tools/' },
+  { id: 'upwork', icon: 'check', label: 'From Upwork', href: '/services/' },
+  { id: 'project', icon: 'brief', label: 'Have a project', href: '/start/' },
+  { id: 'press', icon: 'book', label: 'Press', href: '/press/' },
 ];
 ---
 <div class="pp" id="pp" data-pp>
@@ -83,11 +83,14 @@ const paths = [
   try { saved = sessionStorage.getItem('dz-path'); } catch (e) {}
   var start = q || saved;
   if (start) pick(start, false);
-  root.addEventListener('click', function (e) {
+  document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-run-audit]'); if (!b) return;
     var a = document.getElementById('live-audit'); if (!a) { location.href = '/tools/#live-audit'; return; }
-    a.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    var run = a.querySelector('[data-audit-run]'); if (run) setTimeout(function () { run.click(); }, 400);
+    var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches, run = a.querySelector('[data-audit-run]'), fired = false;
+    // Start the audit only once scrolling has stopped, so the checker measures colors where they actually sit.
+    var go = function () { if (fired || !run) return; fired = true; window.removeEventListener('scrollend', go); setTimeout(function () { run.click(); }, 150); };
+    if (smooth && 'onscrollend' in window) { window.addEventListener('scrollend', go); setTimeout(go, 2500); } else { setTimeout(go, smooth ? 1200 : 50); }
+    a.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
   });
 })();
 </script>

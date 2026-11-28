@@ -30,6 +30,11 @@ const apps = live.map((t) => ({ '@context': 'https://schema.org', '@type': 'WebA
         </div>
         <div class="card tool-frame">
           <iframe src={t.embed} title={t.name} loading="lazy" data-tool={t.id} height="1400"></iframe>
+          <div class="tool-fallback" data-fallback={t.id} hidden>
+            <span class="mi"><Icon name={t.icon} /></span>
+            <div><b>The {t.name.toLowerCase()} opens on Sherwood Digital</b><p>It didn't load inside this page. It works the same on its own page, free and with no sign-up.</p></div>
+            <a class="btn" href={t.url} target="_blank" rel="noopener">Open the {t.name.toLowerCase()} <Icon name="out" stroke={2} /></a>
+          </div>
           <noscript><p class="tool-alt">The tool needs JavaScript. <a href={t.url}>Open it on Sherwood Digital</a>.</p></noscript>
         </div>
         {t.built && <p class="tool-built"><b>How it's built:</b> {t.built}</p>}
@@ -61,7 +66,14 @@ const apps = live.map((t) => ({ '@context': 'https://schema.org', '@type': 'WebA
     window.addEventListener('message', function (e) {
       if (e.origin !== 'https://sherwooddigital.org' || !e.data || e.data.type !== 'sd-embed-height') return;
       var f = document.querySelector('iframe[data-tool="' + e.data.tool + '"]');
-      if (f && e.data.height > 200) f.style.height = (e.data.height + 4) + 'px';
+      if (f && e.data.height > 200) { f.dataset.ok = '1'; f.style.height = (e.data.height + 4) + 'px';
+        if (f.hidden) { f.hidden = false; f.removeAttribute('aria-hidden'); f.removeAttribute('tabindex'); var fb = document.querySelector('[data-fallback="' + e.data.tool + '"]'); if (fb) fb.hidden = true; f.parentNode.classList.remove('is-fallback'); } }
     });
+    // If a tool hasn't reported in a few seconds after it scrolls into view, offer the full page instead of an empty box.
+    (function () { var fs = document.querySelectorAll('iframe[data-tool]'); if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; io.unobserve(en.target); var f = en.target;
+        setTimeout(function () { if (f.dataset.ok) return; var fb = document.querySelector('[data-fallback="' + f.dataset.tool + '"]'); if (!fb) return;
+          f.hidden = true; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; fb.hidden = false; f.parentNode.classList.add('is-fallback'); }, 6000); }); }, { rootMargin: '200px' });
+      fs.forEach(function (f) { io.observe(f); }); })();
   </script>
 </Base>
