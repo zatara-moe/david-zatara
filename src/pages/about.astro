@@ -28,8 +28,9 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
 
     <section class="ab-panel" id="timeline" role="tabpanel" aria-labelledby="tab-timeline">
       <CareerTimeline id="ctl-about" />
-      <h2 class="h3 ab-sub">The full story, year by year</h2>
-      <p class="sub">Tap any line to read more. Some jobs ran at the same time, so a few dates overlap.</p>
+      <details class="story-more" id="story">
+      <summary><h2 class="h3 ab-sub" style="display:inline;margin:0">Read the full story, year by year</h2></summary>
+      <p class="sub">The same career in four chapters, with what each one taught him. Tap any line to read more.</p>
     <div class="bandbox" style="margin-top:16px"><Band base="/about/" /></div>
     <div class="parts">
       {PARTS.map((p) => (
@@ -47,7 +48,8 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
         </section>
       ))}
     </div>
-    <p class="legend">Some jobs ran at the same time, so a few dates overlap. A larger dot marks a turning point.</p>
+    <p class="legend">A larger dot marks a turning point.</p>
+      </details>
     </section>
 
     <section class="ab-panel" id="method" role="tabpanel" aria-labelledby="tab-method">
@@ -74,11 +76,12 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
 
     <section class="ab-panel" id="press" role="tabpanel" aria-labelledby="tab-press">
     <section class="block" aria-labelledby="h-kit">
-      <h2 class="h3" id="h-kit">Headshot and logo</h2>
+      <h2 class="h3" id="h-kit">Resume, headshot and logo</h2>
       <p class="sub">You are free to use these when you write about David or his work.</p>
       <div class="kit">
         <a class="card kit-item" href="/david-zatara.jpg" download="david-zatara.jpg"><img src="/david-zatara.jpg" alt="David Zatara headshot" width="300" height="375" /><span><b>Headshot</b><em>JPG · black and white · free to use</em></span><Icon name="arrow" stroke={2} /></a>
         <a class="card kit-item" href="/favicon.svg" download="david-zatara-mark.svg"><span class="kit-mark"><Mark size={96} /></span><span><b>Mark</b><em>SVG · electric blue and ink</em></span><Icon name="arrow" stroke={2} /></a>
+        <a class="card kit-item" href="/files/david-zatara-resume.pdf" download="david-zatara-resume.pdf"><span class="kit-name"><b class="wm">Resume</b><i>One page · updated November 2026</i></span><span><b>Resume</b><em>PDF · roles, skills and education</em></span><Icon name="arrow" stroke={2} /></a>
         <div class="card kit-item"><span class="kit-name"><b class="wm">David Zatara</b><i>Product designer / Developer / Data scientist</i></span><span><b>Name and roles</b><em>Rubik Bold, with Plus Jakarta Sans for text</em></span></div>
       </div>
     </section>
@@ -122,7 +125,7 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
       tabs.forEach(function (t, i) { t.addEventListener('click', function (e) { e.preventDefault(); var id = t.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); show(id); });
         t.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length], id = n.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); show(id, true); }); });
       function fromHash() { var h = location.hash.slice(1); if (ids.indexOf(h) > -1) return show(h);
-        var el = h && document.getElementById(h); if (el) { var p = el.closest('.ab-panel'); if (p) { show(p.id); setTimeout(function () { el.scrollIntoView(); }, 0); return; } } show(ids[0]); }
+        var el = h && document.getElementById(h); if (el) { var d = el.closest('details.story-more'); if (d) d.open = true; var p = el.closest('.ab-panel'); if (p) { show(p.id); setTimeout(function () { el.scrollIntoView(); }, 0); return; } } show(ids[0]); }
       window.addEventListener('hashchange', fromHash); fromHash(); })();
   </script>
 </Base>

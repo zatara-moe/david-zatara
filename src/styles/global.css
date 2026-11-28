@@ -21,7 +21,7 @@
   --f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --d:"Rubik","Plus Jakarta Sans",system-ui,sans-serif;
   --m:var(--f);
-  --rc:20px;--rb:12px;
+  --rc:16px;--rb:12px;
   --max:76rem;--gutter:clamp(20px,5vw,56px);
   --sec:clamp(72px,8vw,120px);--sec-sm:clamp(48px,5vw,72px);--head-gap:clamp(24px,2.5vw,36px);
 }
@@ -62,10 +62,6 @@ mark{background:linear-gradient(transparent 74%,var(--hi) 74% 90%,transparent 90
 .h2{font-size:2rem;margin-top:8px}
 .lede{color:var(--ink-2);font-size:1.15rem;max-width:48ch;margin-top:10px}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--rb);font-weight:700;font-size:1rem;background:var(--cobalt);color:var(--on-cobalt);transition:background .15s}
-.btn:hover{background:var(--cobalt-2);color:var(--on-cobalt)}
-.btn.line{background:var(--sky);color:var(--ink);box-shadow:none}
-.btn.line:hover{background:var(--lav)}
 .btn svg,.go svg{width:18px;height:18px;flex:none}
 .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--link);min-height:44px}
 .go svg{transition:transform .15s}.go:hover svg{transform:translateX(3px)}
@@ -523,7 +519,6 @@ p,li,dd{text-wrap:pretty}
 .ihead small{font-size:.88rem;font-weight:650;color:var(--ink-3);letter-spacing:.01em}
 .statc small,.mini small{font-size:var(--fs-label);letter-spacing:.08em}
 .statc .big,.stat b,.answer .big{letter-spacing:-.02em;font-weight:750}
-.btn{font-weight:650;letter-spacing:.005em}
 .go{font-weight:650}
 .menu a,.foot nav a{font-weight:600}
 .brand b{font-weight:750}
@@ -608,9 +603,6 @@ mark{background:none;color:var(--hi-text)}
 body::before{background:var(--bg)}
 
 /* Buttons */
-.btn{font-weight:600;border-radius:var(--rb)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
-.btn.line:hover{background:var(--card)}
 .go{font-weight:600}
 
 /* Cards: white, soft shadow, no border */
@@ -1680,9 +1672,6 @@ a.card:hover,.related a:hover,.pager a:hover,.tile:hover{box-shadow:var(--shadow
    ===================================================================== */
 h1,h2,h3,.h2,.h3,.brand b,.fbrand b,.closing-h,.proof b,.stat b,.statc .big,.wstats b{font-family:var(--d);font-weight:700;letter-spacing:-.022em}
 h1{letter-spacing:-.03em}
-.btn,.btn.line{border-radius:999px}
-.btn{background:var(--cobalt);color:var(--on-cobalt)}
-.btn:hover{background:var(--cobalt-2);color:var(--on-cobalt)}
 .card{border:1px solid var(--line);box-shadow:none}
 .kick{color:var(--cobalt);font-size:.78rem;letter-spacing:.1em;gap:8px}
 .kick::before{display:block;content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
@@ -1727,9 +1716,6 @@ h1{letter-spacing:-.03em}
 
 /* Picker chips: pills */
 .pp-chips{display:flex;flex-wrap:wrap;gap:8px}
-.pp-chip{width:auto!important;flex:0 0 auto!important;border-radius:999px!important;padding:0 16px!important;min-height:44px}
-.pp-chip[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important}
-.pp-chip[aria-pressed="true"] svg{color:var(--bg)!important}
 .pp-chip svg,.pp-svc svg,.plan-opts span svg,.svc-tile .mi,.svc .mi,.start-card .mi,.tool .mi,.tool-soon .mi{color:var(--cobalt)}
 
 /* Featured tiles in each project's colour */
@@ -1761,10 +1747,6 @@ h1{letter-spacing:-.03em}
 .svc-tiles2 .mi{width:48px;height:48px;border-radius:14px;background:var(--hi-soft);display:grid;place-items:center;margin-bottom:6px}
 .svc-tiles2 .mi svg{width:24px;height:24px}
 .svc-time{justify-self:start;margin-top:6px;font-size:.8rem;font-weight:600;color:var(--ink-2);background:var(--soft);border-radius:999px;padding:4px 10px}
-.svc-tile-cta{background:var(--cobalt);color:#fff;border:0}
-.svc-tile-cta b,.svc-tile-cta .go{color:#fff!important}
-.svc-tile-cta>span:not(.go){color:#ffffffe6!important}
-.svc-tile-cta:hover{background:var(--cobalt-2);color:#fff}
 @media (max-width:900px){.svc-tiles2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:560px){.svc-tiles2{grid-template-columns:1fr!important}}
 
@@ -1901,7 +1883,7 @@ main p a:not(.btn):not(.go){text-decoration:underline;text-underline-offset:2px}
 .fgrid3>li.rv:nth-child(3),.svc-tiles2>li.rv:nth-child(3),.pstrip-list>li.rv:nth-child(3){transition-delay:.12s}
 .fgrid3>li.rv:nth-child(4),.svc-tiles2>li.rv:nth-child(4),.pstrip-list>li.rv:nth-child(4){transition-delay:.18s}
 .btn,.pp-chip,.hc-dot,.menu-btn,.hc-audit,.plan-opts span{transition:transform .12s ease,background .2s,color .2s,box-shadow .2s}
-.btn:active,.pp-chip:active,.menu-btn:active,.plan-opts label:active span{transform:scale(.96)}
+.btn:active{transform:scale(.98)}
 .hc-audit:active{transform:rotate(0) scale(.96)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
@@ -1944,7 +1926,6 @@ html.audit-on .rv,html.audit-on .in{opacity:1!important;transform:none!important
 .hc-stack li{--r:-1deg}.hc-stack li:nth-child(even){--r:1deg}
 .hc-stack li::before{transform:translate(16px,16px)}
 .hc-name{transform:rotate(-1deg);left:3%;bottom:-5%}
-.sticker{transform:rotate(-1deg)}
 .who-photo{transform:rotate(-1deg)}
 
 /* Hero: screen in the box, every corner of it visible from the top left */
@@ -2179,3 +2160,118 @@ a:hover .logo,button:hover .logo{color:var(--brand,var(--ink))}
 .said-card cite span{color:var(--ink-2)}
 :root[data-theme="dark"] .said-stars{color:var(--hi-text)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .said-stars{color:var(--hi-text)}}
+
+/* Career timeline: key, overlap note, single-year markers (no era strip) */
+.ctl-legend{list-style:none;margin:14px 0 0 calc(var(--lab) + var(--labgap));padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;color:var(--ink-2)}
+.ctl-legend li{display:inline-flex;align-items:center;gap:8px}
+.ctl-legend i{width:22px;height:10px;border-radius:5px;background:#5b626b}
+.ctl-legend .lane-own i{background:var(--cobalt)}
+.ctl-legend .lane-learn i{background:var(--era3);width:10px;border-radius:50%}
+.ctl-legend .lane-give i{background:#1f9d55}
+.ctl-note{margin:8px 0 0 calc(var(--lab) + var(--labgap));font-size:.84rem;color:var(--ink-2)}
+.lane-learn .ctl-bar{width:14px!important;border-radius:50%}
+.ctl-rows li .ctl-bar{opacity:.6}
+.ctl-label{white-space:normal;line-height:1.2}
+.story-more{margin-top:28px}
+.story-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font-family:var(--d);font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;letter-spacing:-.015em}
+.story-more>summary::-webkit-details-marker{display:none}
+.story-more>summary::after{content:"+";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-size:1.1rem}
+.story-more[open]>summary::after{content:"–"}
+@media (max-width:640px){.ctl-legend,.ctl-note{margin-left:0}}
+
+/* Career timeline v2: one accent, full-contrast bars, merged playhead, change-only motion */
+.ctl .ctl-year span{font-size:1.15rem;font-weight:700;color:var(--ink);margin-top:8px}
+.ctl-caption{min-height:1.6em;margin:-8px 0 16px;font-size:1rem;line-height:1.5;color:var(--ink-2);opacity:0;transform:translateY(4px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.ctl-caption.show{opacity:1;transform:none}
+.ctl .ctl-rows li .ctl-bar,.ctl .ctl-rows li.on .ctl-bar{opacity:1}
+.ctl .ctl-label{color:var(--ink-2);font-weight:500}
+.ctl .ctl-rows li.on .ctl-label{color:var(--ink);font-weight:700}
+.ctl .lane-own .ctl-bar{background:var(--cobalt)}
+.ctl .lane-work .ctl-bar{background:var(--ink-3)}
+.ctl .lane-learn .ctl-bar{background:transparent;box-shadow:inset 0 0 0 2.5px var(--cobalt)}
+.ctl .lane-give .ctl-bar{background:transparent;box-shadow:inset 0 0 0 2px var(--ink-3)}
+.ctl .ctl-rows li.sel .ctl-bar{outline:2px solid var(--ink);outline-offset:2px}
+.ctl .lane-learn .ctl-bar{margin-left:calc(var(--yr-half,3.125%) - 7px)}
+.ctl .ctl-bar{transform-origin:left center;transition:transform .6s var(--ease) calc(var(--i,0) * 45ms),filter .15s}
+.ctl.pre .ctl-bar{transform:scaleX(0)}
+.ctl .ctl-bar:hover{filter:brightness(1.15)}
+.ctl .ctl-bar::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:0;white-space:nowrap;background:var(--ink);color:var(--bg);font-size:.78rem;font-weight:600;line-height:1.2;padding:6px 10px;border-radius:8px;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:4}
+.ctl .ctl-bar.tip-r::after{left:auto;right:0}
+.ctl .ctl-bar:hover::after{opacity:1;transform:none}
+.ctl-axis{position:relative;height:36px;margin:12px 0 0 calc(var(--lab) + var(--labgap))}
+.ctl-axis::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;border-radius:1px;background:var(--line)}
+.ctl-axis .ctl-ticks{bottom:0}
+.ctl-axis input[type=range]{position:absolute;top:0;height:20px;margin:0;padding:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:transparent}
+.ctl-axis input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:20px}
+.ctl-axis input[type=range]::-moz-range-thumb{width:24px;height:20px;border:0;background:transparent}
+.ctl .ctl-cursor{width:2px;background:var(--ink);transition:left .35s var(--ease)}
+.ctl.playing .ctl-cursor{transition:none}
+.ctl-knob{position:absolute;left:50%;bottom:17px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--cobalt);border:3px solid var(--card);box-shadow:0 1px 4px #0000004d}
+.ctl:has(.ctl-axis input:focus-visible) .ctl-knob{outline:3px solid var(--cobalt);outline-offset:2px}
+.ctl-legend .lane-work i{background:var(--ink-3)}
+.ctl-legend .lane-learn i{background:transparent;box-shadow:inset 0 0 0 2px var(--cobalt)}
+.ctl-legend .lane-give i{background:transparent;box-shadow:inset 0 0 0 2px var(--ink-3)}
+.ctl .ctl-cards li{padding:0;animation:none}
+.ctl .ctl-cards li.lane-work{border-left-color:var(--ink-3)}.ctl .ctl-cards li.lane-give{border-left-color:var(--ink-3)}.ctl .ctl-cards li.lane-learn{border-left-color:var(--cobalt)}
+.ctl .ctl-cards li.sel{box-shadow:0 0 0 2px var(--cobalt)}
+.ctl-pick{all:unset;box-sizing:border-box;display:grid;gap:2px;width:100%;padding:14px 16px;border-radius:16px;cursor:pointer}
+.ctl-pick:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.ctl-line{margin-top:6px;font-size:.88rem;line-height:1.45;color:var(--ink-2)}
+.ctl .ctl-tools li{animation:none}
+.ctl .ctl-cards li.enter,.ctl .ctl-tools li.enter{animation:ctl-in .3s var(--ease)}
+@media (max-width:640px){.ctl-axis{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.ctl .ctl-bar,.ctl .ctl-cursor,.ctl-caption{transition:none}.ctl .ctl-cards li.enter,.ctl .ctl-tools li.enter{animation:none}}
+
+
+/* =====================================================================
+   Buttons, chips and tags: one system (Nov 2026).
+   Things you click are pills. Things you can't click are tags with small corners.
+   Radii: pill (buttons, chips) · 6px (tags) · 16px (cards, --rc) · 24px (big panels).
+   ===================================================================== */
+:root{--r-pill:999px;--r-tag:6px}
+
+/* Primary and secondary buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:var(--r-pill);font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:0;line-height:1.2;white-space:nowrap;background:var(--cobalt);color:var(--on-cobalt);box-shadow:none;cursor:pointer}
+.btn:hover{background:var(--cobalt-2);color:var(--on-cobalt)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.btn.line:hover{background:var(--tint);color:var(--ink)}
+.btn.sm,.menu a.btn{min-height:40px;padding:0 16px;font-size:.95rem;font-weight:600;border-radius:var(--r-pill)}
+.menu a.btn{color:var(--on-cobalt)}.menu a.btn:hover{background:var(--cobalt-2);color:var(--on-cobalt)}
+
+/* Chips: choose an option, switch a tab, filter, open a menu. Selected = solid ink. */
+.pp-chip,.tf-chip,.ab-tabs a,.bt-tabs button,.tw-group a{display:inline-flex}
+.pp-chip,.tf-chip,.menu-btn,.menu .aa,.ab-tabs a,.bt-tabs button,.tw-group a{align-items:center;justify-content:center;gap:8px;min-height:40px;height:auto;padding:0 16px;border:0;border-radius:var(--r-pill);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-family:inherit;font-size:.92rem;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transform:none;transition:box-shadow var(--t-fast) var(--ease),background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.pp-chip:hover,.tf-chip:hover,.menu-btn:hover,.menu .aa:hover,.ab-tabs a:hover,.bt-tabs button:hover,.tw-group a:hover{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--cobalt);color:var(--ink);transform:none}
+.pp-chip[aria-pressed="true"],.tf-chip[aria-pressed="true"],.menu-btn[aria-expanded="true"],.menu .aa[aria-expanded="true"],.ab-tabs a[aria-selected="true"],.bt-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.pp-chip[aria-pressed="true"] svg,.tf-chip[aria-pressed="true"] .logo,.menu .aa[aria-expanded="true"] svg{color:var(--bg)}
+.pp-chip svg{color:var(--cobalt)}
+.menu .aa{margin-left:6px;min-width:40px}
+@media (max-width:1180px){.menu .aa{width:40px;padding:0}}
+.ab-tabs,.bt-tabs{background:transparent;padding:0;gap:8px;border-radius:0}
+.ab-tabs{background:var(--bg);padding:6px 0}
+.bt-tabs button{min-height:40px}
+
+/* Icon buttons */
+.hc-pause{border-radius:50%;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--card)}
+
+/* Tags: labels you can't click. Small corners, no ring, no tilt. Projects keep their own colours. */
+.sticker{display:inline-block;transform:none;border-radius:var(--r-tag);padding:4px 8px;font-size:.75rem;font-weight:700;letter-spacing:.02em}
+.svc-time{border-radius:var(--r-tag)}
+.byline .avail{border-radius:var(--r-tag)}
+.ctl .ctl-tools li{border-radius:var(--r-tag);padding:5px 9px;background:var(--card)}
+
+/* Credentials: plain text, not chips */
+.creds{gap:8px 28px}
+.creds li{padding:0;background:none;border-radius:0}
+@media (max-width:640px){.creds li{padding:0;border-radius:0}}
+
+/* "Not sure which?" is a card with a secondary button, not a giant button */
+.svc-tiles2 .svc-tile-cta{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border:0}
+.svc-tiles2 .svc-tile-cta:hover{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.svc-tile-cta .btn{justify-self:start;margin-top:auto}
+.tw-group{border-radius:var(--rc)}
+/* Planner options on /start are chips too */
+.plan-opts span{min-height:40px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:var(--r-pill);font-size:.92rem;font-weight:600;line-height:1.25;padding:8px 16px}
+.plan-opts label:hover span{box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.plan-opts input:checked+span{background:var(--ink);color:var(--bg);box-shadow:none}
+.plan-opts input:checked+span svg{color:var(--bg)}

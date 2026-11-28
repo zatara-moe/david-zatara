@@ -21,8 +21,8 @@ export const GITHUB = 'https://github.com/zatara-moe';
 export const PROOF: [string, string, string][] = [
  ['15 years', 'in engineering, data and business', '/about/#timeline'],
  ['100+', 'agency clients, mostly physicians across Southern California', '/about/#part-build'],
- ['25', 'products and websites built since 2024, 14 of them public', '/#h-shipped'],
- ['WCAG 2.2 AA', 'accessibility audits with a fix for every issue. See a sample', '/files/sample-wcag-audit.pdf'],
+ ['14', 'live products and websites you can open today', '/#h-shipped'],
+ ['ADA checks', 'accessibility audits (WCAG 2.2 AA) with a fix for every issue. See a sample', '/files/sample-wcag-audit.pdf'],
 ];
 
 /* Availability shown beside David's name in the hero. Edit this one line when it changes; the date keeps it honest. */
@@ -43,7 +43,7 @@ export const TESTIMONIALS: Testimonial[] = [
   { quote: 'They helped with the launch of the CORRO website and page on Amazon… they took care of all the hurdles that came up along the way which allowed us to focus on other things.', who: 'Hussein B.', role: 'CORRO' },
   { quote: 'Our web presence has been so strong and where we get a lot of our patients… 12/10 recommend!', who: 'Alexa A.', role: 'Medical practice' },
 ];
-export const TESTIMONIALS_NOTE = 'From clients of the healthcare marketing agency he ran from 2014 to 2025, quoted from their public reviews. Words in [brackets] were added for clarity.';
+export const TESTIMONIALS_NOTE = 'From clients of his agency (2014–2025), quoted from their public reviews. Words in [brackets] were added for clarity.';
 
 /* Free tools David built for Sherwood Digital. Live tools are embedded on /tools/; the rest are marked "In progress" until they work. */
 export type Tool = { id: string; icon: string; name: string; line: string; status: 'live' | 'building'; url?: string; embed?: string; built?: string };
@@ -57,11 +57,11 @@ export const TOOLS: Tool[] = [
 /* What David builds. The same five services as his Upwork profile, in the same order. */
 export type Service = { id: string; icon: string; title: string; line: string; who: string; gets: string[]; time: string; proof: [string, string][] };
 export const SERVICES: Service[] = [
- { id: 'apps', icon: 'layers', title: 'Web apps and MVPs', line: 'From idea to launch: product thinking, design, front end, back end, payments and hosting.', who: 'Founders and organizations with a product idea', gets: ['A short product plan and a fixed quote', 'Designs you can click through before any code', 'A working app on hosting you own', 'A handoff guide your team can follow'], time: '2 to 6 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
- { id: 'ai', icon: 'bulb', title: 'AI integration', line: 'Assistants, automations and multi-step AI workflows, with checks so you can trust what they produce.', who: 'Teams with repetitive work, content or data', gets: ['A map of where AI saves time and where it does not', 'The assistant or workflow, connected to your tools', 'Automated checks and a human review step', 'Costs and limits explained in plain words'], time: '1 to 3 weeks', proof: [] },
- { id: 'sites', icon: 'globe', title: 'Websites', line: 'Fast, accessible websites that are easy for your team to update.', who: 'Practices, nonprofits, churches and small businesses', gets: ['Design and build, phone first', 'An editing panel, or the platform you already know', 'Search basics: titles, structured data and a sitemap', 'Hosting in your own account'], time: '2 to 4 weeks', proof: [['Neighbor Radio', '/work/neighbor-radio/'], ['Hope for Americans', '/work/hope-for-americans/'], ['MOEx', '/work/moex/']] },
- { id: 'access', icon: 'check', title: 'Accessibility audits and fixes', line: 'A WCAG 2.2 AA audit in plain words, then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free contrast checker', '/tools/#contrast']] },
- { id: 'speed', icon: 'chart', title: 'Speed and repairs', line: 'Slow pages, broken phone layouts and forms that stop sending, on WordPress, Wix, Shopify or custom sites.', who: 'Sites that are slow, broken or hard to change', gets: ['A diagnosis with before numbers', 'The fixes, explained in plain English', 'After numbers you can compare', 'A short list of what to watch next'], time: '2 to 7 days', proof: [] },
+ { id: 'apps', icon: 'layers', title: 'Turn your idea into a working app', line: 'Web apps and MVPs, from idea to launch: planning, design, the app itself, payments and hosting.', who: 'Founders and organizations with a product idea', gets: ['A short product plan and a fixed quote', 'Designs you can click through before any code', 'A working app on hosting you own', 'A handoff guide your team can follow'], time: '2 to 6 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
+ { id: 'ai', icon: 'bulb', title: 'Let AI handle the repetitive work', line: 'AI assistants and automations connected to your tools, with checks so you can trust what they produce.', who: 'Teams with repetitive work, content or data', gets: ['A map of where AI saves time and where it does not', 'The assistant or workflow, connected to your tools', 'Automated checks and a human review step', 'Costs and limits explained up front'], time: '1 to 3 weeks', proof: [] },
+ { id: 'sites', icon: 'globe', title: 'A website that brings in customers', line: 'Fast, easy-to-read websites your team can update without calling a developer.', who: 'Practices, nonprofits, churches and small businesses', gets: ['Design and build, phone first', 'An editing panel, or the platform you already know', 'Search basics: titles, structured data and a sitemap', 'Hosting in your own account'], time: '2 to 4 weeks', proof: [['Neighbor Radio', '/work/neighbor-radio/'], ['Hope for Americans', '/work/hope-for-americans/'], ['MOEx', '/work/moex/']] },
+ { id: 'access', icon: 'check', title: 'Make your site usable for everyone (ADA)', line: 'An accessibility audit against WCAG 2.2 AA, the current version of the guideline most ADA website complaints point to, then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free contrast checker', '/tools/#contrast']] },
+ { id: 'speed', icon: 'chart', title: 'Fix a slow or broken website', line: 'Slow pages, broken phone layouts and forms that stop sending, on WordPress, Wix, Shopify or custom sites.', who: 'Sites that are slow, broken or hard to change', gets: ['A diagnosis with before numbers', 'The fixes, and what each one changed', 'After numbers you can compare', 'A short list of what to watch next'], time: '2 to 7 days', proof: [] },
 ];
 
 export type Project = { shots?: { src: string; alt: string }[]; slug: string; question: string; need: string; seo: string; short: string; name: string; domain: string; shelf: string; icon: string; summary: string; problem: string; fix: string; who: string; part: string; featured: boolean; stats?: string[][]; challenge?: string; did?: string[]; result?: string };
@@ -715,7 +715,7 @@ export const PARTS = [
   "n": 2,
   "id": "build",
   "name": "Building a business",
-  "years": "2014\u20132019",
+  "years": "2014\u20132025",
   "from": 2014,
   "to": 2019,
   "color": "--era2",
@@ -733,19 +733,9 @@ export const PARTS = [
    },
    {
     "date": "2015\u20132018",
-    "title": "Global campaigns for UNICEF",
+    "title": "WASH Marketing Consultant, UNICEF",
     "line": "He worked on UNICEF's global marketing campaigns.",
-    "story": "David worked on UNICEF's global marketing campaigns for World Water Week, climate change and WASH. WASH stands for water, sanitation and hygiene.",
-    "note": "",
-    "mark": false,
-    "link": "",
-    "label": ""
-   },
-   {
-    "date": "2016\u20132019",
-    "title": "Operations at CIK Power Telecom",
-    "line": "He found where work slipped between teams.",
-    "story": "Each team at the phone company did its part, but jobs still stalled when they passed from one team to the next. David mapped those handoffs and fixed the slow spots.",
+    "story": "As WASH Marketing Consultant, David worked on UNICEF's global marketing campaigns for World Water Week, climate change and WASH. WASH stands for water, sanitation and hygiene.",
     "note": "",
     "mark": false,
     "link": "",
@@ -757,17 +747,27 @@ export const PARTS = [
   "n": 3,
   "id": "flow",
   "name": "Fixing how work flows",
-  "years": "2019\u20132024",
+  "years": "2016\u20132024",
   "from": 2019,
   "to": 2024,
   "color": "--era3",
   "idea": "Measure what happens between teams, not only inside them.",
   "rows": [
    {
+    "date": "2016\u20132019",
+    "title": "Process Improvement Director, CIK Power Telecom",
+    "line": "He found where work slipped between teams.",
+    "story": "Each team at the phone company did its part, but jobs still stalled when they passed from one team to the next. David mapped those handoffs and fixed the slow spots.",
+    "note": "",
+    "mark": false,
+    "link": "",
+    "label": ""
+   },
+   {
     "date": "2019\u20132022",
-    "title": "Online store consulting",
-    "line": "He helped online shops find where orders got stuck.",
-    "story": "Online stores lose sales in small, hidden places: a slow step, a missed email, a confusing page. David tracked orders from start to finish to find those spots.",
+    "title": "Web developer and marketing consultant",
+    "line": "He built and fixed online stores, and found where orders got stuck.",
+    "story": "As a web developer and marketing consultant for online stores, David built and repaired their sites. Online stores lose sales in small, hidden places: a slow step, a missed email, a confusing page. David tracked orders from start to finish to find those spots.",
     "note": "",
     "mark": false,
     "link": "",
@@ -785,8 +785,8 @@ export const PARTS = [
    },
    {
     "date": "2022\u20132024",
-    "title": "Pediatrics Board Review",
-    "line": "He smoothed the steps behind a medical exam prep company.",
+    "title": "Integrator (Head of Operations), Pediatrics Board Review",
+    "line": "He ran operations for a medical exam prep company.",
     "story": "At a company that helps doctors prepare for their pediatrics board exam, David improved the steps behind the scenes so work moved smoothly from team to team.",
     "note": "",
     "mark": false,
@@ -798,19 +798,29 @@ export const PARTS = [
  {
   "n": 4,
   "id": "neighbors",
-  "name": "Serving neighbors",
+  "name": "Building products",
   "years": "2024\u2013now",
   "from": 2024,
   "to": 2027,
   "color": "--era4",
-  "idea": "Build it well. Then offer it free to the people who need it most.",
+  "idea": "Build it well for paying clients. Then offer the same craft free to the people who need it most.",
   "rows": [
    {
+    "date": "2024\u2013now",
+    "title": "Product designer and developer",
+    "line": "He designs and builds web apps, AI tools and websites end to end.",
+    "story": "David went back to hands-on building. He takes products from idea to launch: churpie, a group video card that edits itself into one reel, and NeighborTable, a giving board that tracks PayPal and Ko-fi gifts without ever holding the money. He also builds AI workflows with checks and a human review step, runs accessibility audits, and repairs live sites for clients.",
+    "note": "Client work pays for his time and tools, and for the free websites below.",
+    "mark": true,
+    "link": "/work/",
+    "label": "See the work"
+   },
+   {
     "date": "2024\u20132026",
-    "title": "Data science in public health",
-    "line": "He took on data science jobs using public health data.",
-    "story": "David took on data science jobs built on public health spending data. Working through it line by line, he found patterns the totals hid, like fewer staff working on weekends.",
-    "note": "",
+    "title": "Working paper on nursing home staffing",
+    "line": "10.8 million days of federal staffing data, and what the averages hide.",
+    "story": "David analyzed 10.8 million facility-days of CMS payroll data from 15,829 nursing homes. Staffing drops 18% from Wednesday to Sunday, and 43% of facilities that meet the federal standard on average fall below it every weekend. The code and processed data are public so anyone can check the work.",
+    "note": "Working Paper No. 01, October 2024. Python and pandas.",
     "mark": false,
     "link": "",
     "label": ""
@@ -827,7 +837,7 @@ export const PARTS = [
    },
    {
     "date": "Now",
-    "title": "Sherwood Digital, the gift",
+    "title": "Free help for congregations",
     "line": "He offers the same skills for free to congregations and community groups that can't afford them.",
     "story": "Over eleven years, the agency served more than 100 clients. In 2025 David handed it to its team, and he is no longer involved in it or the sites it manages. He carried the skills into something new: Sherwood Digital at sherwooddigital.org, the free tech corner of Digital Lutheran Church. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
     "note": "",
@@ -885,7 +895,7 @@ export const FAQ = [
  },
  {
   "q": "What does he build?",
-  "a": "Web apps, AI tools and websites, from first sketch to launch, plus accessibility audits and speed fixes for sites that are already live. He also builds free websites with the Hope for Americans volunteers, including Neighbor Radio and MOEx."
+  "a": "Web apps, AI tools and websites, from idea to launch, plus accessibility audits and speed fixes for sites that are already live. He also builds free websites with the Hope for Americans volunteers, including Neighbor Radio and MOEx."
  },
  {
   "q": "Is he still part of the agency?",
@@ -1097,7 +1107,7 @@ export const STORY: Record<string, Story> = {
  },
  "moex": {
   note: "Your child may think more deeply than most, ask one more question than most, and notice the thing everyone else scrolled past. In the wrong room, those traits get called problems. In the right room, they become the very things people admire. Change the room, and the same mind shines.",
-  hood: ["It runs on plain HTML, CSS and a little JavaScript. That keeps it fast, simple to maintain and hard to break.", "Visitors never sign up, and everything they do stays on their own device. Sources and corrections are published on the site.", "A full Spanish edition stays in step with the English one."],
+  hood: ["It runs on plain HTML, CSS and a little JavaScript. That keeps it fast, simple to maintain and hard to break.", "Visitors never sign up, and everything they do stays on their own device. Sources and corrections are published on the site.", "A full Spanish edition stays in step with the English one.", "Five key pages were audited against WCAG 2.2 AA. The audit found 105 text elements below the contrast minimum and gave each one a passing color that keeps the brand."],
   hook: "Start here on the day you begin to wonder.",
   promise: "Every visitor starts with one sentence and gets one plain next step, not a flood of advice.",
   momentsTitle: "Start with the sentence that fits",
@@ -1325,14 +1335,14 @@ export const CREDENTIALS = [
  ["Geotechnical and civil engineering", "AESCO, Southern California, 2011–2016. He worked on drill sites and wrote quality plans."],
  ["IBM Data Science Professional Certificate", "He earned it in 2021."],
  ["Founder, healthcare marketing agency", "2014–2025. He ran a marketing agency for healthcare professionals and consulted for more than 100 clients over eleven years."],
- ["Global marketing campaigns for UNICEF", "2015–2018. He worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene)."],
- ["Operations and process improvement", "He did this work at CIK Power Telecom from 2016 to 2019 and at Pediatrics Board Review from 2022 to 2024."]
+ ["WASH Marketing Consultant, UNICEF", "2015–2018. He worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene)."],
+ ["Head of operations and process improvement", "Process Improvement Director at CIK Power Telecom (2016–2019) and Integrator, Head of Operations, at Pediatrics Board Review (2022–2024)."]
 ] as [string, string][];
 
 /* What David says yes to. The kind of work, and the values behind it. */
 export const YES = [
- ["Products people actually use", "A web app, an AI tool or a website, from first sketch to launch, with a written plan and a fixed quote before work starts."],
- ["Sites that need fixing", "Slow pages, broken phone layouts, colors people can't read. He finds the cause, fixes it, and explains what changed in plain words."],
+ ["Products people actually use", "A web app, an AI tool or a website, built with a written plan and a fixed quote before work starts."],
+ ["Sites that need fixing", "Slow pages, broken phone layouts, colors people can't read. He finds the cause, fixes it, and shows you the before and after."],
  ["Free tools for neighbors", "When a congregation, a nonprofit or a town keeps hearing the same question, he builds the answer and gives it away. Client work pays for it."]
 ] as [string, string][];
 
@@ -1341,19 +1351,19 @@ export const YES = [
    from/to are years; to: 2026 means "now". tools are Simple Icons slugs (public/logos).
    Only tools that are documented for that job are listed.
    --------------------------------------------------------------- */
-export type TimelineRow = { from: number; to: number; org: string; title: string; line: string; tools: string[]; lane: 'work' | 'own' | 'learn' | 'give' };
+export type TimelineRow = { from: number; to: number; org: string; title: string; line: string; tools: string[]; lane: 'work' | 'own' | 'learn' | 'give'; link?: string };
 export const NOW_YEAR = 2026;
 export const TIMELINE: TimelineRow[] = [
   { from: 2011, to: 2016, org: 'AESCO', title: 'Geotechnical and civil engineer', line: 'Logged soil, rock and water on drill sites, then wrote the quality plans that catch problems before concrete is poured.', tools: [], lane: 'work' },
-  { from: 2014, to: 2025, org: 'Healthcare marketing agency', title: 'Founder', line: 'Built and ran a marketing agency for physician practices across Orange County, Los Angeles and Riverside: websites, branding, ads and reporting. Handed to its team in 2025.', tools: ['wordpress'], lane: 'own' },
-  { from: 2015, to: 2018, org: 'UNICEF', title: 'Global marketing campaigns', line: 'Worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene).', tools: [], lane: 'work' },
-  { from: 2016, to: 2019, org: 'CIK Power Telecom', title: 'Operations and process improvement', line: 'Mapped the handoffs where jobs stalled between teams, and fixed the slow spots.', tools: [], lane: 'work' },
-  { from: 2019, to: 2022, org: 'Online stores', title: 'E-commerce consulting', line: 'Helped online shops find where orders and sales got stuck.', tools: [], lane: 'work' },
+  { from: 2014, to: 2025, org: 'Own agency', title: 'Founder, healthcare marketing agency', line: 'Built and ran a marketing agency for physician practices across Orange County, Los Angeles and Riverside: websites, branding, ads and reporting. Handed to its team in 2025.', tools: ['wordpress'], lane: 'own' },
+  { from: 2015, to: 2018, org: 'UNICEF', title: 'WASH Marketing Consultant', line: 'Worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene).', tools: [], lane: 'work' },
+  { from: 2016, to: 2019, org: 'CIK Power Telecom', title: 'Process Improvement Director', line: 'Mapped the handoffs where jobs stalled between teams, and fixed the slow spots.', tools: [], lane: 'work' },
+  { from: 2019, to: 2022, org: 'Online stores', title: 'Web developer and marketing consultant', line: 'Built and repaired online stores, and found where orders and sales got stuck.', tools: [], lane: 'work' },
   { from: 2021, to: 2021, org: 'IBM', title: 'Data Science Professional Certificate', line: 'Trained in data analysis and machine learning with Python.', tools: ['python', 'jupyter'], lane: 'learn' },
-  { from: 2022, to: 2024, org: 'Pediatrics Board Review', title: 'Operations and process improvement', line: 'Smoothed the steps behind a company that prepares physicians for the pediatrics board exam.', tools: [], lane: 'work' },
-  { from: 2024, to: 2026, org: 'Public health data', title: 'Data science projects', line: 'Analysis work using public health data.', tools: ['python', 'pandas'], lane: 'work' },
-  { from: 2024, to: 2026, org: 'Clients and his own products', title: 'Product designer and developer', line: 'Web apps, AI workflows and websites, designed and built end to end: churpie, NeighborTable and more.', tools: ['claude', 'typescript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'nodedotjs', 'hono', 'cloudflare', 'cloudflareworkers', 'd1', 'r2', 'vercel', 'supabase', 'docker', 'resend', 'ffmpeg', 'paypal', 'kofi', 'playwright', 'github'], lane: 'own' },
-  { from: 2025, to: 2026, org: 'Hope for Americans and Sherwood Digital', title: 'Websites for neighbors and congregations', line: 'Neighbor Radio, MOEx, Free Constitution and more, built with volunteers and given away.', tools: ['astro', 'nextdotjs', 'html5', 'css', 'javascript', 'pwa', 'cloudflare', 'workersai', 'githubactions'], lane: 'give' },
+  { from: 2022, to: 2024, org: 'Pediatrics Board Review', title: 'Integrator (Head of Operations)', line: 'Ran day-to-day operations for a company that prepares physicians for the pediatrics board exam.', tools: [], lane: 'work' },
+  { from: 2024, to: 2024, org: 'Staffing paper', title: 'Working paper: nursing home staffing', line: '10.8 million days of CMS staffing data: weekend staffing drops 18%, hidden by quarterly averages.', tools: ['python', 'pandas', 'jupyter'], lane: 'learn', link: 'https://github.com/zatara-moe/zatara-research-data' },
+  { from: 2024, to: 2026, org: 'Product work', title: 'Product designer and developer', line: 'Web apps, AI workflows and websites, designed and built end to end: churpie, NeighborTable and more.', tools: ['figma', 'claude', 'typescript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'cloudflare', 'supabase', 'ffmpeg'], lane: 'own' },
+  { from: 2025, to: 2026, org: 'Free websites', title: 'Websites for neighbors and congregations', line: 'Neighbor Radio, MOEx, Free Constitution and more, built with volunteers and given away.', tools: ['astro', 'nextdotjs', 'cloudflare'], lane: 'give' },
 ];
 
 /* Tools he works with, grouped. Slugs match public/logos/*.svg (Simple Icons). Add a tool here and drop its SVG in public/logos. */
@@ -1383,5 +1393,5 @@ export const TOOL_NOTES: Record<string, string> = {
   'wix': 'He repairs and speeds up Wix sites for clients. No public case study yet.',
   'shopify': 'He repairs and speeds up Shopify stores for clients. No public case study yet.',
   'claude': 'He builds multi-step AI workflows with Claude, with checks and a human review step. Client work, not public yet.',
-  'python': 'Data science with Python: the IBM certificate and public health data projects.',
+  'python': 'Data science with Python: the IBM certificate and a working paper on 10.8 million days of nursing home staffing data.',
 };

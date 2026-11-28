@@ -1,6 +1,7 @@
 ---
-// Career timeline: drag the year (or press play) to see where David was, who he worked with, and the tools he used then.
-// Every row comes from TIMELINE in site.ts. Without JavaScript it shows the present year; the full story is listed below it on About.
+// Career timeline: drag the playhead (or press play) to see where David was, who he worked with, and the tools each role used.
+// Every row comes from TIMELINE in site.ts. Without JavaScript it shows the present; the full story is listed below it on About.
+// Brand: one accent. Cobalt = his own business and products, ink = roles elsewhere, cobalt ring = credentials and research, ink ring = free work.
 import Logo from './Logo.astro';
 import LOGOS from '../data/logos.json';
 import { TIMELINE, PARTS, NOW_YEAR } from '../data/site';
@@ -9,65 +10,119 @@ const { compact = false, id = 'ctl' } = Astro.props;
 const A = 2011, B = NOW_YEAR + 1;
 const X = (y: number) => ((y - A) / (B - A)) * 100;
 const years = Array.from({ length: NOW_YEAR - A + 1 }, (_, i) => A + i);
+const ORDER: Record<string, number> = { own: 0, give: 1, work: 2, learn: 3 };
+const rows = TIMELINE.map((r, i) => ({ ...r, i }));
+const cardRows = [...rows].sort((a, b) => ORDER[a.lane] - ORDER[b.lane] || b.from - a.from);
+const active = (r: { from: number; to: number }, y: number) => y >= r.from && y <= r.to;
 const tools = [...new Set(TIMELINE.flatMap((r) => r.tools))];
-const toolYears = Object.fromEntries(tools.map((t) => [t, years.filter((y) => TIMELINE.some((r) => r.tools.includes(t) && y >= r.from && y <= r.to))]));
-const parts = PARTS.map((p: any) => ({ name: p.name, from: p.from, to: p.to, color: p.color }));
+const toolRows = Object.fromEntries(tools.map((t) => [t, rows.filter((r) => r.tools.includes(t)).map((r) => r.i)]));
+const part = (pid: string) => (PARTS as any[]).find((p) => p.id === pid) ?? { name: '', idea: '' };
+// Turning points: play pauses here and shows what that chapter taught him.
+const STOPS = ([[2011, 'ground'], [2014, 'build'], [2016, 'flow'], [2024, 'neighbors']] as [number, string][]).map(([y, pid]) => ({ y, name: part(pid).name, idea: part(pid).idea }));
+const eraAt = (y: number) => [...STOPS].reverse().find((s) => y >= s.y) ?? STOPS[0];
 const name = (s: string) => (LOGOS as any)[s]?.title ?? s;
 const span = (r: { from: number; to: number }) => r.from === r.to ? `${r.from}` : `${r.from}–${r.to >= NOW_YEAR ? 'now' : r.to}`;
+const firstNow = cardRows.find((r) => active(r, NOW_YEAR))!;
 ---
-<div class={`ctl${compact ? ' ctl-compact' : ''}`} id={id} data-ctl data-now={NOW_YEAR}>
+<div class={`ctl${compact ? ' ctl-compact' : ''}`} id={id} data-ctl data-now={NOW_YEAR} data-a={A} data-stops={JSON.stringify(STOPS)} style={`--yr-half:${(X(A + 1) - X(A)) / 2}%`}>
   <div class="ctl-top">
-    <div class="ctl-year"><b data-year>{NOW_YEAR}</b><span data-era>{parts[parts.length - 1].name}</span></div>
+    <div class="ctl-year"><b data-year>Now</b><span data-era>{eraAt(NOW_YEAR).name}</span></div>
     <button type="button" class="btn line ctl-play" data-play aria-pressed="false"><span data-play-label>Play the timeline</span></button>
   </div>
-  <div class="ctl-chart" aria-hidden="true">
-    <div class="ctl-eras">{parts.map((p) => <span style={`left:${X(p.from)}%;width:${X(Math.min(p.to, B)) - X(p.from)}%;--c:var(${p.color})`}></span>)}</div>
-    <ol class="ctl-rows">{TIMELINE.map((r) => (
-      <li class={`lane-${r.lane}`} data-from={r.from} data-to={r.to}>
+  <p class="ctl-caption show" data-caption>{eraAt(NOW_YEAR).idea}</p>
+  <div class="ctl-chart">
+    <ol class="ctl-rows" aria-hidden="true">{rows.map((r) => (
+      <li class={`lane-${r.lane}${active(r, NOW_YEAR) ? ' on' : ''}${r.i === firstNow.i ? ' sel' : ''}`} data-from={r.from} data-to={r.to} data-i={r.i} style={`--i:${r.i}`}>
         <span class="ctl-label">{r.org}</span>
-        <span class="ctl-track"><button type="button" tabindex="-1" class="ctl-bar" style={`left:${X(r.from)}%;width:${Math.max(X(r.to + 1) - X(r.from), 3)}%`} data-jump={r.from}></button></span>
+        <span class="ctl-track"><button type="button" tabindex="-1" class={`ctl-bar${X(r.from) > 55 ? ' tip-r' : ''}`} style={`left:${X(r.from)}%;width:${Math.max(X(r.to + 1) - X(r.from), 3)}%`} data-row={r.i} data-tip={`${r.title} · ${span(r)}`}></button></span>
       </li>))}
     </ol>
-    <span class="ctl-cursor" data-cursor style={`--p:${X(NOW_YEAR + 0.5) / 100}`}></span>
+    <div class="ctl-axis">
+      <div class="ctl-ticks" aria-hidden="true">{years.filter((y) => (y - A) % 3 === 0 || y === NOW_YEAR).map((y) => <span style={`left:${X(y + 0.5)}%`}>{y === NOW_YEAR ? 'Now' : y}</span>)}</div>
+      <label class="sr-only" for={`${id}-range`}>Year</label>
+      <input type="range" id={`${id}-range`} min={A} max={NOW_YEAR} step="1" value={NOW_YEAR} data-range aria-valuetext={`Now: ${eraAt(NOW_YEAR).name}`} style={`left:${X(A + 0.5)}%;width:${X(NOW_YEAR + 0.5) - X(A + 0.5)}%`} />
+    </div>
+    <span class="ctl-cursor" data-cursor style={`--p:${X(NOW_YEAR + 0.5) / 100}`} aria-hidden="true"><i class="ctl-knob"></i></span>
   </div>
-  <div class="ctl-slider">
-    <label class="sr-only" for={`${id}-range`}>Year</label>
-    <input type="range" id={`${id}-range`} min={A} max={NOW_YEAR} step="1" value={NOW_YEAR} data-range />
-    <div class="ctl-ticks" aria-hidden="true">{years.filter((y) => (y - A) % 3 === 0 || y === NOW_YEAR).map((y) => <span style={`left:${((y - A) / (NOW_YEAR - A)) * 100}%`}>{y === NOW_YEAR ? 'Now' : y}</span>)}</div>
-  </div>
+  <ul class="ctl-legend" aria-label="Key">
+    <li class="lane-own"><i aria-hidden="true"></i>His own business and products</li>
+    <li class="lane-work"><i aria-hidden="true"></i>Roles at other organizations</li>
+    <li class="lane-learn"><i aria-hidden="true"></i>Credentials and research</li>
+    <li class="lane-give"><i aria-hidden="true"></i>Free work</li>
+  </ul>
+  <p class="ctl-note">Some roles ran alongside his agency, so a few dates overlap. Tap a bar or a card to see that role's tools.</p>
   <div class="ctl-panel" aria-live="polite">
-    <ul class="ctl-cards">{TIMELINE.map((r) => (
-      <li class={`card lane-${r.lane}`} data-from={r.from} data-to={r.to} hidden={!(NOW_YEAR >= r.from && NOW_YEAR <= r.to)}>
-        <small>{span(r)}</small><b>{r.org}</b><span class="ctl-role">{r.title}</span>{!compact && <p>{r.line}</p>}
+    <ul class="ctl-cards">{cardRows.map((r) => (
+      <li class={`card lane-${r.lane}${r.i === firstNow.i ? ' sel' : ''}`} data-from={r.from} data-to={r.to} data-row={r.i} hidden={!active(r, NOW_YEAR)}>
+        <button type="button" class="ctl-pick" data-pick={r.i} aria-pressed={r.i === firstNow.i ? 'true' : 'false'}>
+          <small>{span(r)}</small><b>{r.org}</b><span class="ctl-role">{r.title}</span>{!compact && <span class="ctl-line">{r.line}</span>}
+        </button>
       </li>))}
     </ul>
-    <div class="ctl-tools"><p class="ctl-tools-h">Tools in use <span data-tools-year>now</span></p>
-      <ul>{tools.map((t) => <li data-years={toolYears[t].join(' ')} hidden={!toolYears[t].includes(NOW_YEAR)}><Logo slug={t} size={18} /><span>{name(t)}</span></li>)}</ul>
-      <p class="ctl-none" data-none hidden>No software tools for this year. This was field and operations work.</p>
+    <div class="ctl-tools"><p class="ctl-tools-h">Tools · <span data-tools-for>{firstNow.org}</span></p>
+      <ul>{tools.map((t) => <li data-rows={toolRows[t].join(' ')} hidden={!toolRows[t].includes(firstNow.i)}><Logo slug={t} size={18} /><span>{name(t)}</span></li>)}</ul>
+      <p class="ctl-none" data-none hidden={firstNow.tools.length > 0}>No software tools are listed for this role. It was field, operations or campaign work.</p>
     </div>
   </div>
-  <script type="application/json" data-parts set:html={JSON.stringify(parts)}></script>
 </div>
 <script is:inline>
 (function () { document.querySelectorAll('[data-ctl]').forEach(function (root) {
   if (root.dataset.ready) return; root.dataset.ready = '1';
-  var NOW = +root.dataset.now, A = 2011, B = NOW + 1, range = root.querySelector('[data-range]'), parts = JSON.parse(root.querySelector('[data-parts]').textContent);
-  var yEl = root.querySelector('[data-year]'), eEl = root.querySelector('[data-era]'), cur = root.querySelector('[data-cursor]'), playBtn = root.querySelector('[data-play]'), timer = null;
-  function set(y) { y = Math.max(A, Math.min(NOW, y)); range.value = y;
-    yEl.textContent = y === NOW ? NOW + ' · now' : y;
-    var p = parts.filter(function (p) { return y >= p.from && y < p.to; })[0] || parts[parts.length - 1]; eEl.textContent = p.name;
-    cur.style.setProperty('--p', (y + 0.5 - A) / (B - A));
-    root.querySelectorAll('.ctl-rows li').forEach(function (li) { li.classList.toggle('on', y >= +li.dataset.from && y <= +li.dataset.to); });
-    root.querySelectorAll('.ctl-cards li').forEach(function (li) { li.hidden = !(y >= +li.dataset.from && y <= +li.dataset.to); });
-    var any = false; root.querySelectorAll('.ctl-tools li').forEach(function (li) { var on = li.dataset.years.split(' ').indexOf(String(y)) > -1; li.hidden = !on; if (on) any = true; });
-    root.querySelector('[data-none]').hidden = any; root.querySelector('[data-tools-year]').textContent = y === NOW ? 'now' : 'in ' + y;
-    range.setAttribute('aria-valuetext', (y === NOW ? 'Now' : y) + ': ' + p.name); }
-  range.addEventListener('input', function () { stop(); set(+range.value); });
-  root.querySelectorAll('[data-jump]').forEach(function (b) { b.addEventListener('click', function () { stop(); set(+b.dataset.jump); }); });
-  function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.setAttribute('aria-pressed', 'false'); playBtn.querySelector('[data-play-label]').textContent = 'Play the timeline'; }
-  playBtn.addEventListener('click', function () { if (timer) { stop(); return; }
-    var y = +range.value >= NOW ? A : +range.value; set(y); playBtn.setAttribute('aria-pressed', 'true'); playBtn.querySelector('[data-play-label]').textContent = 'Pause';
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    timer = setInterval(function () { y++; if (y > NOW) { stop(); return; } set(y); }, still ? 1600 : 900); });
-  set(NOW); }); })();
+  var NOW = +root.dataset.now, A = +root.dataset.a, B = NOW + 1, stops = JSON.parse(root.dataset.stops);
+  var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return [].slice.call(root.querySelectorAll(s)); };
+  var range = $('[data-range]'), yEl = $('[data-year]'), eEl = $('[data-era]'), cap = $('[data-caption]'), cur = $('[data-cursor]');
+  var playBtn = $('[data-play]'), playLabel = $('[data-play-label]'), forEl = $('[data-tools-for]'), none = $('[data-none]');
+  var rowsEl = $$('.ctl-rows li'), cards = $$('.ctl-cards li'), chips = $$('.ctl-tools li');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var year = NOW, sel = null, playing = false, raf = null, timer = null, quiet = false, panel = $('.ctl-panel');
+  function row(i) { return rowsEl.filter(function (li) { return +li.dataset.i === i; })[0]; }
+  function on(li, y) { return y >= +li.dataset.from && y <= +li.dataset.to; }
+  function era(y) { var s = stops[0]; stops.forEach(function (x) { if (y >= x.y) s = x; }); return s; }
+  function enter(el) { if (quiet) return; el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
+  function pos(t) { cur.style.setProperty('--p', (t + 0.5 - A) / (B - A)); }
+  function caption(text) { if (cap.textContent === text) return; if (quiet) { cap.textContent = text; return; } cap.classList.remove('show');
+    setTimeout(function () { cap.textContent = text; cap.classList.add('show'); }, still ? 0 : 160); }
+  function select(i) { sel = i;
+    cards.forEach(function (li) { var s = +li.dataset.row === i; li.classList.toggle('sel', s); li.querySelector('[data-pick]').setAttribute('aria-pressed', String(s)); });
+    rowsEl.forEach(function (li) { li.classList.toggle('sel', +li.dataset.i === i); });
+    var any = false; chips.forEach(function (li) { var s = i !== null && li.dataset.rows.split(' ').indexOf(String(i)) > -1; if (s && li.hidden) enter(li); li.hidden = !s; if (s) any = true; });
+    none.hidden = any || i === null; var r = i === null ? null : cards.filter(function (li) { return +li.dataset.row === i; })[0];
+    forEl.textContent = r ? r.querySelector('b').textContent : ''; }
+  function setYear(y, keep) { y = Math.max(A, Math.min(NOW, y)); year = y; range.value = y;
+    yEl.textContent = y === NOW ? 'Now' : y; var e = era(y); eEl.textContent = e.name; caption(e.idea);
+    range.setAttribute('aria-valuetext', (y === NOW ? 'Now' : y) + ': ' + e.name);
+    rowsEl.forEach(function (li) { li.classList.toggle('on', on(li, y)); });
+    var first = null; cards.forEach(function (li) { var s = on(li, y); if (s && li.hidden) enter(li); li.hidden = !s; if (s && first === null) first = +li.dataset.row; });
+    if (!(keep && sel !== null && on(row(sel), y))) select(first); }
+  function stop() { playing = false; root.classList.remove('playing'); cancelAnimationFrame(raf); clearTimeout(timer);
+    playBtn.setAttribute('aria-pressed', 'false'); playLabel.textContent = 'Play the timeline'; }
+  function play() { playing = true; root.classList.add('playing'); playBtn.setAttribute('aria-pressed', 'true'); playLabel.textContent = 'Pause';
+    var start = year >= NOW ? A : year;
+    if (still) { var k = 0; while (k < stops.length && stops[k].y < start) k++;
+      (function next() { if (!playing) return; if (k >= stops.length) { setYear(NOW); pos(NOW); stop(); return; }
+        var s = stops[k++]; setYear(s.y); pos(s.y); timer = setTimeout(next, 2600); })(); return; }
+    var t = start, last = null, speed = (NOW - A) / 7000, pending = stops.map(function (s) { return s.y; }).filter(function (y) { return y >= start; });
+    setYear(Math.floor(t)); pos(t);
+    function frame(ts) { if (!playing) return; if (last === null) last = ts; t += (ts - last) * speed; last = ts;
+      if (pending.length && t >= pending[0]) { t = pending.shift(); setYear(t); pos(t); last = null;
+        timer = setTimeout(function () { raf = requestAnimationFrame(frame); }, 1300); return; }
+      if (t >= NOW) { setYear(NOW); pos(NOW); stop(); return; }
+      pos(t); if (Math.floor(t) !== year) setYear(Math.floor(t));
+      raf = requestAnimationFrame(frame); }
+    raf = requestAnimationFrame(frame); }
+  range.addEventListener('input', function () { stop(); setYear(+range.value); pos(+range.value); });
+  $$('[data-row].ctl-bar').forEach(function (b) { b.addEventListener('click', function () { stop(); var i = +b.dataset.row, li = row(i);
+    var y = on(li, year) ? year : +li.dataset.to; setYear(y, true); pos(y); select(i); }); });
+  $$('[data-pick]').forEach(function (b) { b.addEventListener('click', function () { select(+b.dataset.pick); }); });
+  playBtn.addEventListener('click', function () { if (playing) stop(); else play(); });
+  // Lock the panel to its tallest state (every year, every role) so the page never jumps while the timeline moves.
+  function lock() { var y0 = year, s0 = sel, max = 0; quiet = true; panel.style.minHeight = '';
+    for (var y = A; y <= NOW; y++) { setYear(y); cards.forEach(function (li) { if (!li.hidden) { select(+li.dataset.row); max = Math.max(max, panel.offsetHeight); } }); }
+    setYear(y0); select(s0); quiet = false; panel.style.minHeight = max + 'px'; }
+  setYear(NOW); pos(NOW); lock();
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (!playing) lock(); }, 200); });
+  if (!still && 'IntersectionObserver' in window) { root.classList.add('pre');
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { root.classList.remove('pre'); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(root); }
+}); })();
 </script>

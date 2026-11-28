@@ -8,7 +8,10 @@ import LOGOS from '../data/logos.json';
 interface Props { slug: string; size?: number }
 const { slug, size = 22 } = Astro.props;
 let svg = '';
-try { svg = fs.readFileSync(path.join(process.cwd(), 'public/logos', `${slug}.svg`), 'utf8'); } catch {}
+// Cloudflare products with no Simple Icons logo of their own show the Cloudflare logo.
+const ALIAS: Record<string, string> = { d1: 'cloudflare', r2: 'cloudflare', workersai: 'cloudflare', turnstile: 'cloudflare' };
+const file = ALIAS[slug] ?? slug;
+try { svg = fs.readFileSync(path.join(process.cwd(), 'public/logos', `${file}.svg`), 'utf8'); } catch {}
 svg = svg.replace(/<title>.*?<\/title>/, '').replace('<svg ', `<svg width="${size}" height="${size}" fill="currentColor" aria-hidden="true" focusable="false" `);
 ---
-{svg ? <span class="logo" style={(LOGOS as any)[slug]?.hex ? `--brand:#${(LOGOS as any)[slug].hex}` : undefined} set:html={svg} /> : <span class="logo logo-none" style={`width:${size}px;height:${size}px`} aria-hidden="true"></span>}
+{svg ? <span class="logo" style={(LOGOS as any)[file]?.hex ? `--brand:#${(LOGOS as any)[file].hex}` : undefined} set:html={svg} /> : <span class="logo logo-none" style={`width:${size}px;height:${size}px`} aria-hidden="true"></span>}
