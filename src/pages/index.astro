@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
 import Closing from '../components/Closing.astro';
-import PathPicker from '../components/PathPicker.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import ProjectStrip from '../components/ProjectStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -24,7 +23,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
         <h1 id="h1">Your idea, built. Your website, fixed. <em class="hl">Your busywork, automated.</em></h1>
         <p class="lede">David Zatara is a product designer and developer who takes you from first conversation to launch, with a fixed quote before any work starts. Fifteen years in engineering, operations and his own agency stand behind it.</p>
         <div class="hero-cta"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
-        <PathPicker />
+        <p class="hero-alt">From Upwork? <a href={UPWORK} target="_blank" rel="noopener">Hire him there</a> so your contract stays protected. Want to check your site first? <a href="/tools/">Try the free checkers</a>.</p>
       </div>
       <HeroCollage />
     </section>
@@ -50,7 +49,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       <div class="ts-grid ts-grid-solo">
         <div class="ts-side">
           <a class="card ts-card" href="/start/?type=access#plan"><b>Get your whole site audited</b><span>Every failing page and color, with the fix for each. Usually 3 to 10 days.</span><span class="go">Request an audit <Icon name="arrow" stroke={2} /></span></a>
-          <a class="card ts-card" href="/files/sample-wcag-audit.pdf"><b>See a real audit report</b><span>A sample of what you get: the findings for MOEx, with passing colors for every fix.</span><span class="go">Open the sample (PDF) <Icon name="arrow" stroke={2} /></span></a>
+          <a class="card ts-card" href="/files/sample-wcag-audit.pdf"><b>See a real audit report</b><span>A sample of what you get: the findings for MOEx, with passing colors for every fix.</span><span class="go">Open the sample (PDF) <Icon name="down" stroke={2} /></span></a>
         </div>
       </div>
     </section>

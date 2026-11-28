@@ -72,18 +72,19 @@ const graph = [person, website, ...schema];
       </a>
       <nav class="menu" aria-label="Main">
         {nav.map((n) => <a class={n.minor ? 'nav-minor' : n.href === '/' ? 'nav-home' : undefined} href={n.href} aria-label={n.short ? n.label : undefined} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm" data-t={n.short} aria-hidden="true"></span></> : n.label}</a>)}
-        <a class="btn mail-btn" href="/start/">Start a project</a>
+        <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Display settings: text size, reading and theme" title="Display settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><span class="mb-ico" aria-hidden="true"></span>Menu</button>
-        <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Display settings: text size, easy reading and dark mode" title="Display: text size, easy reading, dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="aa-t">Display</span></button>
+        <a class="btn mail-btn" href="/start/">Start a project</a>
       </nav>
       <nav class="mnav" id="mnav" aria-label="All pages" hidden>
         <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
         {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
         <a class="btn" href="/start/">Start a project</a>
       </nav>
-      <div class="comfort" id="comfort" hidden>
-        <div class="row"><button id="s1" type="button" data-size="" aria-pressed="true" aria-label="Normal text">A</button><button id="s2" type="button" data-size="t2" style="font-size:1.15em" aria-pressed="false" aria-label="Larger text">A</button><button id="s3" type="button" data-size="t3" style="font-size:1.35em" aria-pressed="false" aria-label="Largest text">A</button></div>
-        <div class="row"><button id="easyBtn" type="button" aria-pressed="false">Easy reading</button><button id="darkBtn" type="button" aria-pressed="false">Dark</button></div>
+      <div class="comfort" id="comfort" role="group" aria-label="Display settings" hidden>
+        <div class="cf-row"><span class="cf-l" id="cfSize">Text size</span><div class="seg" role="group" aria-labelledby="cfSize"><button id="s1" type="button" data-size="" aria-pressed="true" aria-label="Normal text">A</button><button id="s2" type="button" data-size="t2" style="font-size:1.15em" aria-pressed="false" aria-label="Larger text">A</button><button id="s3" type="button" data-size="t3" style="font-size:1.3em" aria-pressed="false" aria-label="Largest text">A</button></div></div>
+        <div class="cf-row"><span class="cf-l" id="cfRead">Reading</span><div class="seg" role="group" aria-labelledby="cfRead"><button id="readStd" type="button" aria-pressed="true">Standard</button><button id="easyBtn" type="button" aria-pressed="false">Easy</button></div></div>
+        <div class="cf-row"><span class="cf-l" id="cfTheme">Theme</span><div class="seg" role="group" aria-labelledby="cfTheme"><button id="lightBtn" type="button" aria-pressed="true">Light</button><button id="darkBtn" type="button" aria-pressed="false">Dark</button></div></div>
       </div>
     </div>
   </header>
@@ -95,7 +96,7 @@ const graph = [person, website, ...schema];
       <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David designs and builds web apps, AI tools and websites, and free websites for his neighbors.</p></div></div>
       <nav class="fcol" aria-label="The site"><b>The site</b><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Free tools</a><a href="/about/">About</a></nav>
       <nav class="fcol" aria-label="About David"><b>About David</b><a href="/about/#timeline">Timeline</a><a href="/about/#method">How he works</a><a href="/about/#press">Press kit</a><a href="/how-numbers-are-checked/">Sources</a></nav>
-      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href={GITHUB} target="_blank" rel="noopener">Code on GitHub</a><a href="https://sherwooddigital.org/checkup/" target="_blank" rel="noopener">Free marketing checkup</a></nav>
+      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href={GITHUB} target="_blank" rel="noopener">Code on GitHub</a><a href="https://sherwooddigital.org/" target="_blank" rel="noopener">Free help for churches</a></nav>
     </div>
     <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara<span class="fplace"> · Flagstaff, Arizona</span></span><span class="fmailtext">{SITE.email}</span><a href="#main" id="toTop">Back to top ↑</a></div>
     <div class="wrap fproof"><span class="fp-dot" aria-hidden="true"></span><span>This site practices what he sells: checked with axe-core against WCAG 2.2 AA, built to load fast, and free of trackers and cookies.</span><a href="/tools/#live-audit">Watch the check run</a></div>
@@ -105,15 +106,18 @@ const graph = [person, website, ...schema];
     function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
     function sync(){var c=r.classList.contains('t3')?'t3':r.classList.contains('t2')?'t2':'';
       ['s1','s2','s3'].forEach(function(id){$(id).setAttribute('aria-pressed',String($(id).dataset.size===c))});
-      $('easyBtn').setAttribute('aria-pressed',String(r.classList.contains('easy')));
+      var ez=r.classList.contains('easy');$('easyBtn').setAttribute('aria-pressed',String(ez));$('readStd').setAttribute('aria-pressed',String(!ez));
       var d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
-      $('darkBtn').setAttribute('aria-pressed',String(d));}
+      $('darkBtn').setAttribute('aria-pressed',String(d));$('lightBtn').setAttribute('aria-pressed',String(!d));}
     $('aaBtn').onclick=function(){var o=$('comfort').hidden;$('comfort').hidden=!o;this.setAttribute('aria-expanded',String(o));if(o){$('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}};
     $('menuBtn').onclick=function(){var o=$('mnav').hidden;$('mnav').hidden=!o;this.setAttribute('aria-expanded',String(o));if(o){$('comfort').hidden=true;$('aaBtn').setAttribute('aria-expanded','false')}};
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mnav').hidden){$('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('menuBtn').focus()}});
+    document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('mnav').hidden){$('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('menuBtn').focus()}if(!$('comfort').hidden){$('comfort').hidden=true;$('aaBtn').setAttribute('aria-expanded','false');$('aaBtn').focus()}});
+    document.addEventListener('click',function(e){if(!$('comfort').hidden&&!e.target.closest('#comfort,#aaBtn')){$('comfort').hidden=true;$('aaBtn').setAttribute('aria-expanded','false')}});
     ['s1','s2','s3'].forEach(function(id){$(id).onclick=function(){r.classList.remove('t2','t3');var s=this.dataset.size;if(s)r.classList.add(s);st('dz-size',s);sync()}});
-    $('easyBtn').onclick=function(){r.classList.toggle('easy');st('dz-easy',r.classList.contains('easy')?'1':'0');sync()};
-    $('darkBtn').onclick=function(){var d=this.getAttribute('aria-pressed')==='true';r.dataset.theme=d?'light':'dark';st('dz-dark',d?'0':'1');sync()};
+    $('easyBtn').onclick=function(){r.classList.add('easy');st('dz-easy','1');sync()};
+    $('readStd').onclick=function(){r.classList.remove('easy');st('dz-easy','0');sync()};
+    $('darkBtn').onclick=function(){r.dataset.theme='dark';st('dz-dark','1');sync()};
+    $('lightBtn').onclick=function(){r.dataset.theme='light';st('dz-dark','0');sync()};
     sync();
     var cm=$('copyMail');if(cm){cm.onclick=function(){var b=cm,done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)};
       var pick=function(){var x=document.createRange();x.selectNodeContents($('mailAddr'));var s=getSelection();s.removeAllRanges();s.addRange(x)};

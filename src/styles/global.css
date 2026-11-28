@@ -2338,3 +2338,50 @@ a.card:hover,.tile:hover,.frame:hover,.mosaic a:hover,.ftile:hover,.ts-card:hove
 .cs-video-frame{position:relative;border-radius:24px;overflow:hidden;background:var(--pc,var(--soft));padding:10px;box-shadow:var(--shadow)}
 .cs-video-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;object-fit:cover}
 @media (max-width:760px){.cs-video{grid-template-columns:1fr}.cs-video-frame{max-width:300px;margin:0 auto}}
+
+/* =====================================================================
+   Header v3 (Nov 2026): links, Display, Start a project last.
+   The Menu button appears only on phones (760px and narrower), where the links are hidden,
+   so no visitor ever sees the same links twice.
+   ===================================================================== */
+.top .menu{display:flex;align-items:center;gap:2px;margin-left:auto}
+.top .menu>a:not(.btn){padding:10px 12px;border-radius:0;font-weight:500;color:var(--ink-2);background:none;box-shadow:none}
+.top .menu>a:not(.btn):hover{color:var(--ink);background:none;box-shadow:inset 0 -2px 0 var(--line)}
+.top .menu>a:not(.btn)[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--cobalt)}
+.top .menu .aa{order:0;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;margin-left:10px;border-radius:50%;justify-content:center}
+.top .menu .menu-btn{order:0}
+.top .menu .mail-btn{order:0;margin-left:10px}
+@media (min-width:761px){.top .menu .menu-btn{display:none!important}.mnav{display:none!important}}
+@media (max-width:760px){
+  .top .menu>a:not(.mail-btn){display:none!important}
+  .top .menu .menu-btn{display:inline-flex!important;order:-1}
+  .top .menu .aa{margin-left:auto}
+  .top .menu .mail-btn{margin-left:8px}
+}
+
+/* Display panel: labelled rows, one-word options, nothing wraps. Selected = ink, like every chip. */
+.comfort{width:288px;padding:16px;display:grid;gap:14px}
+.cf-row{display:grid;gap:6px}
+.cf-l{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--soft)}
+.comfort .seg button{flex:1;min-height:36px;padding:0 10px;border-radius:var(--r-pill);box-shadow:none;background:transparent;color:var(--ink-2);font-weight:600;font-size:.92rem;white-space:nowrap;line-height:1}
+.comfort .seg button:hover{color:var(--ink)}
+.comfort .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+
+/* =====================================================================
+   Four action types, by purpose:
+   1. Start a conversation: filled .btn (one per screen region)
+   2. Go to another page: outline pill with an arrow (→ this site, ↗ other sites, ↓ files)
+   3. Read on inside a card: the card is the button; its label is a text link with →
+   4. Choose something on this page: chips
+   ===================================================================== */
+.sec-title .go,.body-h .go,.also-h .go,.go.as-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 1.5px var(--cobalt);color:var(--ink);font-size:.95rem;font-weight:600;white-space:nowrap;text-decoration:none;transition:background var(--t-fast) var(--ease)}
+.sec-title .go:hover,.body-h .go:hover,.also-h .go:hover,.go.as-btn:hover{background:var(--tint);color:var(--ink)}
+.sec-title .go svg,.go.as-btn svg{color:var(--cobalt)}
+.sec-title{align-items:end}
+/* Labels inside clickable cards read as links */
+a.card .go,a.ftile .go,a.ts-card .go,a.svc-tile .go,a .go{color:var(--link)}
+a.card:hover .go,a.ftile:hover .go,a.ts-card:hover .go,a.svc-tile:hover .go{text-decoration:underline;text-underline-offset:3px}
+/* Inline links in text */
+.hero-alt{margin-top:14px;font-size:.95rem;color:var(--ink-2);line-height:1.6}
+.hero-alt a,.start-alt a{color:var(--link);text-decoration:underline;text-underline-offset:3px;font-weight:600}

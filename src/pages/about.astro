@@ -40,7 +40,7 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
             {p.rows.map((r) => (
               <li><details class={r.mark ? 'mark' : undefined}>
                 <summary><span class="dot" aria-hidden="true"></span><span class="d">{r.date}</span><span class="t">{r.title}<i aria-hidden="true"></i></span><span class="w">{r.line}</span></summary>
-                <div class="panel"><p>{r.story}</p>{r.note && <p class="note"><strong>Good to know.</strong> {r.note}</p>}{r.link && <a class="go" href={r.link}>{r.label} <Icon name="arrow" stroke={2} /></a>}</div>
+                <div class="panel"><p>{r.story}</p>{r.note && <p class="note"><strong>Good to know.</strong> {r.note}</p>}{r.link && <a class="go as-btn" href={r.link}>{r.label} <Icon name="arrow" stroke={2} /></a>}</div>
               </details></li>
             ))}
           </ol>

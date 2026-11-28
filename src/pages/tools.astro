@@ -26,7 +26,7 @@ const apps = live.map((t) => ({ '@context': 'https://schema.org', '@type': 'WebA
         <div class="tool-h">
           <span class="mi"><Icon name={t.icon} /></span>
           <div><h2 id={`h-${t.id}`}>{t.name}</h2><p>{t.line}</p></div>
-          <a class="go" href={t.url} target="_blank" rel="noopener">Open full page <Icon name="out" stroke={2} /></a>
+          <a class="go as-btn" href={t.url} target="_blank" rel="noopener">Open full page <Icon name="out" stroke={2} /></a>
         </div>
         <div class="card tool-frame">
           <iframe src={t.embed} title={t.name} loading="lazy" data-tool={t.id} height="1400"></iframe>

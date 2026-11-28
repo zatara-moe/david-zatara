@@ -1,5 +1,6 @@
 ---
 // A quick contrast check for your own colors, right on the page (WCAG 2.2 formula). The full checker lives on Free tools.
+import Icon from './Icon.astro';
 interface Props { id?: string }
 const { id = 'mc' } = Astro.props;
 ---
@@ -11,7 +12,7 @@ const { id = 'mc' } = Astro.props;
   <div class="mc-out" aria-live="polite">
     <p class="mc-sample" data-sample>The quick brown fox reads easily.</p>
     <p class="mc-ratio"><b data-ratio>4.70</b>:1 <span class="mc-badge ok" data-badge>Passes body text</span></p>
-    <a class="go" data-full href="/tools/#contrast">Get the closest passing color</a>
+    <a class="go as-btn" data-full href="/tools/#contrast">Get the closest passing color <Icon name="arrow" stroke={2} /></a>
   </div>
 </div>
 <script is:inline>
