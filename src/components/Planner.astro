@@ -1,5 +1,6 @@
 ---
-/* Project planner: a few taps turn into a written brief the visitor can send, copy or take to Upwork.
+/* Project planner: a few taps turn into a written brief that is sent to David (POST /api/brief, see worker/index.js),
+   copied, or taken to Upwork. Budget, name and email are required so David can reply with a plan that fits.
    Uses the same five services as the Services page. /start/?type=apps opens with that service picked. */
 import Icon from './Icon.astro';
 import { SERVICES, SITE, UPWORK } from '../data/site';
@@ -11,9 +12,9 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
 <section class="card plan" id="plan" aria-labelledby="plan-h">
   <p class="kick">Project planner</p>
   <h2 id="plan-h">Plan it in under a minute</h2>
-  <p class="plan-sub">Answer four quick questions. You'll get a written brief to send to David, copy, or bring to Upwork.</p>
+  <p class="plan-sub">Answer a few quick questions and send the brief. David reads every one and replies with how he would approach it, shaped to your budget.</p>
   <div class="plan-grid">
-  <form class="plan-form" id="planForm" onsubmit="return false">
+  <form class="plan-form" id="planForm" novalidate>
     <fieldset><legend><span>1</span> What do you need?</legend>
       <div class="plan-opts">{SERVICES.map((v) => <label><input type="radio" name="type" value={v.id} required /><span><Icon name={v.icon} />{v.title}</span></label>)}
         <label><input type="radio" name="type" value="unsure" /><span><Icon name="circle" />Not sure yet</span></label></div>
@@ -24,7 +25,7 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     <fieldset><legend><span>3</span> When do you need it?</legend>
       <div class="plan-opts">{timing.map(([v, t]) => <label><input type="radio" name="timing" value={v} /><span>{t}</span></label>)}</div>
     </fieldset>
-    <fieldset><legend><span>4</span> Budget range</legend>
+    <fieldset><legend><span>4</span> Budget range <small>(so the plan fits it)</small></legend>
       <div class="plan-opts">{budget.map(([v, t]) => <label><input type="radio" name="budget" value={v} /><span>{t}</span></label>)}</div>
     </fieldset>
     <div class="plan-text">
@@ -33,6 +34,16 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
       <label for="planLink">A link, if there is one <small>(optional)</small></label>
       <input id="planLink" name="link" type="url" inputmode="url" placeholder="https://" />
     </div>
+    <fieldset class="plan-who"><legend><span>5</span> Where should David reply?</legend>
+      <div class="plan-text">
+        <label for="planName">Your name</label>
+        <input id="planName" name="name" type="text" maxlength="80" autocomplete="name" required />
+        <label for="planEmail">Your email</label>
+        <input id="planEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required />
+        <div class="plan-hp" aria-hidden="true"><label for="planSite">Leave this empty</label><input id="planSite" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        {SITE.turnstileSiteKey && <div class="plan-ts" id="planTs" data-sitekey={SITE.turnstileSiteKey}></div>}
+      </div>
+    </fieldset>
   </form>
 
   <aside class="plan-out is-empty" id="planOut" aria-label="Your project brief">
@@ -41,14 +52,16 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     <div aria-live="polite"><dl class="plan-brief" id="planBrief"></dl></div>
     <div class="plan-gets" id="planGets"></div>
     <div class="plan-actions" id="planActions" hidden>
-      <a class="btn" id="planSend" href={`mailto:${SITE.email}`}>Send this brief to David <Icon name="arrow" stroke={2} /></a>
+      <button type="submit" form="planForm" class="btn" id="planSend">Send this brief to David <Icon name="arrow" stroke={2} /></button>
       <button type="button" class="btn line" id="planCopy">Copy the brief</button>
       <a class="go" href={UPWORK} target="_blank" rel="noopener">Or hire on Upwork <Icon name="out" stroke={2} /></a>
     </div>
-    <p class="plan-note">Nothing is sent until you press send. Your answers stay on this page.</p>
+    <p class="plan-status" id="planStatus" role="status" aria-live="polite" hidden></p>
+    <p class="plan-alt" id="planAlt" hidden>Or <a id="planMail" href={`mailto:${SITE.email}`}>email the brief yourself</a> to {SITE.email}.</p>
+    <p class="plan-note">Nothing is sent until you press send. Your brief goes only to David, by email, and isn't stored on this site.{SITE.turnstileSiteKey && ' The robot check is Cloudflare Turnstile, which loads only when you reach step 5.'}</p>
   </aside>
   </div>
-  <script type="application/json" id="planData" set:html={JSON.stringify({ services: data, email: SITE.email })}></script>
+  <script type="application/json" id="planData" set:html={JSON.stringify({ services: data, email: SITE.email, ts: SITE.turnstileSiteKey })}></script>
 </section>
 
 <script is:inline>
@@ -66,6 +79,7 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     if (label('budget')) lines.push('Budget: ' + label('budget'));
     if (v.what.value.trim()) lines.push('What it is: ' + v.what.value.trim());
     if (v.link.value.trim()) lines.push('Link: ' + v.link.value.trim());
+    if (v.name.value.trim()) lines.push('From: ' + v.name.value.trim() + (v.email.value.trim() ? ' <' + v.email.value.trim() + '>' : ''));
     return lines.join('\n');
   }
   function update() {
@@ -76,7 +90,7 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     brief.innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
     gets.innerHTML = s ? '<b>What you would get</b><ul>' + s.gets.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>'
       : '<b>Next step</b><ul><li>Send the brief anyway. David will reply with the options that fit.</li></ul>';
-    document.getElementById('planSend').href = 'mailto:' + D.email + '?subject=' + encodeURIComponent('Project brief: ' + (label('type') || 'new project')) + '&body=' + encodeURIComponent('Hi David,\n\n' + text() + '\n\nThanks,\n');
+    document.getElementById('planMail').href = 'mailto:' + D.email + '?subject=' + encodeURIComponent('Project brief: ' + (label('type') || 'new project')) + '&body=' + encodeURIComponent('Hi David,\n\n' + text() + '\n\nThanks,\n');
     out.classList.remove('is-empty'); document.getElementById('planActions').hidden = false;
     out.classList.remove('pulse'); void out.offsetWidth; out.classList.add('pulse');
   }
@@ -85,6 +99,35 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
   document.getElementById('planCopy').addEventListener('click', function () {
     var b = this, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy the brief'; }, 1600); };
     try { navigator.clipboard.writeText(text()).then(done, function () {}); } catch (e) {}
+  });
+  // Sending: checks the required answers, then posts the brief to /api/brief.
+  var started = Date.now(), status = document.getElementById('planStatus'), alt = document.getElementById('planAlt'), send = document.getElementById('planSend'), tsBox = document.getElementById('planTs'), tsId = null;
+  function say(msg, kind) { status.hidden = false; status.textContent = msg; status.className = 'plan-status' + (kind ? ' is-' + kind : ''); }
+  function loadTs() { if (!tsBox || window.turnstile || document.getElementById('tsScript')) return;
+    window.planTsReady = function () { tsId = window.turnstile.render(tsBox, { sitekey: tsBox.dataset.sitekey, size: 'flexible' }); };
+    var sc = document.createElement('script'); sc.id = 'tsScript'; sc.async = true; sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=planTsReady&render=explicit'; document.head.appendChild(sc); }
+  ['planName', 'planEmail'].forEach(function (id) { document.getElementById(id).addEventListener('focus', loadTs); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); var v = form.elements;
+    var need = function (sel, msg, focus) { if (!form.querySelector(sel)) { say(msg, 'error'); var f = form.querySelector(focus); if (f) f.focus(); return false; } return true; };
+    if (!need('input[name="type"]:checked', 'Please pick what you need (step 1).', 'input[name="type"]')) return;
+    if (!need('input[name="budget"]:checked', 'Please pick a budget range (step 4). "Not sure yet" is fine.', 'input[name="budget"]')) return;
+    if (v.name.value.trim().length < 2) { say('Please add your name (step 5).', 'error'); v.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.value.trim())) { say('Please check your email address (step 5).', 'error'); v.email.focus(); return; }
+    var token = tsBox && window.turnstile ? window.turnstile.getResponse(tsId) : '';
+    if (tsBox && !token) { loadTs(); say('Please finish the quick robot check in step 5, then send again.', 'error'); return; }
+    var pick = function (n) { var i = form.querySelector('input[name="' + n + '"]:checked'); return i ? i.value : ''; };
+    var body = { type: pick('type'), stage: pick('stage'), timing: pick('timing'), budget: pick('budget'), what: v.what.value, link: v.link.value, name: v.name.value, email: v.email.value, website: v.website.value, elapsed: Date.now() - started, turnstile: token };
+    send.disabled = true; say('Sending your brief…');
+    fetch('/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, fallback: true, error: 'The brief could not be sent just now.' }; }); })
+      .then(function (j) {
+        if (j.ok) { say('Sent. David will reply to ' + v.email.value.trim() + ' with how he would approach it.', 'ok'); send.hidden = true; alt.hidden = true; return; }
+        say(j.error || 'The brief could not be sent just now.', 'error'); if (j.fallback) alt.hidden = false;
+        if (tsBox && window.turnstile) window.turnstile.reset(tsId);
+      })
+      .catch(function () { say('The brief could not be sent just now.', 'error'); alt.hidden = false; })
+      .then(function () { send.disabled = false; });
   });
   var pre = new URLSearchParams(location.search).get('type');
   if (pre) { var r = form.querySelector('input[name="type"][value="' + pre + '"]'); if (r) { r.checked = true; update(); } }

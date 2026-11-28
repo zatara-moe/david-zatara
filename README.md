@@ -28,3 +28,19 @@ The personal site of David Zatara: engineer, data scientist and product designer
 - `/press/` bio in three lengths, headshot, logos, how to cite
 
 Vercel builds the site on its own after every change on GitHub. No terminal needed.
+
+## The project brief form (/start)
+
+The planner on /start sends each brief to `hello@davidzatara.com` through a small Cloudflare Worker (`worker/index.js`, route `POST /api/brief`). Every other address is still a plain static file.
+
+Spam is filtered before anything is sent: a hidden field bots fill in, a minimum of 4 seconds on the page, Cloudflare Turnstile (once set up), and strict checks on every answer. Budget, name and email are required. Nothing is stored, and the visitor never gets an email from the site, so it can't be used to spam anyone.
+
+**One-time setup**
+
+1. **Resend:** add and verify `davidzatara.com` in Resend (the same way neighbortable.org is), create an API key, then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Briefs come from `briefs@davidzatara.com`; change `EMAIL_FROM` or `BRIEF_TO` in `wrangler.jsonc` if you like.
+2. **Turnstile (recommended):** in Cloudflare, go to Turnstile → Add widget, hostname `davidzatara.com`, mode Managed. Put the **site key** in `src/data/site.ts` (`turnstileSiteKey`) and run `npx wrangler secret put TURNSTILE_SECRET` with the **secret key**.
+3. Push from GitHub Desktop as usual.
+
+Until step 1 is done, the Send button tells visitors that sending isn't set up yet and offers to open the brief in their email instead, so no brief is lost.
+
+**Test it:** `npm test` runs the Worker tests (good brief, spam trap, too fast, robot check, bad answers, email failures).

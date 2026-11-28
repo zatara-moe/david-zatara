@@ -1,0 +1,71 @@
+// Tests for POST /api/brief. Run: npm test
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker, { handleBrief, validate } from './index.js';
+
+const good = { type: 'sites', stage: 'new', timing: 'month', budget: '1to5', what: 'A booking page for my practice', link: 'https://example.com', name: 'Pat Lee', email: 'pat@example.com', website: '', elapsed: 9000, turnstile: 'tok' };
+const req = (body, init = {}) => new Request('https://davidzatara.com/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), ...init });
+const env = { RESEND_API_KEY: 'k', EMAIL_FROM: 'davidzatara.com <briefs@davidzatara.com>', BRIEF_TO: 'hello@davidzatara.com', TURNSTILE_SECRET: 's' };
+function fakeFetch({ turnstile = true, resend = true } = {}) {
+  const calls = [];
+  const f = async (url, init) => { calls.push({ url, init });
+    if (url.includes('siteverify')) return new Response(JSON.stringify({ success: turnstile }));
+    if (url.includes('resend')) return new Response('{}', { status: resend ? 200 : 500 });
+    throw new Error('unexpected ' + url); };
+  f.calls = calls; return f;
+}
+
+test('a good brief is emailed to David, with the visitor as reply-to', async () => {
+  const f = fakeFetch(); const r = await handleBrief(req(good), env, f); const j = await r.json();
+  assert.equal(r.status, 200); assert.equal(j.ok, true);
+  const sent = JSON.parse(f.calls.find((c) => c.url.includes('resend')).init.body);
+  assert.deepEqual(sent.to, ['hello@davidzatara.com']); assert.equal(sent.reply_to, 'pat@example.com');
+  assert.match(sent.subject, /A website that brings in customers · \$1,000 to \$5,000 · Pat Lee/);
+  assert.match(sent.text, /Budget: \$1,000 to \$5,000/);
+});
+test('honeypot filled: says ok, sends nothing', async () => {
+  const f = fakeFetch(); const j = await (await handleBrief(req({ ...good, website: 'http://spam' }), env, f)).json();
+  assert.equal(j.ok, true); assert.equal(f.calls.length, 0);
+});
+test('too fast: says ok, sends nothing', async () => {
+  const f = fakeFetch(); const j = await (await handleBrief(req({ ...good, elapsed: 800 }), env, f)).json();
+  assert.equal(j.ok, true); assert.equal(f.calls.length, 0);
+});
+test('failed robot check: error, no email', async () => {
+  const f = fakeFetch({ turnstile: false }); const r = await handleBrief(req(good), env, f);
+  assert.equal(r.status, 400); assert.equal(f.calls.some((c) => c.url.includes('resend')), false);
+});
+test('no Turnstile secret: other checks still apply and it sends', async () => {
+  const f = fakeFetch(); const { TURNSTILE_SECRET, ...e } = env; const j = await (await handleBrief(req({ ...good, turnstile: '' }), e, f)).json();
+  assert.equal(j.ok, true); assert.equal(f.calls.filter((c) => c.url.includes('siteverify')).length, 0);
+});
+test('missing budget, bad email, unknown type, bad link, extra links are rejected', () => {
+  assert.match(validate({ ...good, budget: '' }).error, /budget/);
+  assert.match(validate({ ...good, email: 'nope' }).error, /email/);
+  assert.match(validate({ ...good, type: 'crypto' }).error, /what you need/);
+  assert.match(validate({ ...good, link: 'javascript:alert(1)' }).error, /link/);
+  assert.match(validate({ ...good, what: 'see http://a.com and http://b.com' }).error, /one link/);
+  assert.match(validate({ ...good, name: 'www.spam.com' }).error, /name/);
+});
+test('HTML in the brief is escaped in the email', async () => {
+  const f = fakeFetch(); await handleBrief(req({ ...good, what: '<script>x</script>' }), env, f);
+  const sent = JSON.parse(f.calls.find((c) => c.url.includes('resend')).init.body);
+  assert.ok(!sent.html.includes('<script>')); assert.ok(sent.html.includes('&lt;script&gt;'));
+});
+test('email not set up: tells the page to fall back to mailto', async () => {
+  const f = fakeFetch(); const r = await handleBrief(req(good), { TURNSTILE_SECRET: 's' }, f); const j = await r.json();
+  assert.equal(r.status, 503); assert.equal(j.fallback, true);
+});
+test('Resend failure: fallback', async () => {
+  const j = await (await handleBrief(req(good), env, fakeFetch({ resend: false }))).json();
+  assert.equal(j.ok, false); assert.equal(j.fallback, true);
+});
+test('GET is refused; other paths go to static files', async () => {
+  assert.equal((await handleBrief(new Request('https://davidzatara.com/api/brief'), env)).status, 405);
+  let served = null; const r = await worker.fetch(new Request('https://davidzatara.com/about/'), { ASSETS: { fetch: (q) => { served = new URL(q.url).pathname; return new Response('page'); } } });
+  assert.equal(served, '/about/'); assert.equal(await r.text(), 'page');
+});
+test('oversized body is refused', async () => {
+  const r = await handleBrief(req(good, { headers: { 'Content-Type': 'application/json', 'Content-Length': '20000' } }), env, fakeFetch());
+  assert.equal(r.status, 413);
+});

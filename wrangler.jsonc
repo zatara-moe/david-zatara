@@ -1,18 +1,32 @@
 // Cloudflare Workers config for davidzatara.com.
-// This is a fully static site: every page is a file in dist/ and there is no
-// server code, so this Worker only serves files ("assets"). Having this file
-// in the repo stops `wrangler deploy` from running its auto-config, which tried
-// to add a server adapter and failed the deploy (Nov 2026).
+// Every page is a static file in dist/, served by the assets binding. The one bit of
+// server code is worker/index.js, which handles POST /api/brief (the project planner
+// on /start) and passes everything else straight to the static files. Astro itself
+// stays static: no adapter. Having this file in the repo stops `wrangler deploy` from
+// running its auto-config, which tried to add a server adapter and failed (Nov 2026).
+//
+// Secrets (set once, never commit them):
+//   npx wrangler secret put RESEND_API_KEY     email for project briefs (davidzatara.com verified in Resend)
+//   npx wrangler secret put TURNSTILE_SECRET   Cloudflare Turnstile robot check (optional but recommended)
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "david-zatara",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "dist",
+    "binding": "ASSETS",
+    // Only the brief endpoint runs code first; every other address is a static file.
+    "run_worker_first": ["/api/*"],
     // /story -> /story/, matching trailingSlash: 'always' in astro.config.mjs.
     "html_handling": "auto-trailing-slash",
     // Unknown addresses show the site's own 404 page.
     "not_found_handling": "404-page"
+  },
+  "vars": {
+    // Who project briefs come from (the domain must be verified in Resend) and where they go.
+    "EMAIL_FROM": "davidzatara.com <briefs@davidzatara.com>",
+    "BRIEF_TO": "hello@davidzatara.com"
   },
   "observability": { "enabled": true }
 }

@@ -2285,3 +2285,15 @@ a:hover .logo,button:hover .logo{color:var(--brand,var(--ink))}
 @media (max-width:700px){.ts-grid-solo .ts-side{grid-template-columns:1fr}}
 @media (max-width:640px){.svc-tiles2 .svc-tile>span:not(.mi):not(.go){display:none}}
 .closing-yes p a{color:var(--link);text-decoration:underline}
+/* Planner: reply step, spam trap, send status */
+.plan-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.plan-who{position:relative}
+.plan-ts{margin-top:8px;min-height:65px}
+.plan-status{margin-top:12px;padding:10px 14px;border-radius:var(--r-tag);background:var(--soft);font-weight:600;color:var(--ink)}
+.plan-status.is-ok{background:#1f9d5522;color:var(--ink)}
+.plan-status.is-error{background:#ea001418;color:var(--ink)}
+.plan-alt{margin-top:8px;font-size:.92rem;color:var(--ink-2)}
+.plan-alt a{color:var(--link);text-decoration:underline}
+#planSend[disabled]{opacity:.6;cursor:progress}
+/* Homepage on phones: two featured projects; "See all the work" shows the rest */
+@media (max-width:640px){.home-feat .fgrid3>li:nth-child(n+3){display:none}}

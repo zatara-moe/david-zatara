@@ -38,7 +38,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       <ul class="creds" aria-label="Credentials">{CREDENTIALS.slice(0, 4).map(([k, v]) => <li><b>{k}</b><span>{(v.match(/\d{4}(?:–\d{4})?/) || [''])[0]}</span></li>)}</ul>
     )}
 
-    <section class="block" aria-labelledby="h-feat">
+    <section class="block home-feat" aria-labelledby="h-feat">
       <div class="sec-title"><div><p class="kick">Work</p><h2 class="h3" id="h-feat">Featured work</h2><p class="sub">Products and websites he designed and built. Open any of them to see the problem, the build and the result.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
       <FeaturedGrid slugs={HOME_FEATURED} />
     </section>
