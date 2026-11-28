@@ -1,0 +1,30 @@
+---
+// A quick contrast check for your own colors, right on the page (WCAG 2.2 formula). The full checker lives on Free tools.
+interface Props { id?: string }
+const { id = 'mc' } = Astro.props;
+---
+<div class="mc" data-mc>
+  <div class="mc-in">
+    <label for={`${id}-fg`}><span>Text</span><span class="mc-pair"><input type="color" id={`${id}-fg`} value="#80879a" data-fg /><input type="text" value="#80879a" aria-label="Text color as hex" data-fgt maxlength="7" spellcheck="false" /></span></label>
+    <label for={`${id}-bg`}><span>Background</span><span class="mc-pair"><input type="color" id={`${id}-bg`} value="#0d1b3e" data-bg /><input type="text" value="#0d1b3e" aria-label="Background color as hex" data-bgt maxlength="7" spellcheck="false" /></span></label>
+  </div>
+  <div class="mc-out" aria-live="polite">
+    <p class="mc-sample" data-sample>The quick brown fox reads easily.</p>
+    <p class="mc-ratio"><b data-ratio>4.70</b>:1 <span class="mc-badge ok" data-badge>Passes body text</span></p>
+    <a class="go" data-full href="/tools/#contrast">Get the closest passing color</a>
+  </div>
+</div>
+<script is:inline>
+(function () { document.querySelectorAll('[data-mc]').forEach(function (r) { if (r.dataset.ready) return; r.dataset.ready = 1;
+  var q = function (s) { return r.querySelector(s); }, fg = q('[data-fg]'), bg = q('[data-bg]'), ft = q('[data-fgt]'), bt = q('[data-bgt]');
+  function lum(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var c = [0, 2, 4].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  var ok = function (h) { return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(h); };
+  function upd() { var a = ft.value.trim(), b = bt.value.trim(); if (!ok(a) || !ok(b)) return; var l1 = lum(a), l2 = lum(b), cr = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    var t = Math.floor(cr * 100) / 100; q('[data-ratio]').textContent = t.toFixed(2); var s = q('[data-sample]'); s.style.color = a; s.style.background = b;
+    var bd = q('[data-badge]'); bd.textContent = t >= 4.5 ? 'Passes body text' : t >= 3 ? 'Large text only' : 'Fails'; bd.className = 'mc-badge ' + (t >= 4.5 ? 'ok' : t >= 3 ? 'warn' : 'bad');
+    q('[data-full]').href = '/tools/?fg=' + encodeURIComponent(a) + '&bg=' + encodeURIComponent(b) + '#contrast'; }
+  fg.addEventListener('input', function () { ft.value = fg.value; upd(); }); bg.addEventListener('input', function () { bt.value = bg.value; upd(); });
+  ft.addEventListener('input', function () { if (ok(ft.value.trim()) && ft.value.trim().length === 7) fg.value = ft.value.trim(); upd(); });
+  bt.addEventListener('input', function () { if (ok(bt.value.trim()) && bt.value.trim().length === 7) bg.value = bt.value.trim(); upd(); });
+  upd(); }); })();
+</script>

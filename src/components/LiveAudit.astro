@@ -8,11 +8,11 @@ import Icon from './Icon.astro';
 <section class="la card" id="live-audit" aria-labelledby="la-h" data-audit-skip>
   <div class="la-head">
     <div>
-      <p class="kick">Live demo</p>
-      <h2 id="la-h">Don't take his word for it. Audit this page.</h2>
-      <p class="la-sub">One click runs a full accessibility check and a speed check on the page you are reading, right in your browser. Accessibility runs on axe-core, the open-source engine inside Google Lighthouse.</p>
+      <p class="kick">How he checks a site</p>
+      <h2 id="la-h">Watch an accessibility check run</h2>
+      <p class="la-sub">This is the first step of every audit David does, and every site he ships has to pass it. Press run and it checks the page you are on, in your own browser, using axe-core, the open-source engine inside Google Lighthouse. It also measures how fast this page loaded for you. A browser can only check the page it is showing, so to check your site, <a href="/start/?type=access#plan">send David the link</a>.</p>
     </div>
-    <button type="button" class="btn la-run" data-audit-run>Run the audit <Icon name="arrow" stroke={2} /></button>
+    <button type="button" class="btn la-run" data-audit-run>Run the check on this page <Icon name="arrow" stroke={2} /></button>
   </div>
 
   <div class="la-body" hidden>

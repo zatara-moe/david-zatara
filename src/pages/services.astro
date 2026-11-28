@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Crumbs from '../components/Crumbs.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import ToolWall from '../components/ToolWall.astro';
 import { SITE, SERVICES, UPWORK } from '../data/site';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/services/` }] };
@@ -34,6 +36,13 @@ const steps = [
         </li>
       ))}</ol>
     </section>
+
+    <section class="block" aria-labelledby="h-ba">
+      <div class="sec-title"><div><p class="kick">Accessibility fixes</p><h2 class="h3" id="h-ba">What a fix looks like</h2><p class="sub">Real failing colors from the MOEx audit, and the passing colors he shipped. Drag the handle to compare. Each fix keeps the brand and clears the WCAG 2.2 AA bar.</p></div><a class="go" href="/files/sample-wcag-audit.pdf">The full sample report (PDF) <Icon name="arrow" stroke={2} /></a></div>
+      <BeforeAfter />
+    </section>
+
+    <ToolWall />
 
     <section class="block" aria-labelledby="h-steps">
       <h2 class="h3" id="h-steps">How a project runs</h2>

@@ -18,8 +18,6 @@ const picks = ['churpie', 'neighbortable', 'neighbor-radio', 'moex'].map((s) => 
     <button type="button" class="hc-pause" aria-pressed="false" aria-label="Pause the screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/><path class="i-play" d="M4 2l10 6-10 6z" fill="currentColor" hidden/></svg></button>
     <div class="hc-dots" role="group" aria-label="Choose a screen">{picks.map((p, i) => <button type="button" class="hc-dot" aria-label={`Show ${p.name}`} aria-pressed={i === 0 ? 'true' : 'false'} style={`--pc:${BRAND[p.slug].c}`}></button>)}</div>
   </div>
-  <span class="hc-avail"><span class="dot" aria-hidden="true"></span>Taking new projects</span>
-  <button type="button" class="hc-audit" data-run-audit>Audit this page live <span aria-hidden="true">↓</span></button>
 </div>
 <script is:inline>
   (function () { var hc = document.querySelector('[data-hc]'); if (!hc) return;

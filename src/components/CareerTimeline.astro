@@ -1,0 +1,73 @@
+---
+// Career timeline: drag the year (or press play) to see where David was, who he worked with, and the tools he used then.
+// Every row comes from TIMELINE in site.ts. Without JavaScript it shows the present year; the full story is listed below it on About.
+import Logo from './Logo.astro';
+import LOGOS from '../data/logos.json';
+import { TIMELINE, PARTS, NOW_YEAR } from '../data/site';
+interface Props { compact?: boolean; id?: string }
+const { compact = false, id = 'ctl' } = Astro.props;
+const A = 2011, B = NOW_YEAR + 1;
+const X = (y: number) => ((y - A) / (B - A)) * 100;
+const years = Array.from({ length: NOW_YEAR - A + 1 }, (_, i) => A + i);
+const tools = [...new Set(TIMELINE.flatMap((r) => r.tools))];
+const toolYears = Object.fromEntries(tools.map((t) => [t, years.filter((y) => TIMELINE.some((r) => r.tools.includes(t) && y >= r.from && y <= r.to))]));
+const parts = PARTS.map((p: any) => ({ name: p.name, from: p.from, to: p.to, color: p.color }));
+const name = (s: string) => (LOGOS as any)[s]?.title ?? s;
+const span = (r: { from: number; to: number }) => r.from === r.to ? `${r.from}` : `${r.from}–${r.to >= NOW_YEAR ? 'now' : r.to}`;
+---
+<div class={`ctl${compact ? ' ctl-compact' : ''}`} id={id} data-ctl data-now={NOW_YEAR}>
+  <div class="ctl-top">
+    <div class="ctl-year"><b data-year>{NOW_YEAR}</b><span data-era>{parts[parts.length - 1].name}</span></div>
+    <button type="button" class="btn line ctl-play" data-play aria-pressed="false"><span data-play-label>Play the timeline</span></button>
+  </div>
+  <div class="ctl-chart" aria-hidden="true">
+    <div class="ctl-eras">{parts.map((p) => <span style={`left:${X(p.from)}%;width:${X(Math.min(p.to, B)) - X(p.from)}%;--c:var(${p.color})`}></span>)}</div>
+    <ol class="ctl-rows">{TIMELINE.map((r) => (
+      <li class={`lane-${r.lane}`} data-from={r.from} data-to={r.to}>
+        <span class="ctl-label">{r.org}</span>
+        <span class="ctl-track"><button type="button" tabindex="-1" class="ctl-bar" style={`left:${X(r.from)}%;width:${Math.max(X(r.to + 1) - X(r.from), 3)}%`} data-jump={r.from}></button></span>
+      </li>))}
+    </ol>
+    <span class="ctl-cursor" data-cursor style={`--p:${X(NOW_YEAR + 0.5) / 100}`}></span>
+  </div>
+  <div class="ctl-slider">
+    <label class="sr-only" for={`${id}-range`}>Year</label>
+    <input type="range" id={`${id}-range`} min={A} max={NOW_YEAR} step="1" value={NOW_YEAR} data-range />
+    <div class="ctl-ticks" aria-hidden="true">{years.filter((y) => (y - A) % 3 === 0 || y === NOW_YEAR).map((y) => <span style={`left:${((y - A) / (NOW_YEAR - A)) * 100}%`}>{y === NOW_YEAR ? 'Now' : y}</span>)}</div>
+  </div>
+  <div class="ctl-panel" aria-live="polite">
+    <ul class="ctl-cards">{TIMELINE.map((r) => (
+      <li class={`card lane-${r.lane}`} data-from={r.from} data-to={r.to} hidden={!(NOW_YEAR >= r.from && NOW_YEAR <= r.to)}>
+        <small>{span(r)}</small><b>{r.org}</b><span class="ctl-role">{r.title}</span>{!compact && <p>{r.line}</p>}
+      </li>))}
+    </ul>
+    <div class="ctl-tools"><p class="ctl-tools-h">Tools in use <span data-tools-year>now</span></p>
+      <ul>{tools.map((t) => <li data-years={toolYears[t].join(' ')} hidden={!toolYears[t].includes(NOW_YEAR)}><Logo slug={t} size={18} /><span>{name(t)}</span></li>)}</ul>
+      <p class="ctl-none" data-none hidden>No software tools for this year. This was field and operations work.</p>
+    </div>
+  </div>
+  <script type="application/json" data-parts set:html={JSON.stringify(parts)}></script>
+</div>
+<script is:inline>
+(function () { document.querySelectorAll('[data-ctl]').forEach(function (root) {
+  if (root.dataset.ready) return; root.dataset.ready = '1';
+  var NOW = +root.dataset.now, A = 2011, B = NOW + 1, range = root.querySelector('[data-range]'), parts = JSON.parse(root.querySelector('[data-parts]').textContent);
+  var yEl = root.querySelector('[data-year]'), eEl = root.querySelector('[data-era]'), cur = root.querySelector('[data-cursor]'), playBtn = root.querySelector('[data-play]'), timer = null;
+  function set(y) { y = Math.max(A, Math.min(NOW, y)); range.value = y;
+    yEl.textContent = y === NOW ? NOW + ' · now' : y;
+    var p = parts.filter(function (p) { return y >= p.from && y < p.to; })[0] || parts[parts.length - 1]; eEl.textContent = p.name;
+    cur.style.setProperty('--p', (y + 0.5 - A) / (B - A));
+    root.querySelectorAll('.ctl-rows li').forEach(function (li) { li.classList.toggle('on', y >= +li.dataset.from && y <= +li.dataset.to); });
+    root.querySelectorAll('.ctl-cards li').forEach(function (li) { li.hidden = !(y >= +li.dataset.from && y <= +li.dataset.to); });
+    var any = false; root.querySelectorAll('.ctl-tools li').forEach(function (li) { var on = li.dataset.years.split(' ').indexOf(String(y)) > -1; li.hidden = !on; if (on) any = true; });
+    root.querySelector('[data-none]').hidden = any; root.querySelector('[data-tools-year]').textContent = y === NOW ? 'now' : 'in ' + y;
+    range.setAttribute('aria-valuetext', (y === NOW ? 'Now' : y) + ': ' + p.name); }
+  range.addEventListener('input', function () { stop(); set(+range.value); });
+  root.querySelectorAll('[data-jump]').forEach(function (b) { b.addEventListener('click', function () { stop(); set(+b.dataset.jump); }); });
+  function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.setAttribute('aria-pressed', 'false'); playBtn.querySelector('[data-play-label]').textContent = 'Play the timeline'; }
+  playBtn.addEventListener('click', function () { if (timer) { stop(); return; }
+    var y = +range.value >= NOW ? A : +range.value; set(y); playBtn.setAttribute('aria-pressed', 'true'); playBtn.querySelector('[data-play-label]').textContent = 'Pause';
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timer = setInterval(function () { y++; if (y > NOW) { stop(); return; } set(y); }, still ? 1600 : 900); });
+  set(NOW); }); })();
+</script>

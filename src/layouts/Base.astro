@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, UPWORK } from '../data/site';
+import { SITE, UPWORK, GITHUB } from '../data/site';
 import Mark from '../components/Mark.astro';
 interface Props { title: string; description: string; schema?: object[]; image?: string; noindex?: boolean }
 const { title, description, schema = [], image, noindex = false } = Astro.props;
@@ -9,12 +9,10 @@ const ogImage = new URL(image || '/og.png', SITE.url).href;
 const ogSize = image ? { w: 1600, h: 1000 } : { w: 1200, h: 630 };
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/', label: 'Home' },
   { href: '/work/', label: 'Work' },
   { href: '/services/', label: 'Services' },
-  { href: '/how-he-works/', label: 'How he works', short: 'Method' },
-  { href: '/story/', label: 'Story', minor: true },
-  { href: '/press/', label: 'Press', minor: true },
+  { href: '/tools/', label: 'Free tools' },
+  { href: '/about/', label: 'About' },
 ];
 const isCurrent = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 const person = {
@@ -77,11 +75,11 @@ const graph = [person, website, ...schema];
         {nav.map((n) => <a class={n.minor ? 'nav-minor' : n.href === '/' ? 'nav-home' : undefined} href={n.href} aria-label={n.short ? n.label : undefined} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm" data-t={n.short} aria-hidden="true"></span></> : n.label}</a>)}
         <a class="btn mail-btn" href="/start/">Start a project</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><span class="mb-ico" aria-hidden="true"></span>Menu</button>
-        <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
+        <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Display settings: text size, easy reading and dark mode" title="Display: text size, easy reading, dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="aa-t">Display</span></button>
       </nav>
       <nav class="mnav" id="mnav" aria-label="All pages" hidden>
+        <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
         {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        <a href="/tools/" aria-current={isCurrent('/tools/') ? 'page' : undefined}>Free tools</a>
         <a class="btn" href="/start/">Start a project</a>
       </nav>
       <div class="comfort" id="comfort" hidden>
@@ -96,11 +94,12 @@ const graph = [person, website, ...schema];
   <footer class="foot">
     <div class="wrap fgrid">
       <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David designs and builds web apps, AI tools and websites, and free websites for his neighbors.</p></div></div>
-      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Free tools</a><a href="/story/">Story</a></nav>
-      <nav class="fcol" aria-label="For partners"><b>For partners</b><a href="/how-he-works/">How he works</a><a href="/press/">Press</a><a href="/how-numbers-are-checked/">Sources</a></nav>
-      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href="https://sherwooddigital.org/checkup/" target="_blank" rel="noopener">Free marketing checkup</a></nav>
+      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Free tools</a><a href="/about/">About</a></nav>
+      <nav class="fcol" aria-label="About David"><b>About David</b><a href="/about/#timeline">Timeline</a><a href="/about/#method">How he works</a><a href="/about/#press">Press kit</a><a href="/how-numbers-are-checked/">Sources</a></nav>
+      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href={GITHUB} target="_blank" rel="noopener">Code on GitHub</a><a href="https://sherwooddigital.org/checkup/" target="_blank" rel="noopener">Free marketing checkup</a></nav>
     </div>
     <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara<span class="fplace"> · Flagstaff, Arizona</span></span><span class="fmailtext">{SITE.email}</span><a href="#main" id="toTop">Back to top ↑</a></div>
+    <div class="wrap fproof"><span class="fp-dot" aria-hidden="true"></span><span>This site practices what he sells: checked with axe-core against WCAG 2.2 AA, built to load fast, and free of trackers and cookies.</span><a href="/tools/#live-audit">Watch the check run</a></div>
   </footer>
   <script is:inline>
     (function(){var $=function(i){return document.getElementById(i)},r=document.documentElement;

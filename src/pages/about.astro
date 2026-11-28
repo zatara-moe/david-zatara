@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Band from '../components/Band.astro';
+import SiteIcon from '../components/SiteIcon.astro';
+import Mark from '../components/Mark.astro';
+import CareerTimeline from '../components/CareerTimeline.astro';
+import ToolWall from '../components/ToolWall.astro';
+import { SITE, PARTS, PROJECTS, HABITS, SKILLS, CREDENTIALS, BIO, FEATURED, BRAND } from '../data/site';
+const by = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/about/`, name: 'About David Zatara', mainEntity: { '@id': `${SITE.url}/#david` } };
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE.url}/about/` }] };
+const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'Press kit']];
+---
+<Base title="About David Zatara: timeline, how he works and press kit" description="David Zatara's career from geotechnical engineering to running an agency to building web apps, with the organizations, tools and habits along the way, plus his bio, headshot and logos." schema={[profile, crumbs]}>
+  <div class="wrap">
+    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]} />
+    <section class="page-head about-head">
+      <img class="about-photo" src="/david-zatara.jpg" alt="David Zatara" width="160" height="200" />
+      <div><p class="kick">About</p>
+      <h1>From drill sites to web apps</h1>
+      <p class="lede">Fifteen years across engineering, an agency of his own, operations and data, and now product design and development. Drag through the years to see who he worked with and the tools he used.</p></div>
+    </section>
+
+    <div class="ab-tabs" role="tablist" aria-label="About David">{tabs.map(([id, t], n) => <a role="tab" href={`#${id}`} id={`tab-${id}`} aria-controls={id} aria-selected={n === 0 ? 'true' : 'false'}>{t}</a>)}</div>
+
+    <section class="ab-panel" id="timeline" role="tabpanel" aria-labelledby="tab-timeline">
+      <CareerTimeline id="ctl-about" />
+      <h2 class="h3 ab-sub">The full story, year by year</h2>
+      <p class="sub">Tap any line to read more. Some jobs ran at the same time, so a few dates overlap.</p>
+    <div class="bandbox" style="margin-top:16px"><Band base="/about/" /></div>
+    <div class="parts">
+      {PARTS.map((p) => (
+        <section style={`--pt:var(${p.color})`} aria-labelledby={`ph-${p.id}`}>
+          <div class="phead" id={`part-${p.id}`}><small>Part {p.n} of 4</small><h2 class="h3" id={`ph-${p.id}`}>{p.name}</h2><span class="yr">{p.years}</span></div>
+          <ol class="tl">
+            {p.rows.map((r) => (
+              <li><details class={r.mark ? 'mark' : undefined}>
+                <summary><span class="dot" aria-hidden="true"></span><span class="d">{r.date}</span><span class="t">{r.title}<i aria-hidden="true"></i></span><span class="w">{r.line}</span></summary>
+                <div class="panel"><p>{r.story}</p>{r.note && <p class="note"><strong>Good to know.</strong> {r.note}</p>}{r.link && <a class="go" href={r.link}>{r.label} <Icon name="arrow" stroke={2} /></a>}</div>
+              </details></li>
+            ))}
+          </ol>
+          <div class="bubble bigidea"><Icon name="bulb" /><span><b>Big idea</b>{p.idea}</span></div>
+        </section>
+      ))}
+    </div>
+    <p class="legend">Some jobs ran at the same time, so a few dates overlap. A larger dot marks a turning point.</p>
+    </section>
+
+    <section class="ab-panel" id="method" role="tabpanel" aria-labelledby="tab-method">
+      <h2 class="h3 ab-sub">Four habits, and where each one shows</h2>
+      <p class="sub">Each habit came from a job. Each one now shows in a website anyone can open.</p>
+    <ol class="habits">{HABITS.map((h, i) => (
+      <li class="card habit-card">
+        <div class="hb-text"><small>{i + 1} · {h.from}</small><h2>{h.title}</h2><p>{h.text}</p></div>
+        <ul class="hb-shows">{h.shows.map(([slug, line]) => { const p = by(slug); return <li><a href={`/work/${p.slug}/`} style={BRAND[p.slug] ? `--pc:${BRAND[p.slug].c}` : undefined}>{p.shots?.[0] ? <img class="hb-shot" src={p.shots[0].src.replace('/shots/', '/shots/sm/')} alt={p.shots[0].alt} width="320" height="200" loading="lazy" decoding="async" /> : <SiteIcon src={p.icon} size={44} />}<span><b>{p.name}</b><em>{line}</em></span><Icon name="arrow" stroke={2} /></a></li>; })}</ul>
+      </li>
+    ))}</ol>
+    <section class="block" aria-labelledby="h-cred">
+      <h2 class="h3" id="h-cred">On paper</h2>
+      <p class="sub">This is the short version. The Story page tells it in time order.</p>
+      <dl class="facts" style="margin-top:16px">{CREDENTIALS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+    <section class="block" aria-labelledby="h-skills">
+      <h2 class="h3" id="h-skills">Skills, with the proof</h2>
+      <p class="sub">Each skill links to the work where you can see it.</p>
+      <ul class="skills">{SKILLS.map(([skill, slugs]) => <li class="card"><b>{skill}</b><span>{slugs.map((s) => { const p = by(s); return <a href={`/work/${p.slug}/`} title={p.name}><SiteIcon src={p.icon} size={36} alt={p.name} /></a>; })}</span></li>)}</ul>
+    </section>
+      <ToolWall />
+    </section>
+
+    <section class="ab-panel" id="press" role="tabpanel" aria-labelledby="tab-press">
+    <section class="block" aria-labelledby="h-kit">
+      <h2 class="h3" id="h-kit">Headshot and logo</h2>
+      <p class="sub">You are free to use these when you write about David or his work.</p>
+      <div class="kit">
+        <a class="card kit-item" href="/david-zatara.jpg" download="david-zatara.jpg"><img src="/david-zatara.jpg" alt="David Zatara headshot" width="300" height="375" /><span><b>Headshot</b><em>JPG · black and white · free to use</em></span><Icon name="arrow" stroke={2} /></a>
+        <a class="card kit-item" href="/favicon.svg" download="david-zatara-mark.svg"><span class="kit-mark"><Mark size={96} /></span><span><b>Mark</b><em>SVG · electric blue and ink</em></span><Icon name="arrow" stroke={2} /></a>
+        <div class="card kit-item"><span class="kit-name"><b class="wm">David Zatara</b><i>Product designer / Developer / Data scientist</i></span><span><b>Name and roles</b><em>Rubik Bold, with Plus Jakarta Sans for text</em></span></div>
+      </div>
+    </section>
+    <section class="block" aria-labelledby="h-bio">
+      <h2 class="h3" id="h-bio">Bio</h2>
+      <p class="sub">Pick the length that fits, then copy it.</p>
+      <div class="card biotabs">
+        <div class="bt-bar"><div class="bt-tabs" role="tablist" aria-label="Bio length">{[['short','One line'],['medium','One paragraph'],['long','Full']].map(([id, t], n) => <button type="button" role="tab" id={`bt-${id}`} aria-controls={`bp-${id}`} aria-selected={n === 0 ? 'true' : 'false'} tabindex={n === 0 ? undefined : '-1'}>{t}</button>)}</div>
+        <button type="button" class="btn bt-copy">Copy this bio</button></div>
+        {[['short', BIO.short], ['medium', BIO.medium], ['long', BIO.long]].map(([id, b], n) => <div class="bt-panel" role="tabpanel" id={`bp-${id}`} aria-labelledby={`bt-${id}`} tabindex="0" hidden={n !== 0}><p>{b}</p></div>)}
+      </div>
+    </section>
+    <section class="block" aria-labelledby="h-logos">
+      <h2 class="h3" id="h-logos">Project logos</h2>
+      <p class="sub">Tap one to see the site. Right-click to save the logo.</p>
+      <ul class="logos">{PROJECTS.map((p) => <li><a href={FEATURED.includes(p.slug) ? `/work/${p.slug}/` : `https://${p.domain}`} target={FEATURED.includes(p.slug) ? undefined : '_blank'} rel={FEATURED.includes(p.slug) ? undefined : 'noopener'}><SiteIcon src={p.icon} size={56} alt={`${p.name} logo`} /><span>{p.name}</span></a></li>)}</ul>
+    </section>
+    <section class="block" aria-labelledby="h-cite">
+      <h2 class="h3" id="h-cite">How to cite</h2>
+      <div class="pf2">
+        <div><b>A website</b><p>“Neighbor Radio, a free project of Hope for Americans, built with David Zatara.” Link to the live site.</p></div>
+        <div><b>A number</b><p>Name the original source listed with it (for example, Pew Research Center, 2020), not this site. Every answer lists its sources at the bottom. <a href="/how-numbers-are-checked/">How a number gets checked</a>.</p></div>
+      </div>
+    </section>
+      <section class="block" aria-label="Contact">
+        <div class="contact"><div><h2>Interview, correction or partnership?</h2><p>Use one address for all of it. David reads every message.</p></div><div class="mail"><span>{SITE.email}</span><a class="btn" href={`mailto:${SITE.email}`}>Email David</a></div></div>
+      </section>
+    </section>
+  </div>
+  <script is:inline>
+    (function(){var tabs=[].slice.call(document.querySelectorAll('.bt-tabs [role=tab]')),cp=document.querySelector('.bt-copy');if(!tabs.length)return;
+      function sel(t,f){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()}
+      tabs.forEach(function(t,i){t.onclick=function(){sel(t)};t.onkeydown=function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length],true)}}});
+      cp.onclick=function(){var p=document.querySelector('.bt-panel:not([hidden]) p').textContent,b=cp;try{navigator.clipboard.writeText(p).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy this bio'},1500)})}catch(e){}}})();
+  </script>
+  <script is:inline>
+    (function () { var tabs = [].slice.call(document.querySelectorAll('.ab-tabs [role=tab]')); if (!tabs.length) return;
+      var ids = tabs.map(function (t) { return t.getAttribute('aria-controls'); });
+      function show(id, focus) { if (ids.indexOf(id) < 0) id = ids[0];
+        tabs.forEach(function (t) { var on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; if (on && focus) t.focus(); }); }
+      tabs.forEach(function (t, i) { t.addEventListener('click', function (e) { e.preventDefault(); var id = t.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); show(id); });
+        t.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length], id = n.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); show(id, true); }); });
+      function fromHash() { var h = location.hash.slice(1); if (ids.indexOf(h) > -1) return show(h);
+        var el = h && document.getElementById(h); if (el) { var p = el.closest('.ab-panel'); if (p) { show(p.id); setTimeout(function () { el.scrollIntoView(); }, 0); return; } } show(ids[0]); }
+      window.addEventListener('hashchange', fromHash); fromHash(); })();
+  </script>
+</Base>

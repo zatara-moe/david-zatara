@@ -3,38 +3,41 @@
    Without JavaScript the choices are plain links to the right page. A link can open one directly:
    davidzatara.com/?for=upwork (also new, test, project, press). */
 import Icon from './Icon.astro';
+import MiniContrast from './MiniContrast.astro';
 import { SERVICES, UPWORK, PROJECTS, BIO } from '../data/site';
 const churpie = PROJECTS.find((p) => p.slug === 'churpie');
 const paths = [
-  { id: 'new', icon: 'home', label: 'New here', href: '/story/' },
+  { id: 'new', icon: 'home', label: 'New here', href: '/about/#timeline' },
   { id: 'test', icon: 'eye', label: 'Test my site', href: '/tools/' },
   { id: 'upwork', icon: 'check', label: 'From Upwork', href: '/services/' },
   { id: 'project', icon: 'brief', label: 'Have a project', href: '/start/' },
-  { id: 'press', icon: 'book', label: 'Press', href: '/press/' },
+  { id: 'press', icon: 'book', label: 'Press', href: '/about/#press' },
 ];
 ---
 <div class="pp" id="pp" data-pp>
   <p class="pp-q" id="pp-q">What brings you here?</p>
   <div class="pp-chips" role="group" aria-labelledby="pp-q">
-    {paths.map((p) => <a class="pp-chip" href={p.href} data-path={p.id} aria-controls={`pp-${p.id}`}><Icon name={p.icon} /><span>{p.label}</span></a>)}
+    {paths.filter((p) => p.id !== 'press').map((p) => <a class="pp-chip" href={p.href} data-path={p.id} aria-controls={`pp-${p.id}`}><Icon name={p.icon} /><span>{p.label}</span></a>)}
   </div>
 
   <div class="pp-panels" aria-live="polite">
     <section class="pp-panel card" id="pp-new" data-panel="new" hidden aria-label="For newcomers">
       <h2>Start with three things</h2>
       <div class="pp-grid3">
-        <div><small>Who he is</small><p>A product designer and developer who started on drill sites, ran a marketing agency for physicians for eleven years, and now builds web apps, AI tools and websites.</p><a class="go" href="/story/">Read the story <Icon name="arrow" stroke={2} /></a></div>
+        <div><small>Who he is</small><p>A product designer and developer who started on drill sites, ran a marketing agency for physicians for eleven years, and now builds web apps, AI tools and websites.</p><a class="go" href="/about/#timeline">Read the story <Icon name="arrow" stroke={2} /></a></div>
         <div><small>His best recent work</small><p>{churpie?.short} Guests record a clip on any phone, and a server edits every clip into one reel.</p><a class="go" href="/work/churpie/">See churpie <Icon name="arrow" stroke={2} /></a></div>
         <div><small>Why he gives some of it away</small><p>He builds free websites for neighbors and congregations through Sherwood Digital, because help you need today shouldn't come with a bill.</p><a class="go" href="#h-turn">The free work <Icon name="arrow" stroke={2} /></a></div>
       </div>
     </section>
 
     <section class="pp-panel card" id="pp-test" data-panel="test" hidden aria-label="Test your website">
-      <h2>Test something right now</h2>
-      <div class="pp-grid3">
-        <div><small>Live, on this page</small><p>Watch an accessibility and speed audit run on the page you are reading, in your own browser.</p><button type="button" class="btn" data-run-audit>Audit this page <Icon name="arrow" stroke={2} /></button></div>
-        <div><small>Your colors</small><p>Check whether your text and background colors are easy to read, and get the closest color that passes.</p><a class="go" href="/tools/#contrast">Open the contrast checker <Icon name="arrow" stroke={2} /></a></div>
-        <div><small>Your whole site</small><p>A full WCAG 2.2 AA audit in plain words, with every issue and its fix. See a sample report first.</p><a class="go" href="/files/sample-wcag-audit.pdf">Sample report (PDF) <Icon name="arrow" stroke={2} /></a></div>
+      <h2>Test your colors now, or get your whole site checked</h2>
+      <div class="pp-test">
+        <div><small>Your colors, right here</small><MiniContrast id="mc-pp" /></div>
+        <div class="pp-test-side">
+          <div><small>Your whole site</small><p>A WCAG 2.2 AA audit in plain words: what fails, what to fix first, and the exact passing colors.</p><a class="btn" href="/start/?type=access#plan">Request an audit <Icon name="arrow" stroke={2} /></a> <a class="go" href="/files/sample-wcag-audit.pdf">See a sample report (PDF)</a></div>
+          <div><small>How the check works</small><p>Watch the same automated check run on this page, in your browser.</p><a class="go" href="/tools/#live-audit">Watch it run <Icon name="arrow" stroke={2} /></a></div>
+        </div>
       </div>
     </section>
 
@@ -54,7 +57,7 @@ const paths = [
     <section class="pp-panel card" id="pp-press" data-panel="press" hidden aria-label="For press">
       <h2>The short version</h2>
       <p class="pp-lead">{BIO.short}</p>
-      <div class="pp-actions"><a class="btn" href="/press/">Bio, headshot and logos <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/how-numbers-are-checked/">How his numbers are checked</a></div>
+      <div class="pp-actions"><a class="btn" href="/about/#press">Bio, headshot and logos <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/how-numbers-are-checked/">How his numbers are checked</a></div>
     </section>
   </div>
 </div>

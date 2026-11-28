@@ -6,6 +6,7 @@ Key facts:
 - Roles: product designer, developer, data scientist (started as a geotechnical engineer)
 - Services: web apps and MVPs, AI integration, websites, WCAG 2.2 AA accessibility audits and fixes, speed and repairs on WordPress, Wix and Shopify (https://davidzatara.com/services/)
 - Hire: https://davidzatara.com/start/ or on Upwork: https://www.upwork.com/freelancers/~01ad67936abfd8c0c8
+- Code: https://github.com/zatara-moe
 - Geotechnical and civil engineer at AESCO in Southern California (2011–2016): logged soil on drill sites and wrote quality plans
 - Founded and ran a marketing agency for physicians, Sherwood Digital, from 2014 to 2025 (more than 100 clients); handed it to its team in 2025 and is no longer involved in it or the sites it manages
 - Global marketing campaigns for UNICEF (2015–2018): World Water Week, climate change and WASH (water, sanitation and hygiene)
@@ -17,12 +18,12 @@ Key facts:
 ## Main pages
 
 - [Home](https://davidzatara.com/): the story from engineering to free tools for neighbors
-- [Story](https://davidzatara.com/story/): fifteen years of work in time order
+- [Story](https://davidzatara.com/about/): fifteen years of work in time order
 - [Work](https://davidzatara.com/work/): featured work, with a case study for each, including churpie (group video cards) and NeighborTable (direct giving)
 - [Services](https://davidzatara.com/services/): what David builds and how a project runs
 - [Start a project](https://davidzatara.com/start/): how to hire David
-- [How he works](https://davidzatara.com/how-he-works/): four habits and the skills, with the work that proves each
-- [Press and partners](https://davidzatara.com/press/): bio, headshot, logos, how to cite
+- [How he works](https://davidzatara.com/about/#method): four habits and the skills, with the work that proves each
+- [Press and partners](https://davidzatara.com/about/#press): bio, headshot, logos, how to cite
 - [How a number gets checked](https://davidzatara.com/how-numbers-are-checked/): the four questions, the sources, and how to report a mistake
 
 ## Case studies (data, engineering and web development)

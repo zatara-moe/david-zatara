@@ -1,0 +1,18 @@
+---
+// The tools he works with, grouped, as logos with names. Each opens Work filtered to that tool.
+import Logo from './Logo.astro';
+import LOGOS from '../data/logos.json';
+import { TOOL_GROUPS } from '../data/site';
+interface Props { heading?: boolean }
+const { heading = true } = Astro.props;
+const name = (s: string) => (LOGOS as any)[s]?.title ?? s;
+---
+<section class="block toolwall" aria-labelledby="h-tools">
+  {heading && <div class="sec-title"><div><p class="kick">Tools</p><h2 class="h3" id="h-tools">What he builds with</h2><p class="sub">The software behind the work. Tap a tool to see the projects that use it.</p></div><a class="go" href="/work/#filter">Filter the work by tool</a></div>}
+  <div class="tw-groups">{TOOL_GROUPS.map((g) => (
+    <div class="tw-group"><h3>{g.title}</h3>
+      <ul>{g.tools.map((t) => <li><a href={`/work/?tool=${t}#filter`} title={`Projects built with ${name(t)}`}><Logo slug={t} size={20} /><span>{name(t)}</span></a></li>)}</ul>
+    </div>))}
+  </div>
+  <p class="tw-note">Logos belong to their owners and are shown only to name the tools.</p>
+</section>

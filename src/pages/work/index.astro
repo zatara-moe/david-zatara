@@ -5,6 +5,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import SiteIcon from '../../components/SiteIcon.astro';
 import FeaturedGrid from '../../components/FeaturedGrid.astro';
 import Body from '../../components/Body.astro';
+import ToolFilter from '../../components/ToolFilter.astro';
 import { SITE, PROJECTS, FEATURED } from '../../data/site';
 const shown = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Work by David Zatara', url: `${SITE.url}/work/`,
@@ -20,7 +21,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
       <h1>Featured work</h1>
       <p class="lede">Web apps, websites and free tools he designed and built. Each case study opens with the moment it was built for, then shows how it was built: the product thinking, the engineering and the design.</p>
     </section>
-    <section class="block sec-first" aria-label="Featured work"><FeaturedGrid /></section>
+    <section class="block sec-first" aria-label="Featured work"><ToolFilter /><FeaturedGrid /></section>
     <section class="block" aria-label="Everything so far"><Body /></section>
   </div>
 </Base>

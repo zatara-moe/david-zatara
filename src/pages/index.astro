@@ -4,10 +4,12 @@ import Icon from '../components/Icon.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
 import Closing from '../components/Closing.astro';
 import PathPicker from '../components/PathPicker.astro';
-import LiveAudit from '../components/LiveAudit.astro';
+import MiniContrast from '../components/MiniContrast.astro';
+import CareerTimeline from '../components/CareerTimeline.astro';
+import ToolWall from '../components/ToolWall.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import ProjectStrip from '../components/ProjectStrip.astro';
-import { SITE, FAQ, PROOF, SERVICES, HOME_FEATURED, UPWORK } from '../data/site';
+import { SITE, FAQ, PROOF, SERVICES, HOME_FEATURED, UPWORK, AVAILABILITY, UPWORK_PROOF, CREDENTIALS } from '../data/site';
 const faq = FAQ.filter((f) => !f.q.startsWith('Where do the facts'));
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`, mainEntity: { '@id': `${SITE.url}/#david` } };
@@ -16,21 +18,42 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
   <div class="wrap">
     <section class="hero hero2" aria-labelledby="h1">
       <div class="hero-text">
-        <p class="kick">Product designer and developer · Flagstaff, Arizona</p>
+        <div class="byline">
+          <img src="/david-zatara.jpg" alt="" width="56" height="56" loading="eager" decoding="async" />
+          <p><b>Product designer and developer</b><span>Flagstaff, Arizona · Mountain Time</span></p>
+          {AVAILABILITY.open && <p class="avail"><span class="dot" aria-hidden="true"></span><span>{AVAILABILITY.text}</span><small>Updated {AVAILABILITY.updated}</small></p>}
+        </div>
         <h1 id="h1">David Zatara designs and builds <em class="hl">web apps, AI tools and websites</em> people actually use.</h1>
-        <p class="lede">Fifteen years in engineering, data and business, including eleven years building websites for physicians across Southern California. He takes products from first sketch to launch, and fixes the ones already live.</p>
+        <p class="lede">He takes products from first sketch to launch, and fixes the ones already live. Before this: fifteen years across engineering, data, operations and an agency of his own.</p>
         <PathPicker />
       </div>
       <HeroCollage />
     </section>
-    <ul class="proof" aria-label="At a glance">{PROOF.map(([big, label]) => <li><b>{big}</b><span>{label}</span></li>)}</ul>
+    <ul class="proof" aria-label="At a glance">{PROOF.map(([big, label, href]) => <li><a href={href}><b>{big}</b><span>{label}</span></a></li>)}</ul>
+    {UPWORK_PROOF.show ? (
+      <section class="upw" aria-label="On Upwork">
+        <div class="upw-stats"><span><b>{UPWORK_PROOF.rating}</b> rating</span><span><b>{UPWORK_PROOF.jss}</b> Job Success</span><span><b>{UPWORK_PROOF.earned}</b> earned</span><a class="go" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a></div>
+        <ul class="upw-quotes">{UPWORK_PROOF.reviews.slice(0, 3).map((r) => <li><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul>
+      </section>
+    ) : (
+      <ul class="creds" aria-label="Credentials">{CREDENTIALS.slice(0, 4).map(([k, v]) => <li><b>{k}</b><span>{(v.match(/\d{4}(?:–\d{4})?/) || [''])[0]}</span></li>)}</ul>
+    )}
 
     <section class="block" aria-labelledby="h-feat">
       <div class="sec-title"><div><p class="kick">Work</p><h2 class="h3" id="h-feat">Featured work</h2><p class="sub">Products and websites he designed and built. Open any of them to see the problem, the build and the result.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
       <FeaturedGrid slugs={HOME_FEATURED} />
     </section>
 
-    <LiveAudit />
+    <section class="block testsite" aria-labelledby="h-test">
+      <div class="sec-title"><div><p class="kick">Free tools</p><h2 class="h3" id="h-test">Test your site</h2><p class="sub">Check your own colors right here, or send your site for a full accessibility audit.</p></div><a class="go" href="/tools/">All free tools <Icon name="arrow" stroke={2} /></a></div>
+      <div class="ts-grid">
+        <div class="card ts-main"><h3>Is your text easy to read?</h3><p>Enter your text and background colors. It shows the contrast ratio and whether it passes WCAG 2.2 AA.</p><MiniContrast id="mc-home" /></div>
+        <div class="ts-side">
+          <a class="card ts-card" href="/start/?type=access#plan"><b>Get your whole site audited</b><span>Every failing page and color, in plain words, with the fix for each. Usually 3 to 10 days.</span><span class="go">Request an audit <Icon name="arrow" stroke={2} /></span></a>
+          <a class="card ts-card" href="/files/sample-wcag-audit.pdf"><b>See a real audit report</b><span>A sample of what you get: the findings for MOEx, with passing colors for every fix.</span><span class="go">Open the sample (PDF) <Icon name="arrow" stroke={2} /></span></a>
+        </div>
+      </div>
+    </section>
 
     <section class="block" aria-labelledby="h-svc">
       <div class="sec-title"><div><p class="kick">Services</p><h2 class="h3" id="h-svc">What he builds</h2><p class="sub">The same five services he offers on Upwork, each with a fixed quote before work starts.</p></div><a class="go" href="/services/">All services <Icon name="arrow" stroke={2} /></a></div>
@@ -39,22 +62,16 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       </ul>
     </section>
 
-    <section class="block who" id="who" aria-labelledby="h-who">
-      <div class="card who-card">
-        <img class="who-photo" src="/david-zatara.jpg" alt="David Zatara" width="300" height="375" loading="lazy" />
-        <div class="who-text"><p class="kick">Who he is</p><h2 id="h-who">David is an engineer who always checks the count.</h2></div>
-        <ul>
-          <li><b>Then</b><span>He worked on drill sites, ran a marketing agency for physicians for eleven years, worked on UNICEF campaigns and improved operations at a telecom company.</span></li>
-          <li><b>Now</b><span>He designs and builds web apps, AI tools and websites for clients, and free websites with the Hope for Americans volunteers, including Neighbor Radio.</span></li>
-          <li><b>Why</b><span>He watched the web turn into subscriptions. He thinks anyone who needs help today should be able to get it today, for free.</span></li>
-        </ul>
-        <a class="go" href="/story/">Read the full story <Icon name="arrow" stroke={2} /></a>
-      </div>
+    <ToolWall />
+
+    <section class="block who2" id="who" aria-labelledby="h-who">
+      <div class="sec-title"><div><p class="kick">Who he is</p><h2 class="h3" id="h-who">An engineer who always checks the count</h2><p class="sub">Drag through fifteen years: the jobs, the organizations and the tools he used along the way.</p></div><a class="go" href="/about/">The full story <Icon name="arrow" stroke={2} /></a></div>
+      <CareerTimeline compact id="ctl-home" />
     </section>
 
     <section class="block" id="h-turn" aria-labelledby="h-two">
       <div class="two-kinds">
-        <div><p class="kick">How it works</p><h2 class="h3" id="h-two">Two kinds of work</h2><p class="sub">Paid client work pays for his time and tools. It also makes the free work possible.</p></div>
+        <div><p class="kick">Paid and free</p><h2 class="h3" id="h-two">How the free work is paid for</h2><p class="sub">Paid client work pays for his time and tools. It also makes the free work possible.</p></div>
         <div class="card two-k paid"><span class="sticker">Paid</span><b>Client work</b><p>Web apps, AI tools, websites, accessibility and speed fixes, with a written plan and a fixed quote. Hire him directly or on Upwork.</p><a class="go" href="/services/">See the services <Icon name="arrow" stroke={2} /></a></div>
         <div class="card two-k free"><span class="sticker">Free</span><b>Websites for hard moments</b><p>Scripture, family and mental health, local help and the founding documents. No ads, no trackers, no sign-ups, because they aren't businesses. Through Sherwood Digital, the tech corner of Digital Lutheran Church, he also helps congregations publish in their own name.</p><a class="go" href="https://sherwooddigital.org/" target="_blank" rel="noopener">See Sherwood Digital <Icon name="out" stroke={2} /></a></div>
       </div>
@@ -63,7 +80,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <ProjectStrip />
 
     <section class="block" aria-labelledby="h-faq">
-      <div class="sec-title"><div><p class="kick">Questions</p><h2 class="h3" id="h-faq">Quick answers</h2></div></div>
+      <div class="sec-title"><div><p class="kick">Questions</p><h2 class="h3" id="h-faq">Common questions</h2></div></div>
       <div class="faq">{faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div>
     </section>
 

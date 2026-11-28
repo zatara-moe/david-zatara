@@ -10,19 +10,26 @@ export const SITE = {
   place: 'Flagstaff, Arizona',
   /* Pages on other websites that are about David (for example, his profile on hopeforamericans.net).
      Add each full address here once it is live, like: ['https://hopeforamericans.net/...']. Search engines and AI tools use these to confirm who he is. */
-  sameAs: ['https://www.upwork.com/freelancers/~01ad67936abfd8c0c8'] as string[],
+  sameAs: ['https://www.upwork.com/freelancers/~01ad67936abfd8c0c8', 'https://github.com/zatara-moe'] as string[],
   };
 
 /* Where clients can hire David on Upwork. Change this one line if the profile address changes. */
 export const UPWORK = 'https://www.upwork.com/freelancers/~01ad67936abfd8c0c8';
+export const GITHUB = 'https://github.com/zatara-moe';
 
 /* The proof strip under the home page hero. Every number here is documented; keep it that way. */
-export const PROOF: [string, string][] = [
- ['15 years', 'in engineering, data and business'],
- ['100+', 'agency clients, mostly physicians across Southern California'],
- ['25', 'products and websites built since 2024'],
- ['WCAG 2.2 AA', 'accessibility audits with a fix for every issue'],
+export const PROOF: [string, string, string][] = [
+ ['15 years', 'in engineering, data and business', '/about/#timeline'],
+ ['100+', 'agency clients, mostly physicians across Southern California', '/about/#part-build'],
+ ['25', 'products and websites built since 2024, 14 of them public', '/#h-shipped'],
+ ['WCAG 2.2 AA', 'accessibility audits with a fix for every issue. See a sample', '/files/sample-wcag-audit.pdf'],
 ];
+
+/* Availability shown beside David's name in the hero. Edit this one line when it changes; the date keeps it honest. */
+export const AVAILABILITY = { open: true, text: 'Taking new projects', updated: 'November 2026' };
+
+/* Upwork proof strip. Hidden until the old account is merged: set show to true and fill in the numbers and quotes. */
+export const UPWORK_PROOF = { show: false, rating: '', jss: '', earned: '$200K+', reviews: [] as { quote: string; who: string }[] };
 
 /* Free tools David built for Sherwood Digital. Live tools are embedded on /tools/; the rest are marked "In progress" until they work. */
 export type Tool = { id: string; icon: string; name: string; line: string; status: 'live' | 'building'; url?: string; embed?: string; built?: string };
@@ -67,13 +74,13 @@ export const SHELVES = [
 export const FEATURED = ["churpie", "neighbor-radio", "neighbortable", "hope-for-americans", "moex", "numbers-world", "free-constitution"];
 // Studio bright: each project keeps its own brand colour on its card. c = colour, t = text on it (checked for 4.5:1).
 export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[] }> = {
-  "churpie": { c: "#D4266A", t: "#ffffff", tag: "Web app", did: ["Product design", "Video recording", "Auto-edited reels"] },
-  "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Web app", did: ["Product design", "Giving board", "Direct gifts"] },
-  "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Free site", did: ["Audio stories", "Plain answers", "Sourced"] },
-  "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Free sites", did: ["A network of free sites", "One first step", "No trackers"] },
-  "moex": { c: "#FF4757", t: "#1B1B2F", tag: "Free site", did: ["Plain-language guides", "Private by design"] },
-  "numbers-world": { c: "#6B4FBB", t: "#ffffff", tag: "Free site", did: ["Calculator", "Shows every step"] },
-  "free-constitution": { c: "#B85436", t: "#ffffff", tag: "Free site", did: ["Full text", "Search", "Plain English"] },
+  "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"] },
+  "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"] },
+  "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"] },
+  "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Help finder", did: ["A network of free sites", "One first step", "No trackers"] },
+  "moex": { c: "#FF4757", t: "#1B1B2F", tag: "Autism guides", did: ["Plain-language guides", "Private by design"] },
+  "numbers-world": { c: "#6B4FBB", t: "#ffffff", tag: "Numerology, shown step by step", did: ["Calculator", "Shows every step"] },
+  "free-constitution": { c: "#B85436", t: "#ffffff", tag: "Know your rights", did: ["Full text", "Search", "Plain English"] },
 };
 export const HOME_FEATURED = ["churpie", "neighbortable", "neighbor-radio", "hope-for-americans"];
 export const PROJECTS: Project[] = [
@@ -1251,7 +1258,7 @@ export const STORY: Record<string, Story> = {
 /* Audience doors on the home page: one path per kind of visitor. */
 export const DOORS = [
  { id: "hire", icon: "brief", title: "I have a project in mind", line: "See what he builds, then start a project.", href: "/services/", cta: "Services" },
- { id: "press", icon: "book", title: "I'm writing about David or his work", line: "Get his bio, headshot, logos and how to cite his work.", href: "/press/", cta: "Press and partners" },
+ { id: "press", icon: "book", title: "I'm writing about David or his work", line: "Get his bio, headshot, logos and how to cite his work.", href: "/about/#press", cta: "Press and partners" },
  { id: "need", icon: "home", title: "Our church can't afford a website", line: "Sherwood Digital builds it with you, free, in your name.", href: "https://sherwooddigital.org/", cta: "Sherwood Digital", out: true },
  { id: "curious", icon: "radio", title: "I came from Neighbor Radio", line: "Meet David in three lines, then read the full story.", href: "#who", cta: "Who he is" }
 ];
@@ -1314,3 +1321,51 @@ export const YES = [
  ["Sites that need fixing", "Slow pages, broken phone layouts, colors people can't read. He finds the cause, fixes it, and explains what changed in plain words."],
  ["Free tools for neighbors", "When a congregation, a nonprofit or a town keeps hearing the same question, he builds the answer and gives it away. Client work pays for it."]
 ] as [string, string][];
+
+/* ---------------------------------------------------------------
+   Career timeline: every row comes from the Story parts above.
+   from/to are years; to: 2026 means "now". tools are Simple Icons slugs (public/logos).
+   Only tools that are documented for that job are listed.
+   --------------------------------------------------------------- */
+export type TimelineRow = { from: number; to: number; org: string; title: string; line: string; tools: string[]; lane: 'work' | 'own' | 'learn' | 'give' };
+export const NOW_YEAR = 2026;
+export const TIMELINE: TimelineRow[] = [
+  { from: 2011, to: 2016, org: 'AESCO', title: 'Geotechnical and civil engineer', line: 'Logged soil, rock and water on drill sites, then wrote the quality plans that catch problems before concrete is poured.', tools: [], lane: 'work' },
+  { from: 2014, to: 2025, org: 'Sherwood Digital (agency)', title: 'Founder', line: 'Built and ran a marketing agency for physician practices across Orange County, Los Angeles and Riverside: websites, branding, ads and reporting. Handed to its team in 2025.', tools: ['wordpress'], lane: 'own' },
+  { from: 2015, to: 2018, org: 'UNICEF', title: 'Global marketing campaigns', line: 'Worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene).', tools: [], lane: 'work' },
+  { from: 2016, to: 2019, org: 'CIK Power Telecom', title: 'Operations and process improvement', line: 'Mapped the handoffs where jobs stalled between teams, and fixed the slow spots.', tools: [], lane: 'work' },
+  { from: 2019, to: 2022, org: 'Online stores', title: 'E-commerce consulting', line: 'Helped online shops find where orders and sales got stuck.', tools: [], lane: 'work' },
+  { from: 2021, to: 2021, org: 'IBM', title: 'Data Science Professional Certificate', line: 'Trained in data analysis and machine learning with Python.', tools: ['python', 'jupyter'], lane: 'learn' },
+  { from: 2022, to: 2024, org: 'Pediatrics Board Review', title: 'Operations and process improvement', line: 'Smoothed the steps behind a company that prepares physicians for the pediatrics board exam.', tools: [], lane: 'work' },
+  { from: 2024, to: 2026, org: 'Public health data', title: 'Data science projects', line: 'Analysis work using public health data.', tools: ['python', 'pandas'], lane: 'work' },
+  { from: 2024, to: 2026, org: 'Clients and his own products', title: 'Product designer and developer', line: 'Web apps, AI workflows and websites, designed and built end to end: churpie, NeighborTable and more.', tools: ['claude', 'typescript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'nodedotjs', 'hono', 'cloudflare', 'cloudflareworkers', 'vercel', 'supabase', 'ffmpeg', 'paypal', 'kofi', 'github'], lane: 'own' },
+  { from: 2025, to: 2026, org: 'Hope for Americans and Sherwood Digital', title: 'Websites for neighbors and congregations', line: 'Neighbor Radio, MOEx, Free Constitution and more, built with volunteers and given away.', tools: ['astro', 'nextdotjs', 'html5', 'css', 'javascript', 'pwa', 'cloudflare'], lane: 'give' },
+];
+
+/* Tools he works with, grouped. Slugs match public/logos/*.svg (Simple Icons). Add a tool here and drop its SVG in public/logos. */
+export const TOOL_GROUPS: { title: string; tools: string[] }[] = [
+  { title: 'Build', tools: ['typescript', 'javascript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'nodedotjs', 'hono', 'html5', 'css', 'pwa'] },
+  { title: 'AI and data', tools: ['claude', 'python', 'pandas', 'jupyter'] },
+  { title: 'Hosting and data', tools: ['cloudflare', 'cloudflareworkers', 'vercel', 'supabase', 'github'] },
+  { title: 'Payments and media', tools: ['paypal', 'kofi', 'ffmpeg'] },
+  { title: 'Sites he repairs and speeds up', tools: ['wordpress', 'wix', 'shopify'] },
+  { title: 'Testing', tools: ['googlechrome', 'lighthouse'] },
+];
+/* Which tools each case study used (from the portfolio notes). Drives the tool filter on Work. */
+export const PROJECT_TOOLS: Record<string, string[]> = {
+  'churpie': ['cloudflare', 'cloudflareworkers', 'hono', 'nodedotjs', 'ffmpeg'],
+  'neighbortable': ['cloudflare', 'cloudflareworkers', 'hono', 'paypal', 'kofi'],
+  'neighbor-radio': ['astro', 'typescript', 'vercel', 'github'],
+  'hope-for-americans': ['nextdotjs', 'react', 'typescript', 'tailwindcss', 'cloudflare'],
+  'moex': ['html5', 'css', 'javascript', 'pwa'],
+  'numbers-world': ['astro', 'typescript', 'cloudflare'],
+  'free-constitution': ['html5', 'css', 'javascript'],
+};
+/* What to say when a tool has no public case study yet. */
+export const TOOL_NOTES: Record<string, string> = {
+  'wordpress': 'Eleven years of WordPress sites at his agency. Those sites now belong to their practices, so they are not shown here.',
+  'wix': 'He repairs and speeds up Wix sites for clients. No public case study yet.',
+  'shopify': 'He repairs and speeds up Shopify stores for clients. No public case study yet.',
+  'claude': 'He builds multi-step AI workflows with Claude, with checks and a human review step. Client work, not public yet.',
+  'python': 'Data science with Python: the IBM certificate and public health data projects.',
+};

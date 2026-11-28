@@ -4,7 +4,7 @@ import SiteIcon from './SiteIcon.astro';
 import { PROJECTS, FEATURED } from '../data/site';
 ---
 <section class="block pstrip" aria-labelledby="h-shipped">
-  <div class="sec-title"><div><p class="kick">Shipped</p><h2 class="h3" id="h-shipped">Everything he has launched since 2024</h2><p class="sub">Products for clients and free websites for neighbors. Each one is live.</p></div></div>
+  <div class="sec-title"><div><p class="kick">All projects</p><h2 class="h3" id="h-shipped">{PROJECTS.length} you can open right now</h2><p class="sub">Of the 25 products and websites he has built since 2024, these {PROJECTS.length} are public. Each one is live.</p></div></div>
   <ul class="pstrip-list">{PROJECTS.map((p) => { const cs = FEATURED.includes(p.slug); return (
     <li><a href={cs ? `/work/${p.slug}/` : `https://${p.domain}`} target={cs ? undefined : '_blank'} rel={cs ? undefined : 'noopener'}>
       <SiteIcon src={p.icon} size={56} /><b>{p.name}</b><small>{cs ? 'Case study' : p.domain}</small>

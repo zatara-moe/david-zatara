@@ -1,7 +1,7 @@
 ---
 import { PARTS } from '../data/site';
 interface Props { base?: string; showKey?: boolean }
-const { base = '/story/', showKey = true } = Astro.props;
+const { base = '/about/#timeline', showKey = true } = Astro.props;
 const A = 2011, B = 2027, X = (y: number) => ((y - A) / (B - A)) * 100;
 const ticks = [2011, 2015, 2019, 2023, 2027];
 ---

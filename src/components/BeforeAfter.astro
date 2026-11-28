@@ -1,0 +1,26 @@
+---
+// Drag to compare: real failing color pairs from the MOEx accessibility audit, and the fixes David shipped.
+const pairs = [
+  { label: 'Button', txt: 'Open the parents’ guide →', before: { fg: '#FFFFFF', bg: '#00A6BD', r: '2.92' }, after: { fg: '#FFFFFF', bg: '#008092', r: '4.66' }, kind: 'btn' },
+  { label: 'Small print on dark', txt: 'for the day after the diagnosis', before: { fg: '#7A8295', bg: '#0D1B3E', r: '4.37' }, after: { fg: '#80879A', bg: '#0D1B3E', r: '4.70' }, kind: 'text' },
+  { label: 'Call to action', txt: 'Check a provider', before: { fg: '#FFFFFF', bg: '#FF4757', r: '3.34' }, after: { fg: '#FFFFFF', bg: '#EA0014', r: '4.66' }, kind: 'btn' },
+];
+---
+<div class="ba" data-ba>
+  <div class="ba-stage" style="--pos:50%">
+    <div class="ba-side ba-before" aria-hidden="true">{pairs.map((p) => <div class={`ba-item ${p.kind}`} style={`color:${p.before.fg};background:${p.before.bg}`}>{p.txt}<small>{p.before.r}:1</small></div>)}</div>
+    <div class="ba-side ba-after">{pairs.map((p) => <div class={`ba-item ${p.kind}`} style={`color:${p.after.fg};background:${p.after.bg}`}>{p.txt}<small>{p.after.r}:1</small></div>)}</div>
+    <span class="ba-tag ba-tag-b" aria-hidden="true">Before: fails</span><span class="ba-tag ba-tag-a" aria-hidden="true">After: passes</span>
+    <span class="ba-handle" aria-hidden="true"></span>
+  </div>
+  <label class="sr-only" for="ba-range">Compare before and after</label>
+  <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" data-ba-range aria-valuetext="Showing half before, half after" />
+  <ul class="ba-list">{pairs.map((p) => <li><b>{p.label}</b> {p.before.fg} on {p.before.bg} was {p.before.r}:1. The fix, {p.after.fg} on {p.after.bg}, is {p.after.r}:1.</li>)}</ul>
+</div>
+<script is:inline>
+(function () { document.querySelectorAll('[data-ba]').forEach(function (r) { var st = r.querySelector('.ba-stage'), rg = r.querySelector('[data-ba-range]');
+  function set(v) { st.style.setProperty('--pos', v + '%'); rg.setAttribute('aria-valuetext', v < 10 ? 'Showing the fixes' : v > 90 ? 'Showing the original colors' : 'Before on the left, after on the right'); }
+  rg.addEventListener('input', function () { set(rg.value); });
+  st.addEventListener('pointerdown', function (e) { var b = st.getBoundingClientRect(); function mv(ev) { var v = Math.round(Math.max(0, Math.min(100, (ev.clientX - b.left) / b.width * 100))); rg.value = v; set(v); } mv(e); st.setPointerCapture(e.pointerId); st.onpointermove = mv; st.onpointerup = function () { st.onpointermove = null; }; });
+}); })();
+</script>

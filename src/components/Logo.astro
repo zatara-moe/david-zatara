@@ -1,0 +1,13 @@
+---
+// A tool's logo from Simple Icons (public/logos), inlined so it takes the text colour and works in dark mode.
+// Logos are trademarks of their owners and are shown only to name the tools David uses.
+import fs from 'node:fs';
+import path from 'node:path';
+import LOGOS from '../data/logos.json';
+interface Props { slug: string; size?: number }
+const { slug, size = 22 } = Astro.props;
+let svg = '';
+try { svg = fs.readFileSync(path.join(process.cwd(), 'public/logos', `${slug}.svg`), 'utf8'); } catch {}
+svg = svg.replace(/<title>.*?<\/title>/, '').replace('<svg ', `<svg width="${size}" height="${size}" fill="currentColor" aria-hidden="true" focusable="false" `);
+---
+<span class="logo" style={(LOGOS as any)[slug]?.hex ? `--brand:#${(LOGOS as any)[slug].hex}` : undefined} set:html={svg} />
