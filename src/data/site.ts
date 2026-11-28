@@ -3,15 +3,45 @@
 export const SITE = {
   url: 'https://davidzatara.com',
   name: 'David Zatara',
-  roles: ['Engineer', 'Data scientist', 'Product designer'],
+  roles: ['Product designer', 'Developer', 'Data scientist'],
   email: 'hello@davidzatara.com',
-  tagline: 'He removes what stands between people and the help they need.',
-  summary: 'David Zatara is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Now he creates free websites that answer the questions his neighbors ask, including Neighbor Radio.',
+  tagline: 'He designs and builds web apps, AI tools and websites people actually use.',
+  summary: 'David Zatara is a product designer and developer in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites for physicians across Southern California, which he handed to its team in 2025. Now he designs and builds web apps, AI tools and websites, and creates free websites for his neighbors, including Neighbor Radio.',
   place: 'Flagstaff, Arizona',
   /* Pages on other websites that are about David (for example, his profile on hopeforamericans.net).
      Add each full address here once it is live, like: ['https://hopeforamericans.net/...']. Search engines and AI tools use these to confirm who he is. */
-  sameAs: [] as string[],
+  sameAs: ['https://www.upwork.com/freelancers/~01ad67936abfd8c0c8'] as string[],
   };
+
+/* Where clients can hire David on Upwork. Change this one line if the profile address changes. */
+export const UPWORK = 'https://www.upwork.com/freelancers/~01ad67936abfd8c0c8';
+
+/* The proof strip under the home page hero. Every number here is documented; keep it that way. */
+export const PROOF: [string, string][] = [
+ ['15 years', 'in engineering, data and business'],
+ ['100+', 'agency clients, mostly physicians across Southern California'],
+ ['25', 'products and websites built since 2024'],
+ ['WCAG 2.2 AA', 'accessibility audits with a fix for every issue'],
+];
+
+/* Free tools David built for Sherwood Digital. Live tools are embedded on /tools/; the rest are marked "In progress" until they work. */
+export type Tool = { id: string; icon: string; name: string; line: string; status: 'live' | 'building'; url?: string; embed?: string; built?: string };
+export const TOOLS: Tool[] = [
+ { id: 'contrast', icon: 'eye', name: 'Color contrast checker', line: 'Check whether text and background colors are easy to read, and get the closest color that passes WCAG 2.2.', status: 'live', url: 'https://sherwooddigital.org/tools/contrast', embed: 'https://sherwooddigital.org/tools/contrast/embed/', built: 'Runs entirely in the browser. It uses the WCAG 2.2 contrast formula, then nudges one color lighter or darker in small steps, keeping its hue, until the pair passes. The same logic writes the color fixes in his paid accessibility audits.' },
+ { id: 'access', icon: 'check', name: 'Accessibility check', line: 'Enter a web address and get WCAG 2.2 AA findings in plain words, with an annotated screenshot and a fix for every failing color.', status: 'building' },
+ { id: 'speed', icon: 'chart', name: 'Speed check', line: 'Phone and desktop scores, Core Web Vitals, page weight and the three biggest fixes, in plain words.', status: 'building' },
+ { id: 'report', icon: 'book', name: 'Full site report', line: 'Accessibility, speed and the basics in one report, with a link to share and a PDF to print.', status: 'building' },
+];
+
+/* What David builds. The same five services as his Upwork profile, in the same order. */
+export type Service = { id: string; icon: string; title: string; line: string; who: string; gets: string[]; time: string; proof: [string, string][] };
+export const SERVICES: Service[] = [
+ { id: 'apps', icon: 'layers', title: 'Web apps and MVPs', line: 'From idea to launch: product thinking, design, front end, back end, payments and hosting.', who: 'Founders and organizations with a product idea', gets: ['A short product plan and a fixed quote', 'Designs you can click through before any code', 'A working app on hosting you own', 'A handoff guide your team can follow'], time: '2 to 6 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
+ { id: 'ai', icon: 'bulb', title: 'AI integration', line: 'Assistants, automations and multi-step AI workflows, with checks so you can trust what they produce.', who: 'Teams with repetitive work, content or data', gets: ['A map of where AI saves time and where it does not', 'The assistant or workflow, connected to your tools', 'Automated checks and a human review step', 'Costs and limits explained in plain words'], time: '1 to 3 weeks', proof: [] },
+ { id: 'sites', icon: 'globe', title: 'Websites', line: 'Fast, accessible websites that are easy for your team to update.', who: 'Practices, nonprofits, churches and small businesses', gets: ['Design and build, phone first', 'An editing panel, or the platform you already know', 'Search basics: titles, structured data and a sitemap', 'Hosting in your own account'], time: '2 to 4 weeks', proof: [['Neighbor Radio', '/work/neighbor-radio/'], ['Hope for Americans', '/work/hope-for-americans/'], ['MOEx', '/work/moex/']] },
+ { id: 'access', icon: 'check', title: 'Accessibility audits and fixes', line: 'A WCAG 2.2 AA audit in plain words, then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free contrast checker', '/tools/#contrast']] },
+ { id: 'speed', icon: 'chart', title: 'Speed and repairs', line: 'Slow pages, broken phone layouts and forms that stop sending, on WordPress, Wix, Shopify or custom sites.', who: 'Sites that are slow, broken or hard to change', gets: ['A diagnosis with before numbers', 'The fixes, explained in plain English', 'After numbers you can compare', 'A short list of what to watch next'], time: '2 to 7 days', proof: [] },
+];
 
 export type Project = { shots?: { src: string; alt: string }[]; slug: string; question: string; need: string; seo: string; short: string; name: string; domain: string; shelf: string; icon: string; summary: string; problem: string; fix: string; who: string; part: string; featured: boolean; stats?: string[][]; challenge?: string; did?: string[]; result?: string };
 export const SHELVES = [
@@ -34,8 +64,70 @@ export const SHELVES = [
   "icon": "book"
  }
 ];
-export const FEATURED = ["neighbor-radio", "hope-for-americans", "moex", "free-constitution", "numbers-world"];
+export const FEATURED = ["churpie", "neighbor-radio", "neighbortable", "hope-for-americans", "moex", "numbers-world", "free-constitution"];
 export const PROJECTS: Project[] = [
+{
+ "slug": "churpie",
+ "question": "How do I get everyone into one video card without editing it myself?",
+ "need": "product",
+ "seo": "Case study",
+ "short": "A group video card that edits itself and plays like a reel.",
+ "name": "churpie",
+ "domain": "churpie.me",
+ "shelf": "family",
+ "icon": "/icons/churpie.svg",
+ "shots": [
+  {
+   "src": "/shots/churpie.jpg",
+   "alt": "churpie home page: who needs to hear from everyone, with occasion buttons and a sample card"
+  },
+  {
+   "src": "/shots/churpie-occasion.jpg",
+   "alt": "A birthday card page: one link, everyone records 15 seconds, one reel"
+  },
+  {
+   "src": "/shots/churpie-start.jpg",
+   "alt": "Starting a card: who it is for and what the occasion is"
+  }
+ ],
+ "summary": "One link to share. Guests record 15 seconds on any phone with no sign-in, the host previews and taps send, and the app stitches every clip into one finished reel.",
+ "problem": "Group video gifts mean chasing people for clips, then editing them by hand.",
+ "fix": "One link collects the clips, and a video service edits them into one reel.",
+ "who": "Anyone gathering friends, family or coworkers for a birthday, a send-off, a get-well wish or a memorial.",
+ "part": "Product design, front end, back end, database and the video service.",
+ "featured": true
+},
+{
+ "slug": "neighbortable",
+ "question": "How do I help a neighbor directly, without a middleman holding the money?",
+ "need": "product",
+ "seo": "Case study",
+ "short": "A giving board where gifts go straight to the neighbor or charity, and the app never holds the money.",
+ "name": "NeighborTable",
+ "domain": "neighbortable.org",
+ "shelf": "family",
+ "icon": "/icons/neighbortable.svg",
+ "shots": [
+  {
+   "src": "/shots/neighbortable.jpg",
+   "alt": "NeighborTable home page: neighbors helping neighbors directly, with a sample need and progress bar"
+  },
+  {
+   "src": "/shots/neighbortable-how.jpg",
+   "alt": "How it works: one need, from asking to covered"
+  },
+  {
+   "src": "/shots/neighbortable-post.jpg",
+   "alt": "Sharing a need: for me or my household, my work, or our charity"
+  }
+ ],
+ "summary": "Neighbors and local charities post specific needs, givers send money straight to the recipient's PayPal or Ko-fi, and the board keeps an honest scoreboard.",
+ "problem": "Online giving usually asks people to trust a middleman with the money.",
+ "fix": "Gifts go straight to the recipient, and webhooks keep every progress bar accurate.",
+ "who": "Neighbors with a specific need, local charities, and anyone who wants to help someone nearby.",
+ "part": "Product design, front end, back end, payments integration and trust rules.",
+ "featured": true
+},
 {
  "slug": "numbers-world",
  "question": "What does that number mean?",
@@ -345,7 +437,7 @@ export const PROJECTS: Project[] = [
   "domain": "sherwooddigital.org",
   "shelf": "learn",
   "icon": "/icons/sherwood-digital.png",
-  "summary": "A charity that helps congregations turn what they know into a book, a podcast, a course or a shop, for free.",
+  "summary": "The free tech corner of Digital Lutheran Church. It helps congregations turn what they know into a website, a book, a podcast or a course, in their own name.",
   "problem": "Many congregations have something worth sharing but no budget to publish it.",
   "fix": "Volunteers turn it into a book, a podcast, a course or a shop, in the congregation's own name.",
   "who": "Congregations, pastors and church teachers.",
@@ -601,7 +693,7 @@ export const PARTS = [
     "date": "2014\u20132025",
     "title": "Started Sherwood Digital",
     "line": "He did every job himself before hiring anyone.",
-    "story": "David started Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California. He did each job himself first: branding, ads and data reports. Once a job worked, he wrote down the steps so the next person could follow them.",
+    "story": "David started Sherwood Digital, a marketing agency for physicians in Orange County, California. He did each job himself first: branding, ads and data reports. Once a job worked, he wrote down the steps so the next person could follow them.",
     "note": "Over eleven years, those written steps helped the agency consult for more than 100 clients.",
     "mark": true,
     "link": "",
@@ -703,9 +795,9 @@ export const PARTS = [
    },
    {
     "date": "Now",
-    "title": "Sherwood Digital, the charity",
+    "title": "Sherwood Digital, the gift",
     "line": "He offers the same skills for free to congregations and community groups that can't afford them.",
-    "story": "Over eleven years, the agency consulted for more than 100 clients. David carried its name and skills into a charity, Sherwood Digital at sherwooddigital.org. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
+    "story": "Over eleven years, the agency served more than 100 clients. In 2025 David handed it to its team, and he is no longer involved in it or the sites it manages. He carried the name and the skills into something new: Sherwood Digital at sherwooddigital.org, the free tech corner of Digital Lutheran Church. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
     "note": "",
     "mark": true,
     "link": "",
@@ -757,15 +849,19 @@ export const IDEAS = [
 export const FAQ = [
  {
   "q": "Who is David Zatara?",
-  "a": "David is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and worked fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals in Orange County."
+  "a": "David is a product designer and developer in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites for physicians across Southern California."
  },
  {
   "q": "What does he build?",
-  "a": "He builds free websites that answer the questions his neighbors ask about family, mental health, local help, learning and faith. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door."
+  "a": "Web apps, AI tools and websites, from first sketch to launch, plus accessibility audits and speed fixes for sites that are already live. He also builds free websites with the Hope for Americans volunteers, including Neighbor Radio and MOEx."
  },
  {
-  "q": "Why is everything free?",
-  "a": "Because of what he watched happen online. After years building and marketing websites, he saw nearly all of them turn into subscriptions, including the ones for faith and mental health, which people need most in the moment they can least afford a bill. So he builds sites that anyone can open and use right away, for free."
+  "q": "Is he still part of the agency?",
+  "a": "No. David ran the agency from 2014 to 2025, then handed it to its team to focus on product development. He is no longer involved in the agency or the websites it manages. The name lives on separately in Sherwood Digital at sherwooddigital.org, the free tech corner of Digital Lutheran Church."
+ },
+ {
+  "q": "Why are some of his websites free?",
+  "a": "Because some help shouldn't come with a bill. His client work, through Upwork and directly, is paid. That is his job, and it pays for his time and tools. That leaves room for free websites in the moments when people need help most: scripture and prayer, family and mental health, local help, and the founding documents. They carry no ads, no trackers and no sign-ups, because they aren't businesses."
  },
  {
   "q": "Where do the facts on Neighbor Radio come from?",
@@ -773,7 +869,7 @@ export const FAQ = [
  },
  {
   "q": "How do I reach him?",
-  "a": "Email hello@davidzatara.com."
+  "a": "Use the Start a project page, email hello@davidzatara.com, or hire him on Upwork. He works on Mountain Time (Arizona) and answers every message himself. If you found him on Upwork, please hire him there."
  }
 ];
 export const ICONS: Record<string, string> = {"arrow": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "out": "<path d=\"M7 17L17 7M9 7h8v8\"/>", "book": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 19V5M9 7h6\"/>", "puzzle": "<path d=\"M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z\"/>", "route": "<circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"5\" r=\"2\"/><path d=\"M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "church": "<path d=\"M12 2v4M10 4h4M6 21V11l6-4 6 4v10M10 21v-5h4v5\"/>", "heart": "<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/>", "radio": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 8l10-5\"/><circle cx=\"15\" cy=\"14\" r=\"2.5\"/><path d=\"M6 13h4M6 16h4\"/>", "pin": "<path d=\"M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z\"/><circle cx=\"12\" cy=\"9\" r=\"2.5\"/>", "home": "<path d=\"M3 11l9-7 9 7v9H3z\"/><path d=\"M9 20v-6h6v6\"/>", "brief": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18\"/>", "hat": "<path d=\"M4 17h16M6 17v-3a6 6 0 0 1 12 0v3M10 8.5V6h4v2.5\"/><path d=\"M3 17v2h18v-2\"/>", "layers": "<path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/><path d=\"M3 17.5l9 4.5 9-4.5\" opacity=\".6\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "alert": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v6M12 16.5v.5\"/>", "bulb": "<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18\"/>", "eye": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "star": "<path d=\"M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.5l1.1-6L3.4 9.3l6-.8z\"/>", "circle": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12h8\"/>"};
@@ -887,6 +983,48 @@ export type Story = {
   proof?: { title: string; rows: [string, number][]; note: string; source: string; url: string };
 };
 export const STORY: Record<string, Story> = {
+ "churpie": {
+  hook: "One link. Everyone records. The reel edits itself.",
+  promise: "churpie is a group video card: friends open one link on any phone, record 15 seconds, and get back one finished reel to send.",
+  momentsTitle: "Made for these moments",
+  moments: [
+   ["star", "A birthday is coming up", "Gather everyone who loves them into one reel."],
+   ["brief", "A coworker is leaving", "A team send-off that plays like a short film."],
+   ["heart", "Someone is sick or grieving", "Get-well and memorial cards with a gentler design."],
+   ["home", "Someone moved away", "Friends from every city in one video."]
+  ],
+  problem: "Group video gifts sound simple, but someone ends up chasing people for clips, collecting files in five formats and editing them late at night.",
+  insight: "Guests will give 15 seconds if there is nothing to sign up for or download. The editing should happen without the host.",
+  built: [
+   "The host answers two questions and gets one link to share. Guests open it on any phone, record or upload, or just write, with no sign-in.",
+   "The host previews every clip, hides anything, and taps send.",
+   "A video service stitches the reel: blurred-fill framing with no black bars, leveled sound, music lowered under the voices, name stickers, a title card and an end card.",
+   "The recipient opens an envelope, watches, and saves the reel to their phone. Everything is deleted 14 days later."
+  ],
+  hood: ["The whole app is one Cloudflare Worker that serves the pages, the API and a nightly cleanup, with a D1 database behind it.", "The video service is one Node file running FFmpeg in a container, so it can run anywhere.", "The pages are plain HTML and JavaScript with no build step, so they load fast on any phone."],
+  result: "Everyone who loves them, in one reel, with no editing for the host."
+ },
+ "neighbortable": {
+  hook: "Real needs. No pleas. Gifts go straight to the neighbor.",
+  promise: "NeighborTable is a board where neighbors and local charities post specific needs, and givers send money directly to them. The board never holds the money.",
+  momentsTitle: "Made for these needs",
+  moments: [
+   ["home", "Winter coats for three kids", "A specific need with a goal and a progress bar."],
+   ["heart", "A local charity's next delivery", "Charities get paid through their own PayPal or Ko-fi."],
+   ["book", "A neighbor's small shop or book", "Work needs get their own section, backed by a vouch."],
+   ["check", "Covered", "Every need closes itself after 30 days."]
+  ],
+  problem: "Giving online usually means trusting a platform with the money and paying its fees. Neighbors who need help do not want to write a plea, and givers want to know the need is real.",
+  insight: "The board does not need to touch the money. It only needs to keep an honest scoreboard.",
+  built: [
+   "Gifts go to each recipient's own PayPal or Ko-fi. PayPal and Ko-fi report every gift automatically, so the progress bar stays accurate.",
+   "A neighbor's need starts shared by link and reaches the public board after a vouch, three different givers, or a past covered need.",
+   "Charities and neighbors each get their own section, and the team's own needs are clearly labeled.",
+   "Every need closes itself after 30 days."
+  ],
+  hood: ["One Cloudflare Worker serves the pages and the API, with a D1 database.", "PayPal IPN and Ko-fi webhooks report gifts, and a need only goes live once its gifts can be tracked.", "Trust rules decide what reaches the public board, so the board stays honest without a moderator approving every post."],
+  result: "Help reaches a neighbor directly, and everyone can see when the need is covered."
+ },
  "neighbor-radio": {
   hood: ["Every answer, holiday, word and timeline lives in a plain text file. Each build checks every file against one schema, a single set of rules for what a page must contain.", "Editors can change any word through a simple form that saves to GitHub. The same schema check runs before anything saves, so a slip in the form can't break the site.", "Audio of any length uploads straight from the browser to Vercel Blob. Recordings play only when a listener presses play, and every voice belongs to a real person."],
   hook: "Know what to say to the people next door.",
@@ -1101,7 +1239,7 @@ export const STORY: Record<string, Story> = {
 
 /* Audience doors on the home page: one path per kind of visitor. */
 export const DOORS = [
- { id: "hire", icon: "brief", title: "I'm hiring or looking for a partner", line: "Start with how he works, then see the proof.", href: "/how-he-works/", cta: "How he works" },
+ { id: "hire", icon: "brief", title: "I have a project in mind", line: "See what he builds, then start a project.", href: "/services/", cta: "Services" },
  { id: "press", icon: "book", title: "I'm writing about David or his work", line: "Get his bio, headshot, logos and how to cite his work.", href: "/press/", cta: "Press and partners" },
  { id: "need", icon: "home", title: "Our church can't afford a website", line: "Sherwood Digital builds it with you, free, in your name.", href: "https://sherwooddigital.org/", cta: "Sherwood Digital", out: true },
  { id: "curious", icon: "radio", title: "I came from Neighbor Radio", line: "Meet David in three lines, then read the full story.", href: "#who", cta: "Who he is" }
@@ -1128,9 +1266,9 @@ export const SKILLS = [
 
 /* Press kit */
 export const BIO = {
- short: "David Zatara is a product designer and data scientist in Flagstaff, Arizona, who creates free websites that answer the questions his neighbors ask.",
- medium: "David Zatara is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital, a marketing agency for healthcare professionals. Today he creates free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture, each one started by a question a neighbor asked.",
- long: "David Zatara is a product designer and data scientist in Flagstaff, Arizona. He began on drill sites in Southern California as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. In 2014 he founded Sherwood Digital, a marketing agency for healthcare professionals. Over eleven years it consulted for more than 100 clients, and today its name lives on in a charity that helps congregations publish for free. Along the way he worked on UNICEF's global marketing campaigns for World Water Week, climate change and clean water, and he improved how work moved between teams at a telecom company. Since 2024 he has created free websites with the volunteers behind Hope for Americans. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door. Every site starts with a question a neighbor asked. He keeps them free because he watched the web turn into subscriptions, even the sites people reach for in a hard moment. He thinks anyone who needs help should be able to get it right away, without a bill."
+ short: "David Zatara is a product designer and developer in Flagstaff, Arizona. He builds web apps, AI tools and websites for clients, and free websites for the questions his neighbors ask.",
+ medium: "David Zatara is a product designer and developer in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites for physicians. In 2025 he handed the agency to its team. Today he builds web apps, AI tools and websites for clients, and that paid work funds free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture.",
+ long: "David Zatara is a product designer and developer in Flagstaff, Arizona. He began on drill sites in Southern California as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. In 2014 he founded Sherwood Digital, a marketing agency for physicians. Over eleven years it served more than 100 clients. In 2025 he handed the agency to its team, and its name lives on separately in a free tech ministry that helps congregations publish. Along the way he worked on UNICEF's global marketing campaigns for World Water Week, climate change and clean water, and he improved how work moved between teams at a telecom company. Today he builds web apps, AI tools and websites for clients, and that paid work funds the free websites he has created since 2024 with the volunteers behind Hope for Americans. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door. Every site starts with a question a neighbor asked. He keeps them free because he watched the web turn into subscriptions, even the sites people reach for in a hard moment. He thinks anyone who needs help should be able to get it right away, without a bill."
 };
 
 /* The three disciplines the site is about, and the projects that prove each one. */
@@ -1161,7 +1299,7 @@ export const CREDENTIALS = [
 
 /* What David says yes to. The kind of work, and the values behind it. */
 export const YES = [
- ["Free tools for neighbors", "He likes building a website that answers the one question a congregation, a nonprofit or a town keeps hearing. It should open for free, right away, for whoever needs it that day."],
- ["Numbers a newsroom can check", "He shares plain answers and data with shows, reporters and teachers, and he names every source."],
- ["Finding where work goes missing", "Some processes are slow for no reason anyone can see. He watches the handoffs and writes down the fix."]
+ ["Products people actually use", "A web app, an AI tool or a website, from first sketch to launch, with a written plan and a fixed quote before work starts."],
+ ["Sites that need fixing", "Slow pages, broken phone layouts, colors people can't read. He finds the cause, fixes it, and explains what changed in plain words."],
+ ["Free tools for neighbors", "When a congregation, a nonprofit or a town keeps hearing the same question, he builds the answer and gives it away. Client work pays for it."]
 ] as [string, string][];

@@ -1,0 +1,88 @@
+---
+/* Project planner: a few taps turn into a written brief the visitor can send, copy or take to Upwork.
+   Uses the same five services as the Services page. /start/?type=apps opens with that service picked. */
+import Icon from './Icon.astro';
+import { SERVICES, SITE, UPWORK } from '../data/site';
+const data = SERVICES.map((v) => ({ id: v.id, title: v.title, gets: v.gets, time: v.time }));
+const stages = [['new', 'Starting from scratch'], ['improve', 'Improving something that exists'], ['unsure', 'Not sure yet']];
+const timing = [['asap', 'As soon as possible'], ['month', 'Within a month'], ['norush', 'No rush']];
+const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus', 'Over $5,000'], ['unsure', 'Not sure yet']];
+---
+<section class="card plan" id="plan" aria-labelledby="plan-h">
+  <p class="kick">Project planner</p>
+  <h2 id="plan-h">Plan it in under a minute</h2>
+  <p class="plan-sub">Answer four quick questions. You'll get a written brief to send to David, copy, or bring to Upwork.</p>
+  <form class="plan-form" id="planForm" onsubmit="return false">
+    <fieldset><legend><span>1</span> What do you need?</legend>
+      <div class="plan-opts">{SERVICES.map((v) => <label><input type="radio" name="type" value={v.id} required /><span><Icon name={v.icon} />{v.title}</span></label>)}
+        <label><input type="radio" name="type" value="unsure" /><span><Icon name="circle" />Not sure yet</span></label></div>
+    </fieldset>
+    <fieldset><legend><span>2</span> Where are you starting?</legend>
+      <div class="plan-opts">{stages.map(([v, t]) => <label><input type="radio" name="stage" value={v} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <fieldset><legend><span>3</span> When do you need it?</legend>
+      <div class="plan-opts">{timing.map(([v, t]) => <label><input type="radio" name="timing" value={v} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <fieldset><legend><span>4</span> Budget range</legend>
+      <div class="plan-opts">{budget.map(([v, t]) => <label><input type="radio" name="budget" value={v} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <div class="plan-text">
+      <label for="planWhat">In a sentence, what is it? <small>(optional)</small></label>
+      <input id="planWhat" name="what" type="text" maxlength="240" placeholder="For example: a booking page for my physical therapy practice" />
+      <label for="planLink">A link, if there is one <small>(optional)</small></label>
+      <input id="planLink" name="link" type="url" inputmode="url" placeholder="https://" />
+    </div>
+  </form>
+
+  <div class="plan-out" id="planOut" hidden aria-live="polite">
+    <h3>Your project brief</h3>
+    <dl class="plan-brief" id="planBrief"></dl>
+    <div class="plan-gets" id="planGets"></div>
+    <div class="plan-actions">
+      <a class="btn" id="planSend" href={`mailto:${SITE.email}`}>Send this brief to David <Icon name="arrow" stroke={2} /></a>
+      <button type="button" class="btn line" id="planCopy">Copy the brief</button>
+      <a class="go" href={UPWORK} target="_blank" rel="noopener">Or hire on Upwork <Icon name="out" stroke={2} /></a>
+    </div>
+    <p class="plan-note">Nothing is sent until you press send. Your answers stay on this page.</p>
+  </div>
+  <script type="application/json" id="planData" set:html={JSON.stringify({ services: data, email: SITE.email })}></script>
+</section>
+
+<script is:inline>
+(function () {
+  var form = document.getElementById('planForm'); if (!form) return;
+  var D = JSON.parse(document.getElementById('planData').textContent);
+  var out = document.getElementById('planOut'), brief = document.getElementById('planBrief'), gets = document.getElementById('planGets');
+  var label = function (name) { var i = form.querySelector('input[name="' + name + '"]:checked'); return i ? i.nextElementSibling.textContent.trim() : ''; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function text() {
+    var v = form.elements;
+    var lines = ['Project brief', '', 'Need: ' + (label('type') || 'Not sure yet')];
+    if (label('stage')) lines.push('Starting point: ' + label('stage'));
+    if (label('timing')) lines.push('Timing: ' + label('timing'));
+    if (label('budget')) lines.push('Budget: ' + label('budget'));
+    if (v.what.value.trim()) lines.push('What it is: ' + v.what.value.trim());
+    if (v.link.value.trim()) lines.push('Link: ' + v.link.value.trim());
+    return lines.join('\n');
+  }
+  function update() {
+    var t = form.querySelector('input[name="type"]:checked'); if (!t) { out.hidden = true; return; }
+    var s = D.services.find(function (x) { return x.id === t.value; });
+    var rows = [['Need', label('type')], ['Starting point', label('stage')], ['Timing', label('timing')], ['Budget', label('budget')], ['What it is', form.elements.what.value.trim()], ['Link', form.elements.link.value.trim()]];
+    if (s) rows.splice(1, 0, ['Typical timeline', s.time]);
+    brief.innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
+    gets.innerHTML = s ? '<b>What you would get</b><ul>' + s.gets.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>'
+      : '<b>Next step</b><ul><li>Send the brief anyway. David will reply with the options that fit.</li></ul>';
+    document.getElementById('planSend').href = 'mailto:' + D.email + '?subject=' + encodeURIComponent('Project brief: ' + (label('type') || 'new project')) + '&body=' + encodeURIComponent('Hi David,\n\n' + text() + '\n\nThanks,\n');
+    out.hidden = false;
+  }
+  form.addEventListener('change', update);
+  form.addEventListener('input', update);
+  document.getElementById('planCopy').addEventListener('click', function () {
+    var b = this, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy the brief'; }, 1600); };
+    try { navigator.clipboard.writeText(text()).then(done, function () {}); } catch (e) {}
+  });
+  var pre = new URLSearchParams(location.search).get('type');
+  if (pre) { var r = form.querySelector('input[name="type"][value="' + pre + '"]'); if (r) { r.checked = true; update(); } }
+})();
+</script>

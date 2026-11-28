@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../data/site';
+import { SITE, UPWORK } from '../data/site';
 import Mark from '../components/Mark.astro';
 interface Props { title: string; description: string; schema?: object[]; image?: string; noindex?: boolean }
 const { title, description, schema = [], image, noindex = false } = Astro.props;
@@ -11,25 +11,24 @@ const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/work/', label: 'Work' },
+  { href: '/services/', label: 'Services' },
   { href: '/how-he-works/', label: 'How he works', short: 'Method' },
-  { href: '/story/', label: 'Story' },
-  { href: '/press/', label: 'Press' },
+  { href: '/story/', label: 'Story', minor: true },
+  { href: '/press/', label: 'Press', minor: true },
 ];
 const isCurrent = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE.url}/#david`, name: SITE.name, url: `${SITE.url}/`,
-  image: `${SITE.url}/david-zatara.jpg`, jobTitle: 'Product designer and data scientist', description: SITE.summary, email: `mailto:${SITE.email}`,
-  knowsAbout: ['Data science', 'Public data', 'U.S. demographics', 'Process improvement', 'Geotechnical engineering', 'Product design', 'Accessible web design'],
+  image: `${SITE.url}/david-zatara.jpg`, jobTitle: 'Product designer and developer', description: SITE.summary, email: `mailto:${SITE.email}`,
+  knowsAbout: ['Product design', 'Web application development', 'AI integration', 'Web accessibility', 'WCAG', 'Website performance', 'WordPress', 'Data science', 'Process improvement', 'Geotechnical engineering'],
   homeLocation: { '@type': 'Place', name: SITE.place, address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' } },
-  hasOccupation: { '@type': 'Occupation', name: 'Data scientist' },
+  hasOccupation: { '@type': 'Occupation', name: 'Product designer and developer' },
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'IBM Data Science Professional Certificate', credentialCategory: 'certificate', dateCreated: '2021', recognizedBy: { '@type': 'Organization', name: 'IBM' } },
-  founder: { '@type': 'Organization', name: 'Sherwood Digital', url: 'https://viasherwood.com/', foundingDate: '2014', description: 'Marketing agency for healthcare professionals in Orange County, California.' },
+  founder: { '@type': 'Organization', name: 'Sherwood Digital (marketing agency)', foundingDate: '2014', description: 'Marketing agency that built websites, branding and ads for physicians across Southern California. David ran it from 2014 to 2025 and is no longer involved; it is now run by its team.' },
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#david` } };
 const graph = [person, website, ...schema];
-import TipPanel from '../components/tips/TipPanel.astro';
-import { TIP_PAGE } from '../components/tips/tips';
 ---
 <!doctype html>
 <html lang="en">
@@ -68,13 +67,13 @@ import { TIP_PAGE } from '../components/tips/tips';
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="David Zatara, home">
+      <a class="brand" href="/">
         <Mark size={44} />
         <span><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span></span>
       </a>
       <nav class="menu" aria-label="Main">
-        {nav.map((n) => <a href={n.href} aria-label={n.short ? n.label : undefined} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm" data-t={n.short} aria-hidden="true"></span></> : n.label}</a>)}
-        <a class="btn mail-btn" href={`mailto:${SITE.email}`}>Email David</a>
+        {nav.map((n) => <a class={n.minor ? 'nav-minor' : n.href === '/' ? 'nav-home' : undefined} href={n.href} aria-label={n.short ? n.label : undefined} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short ? <><span class="lg">{n.label}</span><span class="sm" data-t={n.short} aria-hidden="true"></span></> : n.label}</a>)}
+        <a class="btn mail-btn" href="/start/">Start a project</a>
         <button class="aa" id="aaBtn" type="button" aria-expanded="false" aria-controls="comfort" aria-label="Reading settings">Aa</button>
       </nav>
       <div class="comfort" id="comfort" hidden>
@@ -88,14 +87,13 @@ import { TIP_PAGE } from '../components/tips/tips';
   </main>
   <footer class="foot">
     <div class="wrap fgrid">
-      <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David builds free websites and plain, sourced answers for his neighbors.</p></div></div>
-      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/">Home</a><a href="/work/">Work</a><a href="/story/">Story</a></nav>
+      <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David designs and builds web apps, AI tools and websites, and free websites for his neighbors.</p></div></div>
+      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Free tools</a><a href="/story/">Story</a></nav>
       <nav class="fcol" aria-label="For partners"><b>For partners</b><a href="/how-he-works/">How he works</a><a href="/press/">Press</a><a href="/how-numbers-are-checked/">Sources</a></nav>
-      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="https://hopeforamericans.net/" target="_blank" rel="noopener">Hope for Americans</a><a href={TIP_PAGE} target="_blank" rel="noopener" data-tip-open>Tip the Digital Lutheran Church team</a></nav>
+      <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href="https://sherwooddigital.org/checkup/" target="_blank" rel="noopener">Free marketing checkup</a></nav>
     </div>
     <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara<span class="fplace"> · Flagstaff, Arizona</span></span><span class="fmailtext">{SITE.email}</span><a href="#main" id="toTop">Back to top ↑</a></div>
   </footer>
-  <TipPanel />
   <script is:inline>
     (function(){var $=function(i){return document.getElementById(i)},r=document.documentElement;
     function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}

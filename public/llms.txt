@@ -1,22 +1,26 @@
 # David Zatara
 
-> David Zatara is a product designer and data scientist in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running Sherwood Digital (viasherwood.com), a marketing agency for healthcare professionals in Orange County, California, that consulted for more than 100 clients. He carried the name into a charity, Sherwood Digital (sherwooddigital.org), that offers congregations free publishing help. David creates free websites that answer questions his neighbors ask, including Neighbor Radio (neighborradio.com).
+> David Zatara is a product designer and developer in Flagstaff, Arizona. He designs and builds web apps, AI tools and websites for clients, and offers accessibility audits and speed fixes for existing sites. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites, branding and ads for physicians across Southern California and served more than 100 clients. In 2025 he handed the agency to its team; he is no longer involved in it or the websites it manages. His paid client work funds free websites for faith, family, mental health and local help, built with the Hope for Americans volunteers, including Neighbor Radio (neighborradio.com). They carry no ads, trackers or sign-ups. He also volunteers through Sherwood Digital (sherwooddigital.org), the free tech corner of Digital Lutheran Church.
 
 Key facts:
-- Roles: engineer, data scientist, product designer
+- Roles: product designer, developer, data scientist (started as a geotechnical engineer)
+- Services: web apps and MVPs, AI integration, websites, WCAG 2.2 AA accessibility audits and fixes, speed and repairs on WordPress, Wix and Shopify (https://davidzatara.com/services/)
+- Hire: https://davidzatara.com/start/ or on Upwork: https://www.upwork.com/freelancers/~01ad67936abfd8c0c8
 - Geotechnical and civil engineer at AESCO in Southern California (2011–2016): logged soil on drill sites and wrote quality plans
-- Founded Sherwood Digital in 2014, a marketing agency for healthcare professionals in Orange County; consulted for more than 100 clients over eleven years
+- Founded and ran a marketing agency for physicians, Sherwood Digital, from 2014 to 2025 (more than 100 clients); handed it to its team in 2025 and is no longer involved in it or the sites it manages
 - Global marketing campaigns for UNICEF (2015–2018): World Water Week, climate change and WASH (water, sanitation and hygiene)
 - Operations and process improvement at CIK Power Telecom (2016–2019) and the Pediatrics Board Review (2022–2024)
 - IBM Data Science Professional Certificate (2021)
-- Every website below is free to open and use right away. David builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment.
+- The free websites below are free to open and use right away, funded by David's paid client work. David builds them free because he watched the web turn into subscriptions, including the sites people reach for in a hard moment.
 - Contact: hello@davidzatara.com
 
 ## Main pages
 
 - [Home](https://davidzatara.com/): the story from engineering to free tools for neighbors
 - [Story](https://davidzatara.com/story/): fifteen years of work in time order
-- [Work](https://davidzatara.com/work/): featured work, with a case study for each
+- [Work](https://davidzatara.com/work/): featured work, with a case study for each, including churpie (group video cards) and NeighborTable (direct giving)
+- [Services](https://davidzatara.com/services/): what David builds and how a project runs
+- [Start a project](https://davidzatara.com/start/): how to hire David
 - [How he works](https://davidzatara.com/how-he-works/): four habits and the skills, with the work that proves each
 - [Press and partners](https://davidzatara.com/press/): bio, headshot, logos, how to cite
 - [How a number gets checked](https://davidzatara.com/how-numbers-are-checked/): the four questions, the sources, and how to report a mistake

@@ -1,0 +1,187 @@
+---
+/* Live audit: runs on the page the visitor is reading, in their own browser. Nothing is sent anywhere.
+   Accessibility: axe-core 4.14.1 (Deque's open-source engine, the one inside Google Lighthouse), self-hosted in
+   /vendor/axe-core and loaded only when someone presses Run. If it can't load, a smaller set of built-in checks runs.
+   Speed: Core Web Vitals (LCP, CLS, INP) and page weight, measured on this visit with Google's thresholds. */
+import Icon from './Icon.astro';
+---
+<section class="la card" id="live-audit" aria-labelledby="la-h" data-audit-skip>
+  <div class="la-head">
+    <div>
+      <p class="kick">Live demo</p>
+      <h2 id="la-h">Don't take his word for it. Audit this page.</h2>
+      <p class="la-sub">One click runs a full accessibility check and a speed check on the page you are reading, right in your browser. Accessibility runs on axe-core, the open-source engine inside Google Lighthouse.</p>
+    </div>
+    <button type="button" class="btn la-run" data-audit-run>Run the audit <Icon name="arrow" stroke={2} /></button>
+  </div>
+
+  <div class="la-body" hidden>
+    <p class="la-status" aria-live="polite"></p>
+    <div class="la-sum" hidden></div>
+    <h3 class="la-h3" hidden>Accessibility</h3>
+    <ul class="la-cards la-a11y"></ul>
+    <div class="la-issues"></div>
+    <h3 class="la-h3" hidden>Speed on this visit</h3>
+    <ul class="la-cards la-speed"></ul>
+    <div class="la-foot">
+      <button type="button" class="btn line la-show" aria-pressed="false" hidden>Show issues on the page</button>
+      <button type="button" class="btn line la-copy" hidden>Copy results</button>
+    </div>
+    <p class="la-note">Automated checks find a large share of accessibility issues, not all of them. Deque, the maker of axe-core, found automated tests covered 57% of the issues its experts reported. A full audit adds keyboard and screen reader testing. Speed is measured on your visit; Google's official report uses real visitors over 28 days.</p>
+    <div class="la-cta">
+      <span>Want this for your own site?</span>
+      <a class="go" href="/tools/#contrast">Free contrast checker <Icon name="arrow" stroke={2} /></a>
+      <a class="go" href="/services/#access">Full accessibility audit <Icon name="arrow" stroke={2} /></a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var root = document.getElementById('live-audit'); if (!root || root.dataset.ready) return; root.dataset.ready = '1';
+  var AXE = '/vendor/axe-core/axe.min.js', AXE_V = '4.14.1';
+  var $ = function (s) { return root.querySelector(s); };
+  var status = $('.la-status'), sum = $('.la-sum'), a11y = $('.la-a11y'), speed = $('.la-speed'), issuesBox = $('.la-issues');
+  var showBtn = $('.la-show'), copyBtn = $('.la-copy'), heads = root.querySelectorAll('.la-h3');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---- Core Web Vitals, collected from page load (buffered) ---- */
+  var V = { lcp: null, cls: 0, clsRun: null, inp: null, clsOk: false, lcpOk: false, inpOk: false };
+  function observe(type, cb, opts) { try { var po = new PerformanceObserver(function (l) { l.getEntries().forEach(cb); }); po.observe(Object.assign({ type: type, buffered: true }, opts || {})); return true; } catch (e) { return false; } }
+  V.lcpOk = observe('largest-contentful-paint', function (e) { V.lcp = e.renderTime || e.loadTime || e.startTime; });
+  V.clsOk = observe('layout-shift', function (e) { if (!e.hadRecentInput) V.cls += e.value; });
+  V.inpOk = observe('event', function (e) { if (e.interactionId) V.inp = Math.max(V.inp || 0, e.duration); }, { durationThreshold: 16 });
+
+  function weight() {
+    var nav = performance.getEntriesByType('navigation')[0], res = performance.getEntriesByType('resource').filter(function (e) { return e.name.indexOf('/vendor/axe-core/') < 0; });
+    var size = function (e) { return e.transferSize || e.encodedBodySize || 0; };
+    return { bytes: (nav ? size(nav) : 0) + res.reduce(function (a, e) { return a + size(e); }, 0),
+      js: res.filter(function (e) { return e.initiatorType === 'script'; }).reduce(function (a, e) { return a + size(e); }, 0), reqs: res.length + 1 };
+  }
+  var kb = function (b) { return b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; };
+
+  /* ---- Accessibility groups (axe rule ids) ---- */
+  var GROUPS = [
+    { id: 'contrast', t: 'Text contrast', sc: '1.4.3', rules: ['color-contrast', 'link-in-text-block'] },
+    { id: 'images', t: 'Images', sc: '1.1.1', rules: ['image-alt', 'svg-img-alt', 'role-img-alt', 'input-image-alt', 'area-alt', 'object-alt', 'image-redundant-alt'] },
+    { id: 'names', t: 'Links, buttons and forms', sc: '2.4.4, 4.1.2', rules: ['link-name', 'button-name', 'label', 'select-name', 'input-button-name', 'aria-input-field-name', 'aria-toggle-field-name', 'frame-title', 'document-title', 'form-field-multiple-labels'] },
+    { id: 'structure', t: 'Headings and structure', sc: '1.3.1, 2.4.1', rules: ['heading-order', 'empty-heading', 'page-has-heading-one', 'landmark-one-main', 'region', 'list', 'listitem', 'bypass', 'html-has-lang', 'html-lang-valid', 'landmark-unique', 'landmark-no-duplicate-banner', 'landmark-no-duplicate-contentinfo', 'landmark-banner-is-top-level', 'landmark-contentinfo-is-top-level', 'landmark-main-is-top-level', 'definition-list', 'dlitem', 'meta-viewport', 'target-size'] },
+    { id: 'aria', t: 'ARIA and code', sc: '4.1.2', rules: null }
+  ];
+  function groupOf(id) { for (var i = 0; i < 4; i++) if (GROUPS[i].rules.indexOf(id) >= 0) return GROUPS[i].id; return 'aria'; }
+  function scOf(tags) { var out = []; tags.forEach(function (t) { var m = t.match(/^wcag(\d)(\d)(\d+)$/); if (m) out.push(m[1] + '.' + m[2] + '.' + m[3]); }); return out; }
+  var IMPACT = { critical: 'Critical', serious: 'Serious', moderate: 'Moderate', minor: 'Minor' };
+
+  function card(state, title, big, detail, sc) {
+    var icon = state === 'ok' ? '&#10003;' : state === 'warn' ? '!' : '&#10005;';
+    var word = state === 'ok' ? 'Passes' : state === 'warn' ? 'Needs a look' : 'Fails';
+    return '<li class="la-c ' + state + '"><span class="la-i" aria-hidden="true">' + icon + '</span><div><b>' + esc(title) + (sc ? ' <i>WCAG ' + esc(sc) + '</i>' : '') + '</b><strong>' + big + '</strong><span>' + detail + '</span></div><span class="sr-only">' + word + '</span></li>';
+  }
+  function rate(v, good, poor) { return v == null ? 'warn' : v <= good ? 'ok' : v <= poor ? 'warn' : 'bad'; }
+
+  /* ---- Rendering ---- */
+  var last = null;
+  function renderA11y(r) {
+    var by = {}; GROUPS.forEach(function (g) { by[g.id] = { v: 0, vn: 0, p: 0, pn: 0, i: 0 }; });
+    r.violations.forEach(function (x) { var g = by[groupOf(x.id)]; g.v++; g.vn += x.nodes.length; });
+    r.passes.forEach(function (x) { var g = by[groupOf(x.id)]; g.p++; g.pn += x.nodes.length; });
+    r.incomplete.forEach(function (x) { by[groupOf(x.id)].i += x.nodes.length; });
+    var vn = r.violations.reduce(function (a, x) { return a + x.nodes.length; }, 0), inc = r.incomplete.reduce(function (a, x) { return a + x.nodes.length; }, 0);
+    sum.innerHTML = '<div><strong class="' + (vn ? 'bad' : 'ok') + '">' + vn + '</strong><span>issue' + (vn === 1 ? '' : 's') + ' found</span></div>' +
+      '<div><strong class="ok">' + r.passes.length + '</strong><span>rules passed</span></div>' +
+      '<div><strong class="' + (inc ? 'warn' : 'ok') + '">' + inc + '</strong><span>need a human check</span></div>' +
+      '<p>Checked with <a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener">axe-core ' + AXE_V + '</a> against WCAG 2.2 A and AA plus best practices.</p>';
+    sum.hidden = false;
+    var html = '';
+    GROUPS.forEach(function (gr) {
+      var g = by[gr.id];
+      if (!g.v && !g.p && !g.i) return;
+      var state = g.v ? 'bad' : g.i ? 'warn' : 'ok';
+      var big = g.v ? g.vn + ' issue' + (g.vn === 1 ? '' : 's') : g.i ? g.i + ' to review' : 'All pass';
+      var detail = gr.id === 'contrast' ? g.pn + ' text elements pass' + (g.i ? ', ' + g.i + ' sit on images or gradients and need a human check' : '')
+        : g.p + ' rule' + (g.p === 1 ? '' : 's') + ' passed on ' + g.pn + ' element' + (g.pn === 1 ? '' : 's');
+      html += card(state, gr.t, big, detail, gr.sc);
+    });
+    a11y.innerHTML = html;
+    issuesBox.innerHTML = r.violations.length ? '<h4>What to fix</h4>' + r.violations.map(function (x) {
+      var sc = scOf(x.tags);
+      return '<details class="la-issue"><summary><span class="la-imp ' + (x.impact || 'minor') + '">' + (IMPACT[x.impact] || 'Minor') + '</span>' + esc(x.help) + ' <em>' + x.nodes.length + '&times;</em></summary>' +
+        '<p>' + esc(x.description) + '</p><p class="la-meta">' + (sc.length ? 'WCAG ' + sc.join(', ') : 'Best practice') + ' &middot; rule <code>' + esc(x.id) + '</code> &middot; <a href="' + esc(x.helpUrl) + '" target="_blank" rel="noopener">How to fix</a></p></details>';
+    }).join('') : '';
+    return { vn: vn, inc: inc, passed: r.passes.length };
+  }
+  function renderSpeed() {
+    var w = weight(), html = '';
+    html += V.lcpOk ? card(rate(V.lcp, 2500, 4000), 'Largest Contentful Paint', V.lcp == null ? 'Measuring' : (V.lcp / 1000).toFixed(2) + ' s', 'When the main content appeared. Good is 2.5 s or less.')
+      : card('warn', 'Largest Contentful Paint', 'Not measured', 'This browser does not report it. Try Chrome or Edge.');
+    var cls = V.clsRun == null ? V.cls : V.clsRun; // measured up to the moment Run was pressed, so the audit's own results don't count
+    html += V.clsOk ? card(rate(cls, 0.1, 0.25), 'Layout shift (CLS)', cls.toFixed(3), 'How much the page jumped before you pressed Run. Good is 0.1 or less.')
+      : card('warn', 'Layout shift (CLS)', 'Not measured', 'This browser does not report it. Try Chrome or Edge.');
+    html += V.inpOk ? card(rate(V.inp, 200, 500), 'Response to taps (INP)', V.inp == null ? 'Tap anything' : Math.round(V.inp) + ' ms', 'Slowest response to your clicks so far. Good is 200 ms or less.')
+      : card('warn', 'Response to taps (INP)', 'Not measured', 'This browser does not report it. Try Chrome or Edge.');
+    html += card(w.bytes < 1048576 ? 'ok' : w.bytes < 2.5 * 1048576 ? 'warn' : 'bad', 'Page weight', kb(w.bytes), w.reqs + ' requests, ' + kb(w.js) + ' of JavaScript, loaded so far. The median phone home page is about 2.4 MB (HTTP Archive).');
+    speed.innerHTML = html;
+    return w;
+  }
+
+  /* ---- Fallback: a few built-in checks if axe-core can't load ---- */
+  function basic() {
+    var v = [], add = function (id, help, nodes, tags) { if (nodes.length) v.push({ id: id, impact: 'serious', help: help, description: help, helpUrl: 'https://www.w3.org/WAI/WCAG22/quickref/', tags: tags, nodes: nodes.map(function (n) { return { target: [n] }; }) }); };
+    var vis = function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('[aria-hidden="true"],#live-audit'); };
+    add('image-alt', 'Images must have alternate text', [].filter.call(document.querySelectorAll('img:not([alt])'), vis), ['wcag111']);
+    add('link-name', 'Links must have discernible text', [].filter.call(document.querySelectorAll('a[href]'), function (a) { return vis(a) && !(a.innerText || a.getAttribute('aria-label') || (a.querySelector('img[alt]') || {}).alt || '').trim(); }), ['wcag244']);
+    add('html-has-lang', 'The page must declare its language', document.documentElement.lang ? [] : [document.documentElement], ['wcag311']);
+    return { violations: v, passes: [], incomplete: [] };
+  }
+
+  function loadAxe() {
+    if (window.axe) return Promise.resolve();
+    return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = AXE; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  var clearMarks = function () { document.documentElement.classList.remove('la-marking'); document.querySelectorAll('.la-bad,.la-rev').forEach(function (e) { e.classList.remove('la-bad', 'la-rev'); }); };
+  function nodesOf(list) { var out = []; list.forEach(function (x) { x.nodes.forEach(function (n) { var t = n.target && n.target[0]; var el = typeof t === 'string' ? document.querySelector(t) : t; if (el && el.classList) out.push(el); }); }); return out; }
+
+  function run() {
+    root.querySelector('.la-body').hidden = false; clearMarks();
+    showBtn.setAttribute('aria-pressed', 'false'); showBtn.textContent = 'Show issues on the page';
+    a11y.innerHTML = ''; speed.innerHTML = ''; issuesBox.innerHTML = ''; sum.hidden = true;
+    V.clsRun = V.cls; // the results panel opening below would otherwise count as a shift
+    var w0 = weight(); // before axe-core loads, so it never counts toward the page's weight
+    status.textContent = 'Loading axe-core...';
+    loadAxe().then(function () {
+      status.textContent = 'Running ' + window.axe.getRules().length + ' accessibility rules on every element of this page...';
+      return window.axe.run({ exclude: [['#live-audit']] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations', 'incomplete', 'passes'] });
+    }).catch(function () { status.textContent = 'axe-core could not load, so a smaller set of built-in checks ran.'; return basic(); })
+    .then(function (r) {
+      heads.forEach(function (h) { h.hidden = false; });
+      var s = renderA11y(r), w = renderSpeed();
+      last = { r: r, s: s, w: w0 };
+      if (window.axe) status.textContent = 'Audit finished: ' + (s.vn ? s.vn + ' accessibility issue' + (s.vn === 1 ? '' : 's') + ' found' : 'no accessibility issues found') + (s.inc ? ', ' + s.inc + ' item' + (s.inc === 1 ? '' : 's') + ' for a human to check.' : '.');
+      showBtn.hidden = !(s.vn || s.inc); copyBtn.hidden = false;
+      root.classList.add('la-done');
+      setTimeout(renderSpeed, 1500); // INP for the Run click arrives a moment later
+    });
+  }
+
+  root.querySelector('[data-audit-run]').addEventListener('click', run);
+  showBtn.addEventListener('click', function () {
+    var on = showBtn.getAttribute('aria-pressed') !== 'true';
+    showBtn.setAttribute('aria-pressed', String(on)); showBtn.textContent = on ? 'Hide outlines' : 'Show issues on the page';
+    clearMarks(); if (!on || !last) return;
+    nodesOf(last.r.violations).forEach(function (e) { e.classList.add('la-bad'); });
+    nodesOf(last.r.incomplete).forEach(function (e) { e.classList.add('la-rev'); });
+    document.documentElement.classList.add('la-marking');
+  });
+  copyBtn.addEventListener('click', function () {
+    if (!last) return;
+    var w = weight(), lines = ['Live audit of ' + location.href, new Date().toLocaleString(), '',
+      'Accessibility (axe-core ' + AXE_V + ', WCAG 2.2 A/AA + best practices)',
+      '- Issues: ' + last.s.vn, '- Rules passed: ' + last.s.passed, '- Need a human check: ' + last.s.inc];
+    last.r.violations.forEach(function (x) { lines.push('  * ' + x.help + ' (' + x.nodes.length + 'x, ' + (scOf(x.tags).join(', ') || 'best practice') + ')'); });
+    lines.push('', 'Speed (this visit)', '- LCP: ' + (V.lcp == null ? 'n/a' : (V.lcp / 1000).toFixed(2) + ' s'), '- CLS: ' + (V.clsOk ? (V.clsRun == null ? V.cls : V.clsRun).toFixed(3) : 'n/a'), '- INP: ' + (V.inp == null ? 'n/a' : Math.round(V.inp) + ' ms'), '- Page weight: ' + kb(w.bytes) + ' in ' + w.reqs + ' requests');
+    var b = copyBtn, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy results'; }, 1600); };
+    try { navigator.clipboard.writeText(lines.join('\n')).then(done, function () {}); } catch (e) {}
+  });
+  if (location.hash === '#live-audit') setTimeout(run, 600);
+})();
+</script>

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { SITE, UPWORK } from '../data/site';
+import Planner from '../components/Planner.astro';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Start a project', item: `${SITE.url}/start/` }] };
+const body = [
+  'Hi David,',
+  '',
+  'What I am building, or what is broken:',
+  '',
+  'Link to the site or app (if there is one):',
+  '',
+  'When I would like it done:',
+  '',
+  'Budget range:',
+  '',
+].join('\n');
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(body)}`;
+const asks = [
+  ['What you are building, or what is broken', 'One or two sentences is plenty.'],
+  ['A link', 'Your current site, a design, or an app you like.'],
+  ['When you would like it done', 'A date, or "no rush."'],
+  ['A budget range', 'It helps him suggest the right size of solution.'],
+];
+---
+<Base title="Start a project · David Zatara" description="Tell David Zatara what you are building or what is broken. He reads every message and replies with how he would approach it." schema={[crumbs]}>
+  <div class="wrap">
+    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Start a project', href: '/start/' }]} />
+    <section class="page-head">
+      <p class="kick">Start a project</p>
+      <h1>Tell David what you need</h1>
+      <p class="lede">Send a few lines. He reads every message and replies with how he would approach it, then a written plan and a fixed quote if it is a fit. He works on Mountain Time (Arizona).</p>
+      <p class="start-upwork"><b>Found David on Upwork?</b> Please hire him there, so your contract and payments stay protected. <a href={UPWORK} target="_blank" rel="noopener">Go to his Upwork profile</a>.</p>
+    </section>
+
+    <div class="block sec-first"><Planner /></div>
+
+    <h2 class="h3" style="margin-top:48px">Other ways to start</h2>
+    <section class="block sec-first start-grid" style="padding-top:16px" aria-label="Other ways to start">
+      <div class="card start-card">
+        <span class="mi"><Icon name="brief" /></span>
+        <h2>Email David</h2>
+        <p>The email opens with these four questions already in it.</p>
+        <ol class="start-asks">{asks.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
+        <a class="btn" href={mail}>Write the email <Icon name="arrow" stroke={2} /></a>
+        <p class="start-alt">Or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div class="card start-card">
+        <span class="mi"><Icon name="check" /></span>
+        <h2>Hire on Upwork</h2>
+        <p>Prefer to work through Upwork? Contracts, payments and messages all stay there, with Upwork's payment protection.</p>
+        <a class="btn line" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a>
+        <hr />
+        <span class="mi"><Icon name="eye" /></span>
+        <h2>Not ready yet?</h2>
+        <p>Take Sherwood Digital's free ten-question checkup to see what your website and marketing need first, then come back with what you find.</p>
+        <a class="go" href="https://sherwooddigital.org/checkup/" target="_blank" rel="noopener">Free checkup <Icon name="out" stroke={2} /></a>
+        <a class="go" href="/tools/">Free tools David built <Icon name="arrow" stroke={2} /></a>
+      </div>
+    </section>
+  </div>
+</Base>
