@@ -39,7 +39,7 @@ const cols = e.stats.length;
     {e.fixes.map(([prob, fix]) => (
       <li class="card">
         <span class="ev-was"><small>The barrier</small>{prob}</span>
-        <span class="ev-arrow" aria-hidden="true">→</span>
+        <span class="ev-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <span class="ev-now"><small>{name}</small>{fix}</span>
       </li>
     ))}

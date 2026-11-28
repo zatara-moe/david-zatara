@@ -4,6 +4,6 @@ interface Props { shots: { src: string; alt: string }[]; name: string; color?: s
 const { shots, name, color } = Astro.props;
 ---
 <div class="gallery" style={color ? `--pc:${color}` : undefined}>
-  <div class="gal-track" tabindex="0" aria-label={`${name} screenshots`}>{shots.map((s, i) => <figure id={`shot-${i}`}><span class="chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src={s.src} alt={s.alt} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /><figcaption>{s.alt}</figcaption></figure>)}</div>
+  <div class="gal-track" role="region" tabindex="0" aria-label={`${name} screenshots`}>{shots.map((s, i) => <figure id={`shot-${i}`}><span class="chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src={s.src} alt={s.alt} width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /><figcaption>{s.alt}</figcaption></figure>)}</div>
   {shots.length > 1 && <div class="gal-thumbs">{shots.map((s, i) => <a href={`#shot-${i}`} aria-label={`Show screenshot ${i + 1}: ${s.alt}`}><img src={s.src} alt="" width="160" height="100" loading="lazy" /></a>)}</div>}
 </div>
