@@ -1,0 +1,94 @@
+---
+/* Free site check: the visitor types their domain, /api/scan (worker/scan.js) runs Google's Lighthouse test
+   on their homepage as a phone loads it, and this shows four scores, the top things to fix and a screenshot.
+   compact = just the form (used on the home page). It submits to /tools/?site=…, which runs the check. */
+import Icon from './Icon.astro';
+interface Props { compact?: boolean; id?: string }
+const { compact = false, id = 'scan' } = Astro.props;
+const steps = ['Opening your homepage on a phone', 'Checking text, labels and contrast', 'Measuring how fast it loads', 'Checking the search basics', 'Writing up your score'];
+---
+<div class:list={['scan', compact && 'scan-compact']} data-scan={compact ? undefined : ''} id={id}>
+  <form class="scan-form" action="/tools/" method="get" data-scan-form>
+    <label for={`${id}-site`}>Your website address</label>
+    <div class="scan-row">
+      <input id={`${id}-site`} name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" required maxlength="300" />
+      <button class="btn" type="submit">Check my site <Icon name="arrow" stroke={2} /></button>
+    </div>
+    <p class="scan-note">Free, with no sign-up. Checks your homepage the way a phone loads it, in about 30 seconds. Nothing is stored.</p>
+  </form>
+  {!compact && (
+    <>
+      <div class="scan-run" data-run hidden>
+        <div class="scan-bar" aria-hidden="true"><i></i></div>
+        <ol class="scan-steps">{steps.map((s) => <li>{s}</li>)}</ol>
+        <p class="sr-only" aria-live="polite" data-live></p>
+      </div>
+      <p class="scan-err" role="alert" data-err hidden></p>
+      <div class="scan-out" data-out tabindex="-1" hidden></div>
+      <noscript><p class="scan-note">The check needs JavaScript. You can also <a href="/start/?type=access#plan">ask David for an audit</a>.</p></noscript>
+    </>
+  )}
+</div>
+{!compact && (
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-scan]'); if (!root || root.dataset.ready) return; root.dataset.ready = 1;
+  var form = root.querySelector('[data-scan-form]'), input = form.querySelector('input'), btn = form.querySelector('button');
+  var run = root.querySelector('[data-run]'), out = root.querySelector('[data-out]'), err = root.querySelector('[data-err]'), live = root.querySelector('[data-live]');
+  var steps = run.querySelectorAll('.scan-steps li'), timers = [];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var band = function (v) { return v == null ? ['na', 'No score'] : v >= 90 ? ['good', 'Good'] : v >= 50 ? ['mid', 'Needs work'] : ['poor', 'Poor']; };
+  var LABELS = [['accessibility', 'Accessibility'], ['performance', 'Speed on phones'], ['seo', 'Search basics'], ['best-practices', 'Best practices']];
+  function progress(on) {
+    timers.forEach(clearTimeout); timers = [];
+    steps.forEach(function (li) { li.className = ''; });
+    run.hidden = !on; run.classList.toggle('is-on', on);
+    if (!on) return;
+    [0, 5000, 11000, 18000, 25000].forEach(function (t, i) { timers.push(setTimeout(function () {
+      steps.forEach(function (li, j) { li.className = j < i ? 'done' : j === i ? 'now' : ''; }); live.textContent = steps[i].textContent; }, t)); });
+  }
+  function render(d) {
+    var a = d.scores.accessibility, b = band(a);
+    var verdict = a == null ? 'Here is how ' + esc(d.site) + ' did' : a >= 90 ? esc(d.site) + ' is in good shape for accessibility' : a >= 50 ? esc(d.site) + ' has accessibility problems worth fixing' : esc(d.site) + ' has serious accessibility problems';
+    var rings = LABELS.map(function (l) { var v = d.scores[l[0]], bb = band(v);
+      return '<li class="scan-score is-' + bb[0] + '"><span class="ring" style="--v:' + (v || 0) + '"><b>' + (v == null ? '–' : v) + '</b></span><span><strong>' + l[1] + '</strong><small>' + bb[1] + '</small></span></li>'; }).join('');
+    var issues = d.issues.length ? '<ol class="scan-issues">' + d.issues.map(function (i) {
+      return '<li><span class="scan-tag">' + esc(i.cat) + '</span><span>' + esc(i.text) + (i.count > 1 ? ' <small>' + i.count + ' places</small>' : '') + '</span></li>'; }).join('') + '</ol>'
+      : '<p class="scan-clean">No automated issues found on the homepage. A full audit also tests the other key pages by hand.</p>';
+    var more = d.issueCount > d.issues.length ? '<p class="scan-more">Plus ' + (d.issueCount - d.issues.length) + ' smaller issues a full audit would cover.</p>' : '';
+    var link = 'https://' + d.site + '/';
+    out.innerHTML =
+      '<div class="scan-head"><p class="scan-k">Results for ' + esc(d.site) + '</p><h2>' + verdict + '</h2></div>' +
+      '<div class="scan-grid">' +
+        (d.shot ? '<figure class="scan-shot"><img src="' + esc(d.shot) + '" alt="Your homepage as a phone loaded it during the check" /></figure>' : '') +
+        '<div class="scan-body"><ul class="scan-scores">' + rings + '</ul>' +
+        '<h3>Top things to fix</h3>' + issues + more + '</div>' +
+      '</div>' +
+      '<div class="scan-foot"><p>A quick automated check of your homepage. Automated tools catch only part of what affects real visitors, so a full audit tests your key pages by hand and comes with a fix for every issue.</p>' +
+      '<div class="ctas"><a class="btn" href="/start/?type=access&amp;link=' + encodeURIComponent(link) + '#plan">Get the full audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+      '<a class="btn line" href="/files/sample-wcag-audit.pdf">See a sample audit</a></div></div>';
+    out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  function scan(site) {
+    err.hidden = true; out.hidden = true; btn.disabled = true; progress(true);
+    fetch('/api/scan?site=' + encodeURIComponent(site), { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        progress(false);
+        if (!d || !d.ok) {
+          err.textContent = (d && d.error) || 'The check could not run just now. Please try again in a minute.';
+          if (d && d.fallback && d.site) { var a = document.createElement('a'); a.href = '/start/?type=access&link=' + encodeURIComponent('https://' + d.site + '/') + '#plan'; a.textContent = 'Send my address'; err.appendChild(document.createTextNode(' ')); err.appendChild(a); }
+          err.hidden = false; return;
+        }
+        try { history.replaceState(null, '', '?site=' + encodeURIComponent(d.site) + location.hash); } catch (e) {}
+        input.value = d.site; render(d);
+      })
+      .catch(function () { progress(false); err.textContent = 'The check could not run just now. Please try again in a minute.'; err.hidden = false; })
+      .then(function () { btn.disabled = false; });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value.trim(); if (v) scan(v); });
+  var pre = new URLSearchParams(location.search).get('site');
+  if (pre) { input.value = pre; scan(pre); }
+})();
+</script>
+)}

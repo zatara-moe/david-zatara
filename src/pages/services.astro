@@ -24,16 +24,30 @@ const steps = [
       <p class="kick">Services</p>
       <h1>What David builds, and how a project runs</h1>
       <p class="lede">One senior person who uses modern AI tools, so you get the range of a product team at a freelancer's rate. Every project starts with a written plan and a fixed quote.</p>
-      <div class="ctas" style="margin-top:20px"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div>
+      <div class="ctas"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div>
     </section>
 
-    <section class="block" aria-label="Services">
-      <ol class="svc-list">{SERVICES.map((v) => (
-        <li class="card svc" id={v.id}>
-          <div class="svc-h"><span class="mi"><Icon name={v.icon} /></span><div><h2>{v.title}</h2><p>{v.line}</p></div></div>
-          <dl class="svc-facts"><div><dt>For</dt><dd>{v.who}</dd></div><div><dt>Typical timeline</dt><dd>{v.time}</dd></div></dl>
-          <div class="svc-gets"><b>What you get</b><ul>{v.gets.map((g) => <li><Icon name="check" /><span>{g}</span></li>)}</ul></div>
-          {v.proof.length > 0 && <p class="svc-proof"><b>See it:</b> {v.proof.map(([t, h], i) => <>{i > 0 && ' · '}<a href={h}>{t}</a></>)}</p>}
+    <nav class="svc-index" aria-label="Services on this page">
+      <ol>{SERVICES.map((v, i) => <li><a href={`#${v.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{v.title}</a></li>)}</ol>
+    </nav>
+
+    <section class="block svc-block" aria-label="Services">
+      <ol class="svc-list">{SERVICES.map((v, i) => (
+        <li class="svc" id={v.id}>
+          <div class="svc-main">
+            <p class="svc-num">{String(i + 1).padStart(2, '0')}</p>
+            <h2>{v.title}</h2>
+            <p class="svc-line">{v.line}</p>
+            <dl class="svc-facts"><div><dt>Best for</dt><dd>{v.who}</dd></div><div><dt>Typical timeline</dt><dd>{v.time}</dd></div></dl>
+          </div>
+          <div class="svc-side">
+            <p class="svc-label">What you get</p>
+            <ul class="svc-gets">{v.gets.map((g) => <li><Icon name="check" /><span>{g}</span></li>)}</ul>
+            <div class="svc-foot">
+              {v.proof.length > 0 && <div class="svc-proof"><p class="svc-label">See it in</p><ul>{v.proof.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>}
+              <a class="go svc-go" href={`/start/?type=${v.id}#plan`}>Start this project <Icon name="arrow" stroke={2} /></a>
+            </div>
+          </div>
         </li>
       ))}</ol>
     </section>

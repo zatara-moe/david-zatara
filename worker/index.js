@@ -7,6 +7,8 @@
 //   3. Cloudflare Turnstile, when TURNSTILE_SECRET is set
 //   4. strict checks on every field: known choices only, a real email, short text, at most one link
 // Nothing is stored. No email is ever sent to the visitor, so the form can't be used to spam other people.
+// GET /api/scan runs the free site check on /tools (see worker/scan.js).
+import { handleScan } from './scan.js';
 
 export const TYPES = {
   apps: 'Turn your idea into a working app',
@@ -95,9 +97,10 @@ export async function handleBrief(request, env, fetcher = fetch) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/brief' || url.pathname === '/api/brief/') return handleBrief(request, env);
+    if (url.pathname === '/api/scan' || url.pathname === '/api/scan/') return handleScan(request, env, fetch, caches.default, ctx);
     return env.ASSETS.fetch(request);
   },
 };

@@ -2,78 +2,38 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Crumbs from '../components/Crumbs.astro';
-import { SITE, TOOLS } from '../data/site';
-import LiveAudit from '../components/LiveAudit.astro';
-const live = TOOLS.filter((t) => t.status === 'live');
-const building = TOOLS.filter((t) => t.status === 'building');
+import SiteScan from '../components/SiteScan.astro';
+import { SITE } from '../data/site';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Free tools', item: `${SITE.url}/tools/` }] };
-const apps = live.map((t) => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, description: t.line, url: t.url, applicationCategory: 'DesignApplication',
-  operatingSystem: 'Any web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@id': `${SITE.url}/#david` },
-  publisher: { '@type': 'Organization', name: 'Sherwood Digital', url: 'https://sherwooddigital.org/' } }));
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Check your site', item: `${SITE.url}/tools/` }] };
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Free website check', description: 'Enter a website address to get accessibility, speed and search scores for its homepage, with the top things to fix.',
+  url: `${SITE.url}/tools/`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@id': `${SITE.url}/#david` } };
+const points = [
+  ['Accessibility', 'Contrast, labels, image descriptions and tap sizes, checked against WCAG.'],
+  ['Speed on phones', 'How fast the main content appears and whether the page jumps around.'],
+  ['Search basics', 'Titles, descriptions and whether search engines can read the page.'],
+  ['Best practices', 'Secure connections, browser errors and outdated code.'],
+];
 ---
-<Base title="Free website tools · David Zatara" description="Free tools David Zatara built for Sherwood Digital: a color contrast checker now, with accessibility and speed checks on the way." schema={[crumbs, ...apps]}>
+<Base title="Free website check: accessibility, speed and search score · David Zatara" description="Enter your website address and get a free accessibility, speed and search score for your homepage, with the top things to fix in plain words." schema={[crumbs, app]}>
   <div class="wrap">
-    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Free tools', href: '/tools/' }]} />
+    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Check your site', href: '/tools/' }]} />
     <section class="page-head">
-      <p class="kick">Free tools</p>
-      <h1>Check your website for free</h1>
-      <p class="lede">Built by David Zatara for <a href="https://sherwooddigital.org/" target="_blank" rel="noopener">Sherwood Digital</a>. Free for everyone, with no sign-up, and nothing you enter is stored.</p>
+      <p class="kick">Free site check</p>
+      <h1>How does your website score?</h1>
+      <p class="lede">Enter your address and see how your homepage does on accessibility, speed and search, with the top things to fix in plain words.</p>
     </section>
 
-    {live.map((t) => (
-      <section class="block sec-first tool" id={t.id} aria-labelledby={`h-${t.id}`}>
-        <div class="tool-h">
-          <span class="mi"><Icon name={t.icon} /></span>
-          <div><h2 id={`h-${t.id}`}>{t.name}</h2><p>{t.line}</p></div>
-          <a class="go as-btn" href={t.url} target="_blank" rel="noopener">Open full page <Icon name="out" stroke={2} /></a>
-        </div>
-        <div class="card tool-frame">
-          <iframe src={t.embed} title={t.name} loading="lazy" data-tool={t.id} height="1400"></iframe>
-          <div class="tool-fallback" data-fallback={t.id} hidden>
-            <span class="mi"><Icon name={t.icon} /></span>
-            <div><b>The {t.name.toLowerCase()} opens on Sherwood Digital</b><p>It didn't load inside this page. It works the same on its own page, free and with no sign-up.</p></div>
-            <a class="btn" href={t.url} target="_blank" rel="noopener">Open the {t.name.toLowerCase()} <Icon name="out" stroke={2} /></a>
-          </div>
-          <noscript><p class="tool-alt">The tool needs JavaScript. <a href={t.url}>Open it on Sherwood Digital</a>.</p></noscript>
-        </div>
-        {t.built && <p class="tool-built"><b>How it's built:</b> {t.built}</p>}
-      </section>
-    ))}
-
-    <div class="block"><LiveAudit /></div>
-
-    <section class="block" aria-labelledby="h-next">
-      <h2 class="h3" id="h-next">In progress</h2>
-      <p class="sub">These are being built now and will appear here when they work.</p>
-      <ul class="svc-tiles tool-soon">{building.map((t) => (
-        <li><div class="card svc-tile"><span class="mi"><Icon name={t.icon} /></span><b>{t.name} <small class="tool-tag">In progress</small></b><span>{t.line}</span></div></li>
-      ))}</ul>
+    <section class="block sec-first" aria-label="Check your site">
+      <SiteScan />
+      <ul class="scan-points">{points.map(([t, d]) => <li><b>{t}</b>{d}</li>)}</ul>
     </section>
 
     <section class="block" aria-labelledby="h-help">
       <div class="card svc-cta">
-        <div><h2 id="h-help">Want help fixing what it found?</h2><p>David audits whole sites against WCAG 2.2 AA and makes the fixes, or hands your developer a clear list.</p></div>
-        <div class="ctas"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/services/#access">Accessibility audits</a></div>
+        <div><h2 id="h-help">Want every page checked and fixed?</h2><p>David audits your key pages by hand against WCAG 2.2 AA, then makes the fixes or hands your developer a clear list.</p></div>
+        <div class="ctas"><a class="btn" href="/start/?type=access#plan">Request an audit <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/files/sample-wcag-audit.pdf">See a sample report</a></div>
       </div>
     </section>
   </div>
-  <script is:inline>
-    // Pass ?fg=…&bg=… through to the contrast checker, so a shared link opens with those colors.
-    (function () { var q = new URLSearchParams(location.search), f = document.querySelector('iframe[data-tool="contrast"]');
-      if (f && (q.get('fg') || q.get('bg'))) { var u = new URL(f.src); ['fg', 'bg'].forEach(function (k) { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); f.src = u.href; } })();
-    // Fit each embedded tool to its content. Only messages from Sherwood Digital are accepted.
-    window.addEventListener('message', function (e) {
-      if (e.origin !== 'https://sherwooddigital.org' || !e.data || e.data.type !== 'sd-embed-height') return;
-      var f = document.querySelector('iframe[data-tool="' + e.data.tool + '"]');
-      if (f && e.data.height > 200) { f.dataset.ok = '1'; f.style.height = (e.data.height + 4) + 'px';
-        if (f.hidden) { f.hidden = false; f.removeAttribute('aria-hidden'); f.removeAttribute('tabindex'); var fb = document.querySelector('[data-fallback="' + e.data.tool + '"]'); if (fb) fb.hidden = true; f.parentNode.classList.remove('is-fallback'); } }
-    });
-    // If a tool hasn't reported in a few seconds after it scrolls into view, offer the full page instead of an empty box.
-    (function () { var fs = document.querySelectorAll('iframe[data-tool]'); if (!('IntersectionObserver' in window)) return;
-      var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; io.unobserve(en.target); var f = en.target;
-        setTimeout(function () { if (f.dataset.ok) return; var fb = document.querySelector('[data-fallback="' + f.dataset.tool + '"]'); if (!fb) return;
-          f.hidden = true; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; fb.hidden = false; f.parentNode.classList.add('is-fallback'); }, 6000); }); }, { rootMargin: '200px' });
-      fs.forEach(function (f) { io.observe(f); }); })();
-  </script>
 </Base>

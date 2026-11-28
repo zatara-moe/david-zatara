@@ -139,7 +139,8 @@ const sources = [['upwork', 'Upwork'], ['search', 'Search'], ['referral', 'Someo
       .catch(function () { say('The brief could not be sent just now.', 'error'); alt.hidden = false; })
       .then(function () { send.disabled = false; });
   });
-  var pre = new URLSearchParams(location.search).get('type');
+  var qs = new URLSearchParams(location.search), pre = qs.get('type'), preLink = qs.get('link');
+  if (preLink && /^https:\/\/[^\s]+$/.test(preLink) && preLink.length < 300) form.elements.link.value = preLink;
   if (pre) { var r = form.querySelector('input[name="type"][value="' + pre + '"]'); if (r) { r.checked = true; update(); } }
 })();
 </script>

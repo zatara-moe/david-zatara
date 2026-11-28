@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
 const nav = [
   { href: '/work/', label: 'Work' },
   { href: '/services/', label: 'Services' },
-  { href: '/tools/', label: 'Free tools' },
+  { href: '/tools/', label: 'Check your site' },
   { href: '/about/', label: 'About' },
 ];
 const isCurrent = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
@@ -94,7 +94,7 @@ const graph = [person, website, ...schema];
   <footer class="foot">
     <div class="wrap fgrid">
       <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David designs and builds web apps, AI tools and websites, and free websites for his neighbors.</p></div></div>
-      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Free tools</a><a href="/about/">About</a></nav>
+      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Check your site</a><a href="/about/">About</a></nav>
       <nav class="fcol" aria-label="About David"><b>About David</b><a href="/about/#timeline">Timeline</a><a href="/about/#method">How he works</a><a href="/about/#press">Press kit</a><a href="/how-numbers-are-checked/">Sources</a></nav>
       <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href={GITHUB} target="_blank" rel="noopener">Code on GitHub</a><a href="https://sherwooddigital.org/" target="_blank" rel="noopener">Free help for churches</a></nav>
     </div>

@@ -6,6 +6,7 @@ import Closing from '../components/Closing.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import ProjectStrip from '../components/ProjectStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
+import SiteScan from '../components/SiteScan.astro';
 import { SITE, FAQ, PROOF, SERVICES, HOME_FEATURED, UPWORK, AVAILABILITY, UPWORK_PROOF, CREDENTIALS } from '../data/site';
 const faq = FAQ.filter((f) => !f.q.startsWith('Where do the facts') && !f.q.startsWith('Is he still part of the agency'));
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -23,7 +24,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
         <h1 id="h1">Your idea, built. Your website, fixed. <em class="hl">Your busywork, automated.</em></h1>
         <p class="lede">David Zatara is a product designer and developer who takes you from first conversation to launch, with a fixed quote before any work starts. Fifteen years in engineering, operations and his own agency stand behind it.</p>
         <div class="hero-cta"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
-        <p class="hero-alt">From Upwork? <a href={UPWORK} target="_blank" rel="noopener">Hire him there</a> so your contract stays protected. Want to check your site first? <a href="/tools/">Try the free checkers</a>.</p>
+        <p class="hero-alt">From Upwork? <a href={UPWORK} target="_blank" rel="noopener">Hire him there</a> so your contract stays protected. Want to check your site first? <a href="/tools/">Get your free score</a>.</p>
       </div>
       <HeroCollage />
     </section>
@@ -45,13 +46,8 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <Testimonials from={0} count={3} />
 
     <section class="block testsite" aria-labelledby="h-test">
-      <div class="sec-title"><div><p class="kick">Free tools</p><h2 class="h3" id="h-test">Test your site</h2><p class="sub">Send your site for a full accessibility audit, or try the free checkers first.</p></div><a class="go" href="/tools/">All free tools <Icon name="arrow" stroke={2} /></a></div>
-      <div class="ts-grid ts-grid-solo">
-        <div class="ts-side">
-          <a class="card ts-card" href="/start/?type=access#plan"><b>Get your whole site audited</b><span>Every failing page and color, with the fix for each. Usually 3 to 10 days.</span><span class="go">Request an audit <Icon name="arrow" stroke={2} /></span></a>
-          <a class="card ts-card" href="/files/sample-wcag-audit.pdf"><b>See a real audit report</b><span>A sample of what you get: the findings for MOEx, with passing colors for every fix.</span><span class="go">Open the sample (PDF) <Icon name="down" stroke={2} /></span></a>
-        </div>
-      </div>
+      <div class="sec-title"><div><p class="kick">Free site check</p><h2 class="h3" id="h-test">How does your website score?</h2><p class="sub">Enter your address for a free accessibility, speed and search score, with the top things to fix.</p></div><a class="go" href="/files/sample-wcag-audit.pdf">See a sample audit <Icon name="down" stroke={2} /></a></div>
+      <SiteScan compact id="scan-home" />
     </section>
 
     <section class="block" aria-labelledby="h-svc">
