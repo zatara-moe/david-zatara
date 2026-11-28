@@ -24,7 +24,7 @@ const picks = ['churpie', 'neighbortable', 'neighbor-radio', 'moex'].map((s) => 
     var items = hc.querySelectorAll('.hc-stack li'), dots = hc.querySelectorAll('.hc-dot'), pb = hc.querySelector('.hc-pause'), n = items.length, cur = 0, t = null, hold = false, paused = false;
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) { paused = true; pb.hidden = true; }
     function show(i) { cur = (i + n) % n; items.forEach(function (li, k) { var on = k === cur; li.classList.toggle('on', on); on ? li.removeAttribute('aria-hidden') : li.setAttribute('aria-hidden', 'true'); var a = li.querySelector('a'); on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'); dots[k].setAttribute('aria-pressed', String(on)); }); }
-    function tick() { clearInterval(t); t = setInterval(function () { if (!paused && !hold && !document.hidden) show(cur + 1); }, 5000); }
+    function tick() { clearInterval(t); t = setInterval(function () { if (!paused && !hold && !document.hidden) show(cur + 1); }, 8000); }
     dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); tick(); }); });
     pb.addEventListener('click', function () { paused = !paused; pb.setAttribute('aria-pressed', String(paused)); pb.setAttribute('aria-label', paused ? 'Play the screens' : 'Pause the screens'); pb.querySelector('.i-pause').toggleAttribute('hidden', paused); pb.querySelector('.i-play').toggleAttribute('hidden', !paused); });
     hc.addEventListener('mouseenter', function () { hold = true; }); hc.addEventListener('mouseleave', function () { hold = false; });

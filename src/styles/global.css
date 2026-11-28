@@ -2299,3 +2299,42 @@ a:hover .logo,button:hover .logo{color:var(--brand,var(--ink))}
 @media (max-width:640px){.home-feat .fgrid3>li:nth-child(n+3){display:none}}
 .plan-src-q{margin:16px 0 8px;font-weight:600}
 .plan-src-q small,.plan-text label small{font-weight:500;color:var(--ink-2)}
+
+/* =====================================================================
+   Motion system (Nov 2026). Three speeds and one curve, used everywhere.
+   fast 150ms: hover and press · base 250ms: things appearing · slow 400ms: big changes
+   One hover lift for every card: 2px up. Reveals travel 8px. Nothing loops forever.
+   ===================================================================== */
+:root{--t-fast:.15s;--t-base:.25s;--t-slow:.4s;--ease:cubic-bezier(.2,.8,.2,1)}
+
+/* Sections reveal faster and travel less, so fast scrollers never see a blank screen */
+.rv{transform:translateY(8px);transition:opacity .3s var(--ease),transform .3s var(--ease)!important;transition-duration:.3s!important}
+.fgrid3>li.rv:nth-child(2),.svc-tiles2>li.rv:nth-child(2),.pstrip-list>li.rv:nth-child(2){transition-delay:.04s}
+.fgrid3>li.rv:nth-child(3),.svc-tiles2>li.rv:nth-child(3),.pstrip-list>li.rv:nth-child(3){transition-delay:.08s}
+.fgrid3>li.rv:nth-child(4),.svc-tiles2>li.rv:nth-child(4),.pstrip-list>li.rv:nth-child(4){transition-delay:.12s}
+
+/* One hover lift */
+a.card:hover,.tile:hover,.frame:hover,.mosaic a:hover,.ftile:hover,.ts-card:hover,.hb-shows a:hover,.pstrip-list a:hover,.svc-tiles2 .svc-tile:not(.svc-tile-cta):hover,.hc-link:hover .hc-win{transform:translateY(-2px)}
+.ftile,.ts-card,.pstrip-list a,.svc-tile,.hb-shows a,.hc-link .hc-win,a.card,.tile{transition-duration:var(--t-base)!important}
+
+/* Hero screens: a calm crossfade, no slide or zoom */
+.hc-stack li,.hc-stack li.on{transform:none}
+.hc-stack li{transition:opacity .6s var(--ease),visibility 0s linear .6s}
+.hc-stack li.on{transition:opacity .6s var(--ease),visibility 0s}
+
+/* The gift illustration drifts once, then rests */
+.gift .fly,.gift .win{animation-iteration-count:1}
+
+/* Project strip: names wrap, addresses never collide */
+.pstrip-list li{min-width:0}
+.pstrip-list a{min-width:0}
+.pstrip-list a{padding:16px 2px}
+.pstrip-list b{display:block;max-width:100%;font-size:.84rem;overflow-wrap:break-word}
+.pstrip-list small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Case study: product video */
+.cs-video{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;align-items:center}
+.cs-video-text{display:grid;gap:12px;align-content:center;justify-items:start}
+.cs-video-text p{color:var(--ink-2);line-height:1.6;max-width:52ch}
+.cs-video-frame{position:relative;border-radius:24px;overflow:hidden;background:var(--pc,var(--soft));padding:10px;box-shadow:var(--shadow)}
+.cs-video-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;object-fit:cover}
+@media (max-width:760px){.cs-video{grid-template-columns:1fr}.cs-video-frame{max-width:300px;margin:0 auto}}

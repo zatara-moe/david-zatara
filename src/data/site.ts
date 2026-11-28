@@ -77,7 +77,7 @@ export const SERVICES: Service[] = [
  { id: 'apps', icon: 'layers', title: 'Turn your idea into a working app', line: 'Web apps and MVPs, from idea to launch: planning, design, the app itself, payments and hosting.', who: 'Founders and organizations with a product idea', gets: ['A short product plan and a fixed quote', 'Designs you can click through before any code', 'A working app on hosting you own', 'A handoff guide your team can follow'], time: '2 to 6 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
  { id: 'ai', icon: 'bulb', title: 'Let AI handle the repetitive work', line: 'AI assistants and automations connected to your tools, with checks so you can trust what they produce.', who: 'Teams with repetitive work, content or data', gets: ['A map of where AI saves time and where it does not', 'The assistant or workflow, connected to your tools', 'Automated checks and a human review step', 'Costs and limits explained up front'], time: '1 to 3 weeks', proof: [] },
  { id: 'sites', icon: 'globe', title: 'A website that brings in customers', line: 'Fast, easy-to-read websites your team can update without calling a developer.', who: 'Practices, nonprofits, churches and small businesses', gets: ['Design and build, phone first', 'An editing panel, or the platform you already know', 'Search basics: titles, structured data and a sitemap', 'Hosting in your own account'], time: '2 to 4 weeks', proof: [['Neighbor Radio', '/work/neighbor-radio/'], ['Hope for Americans', '/work/hope-for-americans/'], ['MOEx', '/work/moex/']] },
- { id: 'access', icon: 'check', title: 'Make your site usable for everyone (ADA)', line: 'An accessibility audit against WCAG 2.2 AA, the current version of the guideline most ADA website complaints point to, then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free contrast checker', '/tools/#contrast']] },
+ { id: 'access', icon: 'check', title: 'Make your site usable for everyone (ADA)', line: 'An accessibility audit (WCAG 2.2 AA), then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free contrast checker', '/tools/#contrast']] },
  { id: 'speed', icon: 'chart', title: 'Fix a slow or broken website', line: 'Slow pages, broken phone layouts and forms that stop sending, on WordPress, Wix, Shopify or custom sites.', who: 'Sites that are slow, broken or hard to change', gets: ['A diagnosis with before numbers', 'The fixes, and what each one changed', 'After numbers you can compare', 'A short list of what to watch next'], time: '2 to 7 days', proof: [] },
 ];
 
@@ -1037,12 +1037,14 @@ export type Story = {
   hood?: string[];
   hook: string; promise: string; moments: Moment[]; momentsTitle: string;
   insight?: string; problem?: string; built?: string[]; result?: string;
+  video?: { src: string; poster: string; title: string; text: string }; // a short muted loop of the product working
   dial?: [string, string][];
   answer?: { q: string; steps: [string, string, string][]; checked: string };
   proof?: { title: string; rows: [string, number][]; note: string; source: string; url: string };
 };
 export const STORY: Record<string, Story> = {
  "churpie": {
+  video: { src: "/media/churpie-reel.mp4", poster: "/media/churpie-reel-poster.jpg", title: "A finished reel", text: "This is what the recipient gets: every clip framed, leveled and labeled with a name, stitched into one reel. The host didn't edit a thing. (Demo clips, shown without sound.)" },
   hook: "One link. Everyone records. The reel edits itself.",
   promise: "churpie is a group video card: friends open one link on any phone, record 15 seconds, and get back one finished reel to send.",
   momentsTitle: "Made for these moments",

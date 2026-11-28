@@ -49,6 +49,13 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       {st ? <p class="lede"><span class="hook big">{st.hook}</span>{st.promise}</p> : <p class="lede"><span class="quote-h">“{p.question}”</span><br />{p.summary}</p>}
     </section>
     {p.shots?.length ? <Gallery shots={p.shots} name={p.name} color={BRAND[p.slug]?.c} /> : null}
+    {st?.video && (
+      <section class="cs-sec cs-video" aria-labelledby="h-video" style={BRAND[p.slug] ? `--pc:${BRAND[p.slug].c}` : undefined}>
+        <div class="cs-video-text"><h2 id="h-video">{st.video.title}</h2><p>{st.video.text}</p>
+          <button type="button" class="btn line sm" data-vid-toggle aria-pressed="false">Pause</button></div>
+        <div class="cs-video-frame"><video src={st.video.src} poster={st.video.poster} muted loop playsinline preload="metadata" width="540" height="960" aria-label={`${p.name}: ${st.video.title}`} data-vid></video></div>
+      </section>
+    )}
     {st?.dial && <Dial stations={st.dial} />}
     {st?.moments.length ? (
       <section class="cs-sec"><h2>{st.momentsTitle}</h2><Moments items={st.moments} size="lg" /></section>
@@ -97,4 +104,15 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <a class="next" href={`/work/${next.slug}/`}><small>Next</small><b>{next.name}</b></a>
     </nav>
   </div>
+<script is:inline>
+  // Product video: plays muted only while on screen; one button pauses it. With reduced motion it waits for a tap.
+  (function () { var v = document.querySelector('[data-vid]'), b = document.querySelector('[data-vid-toggle]'); if (!v || !b) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, user = still ? 'paused' : '';
+    function label() { var p = v.paused; b.textContent = p ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(p)); }
+    v.addEventListener('play', label); v.addEventListener('pause', label); label();
+    b.addEventListener('click', function () { if (v.paused) { user = ''; v.play().catch(function () {}); } else { user = 'paused'; v.pause(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting && !user) v.play().catch(function () {}); else if (!e.isIntersecting) v.pause(); }); }, { threshold: 0.4 }).observe(v);
+  })();
+</script>
 </Base>

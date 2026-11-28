@@ -82,7 +82,9 @@ export async function handleBrief(request, env, fetcher = fetch) {
   if (!(Number(b && b.elapsed) >= MIN_MS)) return json({ ok: true });
   const v = validate(b); if (v.error) return json({ ok: false, error: v.error }, 400);
   if (!(await turnstileOk(env, b.turnstile, request.headers.get('CF-Connecting-IP'), fetcher))) return json({ ok: false, error: 'Please finish the quick robot check, then send again.' }, 400);
-  if (!env.RESEND_API_KEY || !env.EMAIL_FROM || !env.BRIEF_TO) return json({ ok: false, fallback: true, error: 'Sending is not set up yet. Please email the brief instead.' }, 503);
+  // Names only, never values, so the owner can see which setting the live Worker is missing.
+  const missing = ['RESEND_API_KEY', 'EMAIL_FROM', 'BRIEF_TO'].filter((k) => !env[k]);
+  if (missing.length) return json({ ok: false, fallback: true, missing, error: 'Sending is not set up yet. Please email the brief instead.' }, 503);
   const m = message(v.brief);
   const r = await fetcher('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },

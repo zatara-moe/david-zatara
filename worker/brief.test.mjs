@@ -59,7 +59,7 @@ test('HTML in the brief is escaped in the email', async () => {
 });
 test('email not set up: tells the page to fall back to mailto', async () => {
   const f = fakeFetch(); const r = await handleBrief(req(good), { TURNSTILE_SECRET: 's' }, f); const j = await r.json();
-  assert.equal(r.status, 503); assert.equal(j.fallback, true);
+  assert.equal(r.status, 503); assert.equal(j.fallback, true); assert.deepEqual(j.missing, ['RESEND_API_KEY', 'EMAIL_FROM', 'BRIEF_TO']);
 });
 test('Resend failure: fallback', async () => {
   const j = await (await handleBrief(req(good), env, fakeFetch({ resend: false }))).json();
