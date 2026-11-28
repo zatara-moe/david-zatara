@@ -44,7 +44,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }, { name: p.name, href: `/work/${p.slug}/` }]} />
     <section class="phero">
       <SiteIcon src={p.icon} size={88} alt={`${p.name} logo`} />
-      <div><p class="kick">{group.title}</p><h1 style="margin-top:8px">{p.name}</h1><p class="dom">{p.domain}</p></div>
+      <div><p class="kick">{group.title}</p><h1 style="margin-top:8px">{p.name}</h1><p class="dom">{p.domain}</p><p class="cs-own">His own product: designed, built and launched end to end.</p></div>
       <div class="phero-acts"><a class="btn" href={`https://${p.domain}`} target="_blank" rel="noopener">Open {p.name} <Icon name="out" stroke={2} /></a></div>
       {st ? <p class="lede"><span class="hook big">{st.hook}</span>{st.promise}</p> : <p class="lede"><span class="quote-h">“{p.question}”</span><br />{p.summary}</p>}
     </section>

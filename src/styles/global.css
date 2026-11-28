@@ -2275,3 +2275,13 @@ a:hover .logo,button:hover .logo{color:var(--brand,var(--ink))}
 .plan-opts label:hover span{box-shadow:inset 0 0 0 1.5px var(--cobalt)}
 .plan-opts input:checked+span{background:var(--ink);color:var(--bg);box-shadow:none}
 .plan-opts input:checked+span svg{color:var(--bg)}
+/* Hero buttons, copy-email pairs, case-study ownership line */
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.closing-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cs-own{margin-top:6px;font-size:.92rem;color:var(--ink-2)}
+/* Homepage, shorter on phones */
+.ts-grid-solo{grid-template-columns:1fr}
+.ts-grid-solo .ts-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.ts-grid-solo .ts-side{grid-template-columns:1fr}}
+@media (max-width:640px){.svc-tiles2 .svc-tile>span:not(.mi):not(.go){display:none}}
+.closing-yes p a{color:var(--link);text-decoration:underline}

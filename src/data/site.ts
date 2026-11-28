@@ -3,7 +3,7 @@
 export const SITE = {
   url: 'https://davidzatara.com',
   name: 'David Zatara',
-  roles: ['Product designer', 'Developer', 'Data scientist'],
+  roles: ['Product designer', 'Developer'],
   email: 'hello@davidzatara.com',
   tagline: 'He designs and builds web apps, AI tools and websites people actually use.',
   summary: 'David Zatara is a product designer and developer in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites for physicians across Southern California, which he handed to its team in 2025. Now he designs and builds web apps, AI tools and websites, and creates free websites for his neighbors, including Neighbor Radio.',
@@ -1043,8 +1043,8 @@ export const STORY: Record<string, Story> = {
    "A video service stitches the reel: blurred-fill framing with no black bars, leveled sound, music lowered under the voices, name stickers, a title card and an end card.",
    "The recipient opens an envelope, watches, and saves the reel to their phone. Everything is deleted 14 days later."
   ],
-  hood: ["The whole app is one Cloudflare Worker that serves the pages, the API and a nightly cleanup, with a D1 database behind it.", "The video service is one Node file running FFmpeg in a container, so it can run anywhere.", "The pages are plain HTML and JavaScript with no build step, so they load fast on any phone."],
-  result: "Everyone who loves them, in one reel, with no editing for the host."
+  hood: ["The whole app is one Cloudflare Worker that serves the pages, the API and a nightly cleanup, with a D1 database behind it.", "The video service is one Node file running FFmpeg in a container, so it can run anywhere.", "The pages are plain HTML and JavaScript with no build step, so they load fast on any phone.", "Raw clips are deleted once the reel is sent, and everything is gone 14 days after the reel is made. Hosting runs about $5 a month on Cloudflare."],
+  result: "The host sends one heartfelt reel from everyone who loves them, without editing a single clip."
  },
  "neighbortable": {
   hook: "Real needs. No pleas. Gifts go straight to the neighbor.",
@@ -1064,11 +1064,11 @@ export const STORY: Record<string, Story> = {
    "Charities and neighbors each get their own section, and the team's own needs are clearly labeled.",
    "Every need closes itself after 30 days."
   ],
-  hood: ["One Cloudflare Worker serves the pages and the API, with a D1 database.", "PayPal IPN and Ko-fi webhooks report gifts, and a need only goes live once its gifts can be tracked.", "Trust rules decide what reaches the public board, so the board stays honest without a moderator approving every post."],
-  result: "Help reaches a neighbor directly, and everyone can see when the need is covered."
+  hood: ["One Cloudflare Worker serves the pages and the API, with a D1 database.", "PayPal IPN and Ko-fi webhooks report gifts, and a need only goes live once its gifts can be tracked.", "Trust rules decide what reaches the public board, so the board stays honest without a moderator approving every post.", "It runs on the free plans of Cloudflare and Resend, and it never holds or takes a cut of any gift."],
+  result: "Givers know their whole gift reaches the neighbor, and everyone can see the moment a need is covered."
  },
  "neighbor-radio": {
-  hood: ["Every answer, holiday, word and timeline lives in a plain text file. Each build checks every file against one schema, a single set of rules for what a page must contain.", "Editors can change any word through a simple form that saves to GitHub. The same schema check runs before anything saves, so a slip in the form can't break the site.", "Audio of any length uploads straight from the browser to Vercel Blob. Recordings play only when a listener presses play, and every voice belongs to a real person."],
+  hood: ["Every answer, holiday, word and timeline lives in a plain text file. Each build checks every file against one schema, a single set of rules for what a page must contain.", "Editors can change any word through a simple form that saves to GitHub. The same schema check runs before anything saves, so a slip in the form can't break the site.", "Audio of any length uploads straight from the browser to Vercel Blob. Recordings play only when a listener presses play, and every voice belongs to a real person.", "The library holds 150 answered questions, 27 holidays, 70 words and 106 audio clips across 10 communities."],
   hook: "Know what to say to the people next door.",
   promise: "Neighbor Radio gives plain answers about the faiths, cultures and holidays of the people next door, so you know what to say, what to bring and how to show up.",
   momentsTitle: "Made for these moments",
@@ -1107,7 +1107,7 @@ export const STORY: Record<string, Story> = {
  },
  "moex": {
   note: "Your child may think more deeply than most, ask one more question than most, and notice the thing everyone else scrolled past. In the wrong room, those traits get called problems. In the right room, they become the very things people admire. Change the room, and the same mind shines.",
-  hood: ["It runs on plain HTML, CSS and a little JavaScript. That keeps it fast, simple to maintain and hard to break.", "Visitors never sign up, and everything they do stays on their own device. Sources and corrections are published on the site.", "A full Spanish edition stays in step with the English one.", "Five key pages were audited against WCAG 2.2 AA. The audit found 105 text elements below the contrast minimum and gave each one a passing color that keeps the brand."],
+  hood: ["It runs on plain HTML, CSS and a little JavaScript. That keeps it fast, simple to maintain and hard to break.", "Visitors never sign up, and everything they do stays on their own device. Sources and corrections are published on the site.", "A full Spanish edition (101 of the 202 pages) stays in step with the English one. The home page is 13 KB of HTML.", "Five key pages were audited against WCAG 2.2 AA. The audit found 105 text elements below the contrast minimum and gave each one a passing color that keeps the brand."],
   hook: "Start here on the day you begin to wonder.",
   promise: "Every visitor starts with one sentence and gets one plain next step, not a flood of advice.",
   momentsTitle: "Start with the sentence that fits",
@@ -1125,7 +1125,7 @@ export const STORY: Record<string, Story> = {
   ]
  },
  "hope-for-americans": {
-  hood: ["Everything that changes lives in one file. Add one entry, and the tile, its page, the sitemap, the structured data and the FAQ schema all update on their own.", "It is built with Next.js 15 and strict TypeScript. Pages are static, and the only code that runs in the browser is the text-size control and the shelf index.", "The build stops if an internal link or a page's meta tags break, so a renamed page never goes live half-connected."],
+  hood: ["Everything that changes lives in one file. Add one entry, and the tile, its page, the sitemap, the structured data and the FAQ schema all update on their own.", "It is built with Next.js 15 and strict TypeScript. Pages are static, and the only code that runs in the browser is the text-size control and the shelf index.", "The build stops if an internal link or a page's meta tags break, so a renamed page never goes live half-connected.", "It is the front door to 10 free websites today, with 4 more on the way."],
   hook: "Say what's going on. Get one website and one first step.",
   promise: "Free websites for faith, family and local help all sit behind one front door.",
   momentsTitle: "Pick the sentence that fits",
@@ -1169,7 +1169,7 @@ export const STORY: Record<string, Story> = {
   result: "Anyone can walk with Jesus between Sundays, one short step at a time."
  },
  "free-constitution": {
-  hood: ["A short Python script turns Markdown files into the site. The result is a plain folder of pages that can be hosted anywhere.", "Every jump link on the home page is checked against the real section headings. If someone renames a heading, the build stops and says so.", "Every article and amendment has plain-English text beside it, and the original stays in view."],
+  hood: ["A short Python script turns Markdown files into the site. The result is a plain folder of pages that can be hosted anywhere.", "Every jump link on the home page is checked against the real section headings. If someone renames a heading, the build stops and says so.", "Every article and amendment has plain-English text beside it, and the original stays in view.", "The site has 91 pages, and the home page is 25 KB of HTML."],
   hook: "Know your rights by reading them yourself.",
   promise: "Read every word of the Constitution, with a plain-English version beside it, and decide for yourself what it means.",
   momentsTitle: "Questions people are asking right now",
@@ -1258,7 +1258,8 @@ export const STORY: Record<string, Story> = {
   hood: [
    "The calculation engine is ported to TypeScript and reproduces the acceptance cases exactly, including hidden master numbers and the full reduction ladder.",
    "Pages send no JavaScript to the browser by default. The one animated reveal is a small custom element that loads only when it scrolls into view.",
-   "The site is static, with light and dark themes. The plane colors stay the same in both themes because each color carries meaning."
+   "The site is static, with light and dark themes. The plane colors stay the same in both themes because each color carries meaning.",
+   "There are 47 page templates. Eight scripts check the content, and two run on every build and stop it if a rule is broken."
   ]
  },
  "luthers-world": {
@@ -1343,7 +1344,7 @@ export const CREDENTIALS = [
 export const YES = [
  ["Products people actually use", "A web app, an AI tool or a website, built with a written plan and a fixed quote before work starts."],
  ["Sites that need fixing", "Slow pages, broken phone layouts, colors people can't read. He finds the cause, fixes it, and shows you the before and after."],
- ["Free tools for neighbors", "When a congregation, a nonprofit or a town keeps hearing the same question, he builds the answer and gives it away. Client work pays for it."]
+ ["Free websites for hard moments", "Help for families, mental health, local needs and faith, with no ads, trackers or sign-ups. Client work pays for it, and churches can ask for free help through <a href=\"https://sherwooddigital.org/\">Sherwood Digital</a>."]
 ] as [string, string][];
 
 /* ---------------------------------------------------------------

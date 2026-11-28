@@ -4,9 +4,6 @@ import Icon from '../components/Icon.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
 import Closing from '../components/Closing.astro';
 import PathPicker from '../components/PathPicker.astro';
-import MiniContrast from '../components/MiniContrast.astro';
-import CareerTimeline from '../components/CareerTimeline.astro';
-import ToolWall from '../components/ToolWall.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import ProjectStrip from '../components/ProjectStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -20,12 +17,13 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <section class="hero hero2" aria-labelledby="h1">
       <div class="hero-text">
         <div class="byline">
-          <img src="/david-zatara.jpg" alt="" width="56" height="56" loading="eager" decoding="async" />
+          <img src="/david-zatara.jpg" alt="David Zatara" width="56" height="56" loading="eager" decoding="async" />
           <p><b>Product designer and developer</b><span>Flagstaff, Arizona · Mountain Time</span></p>
           {AVAILABILITY.open && <p class="avail"><span class="dot" aria-hidden="true"></span><span>{AVAILABILITY.text}</span><small>Updated {AVAILABILITY.updated}</small></p>}
         </div>
         <h1 id="h1">Your idea, built. Your website, fixed. <em class="hl">Your busywork, automated.</em></h1>
         <p class="lede">David Zatara is a product designer and developer who takes you from first conversation to launch, with a fixed quote before any work starts. Fifteen years in engineering, operations and his own agency stand behind it.</p>
+        <div class="hero-cta"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
         <PathPicker />
       </div>
       <HeroCollage />
@@ -48,9 +46,8 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <Testimonials from={0} count={3} />
 
     <section class="block testsite" aria-labelledby="h-test">
-      <div class="sec-title"><div><p class="kick">Free tools</p><h2 class="h3" id="h-test">Test your site</h2><p class="sub">Check your own colors right here, or send your site for a full accessibility audit.</p></div><a class="go" href="/tools/">All free tools <Icon name="arrow" stroke={2} /></a></div>
-      <div class="ts-grid">
-        <div class="card ts-main"><h3>Is your text easy to read?</h3><p>Enter your text and background colors. It shows the contrast ratio and whether it passes WCAG 2.2 AA.</p><MiniContrast id="mc-home" /></div>
+      <div class="sec-title"><div><p class="kick">Free tools</p><h2 class="h3" id="h-test">Test your site</h2><p class="sub">Send your site for a full accessibility audit, or try the free checkers first.</p></div><a class="go" href="/tools/">All free tools <Icon name="arrow" stroke={2} /></a></div>
+      <div class="ts-grid ts-grid-solo">
         <div class="ts-side">
           <a class="card ts-card" href="/start/?type=access#plan"><b>Get your whole site audited</b><span>Every failing page and color, with the fix for each. Usually 3 to 10 days.</span><span class="go">Request an audit <Icon name="arrow" stroke={2} /></span></a>
           <a class="card ts-card" href="/files/sample-wcag-audit.pdf"><b>See a real audit report</b><span>A sample of what you get: the findings for MOEx, with passing colors for every fix.</span><span class="go">Open the sample (PDF) <Icon name="arrow" stroke={2} /></span></a>
@@ -65,12 +62,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       </ul>
     </section>
 
-    <ToolWall />
 
-    <section class="block who2" id="who" aria-labelledby="h-who">
-      <div class="sec-title"><div><p class="kick">Who he is</p><h2 class="h3" id="h-who">Fifteen years, from drill sites to web apps</h2><p class="sub">The jobs behind the work, and what each one taught him. Press play or drag through the years.</p></div><a class="go" href="/about/">The full story <Icon name="arrow" stroke={2} /></a></div>
-      <CareerTimeline compact id="ctl-home" />
-    </section>
 
 
     <ProjectStrip />
@@ -80,13 +72,6 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       <div class="faq">{faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div>
     </section>
 
-    <section class="block" id="h-turn" aria-labelledby="h-two">
-      <div class="two-kinds">
-        <div><p class="kick">Paid and free</p><h2 class="h3" id="h-two">How the free work is paid for</h2><p class="sub">Paid client work pays for his time and tools. It also makes the free work possible.</p></div>
-        <div class="card two-k paid"><span class="sticker">Paid</span><b>Client work</b><p>Web apps, AI tools, websites, accessibility and speed fixes, with a written plan and a fixed quote. Hire him directly or on Upwork.</p><a class="go" href="/services/">See the services <Icon name="arrow" stroke={2} /></a></div>
-        <div class="card two-k free"><span class="sticker">Free</span><b>Websites for hard moments</b><p>Help for hard moments: family, mental health, local help, faith and the founding documents. No ads, no trackers and no sign-ups, because they aren't businesses.</p><a class="go" href="https://sherwooddigital.org/" target="_blank" rel="noopener">See Sherwood Digital <Icon name="out" stroke={2} /></a></div>
-      </div>
-    </section>
 
     <section class="block" id="contact" aria-labelledby="h-contact">
       <Closing />

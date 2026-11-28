@@ -5,16 +5,17 @@ import { SITE, YES } from '../data/site';
 const icons = ['home', 'check', 'route'];
 interface Props { id?: string }
 const { id = 'h-contact' } = Astro.props;
+import CopyEmail from './CopyEmail.astro';
 ---
 <div class="closing">
   <div class="closing-yes">
     <h2 class="closing-h">What he says yes to</h2>
-    <ul>{YES.map(([t, d], i) => <li><span class="ci"><Icon name={icons[i]} /></span><div><b>{t}</b><p>{d}</p></div></li>)}</ul>
+    <ul>{YES.map(([t, d], i) => <li><span class="ci"><Icon name={icons[i]} /></span><div><b>{t}</b><p set:html={d} /></div></li>)}</ul>
   </div>
   <div class="closing-mail">
     <h2 id={id}>Have a question of your own?</h2>
     <p>Ask about his work, suggest a project, or point out a mistake. David reads every message.</p>
     <a class="closing-addr" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-    <a class="btn" href={`mailto:${SITE.email}`}>Email David <Icon name="arrow" stroke={2} /></a>
+    <div class="closing-btns"><a class="btn" href={`mailto:${SITE.email}`}>Email David <Icon name="arrow" stroke={2} /></a><CopyEmail /></div>
   </div>
 </div>

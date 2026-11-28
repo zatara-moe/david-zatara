@@ -1,0 +1,14 @@
+---
+/* "Copy email address": for visitors whose Email button opens a mail app they don't use (Gmail or Outlook in the browser). */
+import { SITE } from '../data/site';
+interface Props { label?: string }
+const { label = 'Copy email address' } = Astro.props;
+---
+<button type="button" class="btn line" data-copy-email={SITE.email}><span data-copy-label>{label}</span></button>
+<script is:inline>
+(function () { document.querySelectorAll('[data-copy-email]').forEach(function (b) { if (b.dataset.ready) return; b.dataset.ready = '1';
+  var l = b.querySelector('[data-copy-label]'), t = l.textContent;
+  b.addEventListener('click', function () { var e = b.dataset.copyEmail;
+    function done(ok) { l.textContent = ok ? 'Copied: ' + e : e; setTimeout(function () { l.textContent = t; }, 2500); }
+    try { navigator.clipboard.writeText(e).then(function () { done(true); }, function () { done(false); }); } catch (x) { done(false); } }); }); })();
+</script>

@@ -25,6 +25,7 @@ const asks = [
   ['When you would like it done', 'A date, or "no rush."'],
   ['A budget range', 'It helps him suggest the right size of solution.'],
 ];
+import CopyEmail from '../components/CopyEmail.astro';
 ---
 <Base title="Start a project · David Zatara" description="Tell David Zatara what you are building or what is broken. He reads every message and replies with how he would approach it." schema={[crumbs]}>
   <div class="wrap">
@@ -32,7 +33,7 @@ const asks = [
     <section class="page-head">
       <p class="kick">Start a project</p>
       <h1>Tell David what you need</h1>
-      <p class="lede">Send a few lines. He reads every message and replies with how he would approach it, then a written plan and a fixed quote if it is a fit. He works on Mountain Time (Arizona).</p>
+      <p class="lede">Send a few lines and your budget. He reads every message, replies with how he would approach it, and shapes the plan and fixed quote to fit your budget. He works on Mountain Time (Arizona).</p>
       <p class="start-upwork"><b>Found David on Upwork?</b> Please hire him there, so your contract and payments stay protected. <a href={UPWORK} target="_blank" rel="noopener">Go to his Upwork profile</a>.</p>
     </section>
 
@@ -45,8 +46,8 @@ const asks = [
         <h2>Email David</h2>
         <p>The email opens with these four questions already in it.</p>
         <ol class="start-asks">{asks.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
-        <a class="btn" href={mail}>Write the email <Icon name="arrow" stroke={2} /></a>
-        <p class="start-alt">Or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <div class="closing-btns"><a class="btn" href={mail}>Write the email <Icon name="arrow" stroke={2} /></a><CopyEmail /></div>
+        <p class="start-alt">Use Gmail or Outlook in your browser? Copy the address and paste it into a new message: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
       <div class="card start-card">
         <span class="mi"><Icon name="check" /></span>
@@ -55,10 +56,10 @@ const asks = [
         <a class="btn line" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a>
         <hr />
         <span class="mi"><Icon name="eye" /></span>
-        <h2>Not ready yet?</h2>
-        <p>Take Sherwood Digital's free ten-question checkup to see what your website and marketing need first, then come back with what you find.</p>
-        <a class="go" href="https://sherwooddigital.org/checkup/" target="_blank" rel="noopener">Free checkup <Icon name="out" stroke={2} /></a>
-        <a class="go" href="/tools/">Free tools David built <Icon name="arrow" stroke={2} /></a>
+        <h2>A church or congregation?</h2>
+        <p>Free help for churches goes through Sherwood Digital. Tell them what you have, and they'll build it with you at no cost.</p>
+        <a class="go" href="https://sherwooddigital.org/" target="_blank" rel="noopener">Go to Sherwood Digital <Icon name="out" stroke={2} /></a>
+        <a class="go" href="/tools/">Free website tools <Icon name="arrow" stroke={2} /></a>
       </div>
     </section>
   </div>
