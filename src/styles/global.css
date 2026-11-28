@@ -2159,3 +2159,13 @@ a:hover .logo,button:hover .logo{color:var(--brand,var(--ink))}
 .ctl-rows li.on .ctl-label{font-weight:700}
 .ba-item small{opacity:1!important}
 @media (max-width:640px){.ab-tabs{width:100%}.ab-tabs a{flex:1;justify-content:center;padding:0 8px;font-size:.88rem}}
+.logo-none{display:inline-block;flex:none;position:relative}
+.logo-none::before{content:"";position:absolute;inset:28%;border-radius:50%;background:var(--edge)}
+.tw-groups{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tw-group:nth-child(7){grid-column:span 2}
+@media (max-width:1200px){.tw-groups{grid-template-columns:repeat(3,minmax(0,1fr))}.tw-group:nth-child(7){grid-column:auto}}
+@media (max-width:1000px){.tw-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tw-groups{grid-template-columns:1fr}}
+/* Tool wall as a masonry of groups, so uneven groups pack without gaps */
+.tw-groups{display:block!important;columns:4 250px;column-gap:18px}
+.tw-group{break-inside:avoid;margin-bottom:18px;grid-column:auto!important}

@@ -1,6 +1,7 @@
 ---
 // A tool's logo from Simple Icons (public/logos), inlined so it takes the text colour and works in dark mode.
 // Logos are trademarks of their owners and are shown only to name the tools David uses.
+// Some brands (Canva, Adobe, OpenAI, Playwright) are not in Simple Icons; those show a plain dot and the name, never a drawn logo.
 import fs from 'node:fs';
 import path from 'node:path';
 import LOGOS from '../data/logos.json';
@@ -10,4 +11,4 @@ let svg = '';
 try { svg = fs.readFileSync(path.join(process.cwd(), 'public/logos', `${slug}.svg`), 'utf8'); } catch {}
 svg = svg.replace(/<title>.*?<\/title>/, '').replace('<svg ', `<svg width="${size}" height="${size}" fill="currentColor" aria-hidden="true" focusable="false" `);
 ---
-<span class="logo" style={(LOGOS as any)[slug]?.hex ? `--brand:#${(LOGOS as any)[slug].hex}` : undefined} set:html={svg} />
+{svg ? <span class="logo" style={(LOGOS as any)[slug]?.hex ? `--brand:#${(LOGOS as any)[slug].hex}` : undefined} set:html={svg} /> : <span class="logo logo-none" style={`width:${size}px;height:${size}px`} aria-hidden="true"></span>}

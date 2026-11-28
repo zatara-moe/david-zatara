@@ -16,16 +16,18 @@ const name = (s: string) => (LOGOS as any)[s]?.title ?? s;
   </div>
   <p class="tf-status" aria-live="polite" data-tf-status></p>
   <script type="application/json" data-tf-notes set:html={JSON.stringify(Object.fromEntries(Object.entries(TOOL_NOTES)))}></script>
-  <script type="application/json" data-tf-names set:html={JSON.stringify(Object.fromEntries(tools.map((t) => [t, name(t)])))}></script>
+  <script type="application/json" data-tf-names set:html={JSON.stringify(Object.fromEntries(order.map((t) => [t, name(t)])))}></script>
 </div>
 <script is:inline>
 function tfInit() { var r = document.querySelector('[data-tf]'); if (!r) return;
   var notes = JSON.parse(r.querySelector('[data-tf-notes]').textContent), names = JSON.parse(r.querySelector('[data-tf-names]').textContent);
   var chips = r.querySelectorAll('.tf-chip'), items = document.querySelectorAll('[data-tools]'), st = r.querySelector('[data-tf-status]');
   function pick(t) { chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.tool === t)); });
+    if (t && !r.querySelector('.tf-chip[data-tool="' + t + '"]')) chips[0].setAttribute('aria-pressed', 'false');
     var n = 0; items.forEach(function (li) { var on = !t || li.dataset.tools.split(' ').indexOf(t) > -1; li.hidden = !on; if (on) n++; });
-    var g = document.querySelector('.fgrid3'); if (g) g.classList.toggle('odd', n % 2 === 1);
-    st.textContent = !t ? '' : n ? n + ' case ' + (n === 1 ? 'study uses ' : 'studies use ') + names[t] + '.' + (notes[t] ? ' ' + notes[t] : '') : (notes[t] || 'No public case study uses ' + names[t] + ' yet.');
+    if (t && !n) { items.forEach(function (li) { li.hidden = false; }); }
+    var g = document.querySelector('.fgrid3'); if (g) g.classList.toggle('odd', (n || items.length) % 2 === 1);
+    st.textContent = !t ? '' : n ? n + ' case ' + (n === 1 ? 'study uses ' : 'studies use ') + names[t] + '.' + (notes[t] ? ' ' + notes[t] : '') : (notes[t] || 'He uses ' + names[t] + ' in client work. No public case study shows it yet.');
     var u = new URL(location.href); if (t) u.searchParams.set('tool', t); else u.searchParams.delete('tool'); history.replaceState(null, '', u); }
   chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.dataset.tool); }); });
   var q = new URLSearchParams(location.search).get('tool'); if (q && names[q]) pick(q); }

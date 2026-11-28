@@ -1338,23 +1338,25 @@ export const TIMELINE: TimelineRow[] = [
   { from: 2021, to: 2021, org: 'IBM', title: 'Data Science Professional Certificate', line: 'Trained in data analysis and machine learning with Python.', tools: ['python', 'jupyter'], lane: 'learn' },
   { from: 2022, to: 2024, org: 'Pediatrics Board Review', title: 'Operations and process improvement', line: 'Smoothed the steps behind a company that prepares physicians for the pediatrics board exam.', tools: [], lane: 'work' },
   { from: 2024, to: 2026, org: 'Public health data', title: 'Data science projects', line: 'Analysis work using public health data.', tools: ['python', 'pandas'], lane: 'work' },
-  { from: 2024, to: 2026, org: 'Clients and his own products', title: 'Product designer and developer', line: 'Web apps, AI workflows and websites, designed and built end to end: churpie, NeighborTable and more.', tools: ['claude', 'typescript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'nodedotjs', 'hono', 'cloudflare', 'cloudflareworkers', 'vercel', 'supabase', 'ffmpeg', 'paypal', 'kofi', 'github'], lane: 'own' },
-  { from: 2025, to: 2026, org: 'Hope for Americans and Sherwood Digital', title: 'Websites for neighbors and congregations', line: 'Neighbor Radio, MOEx, Free Constitution and more, built with volunteers and given away.', tools: ['astro', 'nextdotjs', 'html5', 'css', 'javascript', 'pwa', 'cloudflare'], lane: 'give' },
+  { from: 2024, to: 2026, org: 'Clients and his own products', title: 'Product designer and developer', line: 'Web apps, AI workflows and websites, designed and built end to end: churpie, NeighborTable and more.', tools: ['claude', 'typescript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'nodedotjs', 'hono', 'cloudflare', 'cloudflareworkers', 'd1', 'r2', 'vercel', 'supabase', 'docker', 'resend', 'ffmpeg', 'paypal', 'kofi', 'playwright', 'github'], lane: 'own' },
+  { from: 2025, to: 2026, org: 'Hope for Americans and Sherwood Digital', title: 'Websites for neighbors and congregations', line: 'Neighbor Radio, MOEx, Free Constitution and more, built with volunteers and given away.', tools: ['astro', 'nextdotjs', 'html5', 'css', 'javascript', 'pwa', 'cloudflare', 'workersai', 'githubactions'], lane: 'give' },
 ];
 
 /* Tools he works with, grouped. Slugs match public/logos/*.svg (Simple Icons). Add a tool here and drop its SVG in public/logos. */
 export const TOOL_GROUPS: { title: string; tools: string[] }[] = [
-  { title: 'Build', tools: ['typescript', 'javascript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'nodedotjs', 'hono', 'html5', 'css', 'pwa'] },
-  { title: 'AI and data', tools: ['claude', 'python', 'pandas', 'jupyter'] },
-  { title: 'Hosting and data', tools: ['cloudflare', 'cloudflareworkers', 'vercel', 'supabase', 'github'] },
-  { title: 'Payments and media', tools: ['paypal', 'kofi', 'ffmpeg'] },
-  { title: 'Sites he repairs and speeds up', tools: ['wordpress', 'wix', 'shopify'] },
-  { title: 'Testing', tools: ['googlechrome', 'lighthouse'] },
+  { title: 'Design and planning', tools: ['figma', 'canva', 'adobephotoshop', 'adobeillustrator', 'notion'] },
+  { title: 'Build', tools: ['typescript', 'javascript', 'react', 'nextdotjs', 'astro', 'tailwindcss', 'nodedotjs', 'hono', 'vite', 'html5', 'css', 'pwa', 'markdown'] },
+  { title: 'AI and automation', tools: ['claude', 'openai', 'workersai', 'zapier'] },
+  { title: 'Data', tools: ['python', 'pandas', 'jupyter', 'sqlite', 'supabase'] },
+  { title: 'Hosting and deploys', tools: ['cloudflare', 'cloudflareworkers', 'd1', 'r2', 'turnstile', 'vercel', 'docker', 'github', 'githubactions'] },
+  { title: 'Payments, email and media', tools: ['stripe', 'paypal', 'kofi', 'resend', 'mailchimp', 'ffmpeg'] },
+  { title: 'Website platforms he builds on and repairs', tools: ['wordpress', 'woocommerce', 'elementor', 'wix', 'squarespace', 'webflow', 'shopify'] },
+  { title: 'Search, analytics and testing', tools: ['googlesearchconsole', 'googleanalytics', 'googlebusinessprofile', 'googlechrome', 'lighthouse', 'playwright'] },
 ];
 /* Which tools each case study used (from the portfolio notes). Drives the tool filter on Work. */
 export const PROJECT_TOOLS: Record<string, string[]> = {
-  'churpie': ['cloudflare', 'cloudflareworkers', 'hono', 'nodedotjs', 'ffmpeg'],
-  'neighbortable': ['cloudflare', 'cloudflareworkers', 'hono', 'paypal', 'kofi'],
+  'churpie': ['cloudflare', 'cloudflareworkers', 'd1', 'r2', 'turnstile', 'hono', 'nodedotjs', 'ffmpeg', 'docker', 'resend', 'playwright'],
+  'neighbortable': ['cloudflare', 'cloudflareworkers', 'd1', 'turnstile', 'hono', 'paypal', 'kofi', 'resend'],
   'neighbor-radio': ['astro', 'typescript', 'vercel', 'github'],
   'hope-for-americans': ['nextdotjs', 'react', 'typescript', 'tailwindcss', 'cloudflare'],
   'moex': ['html5', 'css', 'javascript', 'pwa'],
