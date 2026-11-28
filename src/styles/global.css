@@ -2297,3 +2297,5 @@ a:hover .logo,button:hover .logo{color:var(--brand,var(--ink))}
 #planSend[disabled]{opacity:.6;cursor:progress}
 /* Homepage on phones: two featured projects; "See all the work" shows the rest */
 @media (max-width:640px){.home-feat .fgrid3>li:nth-child(n+3){display:none}}
+.plan-src-q{margin:16px 0 8px;font-weight:600}
+.plan-src-q small,.plan-text label small{font-weight:500;color:var(--ink-2)}

@@ -26,8 +26,10 @@ const asks = [
   ['A budget range', 'It helps him suggest the right size of solution.'],
 ];
 import CopyEmail from '../components/CopyEmail.astro';
+import { START_FAQ } from '../data/site';
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: START_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) };
 ---
-<Base title="Start a project · David Zatara" description="Tell David Zatara what you are building or what is broken. He reads every message and replies with how he would approach it." schema={[crumbs]}>
+<Base title="Start a project · David Zatara" description="Tell David Zatara what you are building or what is broken. He reads every message and replies with how he would approach it." schema={[crumbs, faqSchema]}>
   <div class="wrap">
     <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Start a project', href: '/start/' }]} />
     <section class="page-head">
@@ -61,6 +63,11 @@ import CopyEmail from '../components/CopyEmail.astro';
         <a class="go" href="https://sherwooddigital.org/" target="_blank" rel="noopener">Go to Sherwood Digital <Icon name="out" stroke={2} /></a>
         <a class="go" href="/tools/">Free website tools <Icon name="arrow" stroke={2} /></a>
       </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-sfaq">
+      <div class="sec-title"><div><p class="kick">Questions</p><h2 class="h3" id="h-sfaq">Before you send a brief</h2><p class="sub">What most people ask first.</p></div></div>
+      <div class="faq">{START_FAQ.map(([q, a]) => <details><summary>{q}<span aria-hidden="true"></span></summary><p set:html={a} /></details>)}</div>
     </section>
   </div>
 </Base>

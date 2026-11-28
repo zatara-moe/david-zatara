@@ -45,6 +45,21 @@ export const TESTIMONIALS: Testimonial[] = [
   { quote: 'They helped with the launch of the CORRO website and page on Amazon… they took care of all the hurdles that came up along the way which allowed us to focus on other things.', who: 'Hussein B.', role: 'CORRO' },
   { quote: 'Our web presence has been so strong and where we get a lot of our patients… 12/10 recommend!', who: 'Alexa A.', role: 'Medical practice' },
 ];
+/* Questions first-time clients ask before they send a brief. Shown on /start.
+   Every answer here is already true of how David works. Add payment terms, revisions and support once they're decided. */
+export const START_FAQ: [string, string][] = [
+  ['What happens after I send the brief?', 'David reads it himself and replies by email with how he would approach it. If it is a good fit, you get a short written plan and one fixed price before any work starts.'],
+  ['How much will it cost?', 'It depends on what you need and the budget you choose. Tell him your range, even "not sure yet," and he shapes the plan to fit it. You see one fixed price before you agree to anything.'],
+  ['How long does it take?', 'Typical timelines: a website 2 to 4 weeks, a web app 2 to 6 weeks, an AI tool 1 to 3 weeks, an accessibility audit 3 to 10 days, and a speed fix or repair 2 to 7 days. Your plan gives your dates.'],
+  ['Do we need a call first?', 'No. The brief gives him what he needs to reply with a plan. If a call would help after that, he will suggest one.'],
+  ['I found David on Upwork. Can I hire him here?', 'Please hire him on Upwork, so your contract and payments keep Upwork\'s protection. If you found him another way, you can work with him directly.'],
+  ['Who owns the finished work?', 'You do: the code, the hosting and the accounts are all yours. At handoff you also get a one-page guide so your team can make simple updates.'],
+  ['I\'m not technical. Is that a problem?', 'Not at all. You get updates in everyday words and preview links as the work comes together, so you can react early instead of at the end.'],
+  ['Can he fix a site someone else built?', 'Yes. He repairs and speeds up sites on WordPress, Wix, Shopify and custom code. A link to the site in your brief helps him look first.'],
+  ['Does he use AI?', 'Yes. AI coding tools help him work faster, which keeps the cost down. He reviews, tests and stands behind every line.'],
+  ['Is my information private?', 'Your brief goes only to David, by email. It is not stored on this site and is never shared.'],
+  ['We\'re a church. Is there free help?', 'Yes. Free help for churches and congregations goes through <a href="https://sherwooddigital.org/">Sherwood Digital</a>.'],
+];
 export const TESTIMONIALS_NOTE = 'From clients of his agency (2014–2025), quoted from their public reviews. Words in [brackets] were added for clarity.';
 
 /* Free tools David built for Sherwood Digital. Live tools are embedded on /tools/; the rest are marked "In progress" until they work. */

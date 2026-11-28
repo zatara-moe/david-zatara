@@ -8,6 +8,7 @@ const data = SERVICES.map((v) => ({ id: v.id, title: v.title, gets: v.gets, time
 const stages = [['new', 'Starting from scratch'], ['improve', 'Improving something that exists'], ['unsure', 'Not sure yet']];
 const timing = [['asap', 'As soon as possible'], ['month', 'Within a month'], ['norush', 'No rush']];
 const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus', 'Over $5,000'], ['unsure', 'Not sure yet']];
+const sources = [['upwork', 'Upwork'], ['search', 'Search'], ['referral', 'Someone referred me'], ['other', 'Somewhere else']];
 ---
 <section class="card plan" id="plan" aria-labelledby="plan-h">
   <p class="kick">Project planner</p>
@@ -29,8 +30,10 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
       <div class="plan-opts">{budget.map(([v, t]) => <label><input type="radio" name="budget" value={v} /><span>{t}</span></label>)}</div>
     </fieldset>
     <div class="plan-text">
-      <label for="planWhat">In a sentence, what is it? <small>(optional)</small></label>
-      <input id="planWhat" name="what" type="text" maxlength="240" placeholder="For example: a booking page for my physical therapy practice" />
+      <label for="planWhat">In a sentence, what is it?</label>
+      <input id="planWhat" name="what" type="text" maxlength="240" minlength="15" required placeholder="For example: a booking page for my physical therapy practice" />
+      <label for="planGoal">What would make this a win for you? <small>(optional)</small></label>
+      <input id="planGoal" name="goal" type="text" maxlength="240" placeholder="For example: patients book online instead of calling the front desk" />
       <label for="planLink">A link, if there is one <small>(optional)</small></label>
       <input id="planLink" name="link" type="url" inputmode="url" placeholder="https://" />
     </div>
@@ -40,9 +43,13 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
         <input id="planName" name="name" type="text" maxlength="80" autocomplete="name" required />
         <label for="planEmail">Your email</label>
         <input id="planEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required />
-        <div class="plan-hp" aria-hidden="true"><label for="planSite">Leave this empty</label><input id="planSite" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <label for="planOrg">Business or organization <small>(optional)</small></label>
+        <input id="planOrg" name="org" type="text" maxlength="120" autocomplete="organization" />
+        <div class="plan-hp" aria-hidden="true"><label for="planSite">Leave this empty</label><input id="planSite" name="dz_extra" type="text" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore /></div>
         {SITE.turnstileSiteKey && <div class="plan-ts" id="planTs" data-sitekey={SITE.turnstileSiteKey}></div>}
       </div>
+      <p class="plan-src-q" id="planSrcQ">How did you find David? <small>(optional)</small></p>
+      <div class="plan-opts" role="group" aria-labelledby="planSrcQ">{sources.map(([v, t]) => <label><input type="radio" name="source" value={v} /><span>{t}</span></label>)}</div>
     </fieldset>
   </form>
 
@@ -78,14 +85,16 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     if (label('timing')) lines.push('Timing: ' + label('timing'));
     if (label('budget')) lines.push('Budget: ' + label('budget'));
     if (v.what.value.trim()) lines.push('What it is: ' + v.what.value.trim());
+    if (v.goal.value.trim()) lines.push('A win would be: ' + v.goal.value.trim());
     if (v.link.value.trim()) lines.push('Link: ' + v.link.value.trim());
     if (v.name.value.trim()) lines.push('From: ' + v.name.value.trim() + (v.email.value.trim() ? ' <' + v.email.value.trim() + '>' : ''));
+    if (v.org.value.trim()) lines.push('Business or organization: ' + v.org.value.trim());
     return lines.join('\n');
   }
   function update() {
     var t = form.querySelector('input[name="type"]:checked'); if (!t) { out.classList.add('is-empty'); document.getElementById('planActions').hidden = true; return; }
     var s = D.services.find(function (x) { return x.id === t.value; });
-    var rows = [['Need', label('type')], ['Starting point', label('stage')], ['Timing', label('timing')], ['Budget', label('budget')], ['What it is', form.elements.what.value.trim()], ['Link', form.elements.link.value.trim()]];
+    var rows = [['Need', label('type')], ['Starting point', label('stage')], ['Timing', label('timing')], ['Budget', label('budget')], ['What it is', form.elements.what.value.trim()], ['A win would be', form.elements.goal.value.trim()], ['Link', form.elements.link.value.trim()]];
     if (s) rows.splice(1, 0, ['Typical timeline', s.time]);
     brief.innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
     gets.innerHTML = s ? '<b>What you would get</b><ul>' + s.gets.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>'
@@ -112,12 +121,13 @@ const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus',
     var need = function (sel, msg, focus) { if (!form.querySelector(sel)) { say(msg, 'error'); var f = form.querySelector(focus); if (f) f.focus(); return false; } return true; };
     if (!need('input[name="type"]:checked', 'Please pick what you need (step 1).', 'input[name="type"]')) return;
     if (!need('input[name="budget"]:checked', 'Please pick a budget range (step 4). "Not sure yet" is fine.', 'input[name="budget"]')) return;
+    if (v.what.value.trim().length < 15) { say('Please describe it in a sentence, so David can reply with a real plan.', 'error'); v.what.focus(); return; }
     if (v.name.value.trim().length < 2) { say('Please add your name (step 5).', 'error'); v.name.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.value.trim())) { say('Please check your email address (step 5).', 'error'); v.email.focus(); return; }
     var token = tsBox && window.turnstile ? window.turnstile.getResponse(tsId) : '';
     if (tsBox && !token) { loadTs(); say('Please finish the quick robot check in step 5, then send again.', 'error'); return; }
     var pick = function (n) { var i = form.querySelector('input[name="' + n + '"]:checked'); return i ? i.value : ''; };
-    var body = { type: pick('type'), stage: pick('stage'), timing: pick('timing'), budget: pick('budget'), what: v.what.value, link: v.link.value, name: v.name.value, email: v.email.value, website: v.website.value, elapsed: Date.now() - started, turnstile: token };
+    var body = { type: pick('type'), stage: pick('stage'), timing: pick('timing'), budget: pick('budget'), what: v.what.value, goal: v.goal.value, link: v.link.value, name: v.name.value, email: v.email.value, org: v.org.value, source: pick('source'), dz_extra: v.dz_extra.value, elapsed: Date.now() - started, turnstile: token };
     send.disabled = true; say('Sending your brief…');
     fetch('/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false, fallback: true, error: 'The brief could not be sent just now.' }; }); })

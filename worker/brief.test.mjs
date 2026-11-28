@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { handleBrief, validate } from './index.js';
 
-const good = { type: 'sites', stage: 'new', timing: 'month', budget: '1to5', what: 'A booking page for my practice', link: 'https://example.com', name: 'Pat Lee', email: 'pat@example.com', website: '', elapsed: 9000, turnstile: 'tok' };
+const good = { type: 'sites', stage: 'new', timing: 'month', budget: '1to5', what: 'A booking page for my practice', goal: 'Patients book without calling', org: 'Lee Physical Therapy', source: 'search', link: 'https://example.com', name: 'Pat Lee', email: 'pat@example.com', dz_extra: '', elapsed: 9000, turnstile: 'tok' };
 const req = (body, init = {}) => new Request('https://davidzatara.com/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), ...init });
 const env = { RESEND_API_KEY: 'k', EMAIL_FROM: 'davidzatara.com <briefs@davidzatara.com>', BRIEF_TO: 'hello@davidzatara.com', TURNSTILE_SECRET: 's' };
 function fakeFetch({ turnstile = true, resend = true } = {}) {
@@ -20,11 +20,13 @@ test('a good brief is emailed to David, with the visitor as reply-to', async () 
   assert.equal(r.status, 200); assert.equal(j.ok, true);
   const sent = JSON.parse(f.calls.find((c) => c.url.includes('resend')).init.body);
   assert.deepEqual(sent.to, ['hello@davidzatara.com']); assert.equal(sent.reply_to, 'pat@example.com');
-  assert.match(sent.subject, /A website that brings in customers · \$1,000 to \$5,000 · Pat Lee/);
+  assert.match(sent.subject, /A website that brings in customers · \$1,000 to \$5,000 · Lee Physical Therapy/);
+  assert.match(sent.text, /A win would be: Patients book without calling/);
+  assert.match(sent.text, /Found David through: Search/);
   assert.match(sent.text, /Budget: \$1,000 to \$5,000/);
 });
 test('honeypot filled: says ok, sends nothing', async () => {
-  const f = fakeFetch(); const j = await (await handleBrief(req({ ...good, website: 'http://spam' }), env, f)).json();
+  const f = fakeFetch(); const j = await (await handleBrief(req({ ...good, dz_extra: 'http://spam' }), env, f)).json();
   assert.equal(j.ok, true); assert.equal(f.calls.length, 0);
 });
 test('too fast: says ok, sends nothing', async () => {
@@ -46,6 +48,9 @@ test('missing budget, bad email, unknown type, bad link, extra links are rejecte
   assert.match(validate({ ...good, link: 'javascript:alert(1)' }).error, /link/);
   assert.match(validate({ ...good, what: 'see http://a.com and http://b.com' }).error, /one link/);
   assert.match(validate({ ...good, name: 'www.spam.com' }).error, /name/);
+  assert.match(validate({ ...good, what: 'hi' }).error, /sentence/);
+  assert.match(validate({ ...good, source: 'tv' }).error, /found/);
+  assert.equal(validate({ ...good, org: '', goal: '', source: '' }).error, undefined);
 });
 test('HTML in the brief is escaped in the email', async () => {
   const f = fakeFetch(); await handleBrief(req({ ...good, what: '<script>x</script>' }), env, f);
