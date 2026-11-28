@@ -5,6 +5,7 @@ import Crumbs from '../components/Crumbs.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import ToolWall from '../components/ToolWall.astro';
 import { SITE, SERVICES, UPWORK } from '../data/site';
+import Testimonials from '../components/Testimonials.astro';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/services/` }] };
 const offers = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Services by David Zatara', itemListElement: SERVICES.map((v, i) => ({
@@ -50,6 +51,8 @@ const steps = [
       <ol class="svc-steps">{steps.map(([t, d], i) => <li class="card"><small>{i + 1}</small><b>{t}</b><p>{d}</p></li>)}</ol>
       <p class="svc-note">David works on Mountain Time (Arizona, which doesn't change its clocks) and answers every message himself. He uses AI coding tools to work faster. He reviews, tests and stands behind every line, and you own everything: the code, the hosting and the accounts.</p>
     </section>
+
+    <Testimonials from={3} count={3} id="h-said-svc" />
 
     <section class="block" aria-labelledby="h-go">
       <div class="card svc-cta">

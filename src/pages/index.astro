@@ -9,6 +9,7 @@ import CareerTimeline from '../components/CareerTimeline.astro';
 import ToolWall from '../components/ToolWall.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import ProjectStrip from '../components/ProjectStrip.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { SITE, FAQ, PROOF, SERVICES, HOME_FEATURED, UPWORK, AVAILABILITY, UPWORK_PROOF, CREDENTIALS } from '../data/site';
 const faq = FAQ.filter((f) => !f.q.startsWith('Where do the facts'));
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -43,6 +44,8 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       <div class="sec-title"><div><p class="kick">Work</p><h2 class="h3" id="h-feat">Featured work</h2><p class="sub">Products and websites he designed and built. Open any of them to see the problem, the build and the result.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
       <FeaturedGrid slugs={HOME_FEATURED} />
     </section>
+
+    <Testimonials from={0} count={3} />
 
     <section class="block testsite" aria-labelledby="h-test">
       <div class="sec-title"><div><p class="kick">Free tools</p><h2 class="h3" id="h-test">Test your site</h2><p class="sub">Check your own colors right here, or send your site for a full accessibility audit.</p></div><a class="go" href="/tools/">All free tools <Icon name="arrow" stroke={2} /></a></div>

@@ -31,6 +31,20 @@ export const AVAILABILITY = { open: true, text: 'Taking new projects', updated: 
 /* Upwork proof strip. Hidden until the old account is merged: set show to true and fill in the numbers and quotes. */
 export const UPWORK_PROOF = { show: false, rating: '', jss: '', earned: '$200K+', reviews: [] as { quote: string; who: string }[] };
 
+/* Testimonials from agency clients, quoted from their public Google reviews (2021–2023).
+   Keep the words exactly as written. Anything in [brackets] was added for clarity.
+   No agency name and no first name in the quotes, on purpose. */
+export type Testimonial = { quote: string; who: string; role: string };
+export const TESTIMONIALS: Testimonial[] = [
+  { quote: 'He kept us on track and aware of the next step in advance.', who: 'Jim K.', role: 'Business owner' },
+  { quote: '[He] helped us build a brand new website for our medical practice and we are super happy with how it came out. He is knowledgeable, responsive, and was able to contribute lots of creative ideas to help our website stand out.', who: 'Ilana L.', role: 'Medical practice' },
+  { quote: 'He’s consistent and conscientious every single time. It’s why I am incredibly grateful to have him in my corner. Hire him and you will be, too.', who: 'Anna G.', role: 'Agency client' },
+  { quote: '[They] are really like a marketing department for us. With their help, we can focus on our services offerings without stressing over our marketing.', who: 'Zoya L.', role: 'Business owner' },
+  { quote: 'They helped with the launch of the CORRO website and page on Amazon… they took care of all the hurdles that came up along the way which allowed us to focus on other things.', who: 'Hussein B.', role: 'CORRO' },
+  { quote: 'Our web presence has been so strong and where we get a lot of our patients… 12/10 recommend!', who: 'Alexa A.', role: 'Medical practice' },
+];
+export const TESTIMONIALS_NOTE = 'From clients of the healthcare marketing agency he ran from 2014 to 2025, quoted from their public reviews. Words in [brackets] were added for clarity.';
+
 /* Free tools David built for Sherwood Digital. Live tools are embedded on /tools/; the rest are marked "In progress" until they work. */
 export type Tool = { id: string; icon: string; name: string; line: string; status: 'live' | 'building'; url?: string; embed?: string; built?: string };
 export const TOOLS: Tool[] = [
@@ -709,9 +723,9 @@ export const PARTS = [
   "rows": [
    {
     "date": "2014\u20132025",
-    "title": "Started Sherwood Digital",
+    "title": "Started his own agency",
     "line": "He did every job himself before hiring anyone.",
-    "story": "David started Sherwood Digital, a marketing agency for physicians in Orange County, California. He did each job himself first: branding, ads and data reports. Once a job worked, he wrote down the steps so the next person could follow them.",
+    "story": "David started a marketing agency for physicians in Orange County, California. He did each job himself first: branding, ads and data reports. Once a job worked, he wrote down the steps so the next person could follow them.",
     "note": "Over eleven years, those written steps helped the agency consult for more than 100 clients.",
     "mark": true,
     "link": "",
@@ -815,7 +829,7 @@ export const PARTS = [
     "date": "Now",
     "title": "Sherwood Digital, the gift",
     "line": "He offers the same skills for free to congregations and community groups that can't afford them.",
-    "story": "Over eleven years, the agency served more than 100 clients. In 2025 David handed it to its team, and he is no longer involved in it or the sites it manages. He carried the name and the skills into something new: Sherwood Digital at sherwooddigital.org, the free tech corner of Digital Lutheran Church. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
+    "story": "Over eleven years, the agency served more than 100 clients. In 2025 David handed it to its team, and he is no longer involved in it or the sites it manages. He carried the skills into something new: Sherwood Digital at sherwooddigital.org, the free tech corner of Digital Lutheran Church. It builds, designs and publishes for congregations and community groups that have something worth sharing and no budget for a website, a book, a podcast or a course. It is meant for them on purpose. A small team can serve its own neighbors well, but it can't serve the whole internet.",
     "note": "",
     "mark": true,
     "link": "",
@@ -875,7 +889,7 @@ export const FAQ = [
  },
  {
   "q": "Is he still part of the agency?",
-  "a": "No. David ran the agency from 2014 to 2025, then handed it to its team to focus on product development. He is no longer involved in the agency or the websites it manages. The name lives on separately in Sherwood Digital at sherwooddigital.org, the free tech corner of Digital Lutheran Church."
+  "a": "No. David ran the agency from 2014 to 2025, then handed it to its team to focus on product development. He is no longer involved in the agency or the websites it manages. Today he gives the same skills away through Sherwood Digital at sherwooddigital.org, the free tech corner of Digital Lutheran Church."
  },
  {
   "q": "Why are some of his websites free?",
@@ -921,7 +935,7 @@ export const LESSONS = [
  },
  {
   "years": "2014\u20132025",
-  "era": "Sherwood Digital",
+  "era": "His own agency",
   "idea": 2,
   "part": "build"
  },
@@ -1266,7 +1280,7 @@ export const DOORS = [
 /* How he works: four habits, each tied to the work that shows it. */
 export const HABITS = [
  { title: "Read what's underneath", from: "Drill sites, 2011–2016", text: "One thin tube of soil speaks for a whole hillside. So before trusting a number, he asks who got counted and who got missed.", shows: [["neighbor-radio", "Every answer on Neighbor Radio lists the sources it was checked against."]] },
- { title: "Do the job before you teach it", from: "Sherwood Digital, 2014–2025", text: "He never hired someone for a job he hadn't done himself. He did it, wrote the steps down, then handed them off.", shows: [["neighbor-radio", "Anyone can change any word from a form, and the same check he wrote runs before it saves."]] },
+ { title: "Do the job before you teach it", from: "His agency, 2014–2025", text: "He never hired someone for a job he hadn't done himself. He did it, wrote the steps down, then handed them off.", shows: [["neighbor-radio", "Anyone can change any word from a form, and the same check he wrote runs before it saves."]] },
  { title: "Watch the handoff, not the people", from: "CIK Power Telecom, 2016–2019", text: "Every team did its job and work still went missing. The problem lives in the space between teams.", shows: [["hope-for-americans", "One front door hands each visitor to the right site with one first step."]] },
  { title: "Start from the person, not the product", from: "Hope for Americans, 2024–now", text: "Every site opens with a sentence a real person would say, like \"We just got a diagnosis,\" and gives one next step.", shows: [["moex", "Visitors pick one of four starting sentences, and each one opens its own path."], ["neighbor-radio", "Pick your moment: a new neighbor, a holiday, an invitation, a loss."]] }
 ];
@@ -1310,7 +1324,7 @@ export const SOURCES = [
 export const CREDENTIALS = [
  ["Geotechnical and civil engineering", "AESCO, Southern California, 2011–2016. He worked on drill sites and wrote quality plans."],
  ["IBM Data Science Professional Certificate", "He earned it in 2021."],
- ["Founder, Sherwood Digital", "2014–2025. He ran a marketing agency for healthcare professionals and consulted for more than 100 clients over eleven years."],
+ ["Founder, healthcare marketing agency", "2014–2025. He ran a marketing agency for healthcare professionals and consulted for more than 100 clients over eleven years."],
  ["Global marketing campaigns for UNICEF", "2015–2018. He worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene)."],
  ["Operations and process improvement", "He did this work at CIK Power Telecom from 2016 to 2019 and at Pediatrics Board Review from 2022 to 2024."]
 ] as [string, string][];
@@ -1331,7 +1345,7 @@ export type TimelineRow = { from: number; to: number; org: string; title: string
 export const NOW_YEAR = 2026;
 export const TIMELINE: TimelineRow[] = [
   { from: 2011, to: 2016, org: 'AESCO', title: 'Geotechnical and civil engineer', line: 'Logged soil, rock and water on drill sites, then wrote the quality plans that catch problems before concrete is poured.', tools: [], lane: 'work' },
-  { from: 2014, to: 2025, org: 'Sherwood Digital (agency)', title: 'Founder', line: 'Built and ran a marketing agency for physician practices across Orange County, Los Angeles and Riverside: websites, branding, ads and reporting. Handed to its team in 2025.', tools: ['wordpress'], lane: 'own' },
+  { from: 2014, to: 2025, org: 'Healthcare marketing agency', title: 'Founder', line: 'Built and ran a marketing agency for physician practices across Orange County, Los Angeles and Riverside: websites, branding, ads and reporting. Handed to its team in 2025.', tools: ['wordpress'], lane: 'own' },
   { from: 2015, to: 2018, org: 'UNICEF', title: 'Global marketing campaigns', line: 'Worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene).', tools: [], lane: 'work' },
   { from: 2016, to: 2019, org: 'CIK Power Telecom', title: 'Operations and process improvement', line: 'Mapped the handoffs where jobs stalled between teams, and fixed the slow spots.', tools: [], lane: 'work' },
   { from: 2019, to: 2022, org: 'Online stores', title: 'E-commerce consulting', line: 'Helped online shops find where orders and sales got stuck.', tools: [], lane: 'work' },

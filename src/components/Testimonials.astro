@@ -1,0 +1,19 @@
+---
+/* What clients said: quotes from agency clients' public reviews. Used on Home (first three) and Services (the rest). */
+import { TESTIMONIALS, TESTIMONIALS_NOTE } from '../data/site';
+interface Props { from?: number; count?: number; id?: string; title?: string }
+const { from = 0, count = 3, id = 'h-said', title = 'What clients said' } = Astro.props;
+const items = TESTIMONIALS.slice(from, from + count);
+---
+<section class="block said" aria-labelledby={id}>
+  <div class="sec-title"><div><p class="kick">Clients</p><h2 class="h3" id={id}>{title}</h2><p class="sub">{TESTIMONIALS_NOTE}</p></div></div>
+  <ul class="said-list">
+    {items.map((t) => (
+      <li class="card said-card">
+        <span class="said-stars" aria-label="Five out of five stars">★★★★★</span>
+        <blockquote>“{t.quote}”</blockquote>
+        <cite><b>{t.who}</b><span>{t.role}</span></cite>
+      </li>
+    ))}
+  </ul>
+</section>

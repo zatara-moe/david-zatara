@@ -22,7 +22,6 @@ const person = {
   homeLocation: { '@type': 'Place', name: SITE.place, address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' } },
   hasOccupation: { '@type': 'Occupation', name: 'Product designer and developer' },
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'IBM Data Science Professional Certificate', credentialCategory: 'certificate', dateCreated: '2021', recognizedBy: { '@type': 'Organization', name: 'IBM' } },
-  founder: { '@type': 'Organization', name: 'Sherwood Digital (marketing agency)', foundingDate: '2014', description: 'Marketing agency that built websites, branding and ads for physicians across Southern California. David ran it from 2014 to 2025 and is no longer involved; it is now run by its team.' },
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#david` } };

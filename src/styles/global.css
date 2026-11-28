@@ -2169,3 +2169,13 @@ a:hover .logo,button:hover .logo{color:var(--brand,var(--ink))}
 /* Tool wall as a masonry of groups, so uneven groups pack without gaps */
 .tw-groups{display:block!important;columns:4 250px;column-gap:18px}
 .tw-group{break-inside:avoid;margin-bottom:18px;grid-column:auto!important}
+
+/* Testimonials (components/Testimonials.astro) */
+.said-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.said-card{display:flex;flex-direction:column;gap:14px;padding:26px}
+.said-stars{color:var(--cobalt);letter-spacing:.12em;font-size:.95rem}
+.said-card blockquote{margin:0;font-size:1.06rem;line-height:1.55;color:var(--ink)}
+.said-card cite{margin-top:auto;display:flex;flex-direction:column;gap:2px;font-style:normal;font-size:.9rem}
+.said-card cite span{color:var(--ink-2)}
+:root[data-theme="dark"] .said-stars{color:var(--hi-text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .said-stars{color:var(--hi-text)}}
