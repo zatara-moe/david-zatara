@@ -2880,3 +2880,16 @@ html{scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){.hb-play{display:none}.hb *{transition:none!important}.hb-sketch path{stroke-dashoffset:0}}
 @media (max-width:900px){.hb{max-width:560px;justify-self:center;width:100%}}
 @media (max-width:480px){.hb-steps button{padding:0 8px;font-size:.8rem}.hb-ctrl{gap:8px}}
+/* Sketch: line weights show hierarchy (heavy headline, thin body), and the notes appear in marker */
+.hb-sketch path.h{stroke-width:4.2}
+.hb-sketch path.t{stroke-width:1.6;stroke:#6b655e}
+.hb-sketch .note{opacity:0;transition:opacity .5s ease var(--d)}
+.hb[data-step="1"] .hb-sketch .note,.hb[data-step="2"] .hb-sketch .note{opacity:1}
+.hb-sketch .note text{font-family:"Bradley Hand","Segoe Print","Marker Felt","Comic Neue",cursive;font-size:17px;font-weight:700;fill:#c2410c}
+.hb-sketch .note path{fill:none;stroke:#c2410c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0}
+/* Layout: square and flat. Blue outline = you can tap it. Numbers show the order. */
+.hb-wire .wi{fill:none;stroke:#4f73ff;stroke-width:1.5}
+.hb-wire .wi.wfill{fill:#fff}
+.hb-wire .wlink{fill:#2f5bff;text-decoration:underline}
+.hb-wire .wnum circle{fill:#2f5bff}
+.hb-wire .wnum text{font-family:var(--f);font-size:11px;font-weight:700;fill:#fff}

@@ -4,28 +4,51 @@
 // at their own pace. With reduced motion or Easy reading, the button is hidden and the steps switch instantly.
 // The sketch and layout are drawn on the same 800 x 500 grid as the real screenshot, so each stage lines up.
 
-// A slightly wobbly rectangle, like a pencil line. Deterministic, so every build is identical.
+// Pencil helpers. Deterministic wobble, so every build is identical.
 let seed = 7;
 const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5; };
-const w = (n: number) => +(n + rnd() * 3).toFixed(1);
-const box = (x: number, y: number, bw: number, bh: number) =>
-  `M${w(x)} ${w(y)} L${w(x + bw)} ${w(y)} L${w(x + bw)} ${w(y + bh)} L${w(x)} ${w(y + bh)} Z`;
-const line = (x: number, y: number, len: number) => `M${w(x)} ${w(y)} Q${w(x + len / 2)} ${w(y)} ${w(x + len)} ${w(y)}`;
+const w = (n: number, k = 3) => +(n + rnd() * k).toFixed(1);
+// A hand-drawn box: four strokes that overshoot the corners a little, like a real pencil.
+const box = (x: number, y: number, bw: number, bh: number) => {
+  const o = 4;
+  return `M${w(x - o)} ${w(y)} L${w(x + bw + o)} ${w(y)} M${w(x + bw)} ${w(y - o)} L${w(x + bw)} ${w(y + bh + o)} `
+    + `M${w(x + bw + o)} ${w(y + bh)} L${w(x - o)} ${w(y + bh)} M${w(x)} ${w(y + bh + o)} L${w(x)} ${w(y - o)}`;
+};
+const line = (x: number, y: number, len: number) => `M${w(x)} ${w(y)} Q${w(x + len / 2)} ${w(y, 4)} ${w(x + len)} ${w(y)}`;
+// The headline: a heavy zig-zag scribble, so it reads as the loudest thing on the page.
+const scribble = (x: number, y: number, len: number, h = 16) => {
+  let d = `M${w(x)} ${w(y)}`; for (let i = 8; i <= len; i += 8) d += ` L${w(x + i, 2)} ${w(i % 16 ? y + h : y, 2)}`; return d;
+};
+// A wobbly circle for icons.
+const circle = (cx: number, cy: number, r: number) =>
+  `M${w(cx - r)} ${w(cy)} Q${w(cx - r)} ${w(cy - r)} ${w(cx)} ${w(cy - r)} Q${w(cx + r)} ${w(cy - r)} ${w(cx + r)} ${w(cy)} Q${w(cx + r)} ${w(cy + r)} ${w(cx)} ${w(cy + r)} Q${w(cx - r)} ${w(cy + r)} ${w(cx - r + 2)} ${w(cy - 2)}`;
 const tiles = [100, 179, 258, 337].flatMap((x) => [249, 309].map((y) => [x, y]));
 const tileNames = ['Holidays', 'Retirement', 'Birthday', 'Welcome home', 'Get well', 'Team send-off', 'Thank you', 'In memory'];
-const sketch = [
-  line(100, 22, 50), box(633, 10, 67, 23), line(0, 42, 800),
-  line(100, 77, 88), line(100, 108, 240), line(100, 141, 208),
-  line(100, 169, 252), line(100, 182, 107), line(100, 202, 150), box(100, 211, 310, 30),
-  ...tiles.map(([x, y]) => box(x, y, 74, 55)), ...tiles.map(([x, y]) => box(x + 26, y + 10, 22, 22)),
-  line(100, 379, 106), box(100, 393, 310, 47), box(126, 411, 234, 22), box(367, 411, 38, 22), line(100, 452, 238),
-  box(474, 104, 194, 296), box(484, 116, 174, 246), line(517, 381, 116), `M${w(484)} ${w(116)} L${w(658)} ${w(362)} M${w(658)} ${w(116)} L${w(484)} ${w(362)}`,
-  box(478, 413, 185, 25),
+// [path, weight]: h = heavy (headline), t = thin (body text), n = normal
+const sketch: [string, string][] = [
+  [line(100, 22, 50), 'n'], [box(633, 10, 67, 23), 'n'], [line(0, 42, 800), 'n'],
+  [line(100, 77, 88), 't'], [scribble(100, 100, 240), 'h'], [scribble(100, 133, 208), 'h'],
+  [line(100, 169, 252), 't'], [line(100, 182, 107), 't'], [line(100, 202, 110), 't'], [box(100, 211, 310, 30), 'n'],
+  ...tiles.map(([x, y]) => [box(x, y, 74, 55), 'n'] as [string, string]), ...tiles.map(([x, y]) => [circle(x + 37, y + 22, 10), 'n'] as [string, string]),
+  [line(100, 379, 106), 't'], [box(100, 393, 310, 47), 'n'], [box(126, 411, 234, 22), 'n'], [box(367, 411, 38, 22), 'n'], [line(100, 452, 238), 't'],
+  [box(474, 104, 194, 296), 'n'], [box(484, 116, 174, 246), 'n'], [line(517, 381, 116), 't'], [`M${w(484)} ${w(116)} L${w(658)} ${w(362)} M${w(658)} ${w(116)} L${w(484)} ${w(362)}`, 't'],
+  [box(478, 413, 185, 25), 'n'],
+];
+// The designer's notes, in marker: [text lines, x, y, arrow [start, control, end] or null]
+type Pt = [number, number];
+const head = ([cx, cy]: Pt, [ex, ey]: Pt) => { const a = Math.atan2(ey - cy, ex - cx), l = 8;
+  const p = (t: number) => `${(ex - l * Math.cos(a + t)).toFixed(1)} ${(ey - l * Math.sin(a + t)).toFixed(1)}`;
+  return `M${p(0.5)} L${ex} ${ey} L${p(-0.5)}`; };
+const arrow = (s0: Pt, c: Pt, e: Pt) => `M${s0[0]} ${s0[1]} Q${c[0]} ${c[1]} ${e[0]} ${e[1]} ` + head(c, e);
+const notes: [string[], number, number, string][] = [
+  [['first name only,', 'no sign-up'], 262, 184, ''],
+  [['pick the', 'moment'], 16, 290, arrow([60, 312], [80, 320], [96, 300])],
+  [['show a', 'real reel'], 690, 230, arrow([700, 262], [684, 272], [672, 256])],
 ];
 const shot = '/shots/sm/churpie.jpg';
 const steps = [
   ['Sketch', 'It starts with a conversation and a sketch.'],
-  ['Layout', 'The plan becomes a clickable layout.'],
+  ['Layout', 'The plan becomes a layout: what goes where, and what you can tap.'],
   ['Design', 'Then the real design: color, type and photos.'],
   ['Live', 'And it ships, on hosting you own.'],
 ];
@@ -37,25 +60,29 @@ const steps = [
       <div class="hb-stage">
         <svg class="hb-sketch" viewBox="0 0 800 500" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
           <rect width="800" height="500" fill="#fbfaf6" />
-          {sketch.map((d, i) => <path d={d} pathLength="1" style={`--d:${(i * 0.045).toFixed(2)}s`} />)}
+          {sketch.map(([d, k], i) => <path d={d} class={k} pathLength="1" style={`--d:${(i * 0.04).toFixed(2)}s`} />)}
+          {notes.map(([t, x, y, arrow], i) => <g class="note" style={`--d:${(1.5 + i * 0.12).toFixed(2)}s`}>{t.map((ln, j) => <text x={x} y={y + j * 17}>{ln}</text>)}{arrow && <path d={arrow} />}</g>)}
         </svg>
         <svg class="hb-wire" viewBox="0 0 800 500" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
           <rect width="800" height="500" fill="#f4f2ee" />
           <rect x="0" y="0" width="800" height="42" fill="#ffffff" /><line x1="0" y1="42" x2="800" y2="42" />
           <text x="100" y="27" class="wl">churpie</text>
-          <rect x="633" y="10" width="67" height="23" rx="11.5" class="wb" /><text x="666" y="25" class="wt" text-anchor="middle">Start a card</text>
+          <rect x="633" y="10" width="67" height="23" rx="2" class="wi" /><text x="666" y="25" class="wt" text-anchor="middle">Start a card</text>
           <text x="100" y="80" class="wt">GROUP VIDEO CARDS</text>
           <text x="100" y="119" class="wh">Who needs to hear</text><text x="100" y="152" class="wh">from everyone?</text>
-          <rect x="100" y="165" width="252" height="7" rx="3.5" class="wf" /><rect x="100" y="178" width="107" height="7" rx="3.5" class="wf" />
+          <rect x="100" y="165" width="252" height="7" class="wf" /><rect x="100" y="178" width="107" height="7" class="wf" />
           <text x="100" y="206" class="wt">Their first name</text>
-          <rect x="100" y="211" width="310" height="30" rx="6" class="wbox" />
-          {tiles.map(([x, y], i) => <g><rect x={x} y={y} width="74" height="55" rx="8" class="wbox" /><rect x={x + 26} y={y + 10} width="22" height="22" rx="4" class="wf" /><text x={x + 37} y={y + 47} class="wt" text-anchor="middle">{tileNames[i]}</text></g>)}
-          <rect x="100" y="393" width="310" height="47" rx="8" class="wf2" />
-          <rect x="126" y="411" width="234" height="22" rx="5" class="wbox" /><rect x="367" y="411" width="38" height="22" rx="11" class="wbox" /><text x="386" y="426" class="wt" text-anchor="middle">Open</text>
-          <rect x="100" y="449" width="238" height="6" rx="3" class="wf" />
-          <g transform="rotate(2.5 571 252)"><rect x="474" y="104" width="194" height="296" rx="4" class="wbox" /><rect x="484" y="116" width="174" height="246" class="wf" />
-            <line x1="484" y1="116" x2="658" y2="362" /><line x1="658" y1="116" x2="484" y2="362" /><text x="571" y="387" class="wt" text-anchor="middle">happy 60th, Rosa</text></g>
-          <rect x="478" y="413" width="185" height="25" rx="12.5" class="wbox" /><text x="570" y="429" class="wt" text-anchor="middle">Watch a sample reel</text>
+          <rect x="100" y="211" width="310" height="30" rx="2" class="wi wfill" />
+          {tiles.map(([x, y], i) => <g><rect x={x} y={y} width="74" height="55" rx="2" class="wi wfill" /><rect x={x + 26} y={y + 10} width="22" height="22" class="wf" /><text x={x + 37} y={y + 47} class="wt" text-anchor="middle">{tileNames[i]}</text></g>)}
+          <text x="100" y="383" class="wt">Something else? <tspan class="wlink">Start a card</tspan></text>
+          <rect x="100" y="393" width="310" height="47" rx="2" class="wf2" />
+          <circle cx="113" cy="422" r="6" class="wf" /><text x="126" y="405" class="wt">Were you invited to add a message?</text>
+          <rect x="126" y="411" width="234" height="22" rx="2" class="wi wfill" /><rect x="367" y="411" width="38" height="22" rx="2" class="wi wfill" /><text x="386" y="426" class="wt" text-anchor="middle">Open</text>
+          <rect x="100" y="449" width="238" height="6" class="wf" />
+          <rect x="474" y="104" width="194" height="296" class="wbox" /><rect x="484" y="116" width="174" height="246" class="wf" />
+          <line x1="484" y1="116" x2="658" y2="362" /><line x1="658" y1="116" x2="484" y2="362" /><text x="571" y="387" class="wt" text-anchor="middle">happy 60th, Rosa</text>
+          <rect x="478" y="413" width="185" height="25" rx="2" class="wi wfill" /><text x="570" y="429" class="wt" text-anchor="middle">Watch a sample reel</text>
+          <g class="wnum"><circle cx="84" cy="226" r="9" /><text x="84" y="230" text-anchor="middle">1</text><circle cx="84" cy="306" r="9" /><text x="84" y="310" text-anchor="middle">2</text><circle cx="84" cy="422" r="9" /><text x="84" y="426" text-anchor="middle">3</text></g>
         </svg>
         <img class="hb-design" src={shot} alt="churpie home page: Who needs to hear from everyone, with occasion buttons and a sample card" width="800" height="500" loading="eager" decoding="async" fetchpriority="high" />
       </div>
