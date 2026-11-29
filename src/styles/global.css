@@ -2622,3 +2622,77 @@ a.card:hover .go,a.ftile:hover .go,a.ts-card:hover .go,a.svc-tile:hover .go{text
 
 /* Phone: the proof row fits on one line */
 @media (max-width:560px){.hero-proof{gap:6px}.hero-proof a{padding:0 10px;font-size:.84rem;gap:6px}.hero-proof .hp-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* ===== One look per job, so the page is easy to scan =====
+   Solid blue = the main action. Light blue fill = the second action.
+   Text link with icon = proof and reading. Green tint = status (not clickable). No border = settings. */
+.btn.line{background:color-mix(in srgb,var(--cobalt) 10%,var(--card));color:var(--cobalt-2);box-shadow:none}
+.btn.line:hover{background:color-mix(in srgb,var(--cobalt) 18%,var(--card));color:var(--cobalt-2);box-shadow:none}
+:root[data-theme="dark"] .btn.line,:root[data-theme="dark"] .btn.line:hover{color:var(--link)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.line,:root:not([data-theme="light"]) .btn.line:hover{color:var(--link)}}
+.ftile:hover .ftile-main{background:color-mix(in srgb,var(--cobalt) 18%,var(--card));box-shadow:none}
+.closing .btn.line,.slide .btn.line,.banner .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #ffffff59}
+
+/* Proof links: plain text with an icon, no boxes */
+.hero-proof{gap:4px 20px;margin-top:16px}
+.hero-proof a{min-height:32px;padding:0;box-shadow:none;background:none;border-radius:0;font-weight:500;color:var(--ink-2)}
+.hero-proof a:hover{box-shadow:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hero-proof svg{color:var(--ink-3)}
+.hero-proof span{display:inline;min-height:0;padding:0;box-shadow:none;background:none;border-radius:0;font:inherit;color:inherit}
+@media (max-width:560px){.hero-proof{gap:4px 16px}.hero-proof a{padding:0}}
+
+/* Status: green tint, reads as information, not a button */
+.byline .avail{background:#e7f6ec;box-shadow:none}
+.byline .avail span:not(.dot){color:#17602f}
+.byline .avail small{color:#2d6b40}
+:root[data-theme="dark"] .byline .avail{background:#163322}
+:root[data-theme="dark"] .byline .avail span:not(.dot),:root[data-theme="dark"] .byline .avail small{color:#8fe0aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .byline .avail{background:#163322}:root:not([data-theme="light"]) .byline .avail span:not(.dot),:root:not([data-theme="light"]) .byline .avail small{color:#8fe0aa}}
+
+/* Settings: no border until you point at it */
+.top .menu .aa{box-shadow:none;background:transparent;color:var(--ink-2)}
+.top .menu .aa:hover,.top .menu .aa[aria-expanded="true"]{background:var(--soft);color:var(--ink)}
+
+/* Section links ("See all the work", "All services"): text link with an arrow, no box */
+.sec-title .go,.body-h .go,.also-h .go{box-shadow:none;padding:0;min-height:44px;font-size:.95rem;font-weight:600;color:var(--link);background:none}
+.sec-title .go:hover,.body-h .go:hover,.also-h .go:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Hero, redesigned for easy scanning (Nov 2026) =====
+   One reading path, top to bottom: who, what, what you get, what to do, status.
+   One colour in the headline, nothing moves on its own, and proof links sit in their own strip below. */
+.hero-id{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.hero-id img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none}
+.hero-id p{display:grid;gap:1px;margin:0;line-height:1.3}
+.hero-id b{font-size:1rem;font-weight:700;color:var(--ink)}
+.hero-id span{font-size:.92rem;color:var(--ink-2)}
+.hero2 h1{max-width:none;line-height:1.08}
+.hero2 h1>span{display:block}
+.hero2 .lede{max-width:38ch;margin-top:22px;line-height:1.6}
+.hero2 .hero-cta{margin:28px 0 0}
+.hero-avail{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:.92rem;font-weight:600;color:#17602f}
+.hero-avail .dot{width:8px;height:8px;border-radius:50%;background:#1f9d4c;flex:none}
+.hero-avail .ha-date{font-weight:500;color:var(--ink-3)}
+:root[data-theme="dark"] .hero-avail{color:#8fe0aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-avail{color:#8fe0aa}}
+
+/* Screens: step through with Previous and Next, a quick fade, no sliding */
+.hc-stack li,.hc-stack li.on{transform:none!important;transition:opacity .2s ease,visibility 0s linear .2s}
+.hc-stack li.on{transition:opacity .2s ease,visibility 0s}
+.hc-ctrl{display:flex;align-items:center;gap:12px}
+.hc-step{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--soft);color:var(--ink);cursor:pointer}
+.hc-step:hover{background:color-mix(in srgb,var(--cobalt) 12%,var(--card));color:var(--cobalt-2)}
+.hc-count{margin:0;min-width:11ch;display:grid;line-height:1.25;font-size:.9rem;color:var(--ink-3)}
+.hc-count b{font-size:.95rem;font-weight:700;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.hc-stack li,.hc-stack li.on{transition:none}}
+
+/* Proof strip: its own quiet line under the hero */
+.proof-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:clamp(36px,5vw,56px);padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ps-label{font-size:.85rem;font-weight:700;color:var(--ink-3)}
+.proof-strip .hero-proof{margin:0}
+@media (max-width:560px){.proof-strip{gap:4px 16px}.ps-label{flex-basis:100%}}
+/* Each promise stays on one line on wider screens (the text column tops out near 614px) */
+@media (min-width:901px){.hero2{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}.hero2 h1{font-size:clamp(2rem,3.6vw,3rem)}.hero2 h1>span{white-space:nowrap}}
+@media (max-width:900px){.hero2 h1{font-size:clamp(2.1rem,9vw,3rem)}}
+.hero-avail{display:block}
+.hero-avail .dot{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
+.hero-avail .ha-date{margin-left:6px}

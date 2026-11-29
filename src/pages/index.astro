@@ -13,22 +13,25 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
   <div class="wrap">
     <section class="hero hero2" aria-labelledby="h1">
       <div class="hero-text">
-        <div class="byline">
-          <img src="/david-zatara.jpg" alt="David Zatara" width="56" height="56" loading="eager" decoding="async" />
+        <div class="hero-id">
+          <img src="/david-zatara.jpg" alt="" width="48" height="48" loading="eager" decoding="async" />
           <p><b>David Zatara</b><span>Flagstaff, Arizona · Mountain Time</span></p>
-          {AVAILABILITY.open && <p class="avail"><span class="dot" aria-hidden="true"></span><span>{AVAILABILITY.text}</span><small>Updated {AVAILABILITY.updated}</small></p>}
         </div>
-        <h1 id="h1">Your idea, built. Your website, fixed. <em class="hl">Your busywork, automated.</em></h1>
-        <p class="lede">David Zatara is a product designer and developer who takes you from first conversation to launch, with a fixed quote before any work starts.</p>
+        <h1 id="h1"><span>Your idea, built.</span> <span>Your website, fixed.</span> <span>Your busywork, automated.</span></h1>
+        <p class="lede">A product designer and developer who takes you from first conversation to launch. You get a fixed quote before any work starts.</p>
         <div class="hero-cta"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">See the work</a></div>
-        <ul class="hero-proof" aria-label="Where to check his work">
-          <li><a href={UPWORK} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span class="hp-long">Hire on </span>Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href={GITHUB} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span class="hp-long">Code on </span>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="/tools/#live-audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span class="hp-long">Checked against </span>WCAG 2.2 AA</a></li>
-        </ul>
+        {AVAILABILITY.open && <p class="hero-avail"><span class="dot" aria-hidden="true"></span>{AVAILABILITY.text}<span class="ha-date">· updated {AVAILABILITY.updated}</span></p>}
       </div>
       <HeroCollage />
     </section>
+    <nav class="proof-strip" aria-label="Check his work">
+      <span class="ps-label">Check his work</span>
+      <ul class="hero-proof">
+        <li><a href={UPWORK} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span class="hp-long">Hire on </span>Upwork<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href={GITHUB} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span class="hp-long">Code on </span>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="/tools/#live-audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span class="hp-long">Checked against </span>WCAG 2.2 AA</a></li>
+      </ul>
+    </nav>
     {UPWORK_PROOF.show && (
       <section class="upw" aria-label="On Upwork">
         <div class="upw-stats"><span><b>{UPWORK_PROOF.rating}</b> rating</span><span><b>{UPWORK_PROOF.jss}</b> Job Success</span><span><b>{UPWORK_PROOF.earned}</b> earned</span><a class="go" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a></div>
