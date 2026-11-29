@@ -1,22 +1,29 @@
 ---
-// Featured work as Studio bright tiles: each card carries its project's own colour (--pc) and a sticker for what kind of build it is.
+// Featured work as Studio bright tiles: each card carries its project's own colour (--pc).
+// Each card answers three questions fast: what kind of build is it, is it live, and what did David do.
+// The whole card opens the case study (stretched link); "Open live site" sits above it as its own link.
 import Icon from './Icon.astro';
 import SiteIcon from './SiteIcon.astro';
-import { PROJECTS, FEATURED, STORY, BRAND, PROJECT_TOOLS, PROJECT_KINDS } from '../data/site';
+import { PROJECTS, FEATURED, STORY, BRAND, PROJECT_TOOLS, PROJECT_KINDS, KINDS, ROLE_ALL } from '../data/site';
 interface Props { slugs?: string[] }
 const { slugs = FEATURED } = Astro.props;
 const shown = slugs.map((f) => PROJECTS.find((p) => p.slug === f)!).filter(Boolean);
 const odd = shown.length % 2 === 1;
+const kindName = (slug: string) => { const k = (PROJECT_KINDS[slug] || [])[0]; const n = KINDS.find(([id]) => id === k)?.[1] ?? ''; return n.replace(/s$/, '').replace(/^Web app$/, 'Web app'); };
 ---
-<ul class={`fgrid3${odd ? ' odd' : ''}`}>{shown.map((p) => { const b = BRAND[p.slug]; const sm = p.shots?.[0]?.src.replace('/shots/', '/shots/sm/'); return (
-  <li data-tools={(PROJECT_TOOLS[p.slug] || []).join(' ')} data-kinds={(PROJECT_KINDS[p.slug] || []).join(' ')}><a class="ftile" href={`/work/${p.slug}/`} style={b ? `--pc:${b.c};--pt:${b.t}` : undefined}>
+<ul class={`fgrid3${odd ? ' odd' : ''}`}>{shown.map((p) => { const b = BRAND[p.slug]; const sm = p.shots?.[0]?.src.replace('/shots/', '/shots/sm/'); const kind = kindName(p.slug); return (
+  <li data-tools={(PROJECT_TOOLS[p.slug] || []).join(' ')} data-kinds={(PROJECT_KINDS[p.slug] || []).join(' ')}><article class="ftile" style={b ? `--pc:${b.c};--pt:${b.t}` : undefined}>
     {p.shots?.[0] && <span class="ftile-shot"><span class="ftile-win"><span class="ftile-bar" aria-hidden="true"><i></i><i></i><i></i><small>{p.domain}</small></span><img src={sm} srcset={`${sm} 800w, ${p.shots[0].src} 1600w`} sizes="(max-width: 760px) 100vw, 50vw" alt={p.shots[0].alt} width="800" height="500" loading="lazy" decoding="async" /></span></span>}
-    <span class="ftile-body">
-      {b && <span class="sticker">{b.tag}</span>}
-      <span class="bname"><SiteIcon src={p.icon} size={40} /><span><b>{p.name}</b><small>{p.domain}</small></span></span>
+    <div class="ftile-body">
+      <p class="ftile-tags">{kind && <span class="ftag">{kind}</span>}<span class="ftag live"><span class="ldot" aria-hidden="true"></span>Live</span></p>
+      <h3 class="bname"><SiteIcon src={p.icon} size={40} /><span><b>{p.name}</b><small>{p.domain}</small></span></h3>
       <em>{STORY[p.slug]?.hook ?? p.short}</em>
-      {b && <span class="ftile-did">{b.did.map((d) => <span>{d}</span>)}</span>}
-      <span class="go">Read the case study <Icon name="arrow" stroke={2} /></span>
-    </span>
-  </a></li>
+      <div class="ftile-role"><small>What David did</small><ul aria-label={`What David did on ${p.name}`}>{(b?.role ?? ROLE_ALL).map((r) => <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{r}</li>)}</ul></div>
+      {b?.hard && <p class="ftile-hard"><b>Hardest part:</b> {b.hard}</p>}
+      <div class="ftile-act">
+        <a class="btn line sm ftile-main" href={`/work/${p.slug}/`}>How it was built<span class="sr-only">: {p.name}</span> <Icon name="arrow" stroke={2} /></a>
+        <a class="go ftile-out" href={`https://${p.domain}`} target="_blank" rel="noopener">Open live site<span class="sr-only"> {p.domain} (opens in a new tab)</span> <Icon name="out" stroke={2} /></a>
+      </div>
+    </div>
+  </article></li>
 ); })}</ul>

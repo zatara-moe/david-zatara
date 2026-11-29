@@ -82,6 +82,8 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
           </section>
         )}
         {(st?.built ?? p.did ?? []).length > 0 && <section class="cs-sec"><h2>What's inside</h2><ol class="steps">{(st?.built ?? p.did ?? []).map((d) => <li class="card"><span>{d}</span></li>)}</ol></section>}
+        {st?.decisions && <section class="cs-sec" aria-labelledby="h-dec"><h2 id="h-dec">Design decisions</h2><p>The choices that shaped {p.name}, why each one was made, and what it cost.</p>
+          <ol class="decisions">{st.decisions.map(([c, w, t], i) => <li class="card"><small>Decision {i + 1}</small><b>{c}</b><p><span>Why</span>{w}</p><p><span>The trade-off</span>{t}</p></li>)}</ol></section>}
         {st?.note && <section class="cs-sec"><h2>In his words</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>David, from the page about {p.name} on hopeforamericans.net</cite></blockquote></section>}
         {st?.hood && <section class="cs-sec"><h2>Under the hood</h2><ul class="hood">{st.hood.map((h) => <li><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
         <section class="cs-sec"><h2>What a visitor walks away with</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{ev?.walkaway ?? st?.result ?? p.result}</span></div></section>

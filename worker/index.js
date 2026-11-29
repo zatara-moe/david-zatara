@@ -15,6 +15,7 @@ export const TYPES = {
   ai: 'Let AI handle the repetitive work',
   sites: 'A website that brings in customers',
   access: 'Make your site usable for everyone (ADA)',
+  design: 'Product design for your team',
   speed: 'Fix a slow or broken website',
   unsure: 'Not sure yet',
 };

@@ -24,7 +24,7 @@ export const PROOF: [string, string, string][] = [
  ['15 years', 'in engineering, data and business', '/about/#timeline'],
  ['100+', 'agency clients, mostly physicians across Southern California', '/about/#part-build'],
  ['15', 'live products and websites you can open today', '/work/'],
- ['ADA checks', 'accessibility audits (WCAG 2.2 AA) with a fix for every issue. See a sample', '/files/sample-wcag-audit.pdf'],
+ ['WCAG 2.2 AA', 'accessibility audits with a fix for every issue. See a sample', '/files/sample-wcag-audit.pdf'],
 ];
 
 /* Availability shown beside David's name in the hero. Edit this one line when it changes; the date keeps it honest. */
@@ -71,13 +71,14 @@ export const TOOLS: Tool[] = [
  { id: 'report', icon: 'book', name: 'Full site report', line: 'Accessibility, speed and the basics in one report, with a link to share and a PDF to print.', status: 'building' },
 ];
 
-/* What David builds. The same five services as his Upwork profile, in the same order. */
+/* What David builds. The five services on his Upwork profile, plus design-only work for development teams. */
 export type Service = { id: string; icon: string; title: string; line: string; who: string; gets: string[]; time: string; proof: [string, string][] };
 export const SERVICES: Service[] = [
  { id: 'apps', icon: 'layers', title: 'Turn your idea into a working app', line: 'Web apps and MVPs, from idea to launch: planning, design, the app itself, payments and hosting.', who: 'Founders and organizations with a product idea', gets: ['A short product plan and a fixed quote', 'Designs you can click through before any code', 'A working app on hosting you own', 'A handoff guide your team can follow'], time: '2 to 6 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
  { id: 'ai', icon: 'bulb', title: 'Let AI handle the repetitive work', line: 'AI assistants and automations connected to your tools, with checks so you can trust what they produce.', who: 'Teams with repetitive work, content or data', gets: ['A map of where AI saves time and where it does not', 'The assistant or workflow, connected to your tools', 'Automated checks and a human review step', 'Costs and limits explained up front'], time: '1 to 3 weeks', proof: [] },
  { id: 'sites', icon: 'globe', title: 'A website that brings in customers', line: 'Fast, easy-to-read websites your team can update without calling a developer.', who: 'Practices, nonprofits, churches and small businesses', gets: ['Design and build, phone first', 'An editing panel, or the platform you already know', 'Search basics: titles, structured data and a sitemap', 'Hosting in your own account'], time: '2 to 4 weeks', proof: [['Neighbor Radio', '/work/neighbor-radio/'], ['Hope for Americans', '/work/hope-for-americans/'], ['MOEx', '/work/moex/']] },
  { id: 'access', icon: 'check', title: 'Make your site usable for everyone (ADA)', line: 'An accessibility audit (WCAG 2.2 AA), then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free site check', '/tools/']] },
+ { id: 'design', icon: 'puzzle', title: 'Product design for your team', line: 'Flows, screens and a small design system for developers who would rather write the code, with a handoff that matches your stack.', who: 'Developers and small teams who need a product designer', gets: ['User flows and the key screens, clickable before anyone writes code', 'A small design system: colors, type, spacing and components', 'Design tokens ready for React and Tailwind CSS', 'A handoff your developers can build from without guessing'], time: '1 to 3 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
  { id: 'speed', icon: 'chart', title: 'Fix a slow or broken website', line: 'Slow pages, broken phone layouts and forms that stop sending, on WordPress, Wix, Shopify or custom sites.', who: 'Sites that are slow, broken or hard to change', gets: ['A diagnosis with before numbers', 'The fixes, and what each one changed', 'After numbers you can compare', 'A short list of what to watch next'], time: '2 to 7 days', proof: [] },
 ];
 
@@ -102,17 +103,19 @@ export const SHELVES = [
   "icon": "book"
  }
 ];
-export const FEATURED = ["churpie", "neighbor-radio", "neighbortable", "amallana", "hope-for-americans", "moex", "numbers-world", "free-constitution"];
+export const FEATURED = ["churpie", "neighbortable", "neighbor-radio", "amallana", "hope-for-americans", "moex", "free-constitution", "numbers-world"];
 // Studio bright: each project keeps its own brand colour on its card. c = colour, t = text on it (checked for 4.5:1).
-export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[] }> = {
-  "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"] },
-  "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"] },
-  "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"] },
-  "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Help finder", did: ["A network of free sites", "One first step", "No trackers"] },
-  "amallana": { c: "#2B2A63", t: "#ffffff", tag: "Personal site", did: ["Her story", "Photo wall", "Invite forms"] },
-  "moex": { c: "#FF4757", t: "#1B1B2F", tag: "Autism guides", did: ["Plain-language guides", "Private by design"] },
-  "numbers-world": { c: "#6B4FBB", t: "#ffffff", tag: "Numerology, shown step by step", did: ["Calculator", "Shows every step"] },
-  "free-constitution": { c: "#B85436", t: "#ffffff", tag: "Know your rights", did: ["Full text", "Search", "Plain English"] },
+/* role = what David did on it. hard = the hardest problem it solves, in one line. Both show on the work cards. */
+export const ROLE_ALL = ['Strategy', 'UX', 'UI', 'Build', 'Launch'];
+export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[]; role?: string[]; hard: string }> = {
+  "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"], hard: "Turns everyone's phone clips into one edited reel, with no editing by the host." },
+  "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"], hard: "Tracks every gift through PayPal and Ko-fi, without the site ever holding the money." },
+  "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"], hard: "Editors change any page through a simple form, with checks so a slip can't break the site." },
+  "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Help finder", did: ["A network of free sites", "One first step", "No trackers"], hard: "One front door to ten free websites that starts from the visitor's situation, not a list of names." },
+  "amallana": { c: "#2B2A63", t: "#ffffff", tag: "Personal site", did: ["Her story", "Photo wall", "Invite forms"], hard: "Brings her sessions, her book, her community and her invitations into one clear path." },
+  "moex": { c: "#FF4757", t: "#1B1B2F", tag: "Autism guides", did: ["Plain-language guides", "Private by design"], hard: "English and Spanish editions kept in step, with nothing tracked and nothing to sign up for." },
+  "numbers-world": { c: "#6B4FBB", t: "#ffffff", tag: "Numerology, shown step by step", did: ["Calculator", "Shows every step"], hard: "Shows every step of the math exactly, so readers can check it for themselves." },
+  "free-constitution": { c: "#B85436", t: "#ffffff", tag: "Know your rights", did: ["Full text", "Search", "Plain English"], hard: "Plain English beside every article and amendment, with the original always in view." },
 };
 /* What kind of build each featured project is, for the filter on /work. A project can be more than one. */
 export const KINDS: [string, string][] = [['app', 'Web apps'], ['site', 'Websites'], ['auto', 'Automation']];
@@ -1085,6 +1088,7 @@ export type Story = {
   hood?: string[];
   hook: string; promise: string; moments: Moment[]; momentsTitle: string;
   insight?: string; problem?: string; built?: string[]; result?: string;
+  decisions?: [choice: string, why: string, tradeoff: string][]; // design decisions shown on the case study
   video?: { src: string; poster: string; title: string; text: string }; // a short muted loop of the product working
   dial?: [string, string][];
   answer?: { q: string; steps: [string, string, string][]; checked: string };
@@ -1125,6 +1129,7 @@ export const STORY: Record<string, Story> = {
   ],
   problem: "Group video gifts sound simple, but someone ends up chasing people for clips, collecting files in five formats and editing them late at night.",
   insight: "Guests will give 15 seconds if there is nothing to sign up for or download. The editing should happen without the host.",
+  decisions: [["Guests record 15 seconds, not two minutes.", "A short clip feels easy to say yes to, so more people actually record.", "Longer messages don't fit, so guests who want to say more can add a written note."], ["No sign-in for guests.", "Every sign-up screen loses guests. One link that opens straight to the camera keeps the reel full.", "Guests don't get accounts or reminders, so the host shares the link again if needed."], ["The reel edits itself.", "The host should never open a video editor. Framing, sound levels, names and titles are done automatically.", "Less creative control, so the host can still preview every clip and hide any of them before sending."], ["A gentler design for get-well and memorial cards.", "A birthday look feels wrong when someone is sick or grieving, so the colors, music and words soften.", "One more design to keep up, which is worth it for the moments that matter most."]],
   built: [
    "The host answers two questions and gets one link to share. Guests open it on any phone, record or upload, or just write, with no sign-in.",
    "The host previews every clip, hides anything, and taps send.",
@@ -1146,6 +1151,7 @@ export const STORY: Record<string, Story> = {
   ],
   problem: "Giving online usually means trusting a platform with the money and paying its fees. Neighbors who need help do not want to write a plea, and givers want to know the need is real.",
   insight: "The board does not need to touch the money. It only needs to keep an honest scoreboard.",
+  decisions: [["The board never holds the money.", "Gifts go straight to each recipient's own PayPal or Ko-fi, so there are no fees and no trust problem.", "The board can't refund gifts or take a cut, so it has to stay small and simple to run."], ["Needs, not pleas.", "Neighbors post a specific need and its amount, so nobody has to write a sad story to get help.", "Less emotional pull, so the progress bar and the trust rules do the persuading."], ["Trust is earned before a need goes public.", "A need starts shared by link and reaches the public board after a vouch, three different givers or a past covered need.", "New neighbors take a little longer to appear, and the board stays honest without a moderator."], ["Every need closes after 30 days.", "An old, half-funded need makes the whole board look stale.", "Neighbors repost a need that's still open, which also confirms it's still real."]],
   built: [
    "Gifts go to each recipient's own PayPal or Ko-fi. PayPal and Ko-fi report every gift automatically, so the progress bar stays accurate.",
    "A neighbor's need starts shared by link and reaches the public board after a vouch, three different givers, or a past covered need.",

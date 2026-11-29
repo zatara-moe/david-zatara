@@ -1,7 +1,7 @@
 ---
 /* Project planner: a few taps turn into a written brief that is sent to David (POST /api/brief, see worker/index.js),
    copied, or taken to Upwork. Budget, name and email are required so David can reply with a plan that fits.
-   Uses the same five services as the Services page. /start/?type=apps opens with that service picked. */
+   Uses the same services as the Services page. /start/?type=apps opens with that service picked. */
 import Icon from './Icon.astro';
 import { SERVICES, SITE, UPWORK } from '../data/site';
 const data = SERVICES.map((v) => ({ id: v.id, title: v.title, gets: v.gets, time: v.time }));
