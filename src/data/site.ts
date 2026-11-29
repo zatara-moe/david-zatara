@@ -103,7 +103,7 @@ export const SHELVES = [
   "icon": "book"
  }
 ];
-export const FEATURED = ["churpie", "neighbortable", "neighbor-radio", "amallana", "hope-for-americans", "moex", "free-constitution", "numbers-world"];
+export const FEATURED = ["churpie", "neighbortable", "neighbor-radio", "amallana", "mama-lamas-kitchen", "hope-for-americans", "moex", "free-constitution", "numbers-world"];
 // Studio bright: each project keeps its own brand colour on its card. c = colour, t = text on it (checked for 4.5:1).
 /* role = what David did on it. hard = the hardest problem it solves, in one line. Both show on the work cards. */
 export const ROLE_ALL = ['Strategy', 'UX', 'UI', 'Build', 'Launch'];
@@ -112,6 +112,7 @@ export const BRAND: Record<string, { c: string; t: string; tag: string; did: str
   "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"], hard: "Tracks every gift through PayPal and Ko-fi, without the site ever holding the money." },
   "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"], hard: "Editors change any page through a simple form, with checks so a slip can't break the site." },
   "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Help finder", did: ["A network of free sites", "One first step", "No trackers"], hard: "One front door to ten free websites that starts from the visitor's situation, not a list of names." },
+  "mama-lamas-kitchen": { c: "#4A2E21", t: "#ffffff", tag: "Homemade fudge", did: ["Pan designer", "Cart and gifts", "Food labels"], hard: "A pan designer with a live preview, a cart and gift boxes, with the food label shown before anyone pays." },
   "amallana": { c: "#2B2A63", t: "#ffffff", tag: "Personal site", did: ["Her story", "Photo wall", "Invite forms"], hard: "Brings her sessions, her book, her community and her invitations into one clear path." },
   "moex": { c: "#FF4757", t: "#1B1B2F", tag: "Autism guides", did: ["Plain-language guides", "Private by design"], hard: "English and Spanish editions kept in step, with nothing tracked and nothing to sign up for." },
   "numbers-world": { c: "#6B4FBB", t: "#ffffff", tag: "Numerology, shown step by step", did: ["Calculator", "Shows every step"], hard: "Shows every step of the math exactly, so readers can check it for themselves." },
@@ -121,7 +122,7 @@ export const BRAND: Record<string, { c: string; t: string; tag: string; did: str
 export const KINDS: [string, string][] = [['app', 'Web apps'], ['site', 'Websites'], ['auto', 'Automation']];
 export const PROJECT_KINDS: Record<string, string[]> = {
   'churpie': ['app', 'auto'], 'neighbortable': ['app'], 'numbers-world': ['app'],
-  'neighbor-radio': ['site', 'auto'], 'amallana': ['site'], 'hope-for-americans': ['site'], 'moex': ['site'], 'free-constitution': ['site', 'auto'],
+  'neighbor-radio': ['site', 'auto'], 'amallana': ['site'], 'mama-lamas-kitchen': ['app'], 'hope-for-americans': ['site'], 'moex': ['site'], 'free-constitution': ['site', 'auto'],
 };
 export const HOME_FEATURED = ["churpie", "neighbortable", "amallana", "neighbor-radio"];
 export const PROJECTS: Project[] = [
@@ -392,6 +393,27 @@ export const PROJECTS: Project[] = [
  ],
  "result": "Amal Lana has one home on the web that looks and sounds like her, and anyone who finds her can book a session, read the book, share a photo or invite her in a few taps."
 },
+ {
+  "slug": "mama-lamas-kitchen",
+  "shots": [{"src": "/shots/mama-lamas-kitchen.jpg", "alt": "Mama Lama's Kitchen home page: Your fudge, made your way, with fresh fudge squares in a snowy cabin kitchen"}, {"src": "/shots/mama-lamas-kitchen-designer.jpg", "alt": "The pan designer: choose your cut and your fudge, with a live preview of the pan and the price"}, {"src": "/shots/mama-lamas-kitchen-menu.jpg", "alt": "Mama Lama's menu: chef's recipes with allergen filters, prices and pan sizes"}],
+  "client": "Mama Lama, a home cook in Flagstaff, and the neighbors who order her fudge",
+  "question": "How do I let neighbors design and order homemade fudge without a dozen texts back and forth?",
+  "need": "community",
+  "seo": "Case study",
+  "short": "A custom-order shop for homemade fudge: design your pan, reserve it, and pick it up fresh.",
+  "name": "Mama Lama's Kitchen",
+  "domain": "amallana.com/kitchen",
+  "shelf": "family",
+  "icon": "/icons/mama-lamas-kitchen.webp",
+  "summary": "An ordering page for Mama Lama's homemade fudge: customers design a pan or pick a favorite, pay to reserve it, and pick it up fresh in Flagstaff.",
+  "problem": "Custom orders for homemade food usually mean a long string of texts about flavors, sizes, allergies and pickup times.",
+  "fix": "A pan designer, a menu, a cart and gift options on one page, with every food label shown before anyone pays.",
+  "who": "Neighbors in Flagstaff who want homemade fudge for themselves, a gift or an event.",
+  "part": "Brand, product design, build and launch: the pan designer, menu, cart, gifts, share cards and food-safety details.",
+  "featured": true,
+  "challenge": "Mama Lama makes fudge for neighbors and holidays. Taking custom orders by text meant questions about flavors, sizes and allergies, and no clear way to hold a pan or plan a pickup.",
+  "result": "Neighbors design exactly the pan they want, see the food label, reserve it in one go and know when to pick it up."
+ },
  {
   "slug": "free-scripture",
   "shots": [{"src": "/shots/free-scripture.jpg", "alt": "Free Scripture home page: Bible stories, one scene at a time"}, {"src": "/shots/free-scripture-read.jpg", "alt": "John 3 in the World English Bible, with the story told scene by scene beside it"}],
@@ -1095,6 +1117,18 @@ export type Story = {
   proof?: { title: string; rows: [string, number][]; note: string; source: string; url: string };
 };
 export const STORY: Record<string, Story> = {
+ "mama-lamas-kitchen": {
+  hook: "Your fudge, made your way.",
+  promise: "Mama Lama's Kitchen lets neighbors design a pan of homemade fudge or order a favorite, pay to reserve it, and pick it up fresh in Flagstaff.",
+  momentsTitle: "Made for these moments",
+  moments: [["heart", "A holiday platter for the neighbors", "Several pans, each its own flavor, and each extra pan costs less."], ["star", "A gift for someone who loves sweets", "Mark it as a gift, write the tag, and split the order into boxes."], ["check", "Someone has a food allergy", "Filter the menu by allergen and read the full label before paying."], ["home", "You found a pan you love", "Share the recipe card so friends can order it or make it their own."]],
+  problem: "Custom orders for homemade food usually mean a long string of texts about flavors, sizes, allergies and pickup, with no simple way to hold a pan or take payment.",
+  insight: "People enjoy designing their own treat. If the page shows exactly what they're getting, label included, the questions mostly answer themselves.",
+  decisions: [["Paying reserves the pan.", "Payment holds the pan and covers the ingredients, so Mama Lama never buys supplies for an order that doesn't show up.", "Customers pay before pickup, so the page spells out clearly when changes and cancellations are still allowed."], ["Design your own, or start from a favorite.", "Some people want to build a pan from scratch; others want a proven recipe. \"Make it my way\" opens any menu recipe in the designer.", "Two ways in means more to explain, so the page opens with a short four-step overview."], ["The food label comes before payment.", "Cottage food rules require labels, and allergies matter. Showing each pan's label in the cart lets people check before they pay.", "Longer checkout screens, which is worth it when allergies are at stake."], ["Recipes are shareable.", "A recipe card link opens the exact pan, so a favorite can spread from one neighbor to the next.", "Shared pans still go through the same checkout, so no order skips the label or the pickup details."]],
+  built: ["Design a pan in five steps: the cut, the fudge, up to two mix-ins, up to three toppings and a name, with a live preview as you build.", "Order from Mama Lama's menu, filtered by allergen, or open any recipe in the designer with \"Make it my way.\"", "Order for events with several pans, each its own flavor, and gifts with a tag, split into separate boxes.", "Pay to reserve each pan, see every food label in the cart, and arrange pickup by text once she confirms."],
+  hood: ["The whole shop is one HTML page with plain JavaScript and no framework, so it loads fast and there is nothing to break between updates.", "Your pan design and cart are saved in your own browser, so a half-built order is still there when you come back.", "It has its own brand, colors and fonts, and is published by Cloudflare Pages.", "Ordering opens once her Arizona cottage food registration and online payments are set up. Until then, nothing is sent or charged."],
+  result: "Neighbors design exactly the pan they want, check the label, reserve it in one go and know when to pick it up, without a string of texts.",
+ },
  "amallana": {
   hook: "One home for the healer, the author and the dreamer.",
   promise: "amallana.com tells Amal Lana's story and gives everyone who finds her a clear next step: book a session, read the book, share a photo or invite her.",
@@ -1480,6 +1514,7 @@ export const PROJECT_TOOLS: Record<string, string[]> = {
   'hope-for-americans': ['nextdotjs', 'react', 'typescript', 'tailwindcss', 'cloudflare'],
   'moex': ['html5', 'css', 'javascript', 'pwa'],
   'amallana': ['html5', 'css', 'javascript', 'python', 'cloudflarepages', 'github'],
+  'mama-lamas-kitchen': ['html5', 'css', 'javascript', 'cloudflarepages', 'github'],
   'numbers-world': ['astro', 'typescript', 'cloudflare'],
   'free-constitution': ['html5', 'css', 'javascript'],
 };

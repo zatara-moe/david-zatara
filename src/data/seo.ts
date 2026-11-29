@@ -1,6 +1,15 @@
 /* Search and AI-answer text for each case study. Titles stay under 60 characters with " · David Zatara" added; descriptions under 155. */
 
 export const CASE_SEO: Record<string, { title: string; description: string; faq: { q: string; a: string }[] }> = {
+  'mama-lamas-kitchen': {
+    title: "Mama Lama's Kitchen: a custom fudge ordering site",
+    description: "How David Zatara designed and built Mama Lama's Kitchen, a custom-order page for homemade fudge with a pan designer, cart, gift boxes and food labels before payment.",
+    faq: [
+      { q: "What is Mama Lama's Kitchen?", a: "Mama Lama's Kitchen is a custom-order page for homemade fudge made in a Flagstaff, Arizona home kitchen. Customers design a pan or pick a favorite from the menu, pay to reserve it and pick it up fresh." },
+      { q: "Who built Mama Lama's Kitchen?", a: "David Zatara designed and built it: the brand, the pan designer, the menu with an allergen filter, the cart, gift options, shareable recipe cards and the food-safety details." },
+      { q: "How is Mama Lama's Kitchen built?", a: "One HTML page with plain JavaScript and no framework, published by Cloudflare Pages. A visitor's pan design and cart are saved in their own browser." },
+    ],
+  },
   'amallana': {
     title: 'Amal Lana: a website for a healer and author',
     description: 'How David Zatara designed and built amallana.com, a calm personal site for an aquatic healer and author: her story, her dream and ways to invite her.',

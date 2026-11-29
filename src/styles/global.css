@@ -2801,3 +2801,7 @@ html{scroll-padding-top:110px}
 :root[data-theme="dark"] .closing .btn.line{color:var(--link)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .closing .btn.line{color:var(--link)}}
 @media (max-width:860px){.closing-mail{border-top-color:var(--line-strong)}}
+/* A work card without a screenshot yet: its logo in a browser frame, in the project's colour */
+.ftile-noshot .noshot-in{display:grid;place-items:center;align-content:center;gap:14px;aspect-ratio:16/10;background:color-mix(in srgb,var(--pc) 14%,#fff)}
+.ftile-noshot .noshot-in .si{width:96px!important;height:96px!important;border-radius:22px;box-shadow:0 8px 24px color-mix(in srgb,var(--pc) 30%,transparent)}
+.ftile-noshot .noshot-in b{font-family:var(--d);font-size:1.1rem;color:var(--pc)}
