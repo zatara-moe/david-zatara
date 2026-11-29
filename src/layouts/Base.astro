@@ -78,6 +78,7 @@ const graph = [person, website, ...schema];
       <nav class="mnav" id="mnav" aria-label="All pages" hidden>
         <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
         {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <button class="mnav-display" type="button" id="mnavDisplay">Display settings</button>
         <a class="btn" href="/start/">Start a project</a>
       </nav>
       <div class="comfort" id="comfort" role="group" aria-label="Display settings" hidden>
@@ -111,6 +112,8 @@ const graph = [person, website, ...schema];
       $('darkBtn').setAttribute('aria-pressed',String(d));$('lightBtn').setAttribute('aria-pressed',String(!d));}
     $('aaBtn').onclick=function(){var o=$('comfort').hidden;$('comfort').hidden=!o;this.setAttribute('aria-expanded',String(o));if(o){$('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}};
     $('menuBtn').onclick=function(){var o=$('mnav').hidden;$('mnav').hidden=!o;this.setAttribute('aria-expanded',String(o));if(o){$('comfort').hidden=true;$('aaBtn').setAttribute('aria-expanded','false')}};
+    var md=$('mnavDisplay');if(md){md.onclick=function(e){e.stopPropagation();$('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('aaBtn').click();}}
+    document.addEventListener('click',function(e){if(!$('mnav').hidden&&!e.target.closest('#mnav,#menuBtn')){$('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}});
     document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!$('mnav').hidden){$('mnav').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('menuBtn').focus()}if(!$('comfort').hidden){$('comfort').hidden=true;$('aaBtn').setAttribute('aria-expanded','false');$('aaBtn').focus()}});
     document.addEventListener('click',function(e){if(!$('comfort').hidden&&!e.target.closest('#comfort,#aaBtn')){$('comfort').hidden=true;$('aaBtn').setAttribute('aria-expanded','false')}});
     ['s1','s2','s3'].forEach(function(id){$(id).onclick=function(){r.classList.remove('t2','t3');var s=this.dataset.size;if(s)r.classList.add(s);st('dz-size',s);sync()}});
