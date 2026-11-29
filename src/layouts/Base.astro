@@ -11,7 +11,7 @@ const path = Astro.url.pathname;
 const nav = [
   { href: '/work/', label: 'Work' },
   { href: '/services/', label: 'Services' },
-  { href: '/tools/', label: 'Check your site' },
+  { href: '/tools/', label: 'Free site check' },
   { href: '/about/', label: 'About' },
 ];
 const isCurrent = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
@@ -82,7 +82,8 @@ const graph = [person, website, ...schema];
       </nav>
       <div class="comfort" id="comfort" role="group" aria-label="Display settings" hidden>
         <div class="cf-row"><span class="cf-l" id="cfSize">Text size</span><div class="seg" role="group" aria-labelledby="cfSize"><button id="s1" type="button" data-size="" aria-pressed="true" aria-label="Normal text">A</button><button id="s2" type="button" data-size="t2" style="font-size:1.15em" aria-pressed="false" aria-label="Larger text">A</button><button id="s3" type="button" data-size="t3" style="font-size:1.3em" aria-pressed="false" aria-label="Largest text">A</button></div></div>
-        <div class="cf-row"><span class="cf-l" id="cfRead">Reading</span><div class="seg" role="group" aria-labelledby="cfRead"><button id="readStd" type="button" aria-pressed="true">Standard</button><button id="easyBtn" type="button" aria-pressed="false">Easy</button></div></div>
+        <div class="cf-row"><span class="cf-l" id="cfRead">Reading</span><div class="seg" role="group" aria-labelledby="cfRead"><button id="readStd" type="button" aria-pressed="true">Standard</button><button id="easyBtn" type="button" aria-pressed="false" aria-describedby="cfEasy">Easy</button></div></div>
+        <p class="cf-note" id="cfEasy">Easy reading: bigger text, shorter lines, underlined links, and no hover effects.</p>
         <div class="cf-row"><span class="cf-l" id="cfTheme">Theme</span><div class="seg" role="group" aria-labelledby="cfTheme"><button id="lightBtn" type="button" aria-pressed="true">Light</button><button id="darkBtn" type="button" aria-pressed="false">Dark</button></div></div>
       </div>
     </div>
@@ -93,7 +94,7 @@ const graph = [person, website, ...schema];
   <footer class="foot">
     <div class="wrap fgrid">
       <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David designs and builds web apps, AI tools and websites, and free websites for his neighbors.</p></div></div>
-      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Check your site</a><a href="/about/">About</a></nav>
+      <nav class="fcol" aria-label="The site"><b>The site</b><a href="/work/">Work</a><a href="/services/">Services</a><a href="/tools/">Free site check</a><a href="/about/">About</a></nav>
       <nav class="fcol" aria-label="About David"><b>About David</b><a href="/about/#timeline">Timeline</a><a href="/about/#method">How he works</a><a href="/about/#press">Press kit</a><a href="/how-numbers-are-checked/">Sources</a></nav>
       <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href={GITHUB} target="_blank" rel="noopener">Code on GitHub</a><a href="https://sherwooddigital.org/" target="_blank" rel="noopener">Free help for churches</a></nav>
     </div>
@@ -121,12 +122,7 @@ const graph = [person, website, ...schema];
     var cm=$('copyMail');if(cm){cm.onclick=function(){var b=cm,done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)};
       var pick=function(){var x=document.createRange();x.selectNodeContents($('mailAddr'));var s=getSelection();s.removeAllRanges();s.addRange(x)};
       try{navigator.clipboard.writeText('hello@davidzatara.com').then(done,pick)}catch(e){pick()}}}
-    // Motion layer: sections rise in once as they scroll into view. Off for reduced motion. (Numbers show their real value; no count-up.)
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-      var els=document.querySelectorAll('main .block, main .fgrid3>li, main .svc-tiles2>li, main .pstrip-list>li, main .habit-card, main .la');
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-      els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');io.observe(el)});
-    }
+    // No scroll motion: every section is visible as soon as the page loads (calmer for neurodivergent visitors).
     if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}
     })();
   </script>

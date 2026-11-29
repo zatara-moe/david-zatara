@@ -5,7 +5,7 @@ import Crumbs from '../components/Crumbs.astro';
 import SiteScan from '../components/SiteScan.astro';
 import { SITE } from '../data/site';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Check your site', item: `${SITE.url}/tools/` }] };
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Free site check', item: `${SITE.url}/tools/` }] };
 const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Free website check', description: 'Enter a website address to get accessibility, speed and search scores for its homepage, with the top things to fix.',
   url: `${SITE.url}/tools/`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@id': `${SITE.url}/#david` } };
 const points = [
@@ -17,14 +17,14 @@ const points = [
 ---
 <Base title="Free website check: accessibility, speed and search score · David Zatara" description="Enter your website address and get a free accessibility, speed and search score for your homepage, with the top things to fix in plain words." schema={[crumbs, app]}>
   <div class="wrap">
-    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Check your site', href: '/tools/' }]} />
+    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Free site check', href: '/tools/' }]} />
     <section class="page-head">
       <p class="kick">Free site check</p>
       <h1>How does your website score?</h1>
       <p class="lede">Enter your address and see how your homepage does on accessibility, speed and search, with the top things to fix in plain words.</p>
     </section>
 
-    <section class="block sec-first" aria-label="Check your site">
+    <section class="block sec-first" aria-label="Free site check">
       <SiteScan />
       <ul class="scan-points">{points.map(([t, d]) => <li><b>{t}</b>{d}</li>)}</ul>
     </section>

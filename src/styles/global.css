@@ -2718,3 +2718,86 @@ a.card:hover .go,a.ftile:hover .go,a.ts-card:hover .go,a.svc-tile:hover .go{text
 
 /* Proof strip: the platform name is the part people look for */
 .hero-proof a b{font-weight:700;color:var(--ink)}
+
+/* ===== Easy reading: a real calm mode =====
+   Bigger text, shorter lines, more space, underlined links, and nothing that shifts on hover. */
+.cf-note{margin:4px 0 0;font-size:.82rem;line-height:1.45;color:var(--ink-3);max-width:30ch}
+html.easy{font-size:115%}
+html.easy.t2{font-size:127%}html.easy.t3{font-size:145%}
+html.easy main p,html.easy main li{max-width:62ch}
+html.easy main p a:not(.btn),html.easy main li a:not(.btn),html.easy .go{text-decoration:underline;text-underline-offset:3px}
+html.easy *,html.easy *::before,html.easy *::after{transition:none!important;animation:none!important}
+html.easy .ftile:hover,html.easy a.card:hover,html.easy .svc-tile:hover,html.easy .ts-card:hover,html.easy .hc-link:hover .hc-win,html.easy .ftile:hover .ftile-win{transform:none!important;box-shadow:none}
+html.easy .ftile-win{transform:none}
+html.easy .hero2 h1>span{white-space:normal}
+.plan-rule{margin:0 0 18px;padding:12px 14px;border-radius:var(--r-btn);background:var(--soft);font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.plan-rule i{font-style:normal;font-weight:600;color:var(--ink)}
+
+/* Case study: "In short" summary and "On this page" jump links */
+.cs-short{margin:28px 0 8px;padding:22px 24px;border-radius:var(--rc);background:var(--soft);display:grid;gap:14px}
+.cs-short h2{margin:0;font-size:1.05rem;font-weight:700;color:var(--ink)}
+.cs-short dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}
+.cs-short dt{font-size:.85rem;font-weight:700;color:var(--ink-3);margin-bottom:4px}
+.cs-short dd{margin:0;font-size:1rem;line-height:1.55;color:var(--ink)}
+.cs-toc{padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.cs-toc b{font-size:.85rem;color:var(--ink-3)}
+.cs-toc ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+.cs-toc a{font-size:.95rem;font-weight:600;color:var(--link);display:inline-flex;min-height:32px;align-items:center}
+.cs-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.cs-short dl{grid-template-columns:minmax(0,1fr)}}
+html{scroll-padding-top:110px}
+
+/* ===== Sentence case everywhere (easier for dyslexic readers, who recognise words by their shape) ===== */
+.bio-h b,
+.bmap p,
+.bubble b,
+.cf-l,
+.chapter,
+.ctl-tools-h,
+.ev-fixes small,
+.fmail b,
+.foot nav b,
+.hb-text small,
+.hfig small,
+.la-c b,
+.la-imp,
+.mini small,
+.plan-brief dt,
+.plan-gets b,
+.pp-grid3 small,
+.pp-q,
+.pp-test small,
+.scan-form label,
+.scan-k,
+.shape small,
+.srcwall-h,
+.statc small,
+.svc-facts dt,
+.svc-gets b,
+.svc-label,
+.svc-num,
+.tf-q,
+.tool-tag,
+.tryit small,
+.turn .shift small,
+.tw-group h3,
+.who-card li b,
+.wmt{text-transform:none!important;letter-spacing:0!important}
+
+/* ===== Closing panel: warm and light like the rest of the page, no jump to black ===== */
+.closing{background:var(--card);color:var(--ink);border-radius:var(--rc);box-shadow:inset 0 0 0 1px var(--line)}
+.closing .ci{background:var(--soft)!important}
+.closing-h,.closing-mail h2{color:var(--ink);font-size:clamp(1.5rem,2.2vw,1.9rem)!important;line-height:1.2}
+.closing-yes b{color:var(--ink)}
+.closing-yes p,.closing-mail p{color:var(--ink-2)}
+.closing .ci{background:var(--card);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.closing-mail{border-left-color:var(--line-strong)}
+.closing-addr{color:var(--ink)}
+.closing-addr:hover{color:var(--link)}
+.closing .btn{background:var(--cobalt);color:var(--on-cobalt)}
+.closing .btn:hover{background:var(--cobalt-2);color:var(--on-cobalt)}
+.closing .btn.line{background:color-mix(in srgb,var(--cobalt) 10%,var(--card));color:var(--cobalt-2);box-shadow:none}
+.closing .btn.line:hover{background:color-mix(in srgb,var(--cobalt) 18%,var(--card));color:var(--cobalt-2)}
+:root[data-theme="dark"] .closing .btn.line{color:var(--link)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .closing .btn.line{color:var(--link)}}
+@media (max-width:860px){.closing-mail{border-top-color:var(--line-strong)}}

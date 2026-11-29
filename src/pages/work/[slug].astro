@@ -37,6 +37,8 @@ const built = new Date().toISOString().slice(0, 10);
 const page = { '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#page`, headline: `${p.name} case study`, description, url,
   mainEntityOfPage: url, inLanguage: 'en-US', author: { '@id': `${SITE.url}/#david` }, publisher: { '@id': `${SITE.url}/#david` },
   about: { '@id': `https://${p.domain}/#site` }, dateModified: built, ...(shot ? { image: `${SITE.url}${shot}` } : {}) };
+const first = (t?: string) => { if (!t) return ''; const m = t.match(/^.*?[.!?](\s|$)/); return (m ? m[0] : t).trim(); };
+const short = st ? { problem: first(st.problem ?? p.challenge), built: BRAND[p.slug]?.hard ?? first(st.promise), result: first(ev?.walkaway ?? st.result ?? p.result) } : null;
 const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
 ---
 <Base title={title} description={description} schema={[page, work, crumbs, ...(faq ? [faq] : [])]} image={shot}>
@@ -48,11 +50,22 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <div class="phero-acts"><a class="btn" href={`https://${p.domain}`} target="_blank" rel="noopener">Open {p.name} <Icon name="out" stroke={2} /></a></div>
       {st ? <p class="lede"><span class="hook big">{st.hook}</span>{st.promise}</p> : <p class="lede"><span class="quote-h">“{p.question}”</span><br />{p.summary}</p>}
     </section>
+    {short && (short.problem || short.result) && (
+      <aside class="cs-short" aria-labelledby="h-short">
+        <h2 id="h-short">In short</h2>
+        <dl>
+          {short.problem && <div><dt>The problem</dt><dd>{short.problem}</dd></div>}
+          {short.built && <div><dt>What he built</dt><dd>{short.built}</dd></div>}
+          {short.result && <div><dt>The result</dt><dd>{short.result}</dd></div>}
+        </dl>
+        <nav class="cs-toc" aria-label="On this page" hidden><b>On this page</b><ul data-toc></ul></nav>
+      </aside>
+    )}
     {p.shots?.length ? <Gallery shots={p.shots} name={p.name} color={BRAND[p.slug]?.c} /> : null}
     {st?.video && (
       <section class="cs-sec cs-video" aria-labelledby="h-video" style={BRAND[p.slug] ? `--pc:${BRAND[p.slug].c}` : undefined}>
         <div class="cs-video-text"><h2 id="h-video">{st.video.title}</h2><p>{st.video.text}</p>
-          <button type="button" class="btn line sm" data-vid-toggle aria-pressed="false">Pause</button></div>
+          <button type="button" class="btn line sm" data-vid-toggle>Play video</button></div>
         <div class="cs-video-frame"><video src={st.video.src} poster={st.video.poster} muted loop playsinline preload="metadata" width="540" height="960" aria-label={`${p.name}: ${st.video.title}`} data-vid></video></div>
       </section>
     )}
@@ -107,14 +120,24 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </nav>
   </div>
 <script is:inline>
-  // Product video: plays muted only while on screen; one button pauses it. With reduced motion it waits for a tap.
+  // Product video: waits for a tap (nothing on the page moves on its own). Once playing, it pauses when scrolled away.
   (function () { var v = document.querySelector('[data-vid]'), b = document.querySelector('[data-vid-toggle]'); if (!v || !b) return;
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, user = still ? 'paused' : '';
-    function label() { var p = v.paused; b.textContent = p ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(p)); }
+    var user = 'paused';
+    function label() { var p = v.paused; b.textContent = p ? 'Play video' : 'Pause video'; }
     v.addEventListener('play', label); v.addEventListener('pause', label); label();
     b.addEventListener('click', function () { if (v.paused) { user = ''; v.play().catch(function () {}); } else { user = 'paused'; v.pause(); } });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) {
       if (e.isIntersecting && !user) v.play().catch(function () {}); else if (!e.isIntersecting) v.pause(); }); }, { threshold: 0.4 }).observe(v);
+  })();
+</script>
+<script is:inline>
+  // "On this page": jump links built from the case study's own section headings.
+  (function () { var ul = document.querySelector('[data-toc]'); if (!ul) return;
+    var hs = document.querySelectorAll('main .cs-sec > h2, main .cs-sec h2:first-child'), seen = [];
+    hs.forEach(function (h, i) { if (seen.indexOf(h) > -1 || h.closest('.cs-short')) return; seen.push(h);
+      if (!h.id) h.id = 'sec-' + (i + 1);
+      var li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent.trim(); li.appendChild(a); ul.appendChild(li); });
+    if (ul.children.length > 2) ul.parentNode.hidden = false;
   })();
 </script>
 </Base>
