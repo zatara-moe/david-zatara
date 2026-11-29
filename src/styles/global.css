@@ -2696,3 +2696,25 @@ a.card:hover .go,a.ftile:hover .go,a.ts-card:hover .go,a.svc-tile:hover .go{text
 .hero-avail{display:block}
 .hero-avail .dot{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
 .hero-avail .ha-date{margin-left:6px}
+
+/* ===== Warm neutrals (Nov 2026) =====
+   Warm off-white page and warm charcoal text carry the human side of the brand (light mode only; dark mode is unchanged).
+   Cobalt stays, but only for things you can click. --brand is the signature colour (logo, favicon, press kit). */
+:root{--brand:#1c2541}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#c9d2ec}}
+:root[data-theme="dark"]{--brand:#c9d2ec}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#fbfaf7;--card:#ffffff;--soft:#f4f1ea;--sky:#f4f1ea;--grid:#e7e2d8;--line:#e7e2d8;--edge:#8a8378;--line-strong:#d5cec2;
+  --ink:#1c1916;--ink-2:#46413a;--ink-3:#625b52;--panel:#1c1916;
+  --shadow:0 1px 2px #1c19160a,0 8px 24px #1c19160f;--shadow-h:0 2px 6px #1c191612,0 18px 40px #1c19161f}
+  :root:not([data-theme="dark"]) .ftile-shot{background:color-mix(in srgb,var(--pc) 9%,var(--soft))}}
+:root[data-theme="light"]{
+  --bg:#fbfaf7;--card:#ffffff;--soft:#f4f1ea;--sky:#f4f1ea;--grid:#e7e2d8;--line:#e7e2d8;--edge:#8a8378;--line-strong:#d5cec2;
+  --ink:#1c1916;--ink-2:#46413a;--ink-3:#625b52;--panel:#1c1916;
+  --shadow:0 1px 2px #1c19160a,0 8px 24px #1c19160f;--shadow-h:0 2px 6px #1c191612,0 18px 40px #1c19161f}
+:root[data-theme="light"] .ftile-shot{background:color-mix(in srgb,var(--pc) 9%,var(--soft))}
+/* Decoration is charcoal; blue means "you can press this" */
+.kick::before{background:var(--ink-3)}
+
+/* Proof strip: the platform name is the part people look for */
+.hero-proof a b{font-weight:700;color:var(--ink)}
