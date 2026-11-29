@@ -2619,3 +2619,6 @@ a.card:hover .go,a.ftile:hover .go,a.ts-card:hover .go,a.svc-tile:hover .go{text
 
 /* Six services plus the "not sure" tile */
 .svc-tiles2>li:last-child:nth-child(3n+1){grid-column:1/-1}
+
+/* Phone: the proof row fits on one line */
+@media (max-width:560px){.hero-proof{gap:6px}.hero-proof a{padding:0 10px;font-size:.84rem;gap:6px}.hero-proof .hp-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
