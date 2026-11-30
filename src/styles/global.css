@@ -3017,3 +3017,18 @@ html{scroll-padding-top:110px}
 .hb-case-inline:hover{text-decoration:underline;text-underline-offset:3px}
 /* Start page: Upwork first, then the brief */
 .start-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
+
+/* Hero trust: gold star rating + one client quote under the buttons */
+.hero-trust{margin-top:22px;display:grid;gap:14px;max-width:34rem}
+.ht-rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;color:var(--ink)}
+.ht-rate a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:44px}
+.ht-rate a:hover .ht-txt,.ht-rate a:focus-visible .ht-txt{text-decoration:underline}
+.ht-stars{display:inline-flex;gap:2px}
+.ht-stars svg{width:18px;height:18px;fill:#F5B83D}
+.ht-txt b{font-weight:700}
+.ht-avail{font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.ht-avail .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block}
+.ht-quote{margin:0;padding:2px 0 2px 14px;border-left:3px solid #F5B83D;font-size:15px;line-height:1.5;color:var(--ink)}
+.ht-quote cite{display:block;margin-top:4px;font-style:normal;font-size:13px;color:var(--ink-2)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .ht-stars svg{fill:#D9930F}:root:not([data-theme="dark"]) .ht-quote{border-left-color:#D9930F}}
+:root[data-theme="light"] .ht-stars svg{fill:#D9930F}:root[data-theme="light"] .ht-quote{border-left-color:#D9930F}
