@@ -88,12 +88,11 @@ const steps = [
       </div>
     </div>
   </div>
-  <p class="hb-cap" aria-live="polite"><b data-hb-title>churpie</b> <span data-hb-cap>Group video cards: one link, everyone records, the reel edits itself.</span></p>
+  <p class="hb-cap" aria-live="polite"><b data-hb-title>churpie</b> <span data-hb-cap>Group video cards: one link, everyone records, the reel edits itself.</span> <a class="hb-case-inline" href="/work/churpie/">See how it was built <span aria-hidden="true">→</span></a></p>
   <div class="hb-ctrl">
     <button type="button" class="hb-play" data-hb-play><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor" /></svg><span>Watch it come together</span></button>
     <ol class="hb-steps" aria-label="Steps in the build">{steps.map(([t], i) => <li><button type="button" data-hb-go={i + 1} aria-pressed={i === 3 ? 'true' : 'false'}><span>{i + 1}</span>{t}</button></li>)}</ol>
   </div>
-  <a class="hb-case go" href="/work/churpie/">See how churpie was built <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
 </div>
 <script is:inline define:vars={{ steps }}>
   (function () { var root = document.querySelector('[data-hb]'); if (!root) return;

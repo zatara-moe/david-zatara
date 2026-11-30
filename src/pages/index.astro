@@ -58,7 +58,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
 
     <section class="block" aria-labelledby="h-svc">
       <div class="sec-title"><div><p class="kick">Services</p><h2 class="h3" id="h-svc">What he builds</h2><p class="sub">Build, design, fix or automate. Each one starts with a written plan and a fixed quote, and ends with 30 days of fixes.</p></div><a class="go" href="/services/">All services <Icon name="arrow" stroke={2} /></a></div>
-      <ul class="svc-tiles svc-tiles2">{SERVICES.map((v) => <li><a class="card svc-tile" href={`/services/#${v.id}`}><span class="mi"><Icon name={v.icon} /></span><b>{v.title}</b><span>{v.line}</span><small class="svc-time">{v.time}</small></a></li>)}
+      <ul class="svc-tiles svc-tiles2">{SERVICES.map((v) => <li><a class="card svc-tile" href={`/services/#${v.id}`}><span class="mi"><Icon name={v.icon} /></span><b>{v.title}</b><span>{v.short ?? v.line}</span><small class="svc-time">{v.time}</small></a></li>)}
         <li><a class="svc-tile svc-tile-cta" href="/start/"><b>Not sure which?</b><span>Answer four quick questions and get a written brief to send.</span><span class="go btn line sm">Plan it in a minute <Icon name="arrow" stroke={2} /></span></a></li>
       </ul>
     </section>

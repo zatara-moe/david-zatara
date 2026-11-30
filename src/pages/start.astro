@@ -36,11 +36,24 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <section class="page-head">
       <p class="kick">Start a project</p>
       <h1>Tell David what you need</h1>
-      <p class="lede">Send a few lines and your budget. He reads every message, replies with how he would approach it, and shapes the plan and fixed quote to fit your budget. He works on Mountain Time (Arizona).</p>
+      <p class="lede">Hire him on Upwork, or send a short brief here. Either way, he replies with how he would approach it and a fixed quote shaped to your budget. He works on Mountain Time (Arizona).</p>
     </section>
 
-    <div class="block sec-first"><Planner />
-      <p class="start-upwork"><b>Found David on Upwork?</b> Please hire him there, so your contract and payments stay protected. <a href={UPWORK} target="_blank" rel="noopener">Go to his Upwork profile</a>.</p></div>
+    <section class="start-paths" aria-label="Two ways to start">
+      <div class="card cs-path">
+        <b>Hire on Upwork</b>
+        <p>Good for a specific project. Message him or send an offer on Upwork, with contracts and payments handled there.</p>
+        <a class="btn" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a>
+        {referOn && <p class="refer-note"><b>New to hiring on Upwork?</b> Earn a gift card of up to $200 from Upwork after your first project by signing up through <a href={UPWORK_REFER.url} target="_blank" rel="sponsored noopener">his referral link</a>. David earns the same reward.</p>}
+      </div>
+      <div class="card cs-path">
+        <b>Send a project brief</b>
+        <p>Prefer to start here? Answer a few quick questions below, and the brief writes itself.</p>
+        <a class="btn line" href="#plan">Plan it in a minute <Icon name="arrow" stroke={2} /></a>
+      </div>
+    </section>
+
+    <div class="block sec-first"><Planner /></div>
 
     <h2 class="h3" style="margin-top:48px">Other ways to start</h2>
     <section class="block sec-first start-grid" style="padding-top:16px" aria-label="Other ways to start">
@@ -53,12 +66,6 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <p class="start-alt">Use Gmail or Outlook in your browser? Copy the address and paste it into a new message: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
       <div class="card start-card">
-        <span class="mi"><Icon name="check" /></span>
-        <h2>Hire on Upwork</h2>
-        <p>Prefer to work through Upwork? Contracts, payments and messages all stay there, with Upwork's payment protection.</p>
-        <a class="btn line" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a>
-        {referOn && <p class="refer-note"><b>New to hiring on Upwork?</b> Sign up through <a href={UPWORK_REFER.url} target="_blank" rel="sponsored noopener">his referral link</a> and you can earn a gift card of up to $200 from Upwork after paying for your first project. David earns the same reward. Upwork's terms are on that page.</p>}
-        <hr />
         <span class="mi"><Icon name="eye" /></span>
         <h2>A church or congregation?</h2>
         <p>Free help for churches goes through Sherwood Digital. Tell them what you have, and they'll build it with you at no cost.</p>
