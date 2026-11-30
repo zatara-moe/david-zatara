@@ -6,6 +6,7 @@ import Closing from '../components/Closing.astro';
 import HeroBuild from '../components/HeroBuild.astro';
 import Testimonials from '../components/Testimonials.astro';
 import SiteScan from '../components/SiteScan.astro';
+import AutomationSim from '../components/AutomationSim.astro';
 import { SITE, PROOF, SERVICES, HOME_FEATURED, UPWORK, GITHUB, AVAILABILITY, UPWORK_PROOF } from '../data/site';
 const heroQuote = UPWORK_PROOF.reviews[1];
 const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>';
@@ -43,6 +44,12 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <section class="block home-feat" aria-labelledby="h-feat">
       <div class="sec-title"><div><p class="kick">Work</p><h2 class="h3" id="h-feat">Featured work</h2><p class="sub">Products and websites he designed and built. Open any of them to see the problem, the build and the result.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
       <FeaturedGrid slugs={HOME_FEATURED} />
+    </section>
+
+    <section class="block auto-sec" aria-labelledby="h-auto">
+      <div class="sec-title"><div><p class="kick">Automation</p><h2 class="h3" id="h-auto">Your busywork, automated.</h2><p class="sub">Pick something that happens every week, run it, and approve the step that needs a person.</p></div><a class="go" href="/services/#automations">See what he automates <Icon name="arrow" stroke={2} /></a></div>
+      <AutomationSim />
+      <p class="auto-more">Built for a real client: <a href="/work/integrator/">how payroll, reports and check-ins went from by hand to on schedule</a>.</p>
     </section>
 
     <section class="block said-all" aria-labelledby="h-said">

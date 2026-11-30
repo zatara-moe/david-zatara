@@ -271,7 +271,7 @@ export const PROJECT_KINDS: Record<string, string[]> = {
   'churpie': ['app', 'auto'], 'neighbortable': ['app'], 'numbers-world': ['app'],
   'neighbor-radio': ['site', 'auto'], 'amallana': ['site'], 'mama-lamas-kitchen': ['app'], 'integrator': ['auto'], 'hope-for-americans': ['site'], 'moex': ['site'], 'free-constitution': ['site', 'auto'],
 };
-export const HOME_FEATURED = ["churpie", "neighbortable", "amallana", "integrator"];
+export const HOME_FEATURED = ["churpie", "neighbortable", "amallana", "neighbor-radio"];
 export const PROJECTS: Project[] = [
 {
  "slug": "churpie",

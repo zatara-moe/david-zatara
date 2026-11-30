@@ -1,0 +1,127 @@
+---
+// Live workflow board for the back-office automation card (replaces the static before/after sketch).
+// Tools on the left send data through the automations to finished work on the right.
+// The finished board is the default state, so calm mode, reduced motion and no-JS all show it complete.
+// With motion allowed it plays once when scrolled into view, and again on hover. It never loops.
+const src = [
+  { y: 100, name: 'Bank feed', sub: 'Transactions', icon: 'money' },
+  { y: 250, name: 'Everhour', sub: 'Hours tracked', icon: 'clock' },
+  { y: 400, name: 'Slack', sub: 'Check-in prompts', icon: 'hash' },
+];
+const out = [
+  { y: 100, name: 'P&L report', sub: 'Ready to review' },
+  { y: 250, name: 'Payroll', sub: 'Sent to Gusto' },
+  { y: 400, name: 'Check-ins', sub: 'Posted in Slack' },
+];
+const inP = ['M250 100 C280 100 272 200 300 200', 'M250 250 L300 250', 'M250 400 C280 400 272 300 300 300'];
+const outP = ['M500 200 C528 200 520 100 550 100', 'M500 250 L550 250', 'M500 300 C528 300 520 400 550 400'];
+const log = ['Books updated', 'Hours matched', 'Check-ins sent'];
+---
+<svg class="aw" viewBox="0 0 800 500" role="img" aria-label="Workflow diagram: bank transactions, Everhour hours and Slack check-in prompts run through the automations on schedule, producing a profit and loss report, Gusto payroll and team check-ins posted in Slack.">
+  <defs>
+    <pattern id="awDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1f3a31" /></pattern>
+    <filter id="awGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+  </defs>
+  <rect width="800" height="500" fill="#0c1411" />
+  <rect width="800" height="500" fill="url(#awDots)" />
+  <animate id="awGo" attributeName="opacity" begin="indefinite" dur="0.01s" from="1" to="1" />
+
+  {inP.map((d, i) => <path class="aw-line aw-in" style={`--d:${0.35 + i * 0.12}s`} d={d} pathLength="1" />)}
+  {outP.map((d, i) => <path class="aw-line aw-out" style={`--d:${2.1 + i * 0.12}s`} d={d} pathLength="1" />)}
+
+  {src.map((s, i) => (
+    <g class="aw-node" style={`--d:${i * 0.1}s`}>
+      <rect x="20" y={s.y - 52} width="230" height="104" rx="16" class="aw-card" />
+      <rect x="36" y={s.y - 24} width="48" height="48" rx="12" class="aw-ico" />
+      {s.icon === 'money' && <text x="60" y={s.y + 9} text-anchor="middle" class="aw-glyph">$</text>}
+      {s.icon === 'hash' && <text x="60" y={s.y + 9} text-anchor="middle" class="aw-glyph">#</text>}
+      {s.icon === 'clock' && <g class="aw-clock"><circle cx="60" cy={s.y} r="13" /><path d={`M60 ${s.y - 7} V${s.y} L65 ${s.y + 5}`} /></g>}
+      <text x="98" y={s.y - 4} class="aw-name">{s.name}</text>
+      <text x="98" y={s.y + 24} class="aw-sub">{s.sub}</text>
+    </g>
+  ))}
+
+  <g class="aw-hub">
+    <rect x="300" y="90" width="200" height="320" rx="20" class="aw-hubcard" />
+    <text x="400" y="140" text-anchor="middle" class="aw-name">Automations</text>
+    <g class="aw-chip"><rect x="337" y="158" width="126" height="32" rx="16" /><circle cx="356" cy="174" r="5" class="aw-dot" /><text x="368" y="180" class="aw-chipt">On schedule</text></g>
+    {log.map((l, i) => (
+      <g class="aw-log" style={`--d:${1.55 + i * 0.25}s`}>
+        <path d={`M318 ${238 + i * 55} l6 6 l11 -12`} class="aw-tick" />
+        <text x="344" y={245 + i * 55} class="aw-logt">{l}</text>
+      </g>
+    ))}
+  </g>
+
+  {out.map((o, i) => (
+    <g class="aw-node aw-o" style={`--d:${2.3 + i * 0.1}s`}>
+      <rect x="550" y={o.y - 52} width="230" height="104" rx="16" class="aw-card aw-cardo" />
+      <circle cx="590" cy={o.y} r="20" class="aw-ring" />
+      <g class="aw-check" style={`--d:${3.55 + i * 0.25}s`}><circle cx="590" cy={o.y} r="20" /><path d={`M581 ${o.y} l6 6 l12 -13`} /></g>
+      <text x="624" y={o.y - 4} class="aw-name">{o.name}</text>
+      <text x="624" y={o.y + 24} class="aw-sub aw-subo">{o.sub}</text>
+    </g>
+  ))}
+
+  {[...inP.map((d, i) => [d, 1.0 + i * 0.25]), ...outP.map((d, i) => [d, 2.75 + i * 0.25])].map(([d, t]) => (
+    <circle r="6.5" class="aw-pk" filter="url(#awGlow)" opacity="0">
+      <animateMotion begin={`awGo.begin+${t}s`} dur="0.85s" path={d as string} calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1" />
+      <animate attributeName="opacity" begin={`awGo.begin+${t}s`} dur="0.85s" values="0;1;1;0" keyTimes="0;0.15;0.8;1" />
+    </circle>
+  ))}
+
+</svg>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('svg.aw');
+  const root = document.documentElement;
+  const still = () => root.classList.contains('easy') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (svg) {
+    const go = svg.querySelector<SVGAnimationElement>('#awGo');
+    const play = () => {
+      if (still()) return;
+      svg.classList.remove('aw-play');
+      void svg.getBoundingClientRect();
+      svg.classList.add('aw-play');
+      try { go?.beginElement(); } catch {}
+    };
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { play(); io.disconnect(); } }, { threshold: 0.5 }).observe(svg);
+    let last = 0;
+    svg.closest('.ftile')?.addEventListener('mouseenter', () => { if (Date.now() - last > 5000) { last = Date.now(); play(); } });
+  }
+</script>
+
+<style>
+  .aw { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; font-family: inherit; }
+  .aw-card { fill: #13201b; stroke: #2a4a3f; stroke-width: 1.5; }
+  .aw-cardo { stroke: #3c7a64; }
+  .aw-ico { fill: #1b3a2f; }
+  .aw-glyph { font-size: 26px; font-weight: 700; fill: #7cf0c4; }
+  .aw-clock circle, .aw-clock path { fill: none; stroke: #7cf0c4; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .aw-name { font-size: 25px; font-weight: 700; fill: #eef7f3; }
+  .aw-sub { font-size: 18px; fill: #a9c9bd; }
+  .aw-subo { fill: #7cf0c4; }
+  .aw-hubcard { fill: #0f6e56; stroke: #3fc79a; stroke-width: 1.5; }
+  .aw-chip rect { fill: rgba(0, 0, 0, .25); }
+  .aw-chipt { font-size: 15px; font-weight: 600; fill: #dff8ee; }
+  .aw-dot { fill: #7cf0c4; }
+  .aw-tick { fill: none; stroke: #7cf0c4; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .aw-logt { font-size: 18px; fill: #e6f6ef; }
+  .aw-line { fill: none; stroke: #2f8f70; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .aw-check circle { fill: #19a87a; }
+  .aw-check path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .aw-check { transform-box: fill-box; transform-origin: center; }
+  .aw-pk { fill: #b6ffe4; }
+  .aw-ring { fill: none; stroke: #2f8f70; stroke-width: 2; stroke-dasharray: 4 4; }
+
+  /* Playing: everything starts hidden and arrives in order. Without .aw-play the board is complete. */
+  .aw-play .aw-node, .aw-play .aw-log { animation: awIn .5s cubic-bezier(.2,.7,.2,1) var(--d) both; }
+  .aw-play .aw-line { animation: awDraw .6s ease-out var(--d) both; }
+  .aw-play .aw-check { animation: awPop .45s cubic-bezier(.3,1.6,.5,1) var(--d) both; }
+  .aw-play .aw-hubcard { animation: awPulse 1.2s ease-out 1.2s both; }
+  @keyframes awIn { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes awDraw { from { stroke-dashoffset: 1; } }
+  @keyframes awPop { from { opacity: 0; transform: scale(.3); } }
+  @keyframes awPulse { 0% { stroke-width: 1.5; } 30% { stroke-width: 5; stroke: #7cf0c4; } 100% { stroke-width: 1.5; } }
+  @media (prefers-reduced-motion: reduce) { .aw-play * { animation: none !important; } }
+</style>

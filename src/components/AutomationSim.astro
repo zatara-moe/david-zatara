@@ -1,0 +1,251 @@
+---
+// "Run it yourself": a scripted back-office automation demo for the homepage.
+// Visitors pick a business event, run it, approve the step that needs a person, and see the finished result.
+// Scripted with sample data, no live AI. Nothing moves until the visitor presses Run, and it never loops.
+// Easy mode and reduced motion: Run becomes "Next step", one step per press, with no movement.
+// Without JavaScript the first example shows complete.
+type Sc = { id: string; label: string; trigger: [string, string]; steps: [string, string][]; review: string; approve: string; result: string; manual: string[] };
+const SC: Sc[] = [
+  { id: 'money', label: 'A client pays', trigger: ['A client pays an invoice', 'Stripe'],
+    steps: [['Match the payment to its invoice', 'Invoices'], ['Sort it into the right category', 'Rules'], ['Record it in the books', 'QuickBooks']],
+    review: 'Anything that doesn\'t match the bank waits for a person.', approve: 'Approve entry', result: 'The books, up to date',
+    manual: ['Export the payments', 'Find each invoice', 'Retype every line', 'Pick a category', 'Check it against the bank'] },
+  { id: 'payroll', label: 'Payroll Friday', trigger: ['The pay period closes', 'Everhour'],
+    steps: [['Add up each person\'s hours', 'Everhour'], ['Remind anyone missing a timesheet', 'Slack'], ['Prepare the pay run', 'Gusto']],
+    review: 'Hours are approved before any pay goes out.', approve: 'Approve payroll', result: 'Payroll, ready to run',
+    manual: ['Message everyone for timesheets', 'Chase the late ones', 'Add up hours in a spreadsheet', 'Retype them into payroll'] },
+  { id: 'checkins', label: 'Monday check-ins', trigger: ['Monday morning arrives', 'Schedule'],
+    steps: [['Ask each person for an update', 'Slack'], ['Collect replies and this week\'s numbers', 'Project tool'], ['Write the weekly summary', 'Summary']],
+    review: 'The summary is checked before it posts.', approve: 'Post summary', result: 'Summary posted in Slack',
+    manual: ['Message each person', 'Chase who didn\'t reply', 'Pull numbers from each tool', 'Write the summary by hand'] },
+  { id: 'onboard', label: 'A new client signs', trigger: ['A new client signs the agreement', 'DocuSign'],
+    steps: [['Create the first invoice', 'QuickBooks'], ['Set up the project board', 'Project tool'], ['Draft the welcome email', 'Email']],
+    review: 'Nothing goes to the client until a person reads it.', approve: 'Send email', result: 'Welcome email sent',
+    manual: ['Send the contract', 'Create the invoice', 'Set up the project', 'Write the welcome email', 'Send a booking link'] },
+];
+const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+---
+<div class="asim" data-asim>
+  <div class="asim-pick" role="group" aria-label="Choose an example" hidden>
+    {SC.map((s, i) => <button type="button" data-sc={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>)}
+  </div>
+
+  <div class="asim-stage">
+    {SC.map((s, i) => (
+      <div class="asim-sc" data-sc={s.id} hidden={i !== 0}>
+        <ol class="asim-flow" aria-label={`Steps for: ${s.trigger[0]}`}>
+          <li class="asim-step is-trigger" data-state="done"><span class="asim-dot" set:html={tick} /><span class="asim-txt"><small>When</small><b>{s.trigger[0]}</b></span><span class="asim-tool">{s.trigger[1]}</span></li>
+          {s.steps.map(([t, tool], j) => <li class="asim-step" data-state="done"><span class="asim-dot"><span class="asim-n">{j + 1}</span><span set:html={tick} /></span><span class="asim-txt"><small>Then</small><b>{t}</b></span><span class="asim-tool">{tool}</span></li>)}
+          <li class="asim-step is-review" data-state="done"><span class="asim-dot"><span class="asim-n">!</span><span set:html={tick} /></span><span class="asim-txt"><small>A person checks</small><b>{s.review}</b><button type="button" class="asim-approve" hidden>{s.approve}</button></span></li>
+        </ol>
+
+        <div class="asim-out" data-shown="true">
+          <p class="asim-out-h"><span class="asim-ok" set:html={tick} /> {s.result}</p>
+          <div class="asim-empty" aria-hidden="true">The result appears here</div>
+
+          {s.id === 'money' && (
+            <div class="mock mock-books">
+              <p class="mock-bar"><b>The books</b><span>November</span></p>
+              <table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="r">Amount</th></tr></thead>
+                <tbody>
+                  <tr class="old"><td>Nov 28</td><td>Software subscription</td><td>Tools</td><td class="r">−$49.00</td></tr>
+                  <tr class="old"><td>Nov 29</td><td>Payment, Studio client</td><td>Design revenue</td><td class="r">+$800.00</td></tr>
+                  <tr class="new"><td>Nov 30</td><td>Payment, invoice #1042</td><td>Design revenue</td><td class="r">+$1,250.00</td></tr>
+                </tbody></table>
+              <p class="mock-foot"><span class="pill ok">Matched to bank</span><span>Profit and loss updated</span></p>
+            </div>
+          )}
+          {s.id === 'payroll' && (
+            <div class="mock mock-pay">
+              <p class="mock-bar"><b>Pay run</b><span>Nov 16 to 30</span></p>
+              <ul><li><span>Ana R.</span><span>76.5 hrs</span></li><li><span>Ben T.</span><span>80 hrs</span></li><li><span>Cy M.</span><span>64 hrs</span></li></ul>
+              <p class="mock-foot"><span class="pill ok">Hours approved</span><span>Ready to run in Gusto</span></p>
+            </div>
+          )}
+          {s.id === 'checkins' && (
+            <div class="mock mock-slack">
+              <p class="mock-bar"><b># team</b><span>Monday 9:30</span></p>
+              <div class="msg"><span class="ava" aria-hidden="true">✓</span><div><p class="sl-who">Check-in bot</p>
+                <p><b>Weekly summary:</b> 6 of 6 people replied.</p>
+                <ul><li>Shipped: the new pricing page and two client fixes</li><li>This week: launch prep for the spring campaign</li><li>Blocked: waiting on copy from one client</li></ul></div></div>
+            </div>
+          )}
+          {s.id === 'onboard' && (
+            <div class="mock mock-mail">
+              <p class="mock-bar"><b>Welcome aboard: what happens next</b><span>To: new client</span></p>
+              <p>Hi Jordan, thanks for signing. Here is everything for a smooth start:</p>
+              <ul><li>Your project board is ready to view</li><li>Invoice #1043 is attached</li><li><u>Book your kickoff call</u></li></ul>
+              <p class="mock-foot"><span class="pill ok">Read and sent</span><span>Logged in the CRM</span></p>
+            </div>
+          )}
+        </div>
+
+        <p class="asim-manual"><b>By hand:</b> {s.manual.length} steps ({s.manual.join(', ').toLowerCase()}). <b>Automated:</b> one approval.</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="asim-bar" hidden>
+    <button type="button" class="btn asim-run">Run it</button>
+    <span class="asim-note">Sample data. A scripted example of the kind of automation David builds.</span>
+  </div>
+  <p class="sr-only" aria-live="polite" data-say></p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-asim]');
+  if (root) {
+    const html = document.documentElement;
+    const still = () => html.classList.contains('easy') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const say = root.querySelector<HTMLElement>('[data-say]')!;
+    const runBtn = root.querySelector<HTMLButtonElement>('.asim-run')!;
+    const picks = [...root.querySelectorAll<HTMLButtonElement>('.asim-pick button')];
+    root.querySelector('.asim-pick')!.removeAttribute('hidden');
+    root.querySelector('.asim-bar')!.removeAttribute('hidden');
+    root.classList.add('is-js');
+
+    let sc: HTMLElement, steps: HTMLElement[], out: HTMLElement, approve: HTMLButtonElement;
+    let at = -1, timer = 0, phase: 'idle' | 'run' | 'review' | 'done' = 'idle';
+    const label = () => { runBtn.textContent = phase === 'done' ? 'Run it again' : still() && phase === 'run' ? 'Next step' : 'Run it'; runBtn.disabled = phase === 'review' || (phase === 'run' && !still()); };
+
+    const reset = () => {
+      clearTimeout(timer); at = -1; phase = 'idle';
+      steps.forEach((s) => (s.dataset.state = 'wait'));
+      out.dataset.shown = 'false'; approve.hidden = true; root.dataset.phase = 'idle'; label();
+    };
+    const select = (id: string) => {
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sc === id)));
+      root.querySelectorAll<HTMLElement>('.asim-sc').forEach((el) => (el.hidden = el.dataset.sc !== id));
+      sc = root.querySelector<HTMLElement>(`.asim-sc[data-sc="${id}"]`)!;
+      steps = [...sc.querySelectorAll<HTMLElement>('.asim-step')];
+      out = sc.querySelector<HTMLElement>('.asim-out')!;
+      approve = sc.querySelector<HTMLButtonElement>('.asim-approve')!;
+      reset();
+    };
+    const text = (el: HTMLElement) => el.querySelector('b')?.textContent ?? '';
+    const advance = () => {
+      if (at >= 0) steps[at].dataset.state = 'done';
+      at++;
+      const s = steps[at];
+      if (s.classList.contains('is-review')) {
+        phase = 'review'; root.dataset.phase = 'review'; s.dataset.state = 'review'; approve.hidden = false; label();
+        say.textContent = `Waiting for a person. ${text(s)} Press ${approve.textContent}.`;
+        approve.focus({ preventScroll: true });
+        return;
+      }
+      s.dataset.state = 'run';
+      say.textContent = text(s);
+      if (!still()) timer = window.setTimeout(advance, at === 0 ? 650 : 900);
+      label();
+    };
+    const run = () => {
+      if (phase === 'run' && still()) return advance();
+      if (phase !== 'idle') reset();
+      phase = 'run'; root.dataset.phase = 'run'; label(); advance();
+    };
+    const finish = () => {
+      steps[at].dataset.state = 'done'; approve.hidden = true;
+      phase = 'done'; root.dataset.phase = 'done'; out.dataset.shown = 'true'; label();
+      say.textContent = `Done. ${sc.querySelector('.asim-out-h')?.textContent?.trim()}.`;
+      runBtn.focus({ preventScroll: true });
+      const box = out.getBoundingClientRect();
+      if (box.bottom > innerHeight || box.top < 0) out.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
+    };
+
+    runBtn.addEventListener('click', run);
+    root.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('.asim-approve')) finish(); });
+    picks.forEach((b) => b.addEventListener('click', () => select(b.dataset.sc!)));
+    select(picks[0].dataset.sc!);
+  }
+</script>
+
+<style>
+  .asim { background: #0c1411; background-image: radial-gradient(#1f3a31 1.2px, transparent 1.3px); background-size: 22px 22px; border-radius: var(--rc, 16px); padding: clamp(16px, 3vw, 28px); color: #eef7f3; }
+  .asim-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .asim-pick button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #2f5c4d; background: #13201b; color: #dff8ee; font: inherit; font-weight: 600; cursor: pointer; }
+  .asim-pick button:hover { border-color: #3fc79a; }
+  .asim-pick button[aria-pressed="true"] { background: #7cf0c4; border-color: #7cf0c4; color: #0c1411; }
+  .asim-pick button:focus-visible, .asim-approve:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+  .asim-sc:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .asim-manual { grid-column: 1 / -1; margin: 0; font-size: .92rem; line-height: 1.5; color: #a9c9bd; }
+  .asim-manual b { color: #eef7f3; }
+
+  .asim-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .asim-step { position: relative; display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: start; padding: 0 0 18px; }
+  .asim-step:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: #24453a; }
+  .asim-step:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 36px; width: 2px; height: calc(100% - 36px); background: #7cf0c4; transform-origin: top; transform: scaleY(1); transition: transform .5s var(--ease, ease); box-shadow: 0 0 8px #7cf0c4; }
+  .asim-step[data-state="wait"]::after, .asim-step[data-state="run"]::after, .asim-step[data-state="review"]::after { transform: scaleY(0); }
+  .asim-dot { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed #2f8f70; color: #7cf0c4; font-weight: 700; font-size: .9rem; position: relative; transition: background .3s, border-color .3s; }
+  .asim-dot > * { grid-area: 1 / 1; }
+  .asim-dot :global(svg) { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); transition: opacity .25s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .asim-step[data-state="done"] .asim-dot { background: #19a87a; border: 2px solid #19a87a; color: #fff; }
+  .asim-step[data-state="done"] .asim-dot :global(svg) { opacity: 1; transform: none; }
+  .asim-step[data-state="done"] .asim-n { opacity: 0; }
+  .asim-step[data-state="run"] .asim-dot { border-style: solid; border-color: #7cf0c4; box-shadow: 0 0 0 0 rgba(124, 240, 196, .6); animation: asimPulse 1s ease-out infinite; }
+  .asim-step[data-state="review"] .asim-dot { border-style: solid; border-color: #f5b83d; color: #f5b83d; animation: asimPulseGold 1.2s ease-out infinite; }
+  .asim-step.is-trigger .asim-dot { border-style: solid; }
+  @keyframes asimPulse { to { box-shadow: 0 0 0 10px rgba(124, 240, 196, 0); } }
+  @keyframes asimPulseGold { 0% { box-shadow: 0 0 0 0 rgba(245, 184, 61, .6); } 100% { box-shadow: 0 0 0 12px rgba(245, 184, 61, 0); } }
+  .asim-txt { display: grid; gap: 2px; padding-top: 1px; }
+  .asim-txt small { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8fb3a6; }
+  .asim-txt b { font-weight: 600; line-height: 1.35; }
+  .asim-step[data-state="wait"] .asim-txt, .asim-step[data-state="wait"] .asim-tool { opacity: .55; }
+  .asim-tool { font-size: .78rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #1b3a2f; color: #bff5df; white-space: nowrap; margin-top: 2px; }
+  .asim-step.is-review .asim-txt small { color: #f5b83d; }
+  .asim-approve { justify-self: start; margin-top: 10px; min-height: 44px; padding: 0 20px; border-radius: var(--r-btn, 8px); border: 0; background: #f5b83d; color: #1c1406; font: inherit; font-weight: 700; cursor: pointer; animation: asimIn .35s var(--ease, ease) both; }
+  .asim-approve:hover { background: #ffc85a; }
+  .asim-approve[hidden], .asim-pick[hidden], .asim-bar[hidden] { display: none; }
+
+  .asim-out { position: relative; background: #13201b; border: 1.5px solid #2a4a3f; border-radius: 14px; padding: 16px; min-height: 260px; }
+  .asim-out-h { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-weight: 700; }
+  .asim-ok { width: 26px; height: 26px; border-radius: 50%; background: #19a87a; display: grid; place-items: center; }
+  .asim-ok :global(svg) { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .asim-empty { display: none; }
+  .asim-out[data-shown="false"] > :not(.asim-empty) { display: none; }
+  .asim-out[data-shown="false"] .asim-empty { display: grid; place-items: center; position: absolute; inset: 16px; border: 2px dashed #24453a; border-radius: 10px; color: #6f8f84; font-size: .95rem; }
+  .asim-out[data-shown="true"] .mock { animation: asimIn .5s var(--ease, ease) both; }
+  .asim-out[data-shown="true"] .asim-out-h { animation: asimIn .4s var(--ease, ease) both; }
+  @keyframes asimIn { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+  .mock { background: #fff; color: #1c1916; border-radius: 10px; padding: 14px; font-size: .88rem; line-height: 1.45; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+  .mock-bar { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #ece8e0; }
+  .mock-bar span { color: #6b655c; font-size: .8rem; }
+  .mock table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+  .mock th { text-align: left; font-weight: 600; color: #6b655c; padding: 4px 6px; }
+  .mock td { padding: 6px; border-top: 1px solid #f1eee8; }
+  .mock .r { text-align: right; white-space: nowrap; }
+  .mock tr.old td { color: #8a8378; }
+  .mock tr.new td { background: #e6f7f0; font-weight: 600; }
+  .asim-out[data-shown="true"] tr.new td { animation: asimRow 1.4s ease-out .3s both; }
+  @keyframes asimRow { from { background: #b8f0d9; } }
+  .mock ul { margin: 6px 0 0; padding-left: 18px; }
+  .mock-pay ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+  .mock-pay li { display: flex; justify-content: space-between; padding: 6px 8px; background: #f7f5f0; border-radius: 6px; }
+  .mock-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; margin: 12px 0 0; font-size: .8rem; color: #6b655c; }
+  .pill.ok { background: #e1f5ee; color: #0b5a45; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .mock-slack .msg { display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
+  .mock-slack .ava { width: 34px; height: 34px; border-radius: 8px; background: #0f6e56; color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .mock-slack p { margin: 0 0 4px; }
+  .mock-slack .sl-who { font-weight: 700; }
+  .mock-mail p { margin: 0 0 6px; }
+
+  .asim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+  .asim-run { background: #7cf0c4; color: #0c1411; }
+  .asim-run:hover { background: #a6f6d8; }
+  .asim-run:disabled { opacity: .5; cursor: default; }
+  .asim-note { font-size: .85rem; color: #8fb3a6; }
+
+  @media (max-width: 760px) {
+    .asim { display: flex; flex-direction: column; }
+    .asim-bar { order: -1; margin: 0 0 20px; }
+    .asim-pick { order: -2; margin-bottom: 14px; }
+    .asim-pick button { min-height: 40px; padding: 0 13px; font-size: .92rem; }
+    .asim-step { padding-bottom: 14px; }
+    .asim-sc:not([hidden]) { grid-template-columns: 1fr; }
+    .asim-step { grid-template-columns: 36px 1fr; }
+    .asim-tool { grid-column: 2; justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .asim *, .asim *::after { animation: none !important; transition: none !important; } }
+  :global(html.easy) .asim *, :global(html.easy) .asim *::after { animation: none !important; transition: none !important; }
+</style>

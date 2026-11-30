@@ -3032,3 +3032,6 @@ html{scroll-padding-top:110px}
 .ht-quote cite{display:block;margin-top:4px;font-style:normal;font-size:13px;color:var(--ink-2)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .ht-stars svg{fill:#D9930F}:root:not([data-theme="dark"]) .ht-quote{border-left-color:#D9930F}}
 :root[data-theme="light"] .ht-stars svg{fill:#D9930F}:root[data-theme="light"] .ht-quote{border-left-color:#D9930F}
+
+/* Homepage automation section */
+.auto-more{margin:14px 0 0;font-size:.95rem;color:var(--ink-2)}

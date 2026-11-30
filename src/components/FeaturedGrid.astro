@@ -4,6 +4,7 @@
 // The whole card opens the case study (stretched link); "Open live site" sits above it as its own link.
 import Icon from './Icon.astro';
 import SiteIcon from './SiteIcon.astro';
+import AutomationLive from './AutomationLive.astro';
 import { PROJECTS, FEATURED, STORY, BRAND, PROJECT_TOOLS, PROJECT_KINDS, KINDS, ROLE_ALL } from '../data/site';
 interface Props { slugs?: string[] }
 const { slugs = FEATURED } = Astro.props;
@@ -14,7 +15,8 @@ const kindName = (slug: string) => { const k = (PROJECT_KINDS[slug] || [])[0]; c
 <ul class={`fgrid3${odd ? ' odd' : ''}`}>{shown.map((p) => { const b = BRAND[p.slug]; const sm = p.shots?.[0]?.src.replace('/shots/', '/shots/sm/'); const kind = kindName(p.slug); return (
   <li data-tools={(PROJECT_TOOLS[p.slug] || []).join(' ')} data-kinds={(PROJECT_KINDS[p.slug] || []).join(' ')}><article class="ftile" style={b ? `--pc:${b.c};--pt:${b.t}` : undefined}>
     {!p.shots?.[0] && <span class="ftile-shot ftile-noshot" aria-hidden="true"><span class="ftile-win"><span class="ftile-bar"><i></i><i></i><i></i><small>{p.domain}</small></span><span class="noshot-in"><SiteIcon src={p.icon} size={96} /><b>{b?.tag ?? p.name}</b></span></span></span>}
-    {p.shots?.[0] && <span class="ftile-shot"><span class="ftile-win"><span class="ftile-bar" aria-hidden="true"><i></i><i></i><i></i><small>{p.domain || "Before and after"}</small></span><img src={sm} srcset={`${sm} 800w, ${p.shots[0].src} 1600w`} sizes="(max-width: 760px) 100vw, 50vw" alt={p.shots[0].alt} width="800" height="500" loading="lazy" decoding="async" /></span></span>}
+    {p.slug === 'integrator' && <span class="ftile-shot"><span class="ftile-win"><span class="ftile-bar" aria-hidden="true"><i></i><i></i><i></i><small>Back office · runs on schedule</small></span><AutomationLive /></span></span>}
+    {p.shots?.[0] && p.slug !== 'integrator' && <span class="ftile-shot"><span class="ftile-win"><span class="ftile-bar" aria-hidden="true"><i></i><i></i><i></i><small>{p.domain || "Before and after"}</small></span><img src={sm} srcset={`${sm} 800w, ${p.shots[0].src} 1600w`} sizes="(max-width: 760px) 100vw, 50vw" alt={p.shots[0].alt} width="800" height="500" loading="lazy" decoding="async" /></span></span>}
     <div class="ftile-body">
       <p class="ftile-tags">{kind && <span class="ftag">{kind}</span>}{b?.private ? <span class="ftag private">Client work</span> : <span class="ftag live"><span class="ldot" aria-hidden="true"></span>Live</span>}</p>
       <h3 class="bname"><SiteIcon src={p.icon} size={40} /><span><b>{p.name}</b><small>{p.domain || "Private client project"}</small></span></h3>
