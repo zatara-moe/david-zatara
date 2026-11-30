@@ -4,21 +4,22 @@
 // Scripted with sample data, no live AI. Nothing moves until the visitor presses Run, and it never loops.
 // Picking an example runs it. Easy mode and reduced motion: one step per press of "Next step", with no movement.
 // Without JavaScript the first example shows complete.
-type Sc = { id: string; label: string; trigger: [string, string]; steps: [string, string][]; review: string; ask: string; approve: string; result: string; manual: string[] };
+import Icon from './Icon.astro';
+type Sc = { id: string; icons: string[]; label: string; trigger: [string, string]; steps: [string, string][]; review: string; ask: string; approve: string; result: string; manual: string[] };
 const SC: Sc[] = [
-  { id: 'money', label: 'A client pays', trigger: ['A client pays an invoice', 'Stripe'],
+  { id: 'money', icons: ['lu-card', 'lu-link', 'lu-tags', 'lu-book'], label: 'A client pays', trigger: ['A client pays an invoice', 'Stripe'],
     steps: [['Match the payment to its invoice', 'Invoices'], ['Sort it into the right category', 'Rules'], ['Record it in the books', 'QuickBooks']],
     review: 'Anything that doesn\'t match the bank waits for a person.', ask: 'Your turn: check the entry', approve: 'Approve entry', result: 'The books, up to date',
     manual: ['Export the payments', 'Find each invoice', 'Retype every line', 'Pick a category', 'Check it against the bank'] },
-  { id: 'payroll', label: 'Payroll Friday', trigger: ['The pay period closes', 'Everhour'],
+  { id: 'payroll', icons: ['lu-calclock', 'lu-clock', 'lu-bell', 'lu-wallet'], label: 'Payroll Friday', trigger: ['The pay period closes', 'Everhour'],
     steps: [['Add up each person\'s hours', 'Everhour'], ['Remind anyone missing a timesheet', 'Slack'], ['Prepare the pay run', 'Gusto']],
     review: 'Hours are approved before any pay goes out.', ask: 'Your turn: check the hours', approve: 'Approve payroll', result: 'Payroll, ready to run',
     manual: ['Message everyone for timesheets', 'Chase the late ones', 'Add up hours in a spreadsheet', 'Retype them into payroll'] },
-  { id: 'checkins', label: 'Monday check-ins', trigger: ['Monday morning arrives', 'Schedule'],
+  { id: 'checkins', icons: ['lu-calclock', 'lu-bell', 'lu-message', 'lu-listchecks'], label: 'Monday check-ins', trigger: ['Monday morning arrives', 'Schedule'],
     steps: [['Ask each person for an update', 'Slack'], ['Collect replies and this week\'s numbers', 'Project tool'], ['Write the weekly summary', 'Summary']],
     review: 'The summary is checked before it posts.', ask: 'Your turn: read the summary', approve: 'Post summary', result: 'Summary posted in Slack',
     manual: ['Message each person', 'Chase who didn\'t reply', 'Pull numbers from each tool', 'Write the summary by hand'] },
-  { id: 'onboard', label: 'A new client signs', trigger: ['A new client signs the agreement', 'DocuSign'],
+  { id: 'onboard', icons: ['lu-signature', 'lu-wallet', 'lu-folderplus', 'lu-mail'], label: 'A new client signs', trigger: ['A new client signs the agreement', 'DocuSign'],
     steps: [['Create the first invoice', 'QuickBooks'], ['Set up the project board', 'Project tool'], ['Draft the welcome email', 'Email']],
     review: 'Nothing goes to the client until a person reads it.', ask: 'Your turn: read the email', approve: 'Send email', result: 'Welcome email sent',
     manual: ['Send the contract', 'Create the invoice', 'Set up the project', 'Write the welcome email', 'Send a booking link'] },
@@ -26,6 +27,7 @@ const SC: Sc[] = [
 const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 ---
 <div class="asim" data-asim data-phase="done">
+  <span class="asim-glow" aria-hidden="true"></span>
   <div class="asim-pick" role="group" aria-label="Choose an example to run" hidden>
     {SC.map((s) => <button type="button" data-sc={s.id} aria-pressed="false">{s.label}</button>)}
   </div>
@@ -35,14 +37,14 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
     {SC.map((s, i) => (
       <div class="asim-sc" data-sc={s.id} hidden={i !== 0}>
         <ol class="asim-flow" aria-label={`Steps for: ${s.trigger[0]}`}>
-          <li class="asim-step is-trigger" data-state="done"><span class="asim-dot" set:html={tick} /><span class="asim-txt"><small>When</small><b>{s.trigger[0]}</b><span class="asim-tool">{s.trigger[1]}</span></span></li>
-          {s.steps.map(([t, tool], j) => <li class="asim-step" data-state="done"><span class="asim-dot"><span class="asim-n">{j + 1}</span><span set:html={tick} /></span><span class="asim-txt"><small>Then</small><b>{t}</b><span class="asim-tool">{tool}</span></span></li>)}
-          <li class="asim-step is-review" data-state="done"><span class="asim-dot"><span class="asim-n">!</span><span set:html={tick} /></span><span class="asim-txt"><small>A person checks</small><b>{s.review}</b><span class="asim-ask">{s.ask}</span><button type="button" class="asim-approve" hidden>{s.approve}</button></span></li>
+          <li class="asim-step is-trigger" data-state="done"><span class="asim-dot"><Icon name={s.icons[0]} /><span class="asim-badge" set:html={tick} /></span><span class="asim-txt"><small>When</small><b>{s.trigger[0]}</b><span class="asim-tool">{s.trigger[1]}</span></span></li>
+          {s.steps.map(([t, tool], j) => <li class="asim-step" data-state="done"><span class="asim-dot"><Icon name={s.icons[j + 1]} /><span class="asim-badge" set:html={tick} /></span><span class="asim-txt"><small>Then</small><b>{t}</b><span class="asim-tool">{tool}</span></span></li>)}
+          <li class="asim-step is-review" data-state="done"><span class="asim-dot"><Icon name="lu-usercheck" /><span class="asim-badge" set:html={tick} /></span><span class="asim-txt"><small>A person checks</small><b>{s.review}</b><span class="asim-ask">{s.ask}</span><button type="button" class="asim-approve" hidden>{s.approve}</button></span></li>
         </ol>
 
         <div class="asim-out" data-shown="true">
           <p class="asim-out-h"><span class="asim-ok" set:html={tick} /> {s.result}</p>
-          <p class="asim-ghost-l" aria-hidden="true">The result appears here</p>
+          <div class="asim-skel" aria-hidden="true"><p>The result lands here</p><i></i><i></i><i></i><i></i></div>
           {s.id === 'money' && (
             <div class="mock mock-books">
               <p class="mock-bar"><b>The books</b><span>November</span></p>
@@ -130,18 +132,24 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
       approve = sc.querySelector<HTMLButtonElement>('.asim-approve')!;
       reset();
     };
+    const glowTo = (step: HTMLElement) => {
+      const d = step.querySelector('.asim-dot')!.getBoundingClientRect(), r = root.getBoundingClientRect();
+      root.style.setProperty('--gx', `${d.left - r.left + d.width / 2}px`);
+      root.style.setProperty('--gy', `${d.top - r.top + d.height / 2}px`);
+    };
     const text = (el: HTMLElement) => el.querySelector('b')?.textContent ?? '';
     const advance = () => {
       if (at >= 0) steps[at].dataset.state = 'done';
       at++;
       const s = steps[at];
       if (s.classList.contains('is-review')) {
-        s.dataset.state = 'review'; approve.hidden = false; setPhase('review');
+        s.dataset.state = 'review'; glowTo(s); approve.hidden = false; setPhase('review');
         say.textContent = `${s.querySelector('.asim-ask')?.textContent}. ${text(s)} Press ${approve.textContent}.`;
         approve.focus({ preventScroll: true });
         return;
       }
       s.dataset.state = 'run';
+      glowTo(s);
       say.textContent = text(s);
       if (!still()) timer = window.setTimeout(advance, at === 0 ? 450 : 620);
     };
@@ -165,64 +173,81 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
 </script>
 
 <style>
-  .asim { --g: 16px; background: #0f1a16; background-image: radial-gradient(#1f3a31 1.2px, transparent 1.3px); background-size: 22px 22px; border: 1px solid #24453a; box-shadow: inset 0 1px 0 rgba(124, 240, 196, .10), 0 0 0 1px rgba(0, 0, 0, .3), 0 18px 50px rgba(0, 0, 0, .25); border-radius: var(--rc, 16px); padding: clamp(16px, 3vw, 30px); color: #eef7f3; }
+  @property --gx { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  @property --gy { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  /* Brand: cobalt = moving, green = done, gold = a person. The dot grid echoes the logo. */
+  .asim { --g: 16px; --mv: #4a70ff; --mv-soft: rgba(74, 112, 255, .16); --ok: #19a87a; --gold: #f5b83d; --tx: #e8ebf2; --mute: #9aa3b5; --line: #262c3a;
+    position: relative; isolation: isolate; overflow: hidden; background: #111418; background-image: radial-gradient(rgba(74, 112, 255, .16) 1.3px, transparent 1.4px); background-size: 20px 20px;
+    border: 1px solid rgba(74, 112, 255, .28); box-shadow: inset 0 1px 0 rgba(143, 168, 255, .12), 0 18px 50px rgba(13, 15, 18, .28); border-radius: var(--rc, 16px); padding: clamp(16px, 3vw, 30px); color: var(--tx); }
+  /* Dots wake up around the running step */
+  .asim-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s, --gx .55s var(--ease, ease), --gy .55s var(--ease, ease);
+    background-image: radial-gradient(rgba(143, 168, 255, .9) 1.4px, transparent 1.5px); background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(circle 150px at var(--gx) var(--gy), #000, transparent 75%); mask-image: radial-gradient(circle 150px at var(--gx) var(--gy), #000, transparent 75%); }
+  .asim[data-phase="run"] .asim-glow { opacity: .55; }
+  .asim[data-phase="review"] .asim-glow { opacity: .35; }
+
   .asim-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .asim-pick button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #2f5c4d; background: #13201b; color: #dff8ee; font: inherit; font-weight: 600; cursor: pointer; }
-  .asim-pick button:hover { border-color: #3fc79a; }
-  .asim-pick button[aria-pressed="true"] { background: #7cf0c4; border-color: #7cf0c4; color: #0c1411; }
+  .asim-pick button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #333a4d; background: #161a22; color: var(--tx); font: inherit; font-weight: 600; cursor: pointer; }
+  .asim-pick button:hover { border-color: var(--mv); }
+  .asim-pick button[aria-pressed="true"] { background: #2f5bff; border-color: #2f5bff; color: #fff; }
   .asim-pick button:focus-visible, .asim-approve:focus-visible, .asim-cta:focus-visible, .asim-run:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .asim-hint { margin: 0 0 18px; font-size: .95rem; color: #a9c9bd; }
+  .asim-hint { margin: 0 0 18px; font-size: .95rem; color: var(--mute); }
   .asim-stage { margin-top: 20px; }
   .asim-hint:not([hidden]) + .asim-stage { margin-top: 0; }
 
-  /* Steps: a row on wide screens, a timeline on narrow ones */
   .asim-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--g); }
   .asim-step { position: relative; display: grid; gap: 12px; align-content: start; transition: opacity .3s; }
-  .asim-step:not(:last-child)::before, .asim-step:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: 40px; height: 2px; width: calc(100% + var(--g) - 44px); background: #24453a; }
-  .asim-step:not(:last-child)::after { background: #7cf0c4; box-shadow: 0 0 8px #7cf0c4; transform-origin: left; transform: scaleX(1); transition: transform .45s var(--ease, ease); }
+  .asim-step:not(:last-child)::before, .asim-step:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 48px; height: 2px; width: calc(100% + var(--g) - 52px); background: var(--line); }
+  .asim-step:not(:last-child)::after { background: var(--mv); box-shadow: 0 0 10px var(--mv); transform-origin: left; transform: scaleX(1); transition: transform .45s var(--ease, ease); }
   .asim-step[data-state="wait"]::after, .asim-step[data-state="run"]::after, .asim-step[data-state="review"]::after { transform: scaleX(0); }
-  /* The line keeps going: from the check step down into the result */
-  .is-review::after { content: ""; position: absolute; left: 17px; top: calc(100% + 4px); bottom: -28px; width: 2px; background: #24453a; }
-  .is-review::before { content: ""; position: absolute; left: 17px; top: calc(100% + 4px); bottom: -28px; width: 2px; z-index: 1; background: #7cf0c4; box-shadow: 0 0 8px #7cf0c4; transform-origin: top; transform: scaleY(1); transition: transform .45s var(--ease, ease); }
+  .is-review::after { content: ""; position: absolute; left: 21px; top: calc(100% + 4px); bottom: -28px; width: 2px; background: var(--line); }
+  .is-review::before { content: ""; position: absolute; left: 21px; top: calc(100% + 4px); bottom: -28px; width: 2px; z-index: 1; background: var(--mv); box-shadow: 0 0 10px var(--mv); transform-origin: top; transform: scaleY(1); transition: transform .45s var(--ease, ease); }
   .is-review[data-state="wait"]::before, .is-review[data-state="run"]::before, .is-review[data-state="review"]::before { transform: scaleY(0); }
 
-  .asim-dot { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed #2f8f70; color: #7cf0c4; font-weight: 700; font-size: .9rem; background: #0f1a16; position: relative; z-index: 2; transition: background .3s, border-color .3s; }
-  .asim-dot > * { grid-area: 1 / 1; }
-  .asim-dot :global(svg) { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); transition: opacity .25s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
-  .asim-step[data-state="done"] .asim-dot { background: #19a87a; border: 2px solid #19a87a; color: #fff; }
-  .asim-step[data-state="done"] .asim-dot :global(svg) { opacity: 1; transform: none; }
-  .asim-step[data-state="done"] .asim-n { opacity: 0; }
-  .asim-step[data-state="run"] .asim-dot { border-style: solid; border-color: #7cf0c4; animation: asimPulse .9s ease-out infinite; }
-  .asim-step[data-state="review"] .asim-dot { border-style: solid; border-color: #f5b83d; color: #f5b83d; animation: asimPulseGold 1.2s ease-out infinite; }
-  .asim-step.is-trigger .asim-dot { border-style: solid; }
-  @keyframes asimPulse { 0% { box-shadow: 0 0 0 0 rgba(124, 240, 196, .6); } 100% { box-shadow: 0 0 0 10px rgba(124, 240, 196, 0); } }
+  /* Step dots carry their icon: outlined waiting, cobalt running, cobalt with a green check when done */
+  .asim-dot { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px dashed #3b4560; color: #8fa8ff; background: #111418; position: relative; z-index: 2; transition: background .3s, border-color .3s, color .3s; }
+  .asim-dot > :global(svg) { width: 20px; height: 20px; }
+  .asim-badge { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); border: 2px solid #111418; display: grid; place-items: center; opacity: 0; transform: scale(.3); transition: opacity .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .asim-badge :global(svg) { width: 11px; height: 11px; fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+  .asim-step[data-state="run"] .asim-dot { border: 1.5px solid var(--mv); background: rgba(47, 91, 255, .22); color: #fff; animation: asimPulse .9s ease-out infinite; }
+  .asim-step[data-state="done"] .asim-dot { border: 1.5px solid #2f5bff; background: #2f5bff; color: #fff; }
+  .asim-step[data-state="done"] .asim-badge { opacity: 1; transform: none; }
+  .asim-step[data-state="review"] .asim-dot { border: 1.5px solid var(--gold); background: rgba(245, 184, 61, .14); color: var(--gold); animation: asimPulseGold 1.2s ease-out infinite; }
+  .is-review[data-state="done"] .asim-dot { background: #3a2f12; border-color: var(--gold); color: var(--gold); }
+  @keyframes asimPulse { 0% { box-shadow: 0 0 0 0 rgba(74, 112, 255, .6); } 100% { box-shadow: 0 0 0 12px rgba(74, 112, 255, 0); } }
   @keyframes asimPulseGold { 0% { box-shadow: 0 0 0 0 rgba(245, 184, 61, .6); } 100% { box-shadow: 0 0 0 12px rgba(245, 184, 61, 0); } }
+
   .asim-txt { display: grid; gap: 4px; justify-items: start; }
-  .asim-txt small { font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8fb3a6; }
+  .asim-txt small { font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
   .asim-txt b { font-weight: 600; line-height: 1.35; }
-  .asim-tool { font-size: .76rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #1b3a2f; color: #bff5df; margin-top: 4px; }
+  .asim-tool { font-size: .76rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--mv-soft); color: #c9d2ec; margin-top: 4px; }
   .asim-step[data-state="wait"] .asim-txt { opacity: .5; }
-  .asim-step.is-review .asim-txt small { color: #f5b83d; }
-  .asim-ask { display: none; margin-top: 8px; font-weight: 700; color: #f5b83d; }
+  .asim-step.is-review .asim-txt small { color: var(--gold); }
+  .asim-ask { display: none; margin-top: 8px; font-weight: 700; color: var(--gold); }
   .asim-step[data-state="review"] .asim-ask { display: block; }
-  .asim-approve { margin-top: 4px; min-height: 44px; padding: 0 20px; border-radius: var(--r-btn, 8px); border: 0; background: #f5b83d; color: #1c1406; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 0 0 0 rgba(245, 184, 61, .5); animation: asimIn .35s var(--ease, ease) both, asimPulseGold 1.6s ease-out .4s infinite; }
+  .asim-approve { margin-top: 4px; min-height: 44px; padding: 0 20px; border-radius: var(--r-btn, 8px); border: 0; background: var(--gold); color: #1c1406; font: inherit; font-weight: 700; cursor: pointer; animation: asimIn .35s var(--ease, ease) both, asimPulseGold 1.6s ease-out .4s infinite; }
   .asim-approve:hover { background: #ffc85a; }
   .asim-approve[hidden], .asim-pick[hidden], .asim-bar[hidden], .asim-hint[hidden] { display: none; }
-
-  /* The pause: everything else steps back while it waits for the visitor */
   .asim[data-phase="review"] .asim-step:not(.is-review), .asim[data-phase="review"] .asim-out { opacity: .4; }
 
-  /* The result: lined up under the steps, reached by the line from the check step */
-  .asim-out { position: relative; margin: 28px 0 0 calc((100% - 4 * var(--g)) / 5 + var(--g)); background: #13201b; border: 1.5px solid #2f5c4d; border-radius: 14px; padding: 18px; transition: opacity .3s, border-color .3s; }
+  .asim-out { position: relative; margin: 28px 0 0 calc((100% - 4 * var(--g)) / 5 + var(--g)); background: #161a22; border: 1.5px solid #2a3142; border-radius: 14px; padding: 18px; transition: opacity .3s, border-color .3s, box-shadow .3s; }
   .asim-out-h { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-weight: 700; font-size: 1.05rem; }
-  .asim-ok { width: 26px; height: 26px; border-radius: 50%; background: #19a87a; display: grid; place-items: center; }
+  .asim-ok { width: 26px; height: 26px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; }
   .asim-ok :global(svg) { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-  .asim-ghost-l { display: none; }
-  .asim-out[data-shown="false"] { border-style: dashed; border-color: #24453a; }
-  .asim-out[data-shown="false"] .asim-out-h, .asim-out[data-shown="false"] .asim-after { visibility: hidden; }
-  .asim-out[data-shown="false"] .mock { opacity: .12; filter: grayscale(1); }
-  .asim-out[data-shown="false"] .asim-ghost-l { display: grid; place-items: center; position: absolute; inset: 0; margin: 0; color: #8fb3a6; font-weight: 600; z-index: 1; }
-  .asim-out[data-shown="true"] { border-color: #3fc79a; box-shadow: 0 0 0 1px rgba(63, 199, 154, .25), 0 20px 50px rgba(0, 0, 0, .35); }
+
+  /* Waiting: calm placeholder shapes where the result will land */
+  .asim-skel { display: none; }
+  .asim-out[data-shown="false"] { border-style: dashed; border-color: #2a3142; }
+  .asim-out[data-shown="false"] > :not(.asim-skel) { display: none; }
+  .asim-out[data-shown="false"] .asim-skel { display: grid; gap: 10px; }
+  .asim-skel p { margin: 0 0 4px; font-weight: 600; color: var(--mute); }
+  .asim-skel i { display: block; height: 14px; border-radius: 7px; background: #222838; }
+  .asim-skel i:nth-of-type(1) { width: 40%; height: 18px; background: #262d3f; margin-bottom: 6px; }
+  .asim-skel i:nth-of-type(2) { width: 92%; } .asim-skel i:nth-of-type(3) { width: 84%; } .asim-skel i:nth-of-type(4) { width: 66%; }
+  .asim[data-phase="run"] .asim-skel i { animation: asimShimmer 1.4s ease-in-out infinite; }
+  @keyframes asimShimmer { 50% { background: #2a3245; } }
+
+  .asim-out[data-shown="true"] { border-color: rgba(74, 112, 255, .55); box-shadow: 0 0 0 1px rgba(74, 112, 255, .2), 0 20px 50px rgba(0, 0, 0, .35); }
   .asim[data-phase="done"] .asim-out .mock { animation: asimArrive .6s cubic-bezier(.2, .9, .3, 1.2) both; }
   .asim[data-phase="done"] .asim-out-h, .asim[data-phase="done"] .asim-after { animation: asimIn .45s var(--ease, ease) .15s both; }
   @keyframes asimIn { from { opacity: 0; transform: translateY(8px); } }
@@ -230,12 +255,11 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
 
   .asim-after { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
   .asim-delta { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.15rem; }
-  .asim-delta b:first-child { color: #a9c9bd; text-decoration: line-through; text-decoration-color: rgba(169, 201, 189, .6); }
-  .asim-delta b:last-child { color: #7cf0c4; }
-  .asim-delta span { color: #7cf0c4; }
-  .asim-manual { flex-basis: 100%; order: 3; margin: 0; font-size: .88rem; line-height: 1.5; color: #8fb3a6; }
-  .asim-cta { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-btn, 8px); background: #7cf0c4; color: #0c1411; font-weight: 700; text-decoration: none; }
-  .asim-cta:hover { background: #a6f6d8; }
+  .asim-delta b:first-child { color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(154, 163, 181, .6); }
+  .asim-delta b:last-child, .asim-delta span { color: #8fa8ff; }
+  .asim-manual { flex-basis: 100%; order: 3; margin: 0; font-size: .88rem; line-height: 1.5; color: var(--mute); }
+  .asim-cta { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-btn, 8px); background: #2f5bff; color: #fff; font-weight: 700; text-decoration: none; }
+  .asim-cta:hover { background: #1f45e0; }
 
   .mock { background: #fff; color: #1c1916; border-radius: 10px; padding: 14px; font-size: .9rem; line-height: 1.45; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
   .mock-bar { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #ece8e0; }
@@ -245,38 +269,38 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
   .mock td { padding: 7px 6px; border-top: 1px solid #f1eee8; }
   .mock .r { text-align: right; white-space: nowrap; }
   .mock tr.old td { color: #8a8378; }
-  .mock tr.new td { background: #e6f7f0; font-weight: 600; }
+  .mock tr.new td { background: #e9eeff; font-weight: 600; }
   .asim[data-phase="done"] tr.new td { animation: asimRow 1.4s ease-out .35s both; }
-  @keyframes asimRow { from { background: #9ff0cf; } }
+  @keyframes asimRow { from { background: #c4d1ff; } }
   .mock ul { margin: 6px 0 0; padding-left: 18px; }
   .mock-pay ul { list-style: none; padding: 0; display: grid; gap: 6px; }
   .mock-pay li { display: flex; justify-content: space-between; padding: 7px 10px; background: #f7f5f0; border-radius: 6px; }
   .mock-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; margin: 12px 0 0; font-size: .8rem; color: #6b655c; }
   .pill.ok { background: #e1f5ee; color: #0b5a45; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
   .mock-slack .msg { display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
-  .mock-slack .ava { width: 34px; height: 34px; border-radius: 8px; background: #0f6e56; color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .mock-slack .ava { width: 34px; height: 34px; border-radius: 8px; background: #2f5bff; color: #fff; display: grid; place-items: center; font-weight: 700; }
   .mock-slack p { margin: 0 0 4px; }
   .mock-slack .sl-who { font-weight: 700; }
   .mock-mail p { margin: 0 0 6px; }
 
   .asim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
-  .asim-run { background: transparent; color: #dff8ee; border: 1.5px solid #3fc79a; }
-  .asim-run:hover { background: #13201b; }
-  .asim-note { font-size: .85rem; color: #8fb3a6; }
+  .asim-run { background: transparent; color: var(--tx); border: 1.5px solid var(--mv); }
+  .asim-run:hover { background: var(--mv-soft); }
+  .asim-note { font-size: .85rem; color: var(--mute); }
 
-  /* Narrow screens: a vertical timeline, with the result as its last stop */
   @media (max-width: 900px) {
     .asim-flow { grid-template-columns: 1fr; gap: 0; }
-    .asim-step { grid-template-columns: 36px 1fr; padding-bottom: 16px; }
-    .asim-step:not(:last-child)::before, .asim-step:not(:last-child)::after { top: 40px; left: 17px; width: 2px; height: calc(100% - 44px); }
+    .asim-step { grid-template-columns: 44px 1fr; padding-bottom: 16px; }
+    .asim-step:not(:last-child)::before, .asim-step:not(:last-child)::after { top: 48px; left: 21px; width: 2px; height: calc(100% - 52px); }
     .asim-step:not(:last-child)::after { transform-origin: top; transform: scaleY(1); }
     .asim-step[data-state="wait"]::after, .asim-step[data-state="run"]::after, .asim-step[data-state="review"]::after { transform: scaleY(0); }
-    .is-review::before, .is-review::after { top: 40px; bottom: -12px; }
+    .is-review::before, .is-review::after { top: 48px; bottom: -12px; }
     .asim-out { margin: 12px 0 0; }
     .asim-cta { margin-left: 0; width: 100%; justify-content: center; }
     .asim-delta { font-size: 1rem; flex-wrap: wrap; }
     .asim-delta b { white-space: nowrap; }
   }
-  @media (prefers-reduced-motion: reduce) { .asim *, .asim *::before, .asim *::after { animation: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .asim *, .asim *::before, .asim *::after { animation: none !important; transition: none !important; } .asim-glow { display: none; } }
   :global(html.easy) .asim *, :global(html.easy) .asim *::before, :global(html.easy) .asim *::after { animation: none !important; transition: none !important; }
+  :global(html.easy) .asim-glow { display: none; }
 </style>
