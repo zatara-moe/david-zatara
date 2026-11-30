@@ -6,7 +6,7 @@ export const SITE = {
   roles: ['Product designer', 'Developer'],
   email: 'hello@davidzatara.com',
   /* Cloudflare Turnstile site key for the planner's robot check (public, safe to commit). Leave empty until the widget exists; the form still works without it. */
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAGaUhQsZacxVdMyB',
   tagline: 'He designs and builds web apps, AI tools and websites people actually use.',
   summary: 'David Zatara is a product designer and developer in Flagstaff, Arizona. He spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites for physicians across Southern California, which he handed to its team in 2025. Now he designs and builds web apps, AI tools and websites, and creates free websites for his neighbors, including Neighbor Radio.',
   place: 'Flagstaff, Arizona',
