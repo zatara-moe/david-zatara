@@ -32,17 +32,27 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
         <li><a href="/tools/#live-audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span class="hp-long">Checked against </span><b>WCAG 2.2 AA</b></a></li>
       </ul>
     </nav>
-    {UPWORK_PROOF.show && (
-      <section class="upw" aria-label="On Upwork">
-        <div class="upw-stats"><span><b>{UPWORK_PROOF.rating}</b> rating</span><span><b>{UPWORK_PROOF.jss}</b> Job Success</span><span><b>{UPWORK_PROOF.earned}</b> earned</span><a class="go" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a></div>
-        <ul class="upw-quotes">{UPWORK_PROOF.reviews.slice(0, 3).map((r) => <li><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul>
-      </section>
-    )}
 
     <section class="block home-feat" aria-labelledby="h-feat">
       <div class="sec-title"><div><p class="kick">Work</p><h2 class="h3" id="h-feat">Featured work</h2><p class="sub">Products and websites he designed and built. Open any of them to see the problem, the build and the result.</p></div><a class="go" href="/work/">See all the work <Icon name="arrow" stroke={2} /></a></div>
       <FeaturedGrid slugs={HOME_FEATURED} />
     </section>
+
+    {UPWORK_PROOF.show && (
+      <section class="block upw-block" aria-labelledby="h-upw">
+        <div class="sec-title"><div><p class="kick">Upwork</p><h2 class="h3" id="h-upw">Every rated job, five stars</h2><p class="sub">From his Upwork profile, where clients rate each contract when it ends.</p></div><a class="go" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a></div>
+        <div class="upw">
+          <ul class="upw-stats" aria-label="Upwork record">
+            <li><b>{UPWORK_PROOF.rating}</b><span>rating from {UPWORK_PROOF.ratings} reviews</span></li>
+            {UPWORK_PROOF.jss && <li><b>{UPWORK_PROOF.jss}</b><span>Job Success</span></li>}
+            <li><b>{UPWORK_PROOF.jobs}</b><span>jobs</span></li>
+            <li><b>{UPWORK_PROOF.hours}</b><span>hours</span></li>
+            <li><b>{UPWORK_PROOF.earned}</b><span>earned</span></li>
+          </ul>
+          <ul class="upw-quotes">{UPWORK_PROOF.reviews.slice(0, 3).map((r) => <li><span class="upw-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul>
+        </div>
+      </section>
+    )}
 
     <Testimonials from={0} count={3} />
 

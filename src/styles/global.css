@@ -2893,3 +2893,58 @@ html{scroll-padding-top:110px}
 .hb-wire .wlink{fill:#2f5bff;text-decoration:underline}
 .hb-wire .wnum circle{fill:#2f5bff}
 .hb-wire .wnum text{font-family:var(--f);font-size:11px;font-weight:700;fill:#fff}
+
+/* ===== Upwork record (next to the client reviews) ===== */
+.upw-block .upw{margin-top:var(--head-gap);padding:clamp(20px,3vw,28px);border-radius:var(--rc);background:var(--soft)}
+.upw-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px 24px}
+.upw-stats li{display:grid;gap:2px}
+.upw-stats b{font-family:var(--d);font-size:1.6rem;line-height:1.1;margin:0;color:var(--ink)}
+.upw-stats span{font-size:.9rem;color:var(--ink-2)}
+.upw-quotes{margin-top:22px}
+.upw-quotes li{display:grid;gap:8px;align-content:start}
+.upw-stars{font-size:.95rem;letter-spacing:2px;color:#b45309}
+.upw-quotes cite{margin-top:2px}
+
+/* Private client work: a quiet badge instead of "Live", and client reviews on the case study */
+.ftag.private{background:var(--soft);color:var(--ink-2)}
+.cs-reviews{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cs-reviews li{display:grid;gap:8px;align-content:start;padding:20px 22px}
+.cs-reviews blockquote{margin:0;font-size:1.02rem;line-height:1.55;color:var(--ink)}
+.cs-reviews cite{font-style:normal;font-size:.88rem;color:var(--ink-2)}
+
+/* ===== Services: common automations ===== */
+.auto-grid{list-style:none;margin:var(--head-gap) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.auto-card{display:grid;gap:14px;align-content:start;padding:22px 24px}
+.auto-card h3{display:flex;align-items:center;gap:12px;margin:0;font-size:1.12rem;line-height:1.3}
+.auto-card h3 .mi{flex:none}
+.auto-card dl{margin:0;display:grid;gap:10px}
+.auto-card dt{font-size:.8rem;font-weight:700;color:var(--ink-3);margin-bottom:2px}
+.auto-card dd{margin:0;font-size:.97rem;line-height:1.5;color:var(--ink-2)}
+.auto-card div:last-child dd{color:var(--ink)}
+.auto-done{min-height:36px;font-size:.92rem;padding-top:10px;border-top:1px solid var(--line)}
+.auto-rules{margin-top:22px;padding:22px 24px;border-radius:var(--rc);background:var(--soft)}
+.auto-rules h3{margin:0 0 12px;font-size:1.05rem}
+.auto-rules ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;counter-reset:r}
+.auto-rules li{display:grid;gap:3px;counter-increment:r}
+.auto-rules b{font-size:.98rem;color:var(--ink)}
+.auto-rules b::before{content:counter(r) ". ";color:var(--ink-3)}
+.auto-rules span{font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.auto-how{border-top:1px solid var(--line);padding-top:10px}
+.auto-how summary{display:flex;align-items:center;justify-content:space-between;min-height:36px;cursor:pointer;list-style:none;font-size:.95rem;font-weight:600;color:var(--link)}
+.auto-how summary::-webkit-details-marker{display:none}
+.auto-how summary span::before{content:"+";font-size:1.2rem;font-weight:500}
+.auto-how[open] summary span::before{content:"–"}
+.auto-how ol{margin:6px 0 2px;padding-left:20px;display:grid;gap:6px}
+.auto-how li{font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.auto-done{border-top:0;padding-top:0}
+/* Automations: short cards, details on tap */
+.auto-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0;font-size:.9rem;font-weight:600;color:var(--ink-3)}
+.auto-meta a{color:var(--link)}
+.auto-meta a::before{content:"✓ ";color:#1f9d4c}
+.auto-how dl{margin:8px 0 2px;display:grid;gap:10px}
+.auto-how dd ol{margin:4px 0 0;padding-left:18px;display:grid;gap:5px}
+.auto-how summary{color:var(--ink-2)}
+.auto-after{margin-top:16px;padding:20px 24px;border-radius:var(--rc);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px}
+.auto-after p{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-2);max-width:72ch}
+.auto-after b{color:var(--ink)}
+.auto-ctas{display:flex;flex-wrap:wrap;gap:10px}

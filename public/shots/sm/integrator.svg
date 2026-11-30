@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<rect width="1600" height="1000" fill="#fbfaf7"/>
+<rect x="40" y="40" width="700" height="920" rx="32" fill="#f4f1ea"/>
+<rect x="860" y="40" width="700" height="920" rx="32" fill="#ffffff" stroke="#e7e2d8" stroke-width="2"/>
+<text x="90" y="118" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#46413a">Before: everything by hand</text>
+<text x="910" y="118" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#0F6E56">After: connected and on schedule</text>
+<path d="M190 300 Q350.0 350.0 590 300" fill="none" stroke="#c9c2b6" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M190 300 Q150.0 490.0 190 780" fill="none" stroke="#c9c2b6" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M190 300 Q350.0 590.0 590 780" fill="none" stroke="#c9c2b6" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M190 300 L390 540" stroke="#b5ad9f" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M590 300 Q430.0 490.0 190 780" fill="none" stroke="#c9c2b6" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M590 300 Q630.0 590.0 590 780" fill="none" stroke="#c9c2b6" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M590 300 L390 540" stroke="#b5ad9f" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M190 780 Q350.0 830.0 590 780" fill="none" stroke="#c9c2b6" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M190 780 L390 540" stroke="#b5ad9f" stroke-width="3" stroke-dasharray="10 9"/>
+<path d="M590 780 L390 540" stroke="#b5ad9f" stroke-width="3" stroke-dasharray="10 9"/>
+<circle cx="390" cy="540" r="92" fill="#ffffff" stroke="#8a8378" stroke-width="3"/>
+<text x="390" y="534" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#46413a">The team</text><text x="390" y="568" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" fill="#8a8378">doing it by hand</text>
+<rect x="75.0" y="262" width="230" height="76" rx="16" fill="#ffffff" stroke="#8a8378" stroke-width="2"/><text x="190.0" y="309" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#46413a">Payroll</text>
+<rect x="475.0" y="262" width="230" height="76" rx="16" fill="#ffffff" stroke="#8a8378" stroke-width="2"/><text x="590.0" y="309" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#46413a">Accounting</text>
+<rect x="75.0" y="742" width="230" height="76" rx="16" fill="#ffffff" stroke="#8a8378" stroke-width="2"/><text x="190.0" y="789" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#46413a">Team updates</text>
+<rect x="475.0" y="742" width="230" height="76" rx="16" fill="#ffffff" stroke="#8a8378" stroke-width="2"/><text x="590.0" y="789" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#46413a">Budgets</text>
+<text x="390" y="910" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#8a8378">Every step done manually</text>
+<path d="M760 500 L840 500" stroke="#0F6E56" stroke-width="6" stroke-linecap="round"/><path d="M822 480 L842 500 L822 520" fill="none" stroke="#0F6E56" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="910" y="200" width="230" height="84" rx="16" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/><text x="1025.0" y="251" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F6E56">Slack</text>
+<path d="M1150 242 L1222 242" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M1208 230 L1222 242 L1208 254" fill="none" stroke="#0F6E56" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1232" y="200" width="288" height="84" rx="16" fill="#ffffff" stroke="#cfc9be" stroke-width="2"/><text x="1376.0" y="250" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1c1916">Team check-ins</text>
+<rect x="910" y="375" width="230" height="84" rx="16" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/><text x="1025.0" y="426" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F6E56">Everhour</text>
+<path d="M1150 417 L1222 417" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M1208 405 L1222 417 L1208 429" fill="none" stroke="#0F6E56" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1232" y="375" width="288" height="84" rx="16" fill="#ffffff" stroke="#cfc9be" stroke-width="2"/><text x="1376.0" y="425" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1c1916">Gusto payroll</text>
+<rect x="910" y="550" width="230" height="84" rx="16" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/><text x="1025.0" y="601" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F6E56">Transactions</text>
+<path d="M1150 592 L1222 592" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M1208 580 L1222 592 L1208 604" fill="none" stroke="#0F6E56" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1232" y="550" width="288" height="84" rx="16" fill="#ffffff" stroke="#cfc9be" stroke-width="2"/><text x="1376.0" y="600" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1c1916">Profit and loss report</text>
+<rect x="910" y="725" width="230" height="84" rx="16" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/><text x="1025.0" y="776" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F6E56">Written SOPs</text>
+<path d="M1150 767 L1222 767" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M1208 755 L1222 767 L1208 779" fill="none" stroke="#0F6E56" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1232" y="725" width="288" height="84" rx="16" fill="#ffffff" stroke="#cfc9be" stroke-width="2"/><text x="1376.0" y="775" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1c1916">Marketing and tech teams</text>
+<text x="1210" y="910" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#0F6E56">Runs on schedule, not on memory</text>
+</svg>

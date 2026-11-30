@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import Crumbs from '../components/Crumbs.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import ToolWall from '../components/ToolWall.astro';
-import { SITE, SERVICES, UPWORK } from '../data/site';
+import { SITE, SERVICES, UPWORK, AUTOMATIONS, AUTOMATION_RULES, AFTER_LAUNCH } from '../data/site';
 import Testimonials from '../components/Testimonials.astro';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/services/` }] };
@@ -50,6 +50,30 @@ const steps = [
           </div>
         </li>
       ))}</ol>
+    </section>
+
+    <section class="block" id="automations" aria-labelledby="h-auto">
+      <div class="sec-title"><div><p class="kick">Automation</p><h2 class="h3" id="h-auto">Common automations he builds</h2><p class="sub">Email and CRM tools now handle simple auto-replies and sorting on their own. These are the jobs that cross several tools, where those built-in features stop. The tools named are only examples: he works with what you already use, or suggests a better fit.</p></div></div>
+      <ul class="auto-grid">{AUTOMATIONS.map((x) => (
+        <li class="card auto-card" id={`auto-${x.id}`}>
+          <h3><span class="mi"><Icon name={x.icon} /></span>{x.title}</h3>
+          <dl>
+            <div><dt>When it hurts</dt><dd>{x.pain}</dd></div>
+            <div><dt>What changes</dt><dd>{x.changes}</dd></div>
+          </dl>
+          <p class="auto-meta"><span>Typical: {x.time}</span>{x.done && <a href={x.done}>Built for a client</a>}</p>
+          <details class="auto-how"><summary>Details<span aria-hidden="true"></span></summary>
+            <dl>
+              <div><dt>What gets connected</dt><dd>{x.connect}</dd></div>
+              <div><dt>The safety check</dt><dd>{x.check}</dd></div>
+              <div><dt>{x.done ? 'How it went' : 'How it usually goes'}</dt><dd><ol>{x.steps.map((t) => <li>{t}</li>)}</ol></dd></div>
+            </dl>
+          </details>
+        </li>
+      ))}</ul>
+      <div class="auto-rules"><h3>How he builds every automation</h3><ol>{AUTOMATION_RULES.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol></div>
+      <div class="auto-after"><p><b>After launch:</b> {AFTER_LAUNCH}</p>
+        <div class="auto-ctas"><a class="btn" href="/start/?type=ai#plan">Plan an automation <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div></div>
     </section>
 
     <section class="block" aria-labelledby="h-ba">

@@ -22,8 +22,8 @@ const group = { title: 'Case study' };
 const pool = SHOWN.filter((x) => x.slug !== p.slug);
 const others = pool.slice(0, 4);
 const url = `${SITE.url}/work/${p.slug}/`;
-const work = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `https://${p.domain}/#site`, name: p.name, url: `https://${p.domain}/`, description: p.summary, inLanguage: 'en-US',
-  isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: p.who }, creator: { '@id': `${SITE.url}/#david` }, subjectOf: { '@type': 'WebPage', url } };
+const work = p.domain ? { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `https://${p.domain}/#site`, name: p.name, url: `https://${p.domain}/`, description: p.summary, inLanguage: 'en-US',
+  isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: p.who }, creator: { '@id': `${SITE.url}/#david` }, subjectOf: { '@type': 'WebPage', url } } : null;
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work/` },
   { '@type': 'ListItem', position: 3, name: p.name, item: url }] };
@@ -36,18 +36,18 @@ const shot = p.shots?.[0]?.src;
 const built = new Date().toISOString().slice(0, 10);
 const page = { '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#page`, headline: `${p.name} case study`, description, url,
   mainEntityOfPage: url, inLanguage: 'en-US', author: { '@id': `${SITE.url}/#david` }, publisher: { '@id': `${SITE.url}/#david` },
-  about: { '@id': `https://${p.domain}/#site` }, dateModified: built, ...(shot ? { image: `${SITE.url}${shot}` } : {}) };
+  ...(p.domain ? { about: { '@id': `https://${p.domain}/#site` } } : {}), dateModified: built, ...(shot ? { image: `${SITE.url}${shot}` } : {}) };
 const first = (t?: string) => { if (!t) return ''; const m = t.match(/^.*?[.!?](\s|$)/); return (m ? m[0] : t).trim(); };
 const short = st ? { problem: first(st.problem ?? p.challenge), built: BRAND[p.slug]?.hard ?? first(st.promise), result: first(ev?.walkaway ?? st.result ?? p.result) } : null;
 const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
 ---
-<Base title={title} description={description} schema={[page, work, crumbs, ...(faq ? [faq] : [])]} image={shot}>
+<Base title={title} description={description} schema={[page, ...(work ? [work] : []), crumbs, ...(faq ? [faq] : [])]} image={shot}>
   <div class="wrap">
     <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }, { name: p.name, href: `/work/${p.slug}/` }]} />
     <section class="phero">
       <SiteIcon src={p.icon} size={88} alt={`${p.name} logo`} />
-      <div><p class="kick">{group.title}</p><h1 style="margin-top:8px">{p.name}</h1><p class="dom">{p.domain}</p><p class="cs-own">Built for {p.client ?? p.who.charAt(0).toLowerCase() + p.who.slice(1).replace(/\.$/, '')}</p></div>
-      <div class="phero-acts"><a class="btn" href={`https://${p.domain}`} target="_blank" rel="noopener">Open {p.name} <Icon name="out" stroke={2} /></a></div>
+      <div><p class="kick">{group.title}</p><h1 style="margin-top:8px">{p.name}</h1><p class="dom">{p.domain || "Private client project"}</p><p class="cs-own">Built for {p.client ?? p.who.charAt(0).toLowerCase() + p.who.slice(1).replace(/\.$/, '')}</p></div>
+      {p.domain && <div class="phero-acts"><a class="btn" href={`https://${p.domain}`} target="_blank" rel="noopener">Open {p.name} <Icon name="out" stroke={2} /></a></div>}
       {st ? <p class="lede"><span class="hook big">{st.hook}</span>{st.promise}</p> : <p class="lede"><span class="quote-h">“{p.question}”</span><br />{p.summary}</p>}
     </section>
     {short && (short.problem || short.result) && (
@@ -99,7 +99,8 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
           <ol class="decisions">{st.decisions.map(([c, w, t], i) => <li class="card"><small>Decision {i + 1}</small><b>{c}</b><p><span>Why</span>{w}</p><p><span>The trade-off</span>{t}</p></li>)}</ol></section>}
         {st?.note && <section class="cs-sec"><h2>In his words</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>David, from the page about {p.name} on hopeforamericans.net</cite></blockquote></section>}
         {st?.hood && <section class="cs-sec"><h2>Under the hood</h2><ul class="hood">{st.hood.map((h) => <li><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
-        <section class="cs-sec"><h2>What a visitor walks away with</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{ev?.walkaway ?? st?.result ?? p.result}</span></div></section>
+        {st?.reviews && <section class="cs-sec" aria-labelledby="h-rev"><h2 id="h-rev">What the client said</h2><ul class="cs-reviews">{st.reviews.map((r) => <li class="card"><span class="upw-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul></section>}
+        <section class="cs-sec"><h2>{p.domain ? 'What a visitor walks away with' : 'What the team walks away with'}</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{ev?.walkaway ?? st?.result ?? p.result}</span></div></section>
       </>
     ) : (
       <div class="pf2"><div><b>The need</b><p>{p.problem}</p></div><div><b>The answer</b><p>{p.fix}</p></div></div>

@@ -12,11 +12,11 @@ export const SITE = {
   place: 'Flagstaff, Arizona',
   /* Pages on other websites that are about David (for example, his profile on hopeforamericans.net).
      Add each full address here once it is live, like: ['https://hopeforamericans.net/...']. Search engines and AI tools use these to confirm who he is. */
-  sameAs: ['https://www.upwork.com/freelancers/~01ad67936abfd8c0c8', 'https://github.com/zatara-moe'] as string[],
+  sameAs: ['https://www.upwork.com/freelancers/~0103ca0efca173def8', 'https://github.com/zatara-moe'] as string[],
   };
 
 /* Where clients can hire David on Upwork. Change this one line if the profile address changes. */
-export const UPWORK = 'https://www.upwork.com/freelancers/~01ad67936abfd8c0c8';
+export const UPWORK = 'https://www.upwork.com/freelancers/~0103ca0efca173def8';
 export const GITHUB = 'https://github.com/zatara-moe';
 
 /* The proof strip under the home page hero. Every number here is documented; keep it that way. */
@@ -30,8 +30,12 @@ export const PROOF: [string, string, string][] = [
 /* Availability shown beside David's name in the hero. Edit this one line when it changes; the date keeps it honest. */
 export const AVAILABILITY = { open: true, text: 'Taking new projects', updated: 'November 2026' };
 
-/* Upwork proof strip. Hidden until the old account is merged: set show to true and fill in the numbers and quotes. */
-export const UPWORK_PROOF = { show: false, rating: '', jss: '', earned: '$200K+', reviews: [] as { quote: string; who: string }[] };
+/* Upwork proof strip. Numbers and quotes copied from the Upwork profile (November 2026). Keep quotes word for word; [He] replaces the first name. */
+export const UPWORK_PROOF = { show: true, rating: '5.0', ratings: '12', jobs: '16', jss: '', earned: '$200K+', hours: '4,000+', reviews: [
+  { quote: '[He] has truly exceeded expectations as an integrator for our medical e-commerce company.', who: 'Medical e-commerce company, 18-month contract' },
+  { quote: '[He] did an awesome job understanding our processes and has worked really well with all our team members.', who: 'Operations consulting client' },
+  { quote: 'Great skills in many areas of business and managements. A true pleasure to work with.', who: 'Operations client' },
+] as { quote: string; who: string }[] };
 
 /* Testimonials from agency clients, quoted from their public Google reviews (2021–2023).
    Keep the words exactly as written. Anything in [brackets] was added for clarity.
@@ -53,6 +57,7 @@ export const START_FAQ: [string, string][] = [
   ['How long does it take?', 'Typical timelines: a website 2 to 4 weeks, a web app 2 to 6 weeks, an AI tool 1 to 3 weeks, an accessibility audit 3 to 10 days, and a speed fix or repair 2 to 7 days. Your plan gives your dates.'],
   ['Do we need a call first?', 'No. The brief gives him what he needs to reply with a plan. If a call would help after that, he will suggest one.'],
   ['I found David on Upwork. Can I hire him here?', 'Please hire him on Upwork, so your contract and payments keep Upwork\'s protection. If you found him another way, you can work with him directly.'],
+  ['What happens after launch?', '30 days of fixes are included: if something he built doesn\'t work as agreed, he fixes it at no cost, and replies within one business day. You also get a recorded walkthrough and a one-page guide, and every account stays in your name. New features, changes your team makes, and outages at the tools themselves are quoted as new work, on Upwork or directly.'],
   ['Who owns the finished work?', 'You do: the code, the hosting and the accounts are all yours. At handoff you also get a one-page guide so your team can make simple updates.'],
   ['I\'m not technical. Is that a problem?', 'Not at all. You get updates in everyday words and preview links as the work comes together, so you can react early instead of at the end.'],
   ['Can he fix a site someone else built?', 'Yes. He repairs and speeds up sites on WordPress, Wix, Shopify and custom code. A link to the site in your brief helps him look first.'],
@@ -75,12 +80,146 @@ export const TOOLS: Tool[] = [
 export type Service = { id: string; icon: string; title: string; line: string; who: string; gets: string[]; time: string; proof: [string, string][] };
 export const SERVICES: Service[] = [
  { id: 'apps', icon: 'layers', title: 'Turn your idea into a working app', line: 'Web apps and MVPs, from idea to launch: planning, design, the app itself, payments and hosting.', who: 'Founders and organizations with a product idea', gets: ['A short product plan and a fixed quote', 'Designs you can click through before any code', 'A working app on hosting you own', 'A handoff guide your team can follow'], time: '2 to 6 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
- { id: 'ai', icon: 'bulb', title: 'Let AI handle the repetitive work', line: 'AI assistants and automations connected to your tools, with checks so you can trust what they produce.', who: 'Teams with repetitive work, content or data', gets: ['A map of where AI saves time and where it does not', 'The assistant or workflow, connected to your tools', 'Automated checks and a human review step', 'Costs and limits explained up front'], time: '1 to 3 weeks', proof: [] },
+ { id: 'ai', icon: 'bulb', title: 'Let AI handle the repetitive work', line: 'AI assistants and automations connected to your tools, with checks so you can trust what they produce.', who: 'Teams with repetitive work, content or data', gets: ['A map of where AI saves time and where it does not', 'The assistant or workflow, connected to your tools', 'Automated checks and a human review step', 'Costs and limits explained up front'], time: '1 to 3 weeks', proof: [['Back-office automation', '/work/integrator/']] },
  { id: 'sites', icon: 'globe', title: 'A website that brings in customers', line: 'Fast, easy-to-read websites your team can update without calling a developer.', who: 'Practices, nonprofits, churches and small businesses', gets: ['Design and build, phone first', 'An editing panel, or the platform you already know', 'Search basics: titles, structured data and a sitemap', 'Hosting in your own account'], time: '2 to 4 weeks', proof: [['Neighbor Radio', '/work/neighbor-radio/'], ['Hope for Americans', '/work/hope-for-americans/'], ['MOEx', '/work/moex/']] },
- { id: 'access', icon: 'check', title: 'Make your site usable for everyone (ADA)', line: 'An accessibility audit (WCAG 2.2 AA), then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free site check', '/tools/']] },
+ { id: 'access', icon: 'check', title: 'Make your site usable for everyone (ADA)', line: 'An accessibility audit to WCAG 2.2 AA, which covers 2.1 AA (the level courts and the DOJ point to), then the fixes.', who: 'Any public website, especially in healthcare, education and retail', gets: ['Desktop and phone testing of your key pages', 'What passes, what to fix first, and how long each fix takes', 'A passing replacement for every failing color that still fits your brand', 'Fixes made by David, or a list for your developer'], time: '3 to 10 days', proof: [['Sample audit report (PDF)', '/files/sample-wcag-audit.pdf'], ['Free site check', '/tools/']] },
  { id: 'design', icon: 'puzzle', title: 'Product design for your team', line: 'Flows, screens and a small design system for developers who would rather write the code, with a handoff that matches your stack.', who: 'Developers and small teams who need a product designer', gets: ['User flows and the key screens, clickable before anyone writes code', 'A small design system: colors, type, spacing and components', 'Design tokens ready for React and Tailwind CSS', 'A handoff your developers can build from without guessing'], time: '1 to 3 weeks', proof: [['churpie', '/work/churpie/'], ['NeighborTable', '/work/neighbortable/']] },
  { id: 'speed', icon: 'chart', title: 'Fix a slow or broken website', line: 'Slow pages, broken phone layouts and forms that stop sending, on WordPress, Wix, Shopify or custom sites.', who: 'Sites that are slow, broken or hard to change', gets: ['A diagnosis with before numbers', 'The fixes, and what each one changed', 'After numbers you can compare', 'A short list of what to watch next'], time: '2 to 7 days', proof: [] },
 ];
+
+/* Common automations David builds: the multi-tool work that email and CRM tools don't do on their own.
+   These describe the kind of work he does, not past client stories. "done" links to a case study where he built
+   that kind of automation for a client, and its steps say what he did ("How it went"). The others say how it
+   usually goes. Tool names are examples only. */
+export type Automation = { id: string; time: string; icon: string; title: string; pain: string; connect: string; changes: string; check: string; steps: string[]; done?: string };
+export const AUTOMATIONS: Automation[] = [
+ {
+  "id": "money",
+  "time": "1 to 2 weeks",
+  "icon": "chart",
+  "title": "Payments straight into the books",
+  "pain": "Sales, payouts and expenses are exported and retyped into the accounting software every month.",
+  "connect": "Stripe, Square, PayPal or your store, and QuickBooks, Xero or a spreadsheet.",
+  "changes": "Transactions are recorded as they happen, so the profit and loss report is ready at month end.",
+  "check": "Totals are matched against the bank, and anything that doesn't match is flagged for review.",
+  "done": "/work/integrator/",
+  "steps": [
+   "He walked through how the books came together each month, from the transaction history to the final report.",
+   "He connected the transaction history to the profit and loss report, so it no longer had to be copied over.",
+   "Month-end reports now start from data that is already in place."
+  ]
+ },
+ {
+  "id": "payroll",
+  "time": "1 to 2 weeks",
+  "icon": "brief",
+  "title": "Hours to payroll and invoices",
+  "pain": "Timesheets are collected by message, added up by hand and retyped into payroll or client invoices.",
+  "connect": "Time tracking such as Everhour, Harvest or Toggl, and payroll or invoicing such as Gusto or QuickBooks.",
+  "changes": "Tracked hours flow into payroll and invoices without retyping.",
+  "check": "Hours are approved before each pay run, and missing timesheets trigger a reminder.",
+  "done": "/work/integrator/",
+  "steps": [
+   "He looked at how hours were collected and paid, and where the process got stuck.",
+   "He moved time tracking to Everhour and payroll to Gusto, two tools that connect to each other.",
+   "The team switched over, and tracked hours now flow into payroll."
+  ]
+ },
+ {
+  "id": "reports",
+  "time": "3 to 7 days",
+  "icon": "check",
+  "title": "Team updates without the chasing",
+  "pain": "Managers chase people for status updates, and weekly numbers are pulled from several tools by hand.",
+  "connect": "Slack or Teams, your project tool, and the places your numbers live.",
+  "changes": "Check-ins run on a schedule and a weekly summary arrives on its own, with the numbers already in it.",
+  "check": "Nobody is skipped silently: missing check-ins and broken data sources are flagged.",
+  "done": "/work/integrator/",
+  "steps": [
+   "He mapped which updates the teams were chasing by hand.",
+   "He set up Slack automations for regular check-ins and updates.",
+   "He wrote step-by-step guides (SOPs) so the marketing and technical teams knew how work gets done."
+  ]
+ },
+ {
+  "id": "onboarding",
+  "time": "1 to 2 weeks",
+  "icon": "route",
+  "title": "New clients, onboarded start to finish",
+  "pain": "After a client says yes, someone sends the contract, creates the invoice, sets up the project and writes the welcome email by hand.",
+  "connect": "Your CRM or proposal tool, e-signature such as DocuSign or PandaDoc, invoicing such as QuickBooks or Stripe, your project tool and email.",
+  "changes": "One signed agreement starts everything: the invoice, the project, the welcome email and a link to book the kickoff call.",
+  "check": "Each step is logged, and nothing goes to the client until the agreement is signed.",
+  "steps": [
+   "List every step from the client's yes to the kickoff call, and who does each one today.",
+   "Connect the steps so the signed agreement sets off the rest.",
+   "Try it with a real new client, then hand over a one-page guide."
+  ]
+ },
+ {
+  "id": "orders",
+  "time": "1 to 2 weeks",
+  "icon": "layers",
+  "title": "Orders, stock and shipping in sync",
+  "pain": "Orders, stock levels and shipping are checked across several screens, and items oversell.",
+  "connect": "Shopify, WooCommerce or Amazon, your inventory sheet or system, and your shipping tool.",
+  "changes": "Stock updates everywhere when something sells, and orders move to shipping without retyping.",
+  "check": "Low stock and stuck orders send an alert before a customer notices.",
+  "steps": [
+   "Find where orders, stock and shipping are retyped or checked by hand.",
+   "Connect the store, inventory and shipping so a change in one updates the others.",
+   "Add the alerts, then watch a week of real orders together."
+  ]
+ },
+ {
+  "id": "sync",
+  "time": "1 to 2 weeks",
+  "icon": "puzzle",
+  "title": "Every tool agrees on your customers",
+  "pain": "The same customer shows up in your CRM, email list and accounting with different details.",
+  "connect": "Your CRM, email marketing such as Mailchimp or Klaviyo, accounting and spreadsheets.",
+  "changes": "Update a record once, and every tool agrees.",
+  "check": "Conflicts are flagged for a person instead of being overwritten.",
+  "steps": [
+   "Decide which tool keeps the master copy of each kind of record (the source of truth).",
+   "Sync the other tools to it, and clean up the duplicates once.",
+   "Add a weekly check that flags records that drift apart."
+  ]
+ },
+ {
+  "id": "docs",
+  "time": "1 to 2 weeks",
+  "icon": "book",
+  "title": "Paperwork read for you",
+  "pain": "Invoices, intake forms or applications arrive as PDFs, and someone types the details into a system.",
+  "connect": "Email or a shared folder, an AI model that pulls out the details, and your spreadsheet or database.",
+  "changes": "Each document becomes a clean row of data in minutes instead of a typing job.",
+  "check": "Anything the AI isn't sure about goes to a person, with the original document beside it.",
+  "steps": [
+   "Collect real examples of the documents, including the messy ones.",
+   "Set up the AI to pull out the details you need and put them where they belong.",
+   "Run it alongside the current process, with a person reviewing, until it's reliable."
+  ]
+ },
+ {
+  "id": "answers",
+  "time": "1 to 2 weeks",
+  "icon": "bulb",
+  "title": "Answers from your own documents",
+  "pain": "The same questions about policies, pricing or how-tos get asked again and again, and the answers are scattered across documents.",
+  "connect": "Your SOPs and documents in Google Drive, Notion or SharePoint, and an AI model such as Claude or OpenAI.",
+  "changes": "Your team asks a question in plain words and gets an answer from your own documents, with a link to the source.",
+  "check": "Every answer names the document it came from, and the assistant says so when it doesn't know.",
+  "steps": [
+   "Gather the documents the team actually uses, and retire the outdated ones.",
+   "Connect them to an AI assistant that answers only from those documents.",
+   "Test it with real questions from the team before everyone starts using it."
+  ]
+ }
+];
+export const AUTOMATION_RULES: [string, string][] = [["Process first", "He maps how the work actually happens before choosing any tool."], ["The simplest tool that works", "Zapier, Make or n8n when that's enough, and custom code when it isn't. Your tools stay, unless a switch removes real work."], ["A person checks what matters", "Anything involving money, customers or AI gets a review step. AI never sends anything on its own."], ["It tells you when it breaks", "Failed steps send an alert right away, and fixes are included for 30 days after launch."], ["Your data, your accounts", "He uses the least access needed, nothing is kept on his side, and running costs are known before you start."]];
+/* What happens after launch. Shown on Services and in the Start page questions. */
+export const AFTER_LAUNCH = "30 days of fixes are included. If something he built doesn't work as agreed, he fixes it at no cost. You also get a recorded walkthrough and a one-page guide, and every account stays in your name. After that, changes are quoted as a small project, on Upwork or directly.";
 
 export type Project = { client?: string; shots?: { src: string; alt: string }[]; slug: string; question: string; need: string; seo: string; short: string; name: string; domain: string; shelf: string; icon: string; summary: string; problem: string; fix: string; who: string; part: string; featured: boolean; stats?: string[][]; challenge?: string; did?: string[]; result?: string };
 export const SHELVES = [
@@ -103,11 +242,12 @@ export const SHELVES = [
   "icon": "book"
  }
 ];
-export const FEATURED = ["churpie", "neighbortable", "neighbor-radio", "amallana", "mama-lamas-kitchen", "hope-for-americans", "moex", "free-constitution", "numbers-world"];
+export const FEATURED = ["churpie", "neighbortable", "integrator", "neighbor-radio", "amallana", "mama-lamas-kitchen", "hope-for-americans", "moex", "free-constitution", "numbers-world"];
 // Studio bright: each project keeps its own brand colour on its card. c = colour, t = text on it (checked for 4.5:1).
 /* role = what David did on it. hard = the hardest problem it solves, in one line. Both show on the work cards. */
 export const ROLE_ALL = ['Strategy', 'UX', 'UI', 'Build', 'Launch'];
-export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[]; role?: string[]; hard: string }> = {
+export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[]; role?: string[]; hard: string; private?: boolean }> = {
+  "integrator": { c: "#0F6E56", t: "#ffffff", tag: "Back-office automation", did: ["Slack check-ins", "Payroll", "Reports", "SOPs"], role: ["Process design", "Tool selection", "Automation", "Documentation"], hard: "Payroll, profit and loss reports and team check-ins that ran by hand, connected so they run on schedule.", private: true },
   "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"], hard: "Turns everyone's phone clips into one edited reel, with no editing by the host." },
   "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"], hard: "Tracks every gift through PayPal and Ko-fi, without the site ever holding the money." },
   "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"], hard: "Editors change any page through a simple form, with checks so a slip can't break the site." },
@@ -122,9 +262,9 @@ export const BRAND: Record<string, { c: string; t: string; tag: string; did: str
 export const KINDS: [string, string][] = [['app', 'Web apps'], ['site', 'Websites'], ['auto', 'Automation']];
 export const PROJECT_KINDS: Record<string, string[]> = {
   'churpie': ['app', 'auto'], 'neighbortable': ['app'], 'numbers-world': ['app'],
-  'neighbor-radio': ['site', 'auto'], 'amallana': ['site'], 'mama-lamas-kitchen': ['app'], 'hope-for-americans': ['site'], 'moex': ['site'], 'free-constitution': ['site', 'auto'],
+  'neighbor-radio': ['site', 'auto'], 'amallana': ['site'], 'mama-lamas-kitchen': ['app'], 'integrator': ['auto'], 'hope-for-americans': ['site'], 'moex': ['site'], 'free-constitution': ['site', 'auto'],
 };
-export const HOME_FEATURED = ["churpie", "neighbortable", "amallana", "neighbor-radio"];
+export const HOME_FEATURED = ["churpie", "neighbortable", "amallana", "integrator"];
 export const PROJECTS: Project[] = [
 {
  "slug": "churpie",
@@ -393,6 +533,32 @@ export const PROJECTS: Project[] = [
  ],
  "result": "Amal Lana has one home on the web that looks and sounds like her, and anyone who finds her can book a session, read the book, share a photo or invite her in a few taps."
 },
+ {
+  "slug": "integrator",
+  "client": "A growing medical e-commerce company and its marketing and technical teams",
+  "shots": [
+   {
+    "src": "/shots/integrator.svg",
+    "alt": "Before and after: payroll, accounting, budgets and team updates done by hand, then Slack check-ins, Everhour to Gusto payroll, transactions to profit and loss reports, and written SOPs"
+   }
+  ],
+  "question": "How do we stop running payroll, reports and team updates by hand?",
+  "need": "community",
+  "seo": "Case study",
+  "short": "Back-office automation for a growing e-commerce company: payroll, reports, team check-ins and SOPs.",
+  "name": "Back-office automation",
+  "domain": "",
+  "shelf": "family",
+  "icon": "/icons/integrator.svg",
+  "summary": "For 18 months David was the Integrator for a growing medical e-commerce company, connecting its tools and automating the routine work behind payroll, reports and team communication.",
+  "problem": "Budgeting, payroll, accounting and team communication all ran by hand.",
+  "fix": "Connected tools and scheduled automations for check-ins, payroll and reports, plus written SOPs for each team.",
+  "who": "A growing medical e-commerce company and its marketing and technical teams.",
+  "part": "Process design, tool selection, automation and documentation, as the company's Integrator for 18 months.",
+  "featured": true,
+  "challenge": "The company was growing, but budgeting, payroll, accounting and team communication were still manual.",
+  "result": "Routine back-office work runs on a schedule instead of by hand, and each team has written steps to follow."
+ },
  {
   "slug": "mama-lamas-kitchen",
   "shots": [{"src": "/shots/mama-lamas-kitchen.jpg", "alt": "Mama Lama's Kitchen home page: Your fudge, made your way, with fresh fudge squares in a snowy cabin kitchen"}, {"src": "/shots/mama-lamas-kitchen-designer.jpg", "alt": "The pan designer: choose your cut and your fudge, with a live preview of the pan and the price"}, {"src": "/shots/mama-lamas-kitchen-menu.jpg", "alt": "Mama Lama's menu: chef's recipes with allergen filters, prices and pan sizes"}],
@@ -1111,12 +1277,25 @@ export type Story = {
   hook: string; promise: string; moments: Moment[]; momentsTitle: string;
   insight?: string; problem?: string; built?: string[]; result?: string;
   decisions?: [choice: string, why: string, tradeoff: string][]; // design decisions shown on the case study
+  reviews?: { quote: string; who: string }[]; // client reviews shown on the case study, word for word
   video?: { src: string; poster: string; title: string; text: string }; // a short muted loop of the product working
   dial?: [string, string][];
   answer?: { q: string; steps: [string, string, string][]; checked: string };
   proof?: { title: string; rows: [string, number][]; note: string; source: string; url: string };
 };
 export const STORY: Record<string, Story> = {
+ "integrator": {
+  hook: "Run the back office on schedules, not memory.",
+  promise: "For 18 months David was the Integrator for a growing medical e-commerce company. Budgeting, payroll, accounting and team communication were all done by hand, so he connected the tools, automated the routine work and wrote down how each team gets things done.",
+  momentsTitle: "What runs on its own now",
+  moments: [["brief", "Team check-ins", "Slack automations run the regular check-ins and updates."], ["chart", "Payday", "Hours tracked in Everhour feed payroll in Gusto."], ["book", "Month end", "Transaction history feeds the profit and loss report automatically."], ["check", "Someone new joins", "Written SOPs show the marketing and technical teams how work gets done."]],
+  problem: "The business was growing, but budgeting, payroll, accounting and team communication still ran by hand.",
+  insight: "Most of the work wasn't hard, just repeated. Anything that happens on a schedule can run on a schedule.",
+  built: ["Slack automations for team communication and regular check-ins.", "Payroll moved to Everhour for time tracking and Gusto for pay, so hours flow into payroll.", "Automations that turn transaction history into profit and loss reports.", "Written SOPs for the marketing and technical teams."],
+  decisions: [["Upgrade the tools before automating.", "Moving time tracking to Everhour and payroll to Gusto put the work on tools that connect to each other.", "The team had to switch tools first, in exchange for payroll without retyping hours."], ["Write the process down.", "SOPs for the marketing and technical teams record how the work is done, not just what gets automated.", "More time up front, so the automations follow steps the team already uses."]],
+  reviews: [{"quote": "[He] has truly exceeded expectations as an integrator for our medical e-commerce company.", "who": "Medical e-commerce company, 18-month contract on Upwork"}, {"quote": "Thanks so much for the support. Great skills in many areas of business and managements. A true pleasure to work with. Will definitely work with you again!", "who": "Same company, earlier Integrator contract on Upwork"}],
+  result: "Routine back-office work runs on a schedule instead of by hand, and each team has written steps to follow.",
+ },
  "mama-lamas-kitchen": {
   hook: "Your fudge, made your way.",
   promise: "Mama Lama's Kitchen lets neighbors design a pan of homemade fudge or order a favorite, pay to reserve it, and pick it up fresh in Flagstaff.",
