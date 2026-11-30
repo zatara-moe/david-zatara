@@ -1,12 +1,34 @@
 ---
 /* Closing panel: what David says yes to, and one way to reach him. Used on Home and How he works. */
 import Icon from './Icon.astro';
-import { SITE, YES } from '../data/site';
+import { SITE, YES, UPWORK, UPWORK_REFER } from '../data/site';
 const icons = ['home', 'check', 'route'];
-interface Props { id?: string }
-const { id = 'h-contact' } = Astro.props;
+interface Props { id?: string; start?: boolean }
+// With `start`, two ways to begin come first: the project brief, or hiring on Upwork (with Upwork's referral offer while it lasts).
+const { id = 'h-contact', start = false } = Astro.props;
+const referOn = new Date() < new Date(UPWORK_REFER.until);
 import CopyEmail from './CopyEmail.astro';
 ---
+{start && (
+<div class="closing-start" aria-labelledby="h-start">
+  <h2 class="h3" id="h-start">Ready to start?</h2>
+  <p class="cs-guide">The easiest way to hire him is on Upwork, the freelance marketplace, where contracts and payments are protected. Either way, you get the same written plan, fixed quote and 30 days of fixes.</p>
+  <div class="cs-paths">
+    <div class="card cs-path cs-path-main">
+      <b>Hire on Upwork</b>
+      <p>Send him a message or an offer on Upwork. Contracts, payments and messages all stay there, with its payment protection.</p>
+      <a class="btn" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a>
+      {referOn && <p class="refer-note"><b>New to hiring on Upwork?</b> Earn a gift card of up to $200 from Upwork after your first project by signing up through <a href={UPWORK_REFER.url} target="_blank" rel="sponsored noopener">his referral link</a>. David earns the same reward.</p>}
+    </div>
+    <div class="card cs-path">
+      <b>Send a project brief</b>
+      <p>Not sure yet? Answer four quick questions, and he replies with how he would approach it and a fixed quote.</p>
+      <a class="btn line" href="/start/">Plan it in a minute <Icon name="arrow" stroke={2} /></a>
+      <p class="cs-small">Already talking with him on Upwork? Keep it there, so your contract and payments stay protected.</p>
+    </div>
+  </div>
+</div>
+)}
 <div class="closing">
   <div class="closing-yes">
     <h2 class="closing-h">What he says yes to</h2>
@@ -17,5 +39,6 @@ import CopyEmail from './CopyEmail.astro';
     <p>Ask about his work, suggest a project, or point out a mistake. David reads every message.</p>
     <a class="closing-addr" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     <div class="closing-btns"><a class="btn" href={`mailto:${SITE.email}`}>Email David <Icon name="arrow" stroke={2} /></a><CopyEmail /></div>
+    <p class="cs-small">Found him on Upwork? Please message him there instead. Upwork's rules keep projects that start there on Upwork.</p>
   </div>
 </div>

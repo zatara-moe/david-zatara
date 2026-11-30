@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Crumbs from '../components/Crumbs.astro';
-import { SITE, UPWORK } from '../data/site';
+import { SITE, UPWORK, UPWORK_REFER } from '../data/site';
+const referOn = new Date() < new Date(UPWORK_REFER.until); // the offer hides itself after it ends (checked at each build)
 import Planner from '../components/Planner.astro';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Start a project', item: `${SITE.url}/start/` }] };
@@ -56,6 +57,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <h2>Hire on Upwork</h2>
         <p>Prefer to work through Upwork? Contracts, payments and messages all stay there, with Upwork's payment protection.</p>
         <a class="btn line" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a>
+        {referOn && <p class="refer-note"><b>New to hiring on Upwork?</b> Sign up through <a href={UPWORK_REFER.url} target="_blank" rel="sponsored noopener">his referral link</a> and you can earn a gift card of up to $200 from Upwork after paying for your first project. David earns the same reward. Upwork's terms are on that page.</p>}
         <hr />
         <span class="mi"><Icon name="eye" /></span>
         <h2>A church or congregation?</h2>

@@ -44,6 +44,8 @@ export function validate(b) {
   if (brief.timing && !TIMING[brief.timing]) return { error: 'Please pick when you need it.' };
   if (brief.what.length < 15) return { error: 'Please describe it in a sentence, so David can reply with a real plan.' };
   if (brief.source && !SOURCES[brief.source]) return { error: 'Please pick how you found David.' };
+  // Upwork's rules keep projects that start on Upwork on Upwork, so those briefs go through Upwork messages instead.
+  if (brief.source === 'upwork') return { error: 'Since you found David on Upwork, please message him there. Upwork keeps your contract and payments protected.' };
   if (brief.name.length < 2) return { error: 'Please add your name.' };
   if (!EMAIL.test(brief.email)) return { error: 'Please check your email address.' };
   if (brief.link) { try { const u = new URL(brief.link); if (!/^https?:$/.test(u.protocol)) throw 0; } catch { return { error: 'Please check the link. It should start with https://' }; } }

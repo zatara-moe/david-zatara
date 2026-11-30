@@ -27,7 +27,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     <nav class="proof-strip" aria-label="Check his work">
       <span class="ps-label">Check his work</span>
       <ul class="hero-proof">
-        <li><a href={UPWORK} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span class="hp-long">Hire on </span><b>Upwork</b><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href={UPWORK} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg><b>{UPWORK_PROOF.rating}</b>&nbsp;on <b>Upwork</b><span class="hp-long">&nbsp;· {UPWORK_PROOF.ratings} reviews</span><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href={GITHUB} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span class="hp-long">Code on </span><b>GitHub</b><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="/tools/#live-audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span class="hp-long">Checked against </span><b>WCAG 2.2 AA</b></a></li>
       </ul>
@@ -38,10 +38,11 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
       <FeaturedGrid slugs={HOME_FEATURED} />
     </section>
 
-    {UPWORK_PROOF.show && (
-      <section class="block upw-block" aria-labelledby="h-upw">
-        <div class="sec-title"><div><p class="kick">Upwork</p><h2 class="h3" id="h-upw">Every rated job, five stars</h2><p class="sub">From his Upwork profile, where clients rate each contract when it ends.</p></div><a class="go" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a></div>
+    <section class="block said-all" aria-labelledby="h-said">
+      <div class="sec-title"><div><p class="kick">Clients</p><h2 class="h3" id="h-said">What clients said</h2><p class="sub">Five stars on every rated job on Upwork, the freelance marketplace, and eleven years of agency clients before that.</p></div><a class="go" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a></div>
+      {UPWORK_PROOF.show && (
         <div class="upw">
+          <p class="said-g"><b>On Upwork</b> <span>Every rated job, five stars. Clients rate each contract when it ends.</span></p>
           <ul class="upw-stats" aria-label="Upwork record">
             <li><b>{UPWORK_PROOF.rating}</b><span>rating from {UPWORK_PROOF.ratings} reviews</span></li>
             {UPWORK_PROOF.jss && <li><b>{UPWORK_PROOF.jss}</b><span>Job Success</span></li>}
@@ -51,13 +52,12 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
           </ul>
           <ul class="upw-quotes">{UPWORK_PROOF.reviews.slice(0, 3).map((r) => <li><span class="upw-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul>
         </div>
-      </section>
-    )}
-
-    <Testimonials from={0} count={3} />
+      )}
+      <Testimonials from={0} count={3} group="From his agency years" />
+    </section>
 
     <section class="block" aria-labelledby="h-svc">
-      <div class="sec-title"><div><p class="kick">Services</p><h2 class="h3" id="h-svc">What he builds</h2><p class="sub">Build, design, fix or automate. Each one starts with a written plan and a fixed quote.</p></div><a class="go" href="/services/">All services <Icon name="arrow" stroke={2} /></a></div>
+      <div class="sec-title"><div><p class="kick">Services</p><h2 class="h3" id="h-svc">What he builds</h2><p class="sub">Build, design, fix or automate. Each one starts with a written plan and a fixed quote, and ends with 30 days of fixes.</p></div><a class="go" href="/services/">All services <Icon name="arrow" stroke={2} /></a></div>
       <ul class="svc-tiles svc-tiles2">{SERVICES.map((v) => <li><a class="card svc-tile" href={`/services/#${v.id}`}><span class="mi"><Icon name={v.icon} /></span><b>{v.title}</b><span>{v.line}</span><small class="svc-time">{v.time}</small></a></li>)}
         <li><a class="svc-tile svc-tile-cta" href="/start/"><b>Not sure which?</b><span>Answer four quick questions and get a written brief to send.</span><span class="go btn line sm">Plan it in a minute <Icon name="arrow" stroke={2} /></span></a></li>
       </ul>
@@ -79,7 +79,7 @@ const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url:
     </section>
 
     <section class="block" id="contact" aria-labelledby="h-contact">
-      <Closing />
+      <Closing start />
     </section>
   </div>
 </Base>

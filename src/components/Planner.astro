@@ -64,6 +64,10 @@ const sources = [['upwork', 'Upwork'], ['search', 'Search'], ['referral', 'Someo
       <button type="button" class="btn line" id="planCopy">Copy the brief</button>
       <a class="go as-btn" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork instead <Icon name="out" stroke={2} /></a>
     </div>
+    <div class="plan-upwork" id="planUpwork" role="status" hidden>
+      <p><b>You found David on Upwork, so please message him there.</b> Upwork's rules keep projects that start on Upwork on Upwork, and it keeps your contract and payments protected. Copy your brief and paste it into a message to him on Upwork.</p>
+      <div class="plan-upwork-btns"><a class="btn" href={UPWORK} target="_blank" rel="noopener">Message David on Upwork <Icon name="out" stroke={2} /></a><button type="button" class="btn line" id="planCopy2">Copy the brief</button></div>
+    </div>
     <p class="plan-status" id="planStatus" role="status" aria-live="polite" hidden></p>
     <p class="plan-alt" id="planAlt" hidden>Or <a id="planMail" href={`mailto:${SITE.email}`}>email the brief yourself</a> to {SITE.email}.</p>
     <p class="plan-note">Nothing is sent until you press send. Your brief goes only to David, by email, and isn't stored on this site.{SITE.turnstileSiteKey && ' The robot check is Cloudflare Turnstile, which loads only when you reach step 5.'}</p>
@@ -117,7 +121,14 @@ const sources = [['upwork', 'Upwork'], ['search', 'Search'], ['referral', 'Someo
     window.planTsReady = function () { tsId = window.turnstile.render(tsBox, { sitekey: tsBox.dataset.sitekey, size: 'flexible' }); };
     var sc = document.createElement('script'); sc.id = 'tsScript'; sc.async = true; sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=planTsReady&render=explicit'; document.head.appendChild(sc); }
   ['planName', 'planEmail'].forEach(function (id) { document.getElementById(id).addEventListener('focus', loadTs); });
+  // Found on Upwork: no direct sending. The brief can be copied into an Upwork message instead.
+  var upBox = document.getElementById('planUpwork'), acts = document.getElementById('planActions');
+  function fromUpwork() { var r = form.querySelector('input[name="source"]:checked'); return !!r && r.value === 'upwork'; }
+  function syncUpwork() { var u = fromUpwork(); upBox.hidden = !u; acts.classList.toggle('is-upwork', u); }
+  form.addEventListener('change', syncUpwork); syncUpwork();
+  var c2 = document.getElementById('planCopy2'); if (c2) c2.addEventListener('click', function () { var c1 = document.getElementById('planCopy'); if (c1) c1.click(); });
   form.addEventListener('submit', function (e) {
+    if (fromUpwork()) { e.preventDefault(); syncUpwork(); upBox.scrollIntoView({ block: 'nearest' }); return; }
     e.preventDefault(); var v = form.elements;
     var need = function (sel, msg, focus) { if (!form.querySelector(sel)) { say(msg, 'error'); var f = form.querySelector(focus); if (f) f.focus(); return false; } return true; };
     if (!need('input[name="type"]:checked', 'Please pick what you need (step 1).', 'input[name="type"]')) return;

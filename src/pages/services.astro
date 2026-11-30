@@ -5,6 +5,7 @@ import Crumbs from '../components/Crumbs.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import ToolWall from '../components/ToolWall.astro';
 import { SITE, SERVICES, UPWORK, AUTOMATIONS, AUTOMATION_RULES, AFTER_LAUNCH } from '../data/site';
+const aiPkg = SERVICES.find((v) => v.id === 'ai')?.upwork;
 import Testimonials from '../components/Testimonials.astro';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/services/` }] };
@@ -46,6 +47,7 @@ const steps = [
             <div class="svc-foot">
               {v.proof.length > 0 && <div class="svc-proof"><p class="svc-label">See it in</p><ul>{v.proof.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>}
               <a class="go svc-go" href={`/start/?type=${v.id}#plan`}>Start this project <Icon name="arrow" stroke={2} /></a>
+              {v.upwork && <a class="svc-pkg" href={v.upwork} target="_blank" rel="noopener">Also available as a fixed-price package on Upwork<span class="sr-only"> (opens in a new tab)</span> <Icon name="out" stroke={2} /></a>}
             </div>
           </div>
         </li>
@@ -73,7 +75,8 @@ const steps = [
       ))}</ul>
       <div class="auto-rules"><h3>How he builds every automation</h3><ol>{AUTOMATION_RULES.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol></div>
       <div class="auto-after"><p><b>After launch:</b> {AFTER_LAUNCH}</p>
-        <div class="auto-ctas"><a class="btn" href="/start/?type=ai#plan">Plan an automation <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div></div>
+        <div class="auto-ctas"><a class="btn" href="/start/?type=ai#plan">Plan an automation <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div>
+        {aiPkg && <a class="svc-pkg" href={aiPkg} target="_blank" rel="noopener">One workflow, automated with a review step, is also a fixed-price package on Upwork<span class="sr-only"> (opens in a new tab)</span> <Icon name="out" stroke={2} /></a>}</div>
     </section>
 
     <section class="block" aria-labelledby="h-ba">

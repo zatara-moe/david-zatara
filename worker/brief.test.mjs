@@ -74,3 +74,9 @@ test('oversized body is refused', async () => {
   const r = await handleBrief(req(good, { headers: { 'Content-Type': 'application/json', 'Content-Length': '20000' } }), env, fakeFetch());
   assert.equal(r.status, 413);
 });
+test('found on Upwork: no email is sent, and the visitor is pointed back to Upwork', async () => {
+  assert.match(validate({ ...good, source: 'upwork' }).error, /Upwork/);
+  const f = fakeFetch(); const r = await handleBrief(req({ ...good, source: 'upwork' }), env, f);
+  assert.equal(f.calls.filter((c) => c.url.includes('resend')).length, 0);
+  assert.notEqual(r.status, 200);
+});
