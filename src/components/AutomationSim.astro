@@ -1,25 +1,25 @@
 ---
 // "Run it yourself": a scripted back-office automation demo for the homepage.
-// Visitors pick a business event, run it, approve the step that needs a person, and see the finished result.
-// Scripted with sample data, no live AI. Nothing moves until the visitor presses Run, and it never loops.
-// Picking an example runs it. Easy mode and reduced motion: one step per press of "Next step", with no movement.
-// Without JavaScript the first example shows complete.
+// A data chip travels the steps and changes at each one, lands in the result panel as an item that needs review,
+// and turns from "needs review" to done when the visitor approves it. The panel starts as "today, by hand".
+// Scripted with sample data, no live AI. Picking an example runs it; it never loops.
+// Easy mode and reduced motion: one step per press of "Next step", no travel or movement. Without JavaScript the first example shows complete.
 import Icon from './Icon.astro';
-type Sc = { id: string; icons: string[]; label: string; trigger: [string, string]; steps: [string, string][]; review: string; ask: string; approve: string; result: string; manual: string[] };
+type Sc = { id: string; icons: string[]; chips: string[]; label: string; trigger: [string, string]; steps: [string, string][]; review: string; ask: string; approve: string; result: string; manual: string[] };
 const SC: Sc[] = [
-  { id: 'money', icons: ['lu-card', 'lu-link', 'lu-tags', 'lu-book'], label: 'A client pays', trigger: ['A client pays an invoice', 'Stripe'],
+  { id: 'money', icons: ['lu-card', 'lu-link', 'lu-tags', 'lu-book'], chips: ['$1,250', '$1,250 · #1042', '#1042 · Design', 'New entry'], label: 'A client pays', trigger: ['A client pays an invoice', 'Stripe'],
     steps: [['Match the payment to its invoice', 'Invoices'], ['Sort it into the right category', 'Rules'], ['Record it in the books', 'QuickBooks']],
     review: 'Anything that doesn\'t match the bank waits for a person.', ask: 'Your turn: check the entry', approve: 'Approve entry', result: 'The books, up to date',
     manual: ['Export the payments', 'Find each invoice', 'Retype every line', 'Pick a category', 'Check it against the bank'] },
-  { id: 'payroll', icons: ['lu-calclock', 'lu-clock', 'lu-bell', 'lu-wallet'], label: 'Payroll Friday', trigger: ['The pay period closes', 'Everhour'],
+  { id: 'payroll', icons: ['lu-calclock', 'lu-clock', 'lu-bell', 'lu-wallet'], chips: ['Nov 16 to 30', '3 people · 220.5 hrs', '1 reminder sent', 'Pay run'], label: 'Payroll Friday', trigger: ['The pay period closes', 'Everhour'],
     steps: [['Add up each person\'s hours', 'Everhour'], ['Remind anyone missing a timesheet', 'Slack'], ['Prepare the pay run', 'Gusto']],
     review: 'Hours are approved before any pay goes out.', ask: 'Your turn: check the hours', approve: 'Approve payroll', result: 'Payroll, ready to run',
     manual: ['Message everyone for timesheets', 'Chase the late ones', 'Add up hours in a spreadsheet', 'Retype them into payroll'] },
-  { id: 'checkins', icons: ['lu-calclock', 'lu-bell', 'lu-message', 'lu-listchecks'], label: 'Monday check-ins', trigger: ['Monday morning arrives', 'Schedule'],
+  { id: 'checkins', icons: ['lu-calclock', 'lu-bell', 'lu-message', 'lu-listchecks'], chips: ['Monday 9:00', '6 people asked', '6 replies', 'Summary'], label: 'Monday check-ins', trigger: ['Monday morning arrives', 'Schedule'],
     steps: [['Ask each person for an update', 'Slack'], ['Collect replies and this week\'s numbers', 'Project tool'], ['Write the weekly summary', 'Summary']],
     review: 'The summary is checked before it posts.', ask: 'Your turn: read the summary', approve: 'Post summary', result: 'Summary posted in Slack',
     manual: ['Message each person', 'Chase who didn\'t reply', 'Pull numbers from each tool', 'Write the summary by hand'] },
-  { id: 'onboard', icons: ['lu-signature', 'lu-wallet', 'lu-folderplus', 'lu-mail'], label: 'A new client signs', trigger: ['A new client signs the agreement', 'DocuSign'],
+  { id: 'onboard', icons: ['lu-signature', 'lu-wallet', 'lu-folderplus', 'lu-mail'], chips: ['Signed', 'Invoice #1043', 'Project board', 'Welcome email'], label: 'A new client signs', trigger: ['A new client signs the agreement', 'DocuSign'],
     steps: [['Create the first invoice', 'QuickBooks'], ['Set up the project board', 'Project tool'], ['Draft the welcome email', 'Email']],
     review: 'Nothing goes to the client until a person reads it.', ask: 'Your turn: read the email', approve: 'Send email', result: 'Welcome email sent',
     manual: ['Send the contract', 'Create the invoice', 'Set up the project', 'Write the welcome email', 'Send a booking link'] },
@@ -28,6 +28,7 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
 ---
 <div class="asim" data-asim data-phase="done">
   <span class="asim-glow" aria-hidden="true"></span>
+  <span class="asim-chip" aria-hidden="true"><i></i><b></b></span>
   <div class="asim-pick" role="group" aria-label="Choose an example to run" hidden>
     {SC.map((s) => <button type="button" data-sc={s.id} aria-pressed="false">{s.label}</button>)}
   </div>
@@ -35,16 +36,19 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
 
   <div class="asim-stage">
     {SC.map((s, i) => (
-      <div class="asim-sc" data-sc={s.id} hidden={i !== 0}>
+      <div class="asim-sc" data-sc={s.id} data-chips={JSON.stringify(s.chips)} hidden={i !== 0}>
         <ol class="asim-flow" aria-label={`Steps for: ${s.trigger[0]}`}>
           <li class="asim-step is-trigger" data-state="done"><span class="asim-dot"><Icon name={s.icons[0]} /><span class="asim-badge" set:html={tick} /></span><span class="asim-txt"><small>When</small><b>{s.trigger[0]}</b><span class="asim-tool">{s.trigger[1]}</span></span></li>
           {s.steps.map(([t, tool], j) => <li class="asim-step" data-state="done"><span class="asim-dot"><Icon name={s.icons[j + 1]} /><span class="asim-badge" set:html={tick} /></span><span class="asim-txt"><small>Then</small><b>{t}</b><span class="asim-tool">{tool}</span></span></li>)}
-          <li class="asim-step is-review" data-state="done"><span class="asim-dot"><Icon name="lu-usercheck" /><span class="asim-badge" set:html={tick} /></span><span class="asim-txt"><small>A person checks</small><b>{s.review}</b><span class="asim-ask">{s.ask}</span><button type="button" class="asim-approve" hidden>{s.approve}</button></span></li>
+          <li class="asim-step is-review" data-state="done"><span class="asim-dot"><Icon name="lu-usercheck" /><span class="asim-badge" set:html={tick} /></span><span class="asim-txt"><small>A person checks</small><b>{s.review}</b></span></li>
         </ol>
 
-        <div class="asim-out" data-shown="true">
-          <p class="asim-out-h"><span class="asim-ok" set:html={tick} /> {s.result}</p>
-          <div class="asim-skel" aria-hidden="true"><p>The result lands here</p><i></i><i></i><i></i><i></i></div>
+        <div class="asim-out" data-stage="done">
+          <div class="asim-out-bar">
+            <p class="asim-out-l"><span class="only-before">Today, by hand</span><span class="only-pending">{s.ask}</span><span class="only-done"><span class="asim-ok" set:html={tick} /> {s.result}</span></p>
+            <button type="button" class="asim-approve" hidden>{s.approve}</button>
+          </div>
+
           {s.id === 'money' && (
             <div class="mock mock-books">
               <p class="mock-bar"><b>The books</b><span>November</span></p>
@@ -52,35 +56,44 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
                 <tbody>
                   <tr class="old"><td>Nov 28</td><td>Software subscription</td><td>Tools</td><td class="r">−$49.00</td></tr>
                   <tr class="old"><td>Nov 29</td><td>Payment, Studio client</td><td>Design revenue</td><td class="r">+$800.00</td></tr>
-                  <tr class="new"><td>Nov 30</td><td>Payment, invoice #1042</td><td>Design revenue</td><td class="r">+$1,250.00</td></tr>
+                  <tr class="m-item not-before"><td>Nov 30</td><td>Payment, invoice #1042</td><td>Design revenue</td><td class="r">+$1,250.00</td></tr>
+                  <tr class="m-gap only-before"><td colspan="4">This week's payments aren't in yet</td></tr>
                 </tbody></table>
-              <p class="mock-foot"><span class="pill ok">Matched to bank</span><span>Profit and loss updated</span></p>
+              <p class="mock-foot"><span class="pill warn only-before">5 payments to retype</span><span class="pill gold only-pending">Needs review</span><span class="pill ok only-done">Matched to bank</span><span class="only-before">Profit and loss: out of date</span><span class="only-pending">Matched to invoice #1042</span><span class="only-done">Profit and loss updated</span></p>
             </div>
           )}
           {s.id === 'payroll' && (
             <div class="mock mock-pay">
               <p class="mock-bar"><b>Pay run</b><span>Nov 16 to 30</span></p>
-              <ul><li><span>Ana R.</span><span>76.5 hrs</span></li><li><span>Ben T.</span><span>80 hrs</span></li><li><span>Cy M.</span><span>64 hrs</span></li></ul>
-              <p class="mock-foot"><span class="pill ok">Hours approved</span><span>Ready to run in Gusto</span></p>
+              <ul class="m-item-list">
+                <li><span>Ana R.</span><span class="only-before m-blank">missing</span><span class="not-before">76.5 hrs</span></li>
+                <li><span>Ben T.</span><span class="only-before m-blank">missing</span><span class="not-before">80 hrs</span></li>
+                <li><span>Cy M.</span><span class="only-before m-blank">missing</span><span class="not-before">64 hrs</span></li>
+              </ul>
+              <p class="mock-foot"><span class="pill warn only-before">Waiting on 3 timesheets</span><span class="pill gold only-pending">Needs approval</span><span class="pill ok only-done">Hours approved</span><span class="only-before">Totals added up by hand</span><span class="only-pending">220.5 hours in total</span><span class="only-done">Ready to run in Gusto</span></p>
             </div>
           )}
           {s.id === 'checkins' && (
             <div class="mock mock-slack">
-              <p class="mock-bar"><b># team</b><span>Monday 9:30</span></p>
-              <div class="msg"><span class="ava" aria-hidden="true">✓</span><div><p class="sl-who">Check-in bot</p>
+              <p class="mock-bar"><b># team</b><span>Monday</span></p>
+              <div class="msg only-before"><span class="ava ava-p" aria-hidden="true">M</span><div><p class="sl-who">Maya, manager</p><p>@channel Updates for this week, please?</p><p class="m-meta">0 replies</p></div></div>
+              <div class="msg m-item not-before"><span class="ava" aria-hidden="true">✓</span><div><p class="sl-who">Check-in bot <span class="pill gold only-pending">Draft</span></p>
                 <p><b>Weekly summary:</b> 6 of 6 people replied.</p>
                 <ul><li>Shipped: the new pricing page and two client fixes</li><li>This week: launch prep for the spring campaign</li><li>Blocked: waiting on copy from one client</li></ul></div></div>
+              <p class="mock-foot"><span class="pill warn only-before">Chasing replies by hand</span><span class="pill gold only-pending">Needs review</span><span class="pill ok only-done">Posted</span><span class="only-done">Monday 9:30</span></p>
             </div>
           )}
           {s.id === 'onboard' && (
             <div class="mock mock-mail">
               <p class="mock-bar"><b>Welcome aboard: what happens next</b><span>To: new client</span></p>
-              <p>Hi Jordan, thanks for signing. Here is everything for a smooth start:</p>
-              <ul><li>Your project board is ready to view</li><li>Invoice #1043 is attached</li><li><u>Book your kickoff call</u></li></ul>
-              <p class="mock-foot"><span class="pill ok">Read and sent</span><span>Logged in the CRM</span></p>
+              <p class="only-before m-blank">Empty draft</p>
+              <p class="only-before m-todo">To do: send the invoice, set up the project, write this email, send a booking link</p>
+              <div class="m-item not-before"><p>Hi Jordan, thanks for signing. Here is everything for a smooth start:</p>
+                <ul><li>Your project board is ready to view</li><li>Invoice #1043 is attached</li><li><u>Book your kickoff call</u></li></ul></div>
+              <p class="mock-foot"><span class="pill warn only-before">4 things to do by hand</span><span class="pill gold only-pending">Draft, needs review</span><span class="pill ok only-done">Sent</span><span class="only-done">Logged in the CRM</span></p>
             </div>
           )}
-          <div class="asim-after">
+          <div class="asim-after only-done">
             <p class="asim-delta"><b>{s.manual.length} steps by hand</b><span aria-hidden="true">→</span><b>1 approval</b></p>
             <p class="asim-manual">No more: {s.manual.join(', ').toLowerCase()}.</p>
             <a class="asim-cta" href="/start/?type=ai#plan">Automate this for your team <span aria-hidden="true">→</span></a>
@@ -106,22 +119,45 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
     const runBtn = root.querySelector<HTMLButtonElement>('.asim-run')!;
     const bar = root.querySelector<HTMLElement>('.asim-bar')!;
     const hint = root.querySelector<HTMLElement>('.asim-hint')!;
+    const chip = root.querySelector<HTMLElement>('.asim-chip')!;
+    const chipText = chip.querySelector('b')!;
     const picks = [...root.querySelectorAll<HTMLButtonElement>('.asim-pick button')];
     root.querySelector('.asim-pick')!.removeAttribute('hidden');
 
-    let sc: HTMLElement, steps: HTMLElement[], out: HTMLElement, approve: HTMLButtonElement;
+    let sc: HTMLElement, steps: HTMLElement[], out: HTMLElement, approve: HTMLButtonElement, chips: string[] = [];
     let at = -1, timer = 0;
-    const setPhase = (p: 'idle' | 'run' | 'review' | 'done') => {
+    const setPhase = (p: string) => {
       root.dataset.phase = p;
       hint.hidden = p !== 'idle';
-      const showBar = p === 'done' || (p === 'run' && still());
-      bar.hidden = !showBar;
+      bar.hidden = !(p === 'done' || (p === 'run' && still()));
       runBtn.textContent = p === 'done' ? 'Run it again' : 'Next step';
+    };
+    const place = (x: number, y: number, jump = false) => {
+      if (jump) chip.classList.add('no-move');
+      chip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      if (jump) { void chip.offsetWidth; chip.classList.remove('no-move'); }
+    };
+    const chipAt = (i: number, jump = false) => {
+      const r = root.getBoundingClientRect();
+      const d = steps[i].querySelector('.asim-dot')!.getBoundingClientRect();
+      const row = getComputedStyle(sc.querySelector('.asim-flow')!).gridTemplateColumns.split(' ').length > 1;
+      const w = chip.offsetWidth, h = chip.offsetHeight;
+      const x = row ? d.right - r.left + 8 : steps[i].getBoundingClientRect().right - r.left - w;
+      place(Math.min(x, r.width - w - 8), d.top - r.top + d.height / 2 - h / 2, jump);
+    };
+    const chipTo = (el: Element) => {
+      const r = root.getBoundingClientRect(), t = el.getBoundingClientRect();
+      place(t.left - r.left + 12, t.top - r.top + t.height / 2 - chip.offsetHeight / 2);
+    };
+    const glowTo = (step: HTMLElement) => {
+      const d = step.querySelector('.asim-dot')!.getBoundingClientRect(), r = root.getBoundingClientRect();
+      root.style.setProperty('--gx', `${d.left - r.left + d.width / 2}px`);
+      root.style.setProperty('--gy', `${d.top - r.top + d.height / 2}px`);
     };
     const reset = () => {
       clearTimeout(timer); at = -1;
       steps.forEach((s) => (s.dataset.state = 'wait'));
-      out.dataset.shown = 'false'; approve.hidden = true;
+      out.dataset.stage = 'before'; approve.hidden = true; chip.classList.remove('on');
     };
     const show = (id: string) => {
       picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sc === id)));
@@ -130,34 +166,42 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
       steps = [...sc.querySelectorAll<HTMLElement>('.asim-step')];
       out = sc.querySelector<HTMLElement>('.asim-out')!;
       approve = sc.querySelector<HTMLButtonElement>('.asim-approve')!;
+      chips = JSON.parse(sc.dataset.chips || '[]');
       reset();
     };
-    const glowTo = (step: HTMLElement) => {
-      const d = step.querySelector('.asim-dot')!.getBoundingClientRect(), r = root.getBoundingClientRect();
-      root.style.setProperty('--gx', `${d.left - r.left + d.width / 2}px`);
-      root.style.setProperty('--gy', `${d.top - r.top + d.height / 2}px`);
-    };
     const text = (el: HTMLElement) => el.querySelector('b')?.textContent ?? '';
+    const review = () => {
+      out.dataset.stage = 'pending'; approve.hidden = false; setPhase('review'); chip.classList.remove('on');
+      say.textContent = `${sc.querySelector('.only-pending')?.textContent}. ${text(steps[at])} Press ${approve.textContent}.`;
+      approve.focus({ preventScroll: true });
+    };
     const advance = () => {
       if (at >= 0) steps[at].dataset.state = 'done';
       at++;
       const s = steps[at];
+      glowTo(s);
       if (s.classList.contains('is-review')) {
-        s.dataset.state = 'review'; glowTo(s); approve.hidden = false; setPhase('review');
-        say.textContent = `${s.querySelector('.asim-ask')?.textContent}. ${text(s)} Press ${approve.textContent}.`;
-        approve.focus({ preventScroll: true });
+        s.dataset.state = 'review';
+        if (still()) return review();
+        const target = out.querySelector('.m-gap, .m-blank, .msg, .m-item-list') || out;
+        out.dataset.stage = 'landing';
+        chipTo(target);
+        timer = window.setTimeout(review, 520);
         return;
       }
       s.dataset.state = 'run';
-      glowTo(s);
-      say.textContent = text(s);
-      if (!still()) timer = window.setTimeout(advance, at === 0 ? 450 : 620);
+      chipText.textContent = chips[at] ?? '';
+      const tag = s.querySelector<HTMLElement>('.asim-tool'); if (tag) tag.dataset.chip = chips[at] ?? '';
+      if (!still()) { chip.classList.add('on'); chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); chipAt(at, at === 0); }
+      say.textContent = `${text(s)}: ${chips[at] ?? ''}`;
+      if (!still()) timer = window.setTimeout(advance, at === 0 ? 650 : 900);
     };
     const run = () => { reset(); setPhase('run'); advance(); if (still()) runBtn.focus({ preventScroll: true }); };
     const finish = () => {
+      clearTimeout(timer);
       steps[at].dataset.state = 'done'; approve.hidden = true;
-      out.dataset.shown = 'true'; setPhase('done');
-      say.textContent = `Done. ${sc.querySelector('.asim-out-h')?.textContent?.trim()}. ${sc.querySelector('.asim-delta')?.textContent?.replace('→', 'became')}.`;
+      out.dataset.stage = 'done'; setPhase('done');
+      say.textContent = `Approved. ${sc.querySelector('.only-done')?.textContent?.trim()}. ${sc.querySelector('.asim-delta')?.textContent?.replace('→', 'became')}.`;
       const box = out.getBoundingClientRect();
       if (box.bottom > innerHeight || box.top < 0) out.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
       out.querySelector<HTMLElement>('.asim-cta')?.focus({ preventScroll: true });
@@ -166,6 +210,7 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
     runBtn.addEventListener('click', () => (root.dataset.phase === 'run' ? advance() : run()));
     root.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('.asim-approve')) finish(); });
     picks.forEach((b) => b.addEventListener('click', () => { show(b.dataset.sc!); run(); }));
+    addEventListener('resize', () => { if (root.dataset.phase === 'run' && at >= 0 && chip.classList.contains('on')) chipAt(at, true); });
     show(picks[0].dataset.sc!);
     picks.forEach((b) => b.setAttribute('aria-pressed', 'false'));
     setPhase('idle');
@@ -223,36 +268,68 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
   .asim-tool { font-size: .76rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--mv-soft); color: #c9d2ec; margin-top: 4px; }
   .asim-step[data-state="wait"] .asim-txt { opacity: .5; }
   .asim-step.is-review .asim-txt small { color: var(--gold); }
-  .asim-ask { display: none; margin-top: 8px; font-weight: 700; color: var(--gold); }
-  .asim-step[data-state="review"] .asim-ask { display: block; }
-  .asim-approve { margin-top: 4px; min-height: 44px; padding: 0 20px; border-radius: var(--r-btn, 8px); border: 0; background: var(--gold); color: #1c1406; font: inherit; font-weight: 700; cursor: pointer; animation: asimIn .35s var(--ease, ease) both, asimPulseGold 1.6s ease-out .4s infinite; }
+  .asim-approve { flex: none; min-height: 44px; padding: 0 20px; border-radius: var(--r-btn, 8px); border: 0; background: var(--gold); color: #1c1406; font: inherit; font-weight: 700; cursor: pointer; animation: asimIn .35s var(--ease, ease) both, asimPulseGold 1.6s ease-out .4s infinite; }
   .asim-approve:hover { background: #ffc85a; }
   .asim-approve[hidden], .asim-pick[hidden], .asim-bar[hidden], .asim-hint[hidden] { display: none; }
-  .asim[data-phase="review"] .asim-step:not(.is-review), .asim[data-phase="review"] .asim-out { opacity: .4; }
+  /* The pause: finished steps keep their lit path and icons; only their words step back */
+  .asim[data-phase="review"] .asim-step:not(.is-review) .asim-txt { opacity: .6; }
 
   .asim-out { position: relative; margin: 28px 0 0 calc((100% - 4 * var(--g)) / 5 + var(--g)); background: #161a22; border: 1.5px solid #2a3142; border-radius: 14px; padding: 18px; transition: opacity .3s, border-color .3s, box-shadow .3s; }
-  .asim-out-h { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-weight: 700; font-size: 1.05rem; }
   .asim-ok { width: 26px; height: 26px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; }
   .asim-ok :global(svg) { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Waiting: calm placeholder shapes where the result will land */
-  .asim-skel { display: none; }
-  .asim-out[data-shown="false"] { border-style: dashed; border-color: #2a3142; }
-  .asim-out[data-shown="false"] > :not(.asim-skel) { display: none; }
-  .asim-out[data-shown="false"] .asim-skel { display: grid; gap: 10px; }
-  .asim-skel p { margin: 0 0 4px; font-weight: 600; color: var(--mute); }
-  .asim-skel i { display: block; height: 14px; border-radius: 7px; background: #222838; }
-  .asim-skel i:nth-of-type(1) { width: 40%; height: 18px; background: #262d3f; margin-bottom: 6px; }
-  .asim-skel i:nth-of-type(2) { width: 92%; } .asim-skel i:nth-of-type(3) { width: 84%; } .asim-skel i:nth-of-type(4) { width: 66%; }
-  .asim[data-phase="run"] .asim-skel i { animation: asimShimmer 1.4s ease-in-out infinite; }
-  @keyframes asimShimmer { 50% { background: #2a3245; } }
 
-  .asim-out[data-shown="true"] { border-color: rgba(74, 112, 255, .55); box-shadow: 0 0 0 1px rgba(74, 112, 255, .2), 0 20px 50px rgba(0, 0, 0, .35); }
-  .asim[data-phase="done"] .asim-out .mock { animation: asimArrive .6s cubic-bezier(.2, .9, .3, 1.2) both; }
-  .asim[data-phase="done"] .asim-out-h, .asim[data-phase="done"] .asim-after { animation: asimIn .45s var(--ease, ease) .15s both; }
+  .asim-out[data-stage="done"] { border-color: rgba(74, 112, 255, .55); box-shadow: 0 0 0 1px rgba(74, 112, 255, .2), 0 20px 50px rgba(0, 0, 0, .35); }
+  .asim[data-phase="done"] .asim-after { animation: asimIn .45s var(--ease, ease) .15s both; }
   @keyframes asimIn { from { opacity: 0; transform: translateY(8px); } }
   @keyframes asimArrive { 0% { opacity: .2; transform: scale(.96); } 60% { opacity: 1; transform: scale(1.015); } 100% { transform: none; } }
 
+
+  /* Result panel: today by hand, then the item waiting for review, then done */
+  .asim-out-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 12px; min-height: 44px; }
+  .asim-out-l { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 700; font-size: 1.05rem; }
+  .only-before, .only-pending, .only-done { display: none; }
+  .asim-out[data-stage="before"] .only-before, .asim-out[data-stage="landing"] .only-before,
+  .asim-out[data-stage="pending"] .only-pending, .asim-out[data-stage="done"] .only-done { display: revert; }
+  .asim-out-l > span { display: none; }
+  .asim-out[data-stage="before"] .asim-out-l > .only-before, .asim-out[data-stage="landing"] .asim-out-l > .only-before,
+  .asim-out[data-stage="pending"] .asim-out-l > .only-pending, .asim-out[data-stage="done"] .asim-out-l > .only-done { display: inline-flex; align-items: center; gap: 10px; }
+  .asim-after.only-done { display: none; }
+  .asim-out[data-stage="done"] .asim-after.only-done { display: flex; }
+  .asim-out[data-stage="before"] .not-before, .asim-out[data-stage="landing"] .not-before { display: none; }
+  .asim-out[data-stage="before"] .asim-out-l, .asim-out[data-stage="landing"] .asim-out-l { color: var(--mute); font-size: .95rem; text-transform: uppercase; letter-spacing: .05em; }
+  .asim-out[data-stage="before"] .mock, .asim-out[data-stage="landing"] .mock { filter: saturate(.4); opacity: .82; }
+  .asim-out[data-stage="pending"] { border-color: rgba(245, 184, 61, .6); box-shadow: 0 0 0 1px rgba(245, 184, 61, .2); }
+  .asim-out[data-stage="pending"] .asim-out-l { color: var(--gold); }
+  .asim-out[data-stage="landing"] { border-color: rgba(74, 112, 255, .5); }
+
+  /* The item itself: lands, waits in gold, turns green when approved */
+  .asim-out[data-stage="pending"] .m-item { outline: 2px solid var(--gold); outline-offset: -2px; background: #fff4d6; animation: asimLand .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .asim-out[data-stage="pending"] tr.m-item td { background: #fff4d6; }
+  .asim-out[data-stage="done"] .m-item, .asim-out[data-stage="done"] tr.m-item td { background: #e3f6ee; animation: asimOk 1.2s ease-out both; }
+  .mock tr.m-item td { font-weight: 600; }
+  .mock .m-item-list { list-style: none; padding: 0; display: grid; gap: 6px; margin: 0; }
+  .asim-out[data-stage="pending"] .m-item-list li { outline: 2px solid var(--gold); outline-offset: -2px; background: #fff4d6; animation: asimLand .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .asim-out[data-stage="done"] .m-item-list li { background: #e3f6ee; animation: asimOk 1.2s ease-out both; }
+  .mock-slack .m-item, .mock-mail .m-item { border-radius: 8px; padding: 8px; margin: 0 -8px; }
+  @keyframes asimLand { 0% { opacity: 0; transform: translateY(-6px) scale(.98); } 100% { opacity: 1; transform: none; } }
+  @keyframes asimOk { 0% { background: #b9ecd6; } }
+  .mock .m-gap td { color: #a0998e; font-style: italic; text-align: center; border-top: 1px dashed #e2ddd3; }
+  .mock .m-blank { color: #a0998e; font-style: italic; }
+  .mock .m-todo { margin: 8px 0 0; padding: 8px 10px; background: #fff8e0; border-radius: 6px; font-size: .84rem; color: #6b5a2a; }
+  .mock .m-meta { color: #8a8378; font-size: .8rem; }
+  .mock-slack .ava-p { background: #8a8378; }
+  .pill.warn { background: #fdecd6; color: #8a4b0b; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .pill.gold { background: #fff0c2; color: #7a5600; font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: .75rem; }
+  .mock-foot .pill.gold { font-size: .8rem; padding: 3px 9px; }
+
+  /* The data chip that travels the steps */
+  .asim-chip { position: absolute; left: 0; top: 0; z-index: 5; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 999px; background: #2f5bff; color: #fff; font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: 0 0 0 3px rgba(47, 91, 255, .25), 0 6px 18px rgba(47, 91, 255, .45); opacity: 0; pointer-events: none; transition: transform .5s cubic-bezier(.45, 0, .2, 1), opacity .25s; }
+  .asim-chip i { width: 6px; height: 6px; border-radius: 50%; background: #b9c8ff; }
+  .asim-chip.on { opacity: 1; }
+  .asim-chip.no-move { transition: opacity .25s; }
+  .asim-chip.pop b { display: inline-block; animation: asimChip .35s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes asimChip { from { transform: scale(.7); opacity: .3; } }
   .asim-after { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
   .asim-delta { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.15rem; }
   .asim-delta b:first-child { color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(154, 163, 181, .6); }
@@ -269,9 +346,6 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
   .mock td { padding: 7px 6px; border-top: 1px solid #f1eee8; }
   .mock .r { text-align: right; white-space: nowrap; }
   .mock tr.old td { color: #8a8378; }
-  .mock tr.new td { background: #e9eeff; font-weight: 600; }
-  .asim[data-phase="done"] tr.new td { animation: asimRow 1.4s ease-out .35s both; }
-  @keyframes asimRow { from { background: #c4d1ff; } }
   .mock ul { margin: 6px 0 0; padding-left: 18px; }
   .mock-pay ul { list-style: none; padding: 0; display: grid; gap: 6px; }
   .mock-pay li { display: flex; justify-content: space-between; padding: 7px 10px; background: #f7f5f0; border-radius: 6px; }
@@ -299,8 +373,11 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
     .asim-cta { margin-left: 0; width: 100%; justify-content: center; }
     .asim-delta { font-size: 1rem; flex-wrap: wrap; }
     .asim-delta b { white-space: nowrap; }
+    .asim-chip { display: none; }
+    .asim-step[data-state="run"] .asim-tool { background: #2f5bff; color: #fff; }
+    .asim-step[data-state="run"] .asim-tool::after { content: " · " attr(data-chip); }
   }
-  @media (prefers-reduced-motion: reduce) { .asim *, .asim *::before, .asim *::after { animation: none !important; transition: none !important; } .asim-glow { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .asim *, .asim *::before, .asim *::after { animation: none !important; transition: none !important; } .asim-glow, .asim-chip { display: none; } }
   :global(html.easy) .asim *, :global(html.easy) .asim *::before, :global(html.easy) .asim *::after { animation: none !important; transition: none !important; }
-  :global(html.easy) .asim-glow { display: none; }
+  :global(html.easy) .asim-glow, :global(html.easy) .asim-chip { display: none; }
 </style>
