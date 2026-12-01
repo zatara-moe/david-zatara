@@ -1,5 +1,17 @@
 # davidzatara.com
 
+**What it is:** The portfolio site of David Zatara, product developer.
+
+**Who it's for:** Clients and partners who want to see what's been built before reaching out: case studies, live sites and interactive demos instead of a list of skills.
+
+**Live:** [davidzatara.com](https://davidzatara.com)
+
+Built by [David Zatara](https://davidzatara.com).
+
+---
+
+*The notes below are for maintaining the project.*
+
 The personal site of David Zatara: engineer, data scientist and product designer.
 
 ## Where to change things
