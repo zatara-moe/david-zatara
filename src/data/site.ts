@@ -995,11 +995,11 @@ export const PARTS = [
     "label": ""
    },
    {
-    "date": "2015\u20132018",
+    "date": "2014\u20132018",
     "title": "WASH Marketing Consultant, UNICEF",
     "line": "He worked on UNICEF's global marketing campaigns.",
     "story": "As WASH Marketing Consultant, David worked on UNICEF's global marketing campaigns for World Water Week, climate change and WASH. WASH stands for water, sanitation and hygiene.",
-    "note": "",
+    "note": "In 2016, Emily Bamford, a Water and Climate Specialist at UNICEF, wrote: \u201c[He's] extremely talented when it comes to innovation and problem solving, particularly in regards to our communication and advocacy efforts.\u201d",
     "mark": false,
     "link": "",
     "label": ""
@@ -1652,7 +1652,7 @@ export const CREDENTIALS = [
  ["Geotechnical and civil engineering", "AESCO, Southern California, 2011–2016. He worked on drill sites and wrote quality plans."],
  ["IBM Data Science Professional Certificate", "He earned it in 2021."],
  ["Founder, healthcare marketing agency", "2014–2025. He ran a marketing agency for healthcare professionals and consulted for more than 100 clients over eleven years."],
- ["WASH Marketing Consultant, UNICEF", "2015–2018. He worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene)."],
+ ["WASH Marketing Consultant, UNICEF", "2014–2018. He worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene)."],
  ["Head of operations and process improvement", "Process Improvement Director at CIK Power Telecom (2016–2019) and Integrator, Head of Operations, at Pediatrics Board Review (2022–2024)."]
 ] as [string, string][];
 
@@ -1673,7 +1673,7 @@ export const NOW_YEAR = 2026;
 export const TIMELINE: TimelineRow[] = [
   { from: 2011, to: 2016, org: 'AESCO', title: 'Geotechnical and civil engineer', line: 'Logged soil, rock and water on drill sites, then wrote the quality plans that catch problems before concrete is poured.', tools: [], lane: 'work' },
   { from: 2014, to: 2025, org: 'Own agency', title: 'Founder, healthcare marketing agency', line: 'Built and ran a marketing agency for physician practices across Orange County, Los Angeles and Riverside: websites, branding, ads and reporting. Handed to its team in 2025.', tools: ['wordpress'], lane: 'own' },
-  { from: 2015, to: 2018, org: 'UNICEF', title: 'WASH Marketing Consultant', line: 'Worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene).', tools: [], lane: 'work' },
+  { from: 2014, to: 2018, org: 'UNICEF', title: 'WASH Marketing Consultant', line: 'Worked on campaigns for World Water Week, climate change and WASH (water, sanitation and hygiene).', tools: [], lane: 'work' },
   { from: 2016, to: 2019, org: 'CIK Power Telecom', title: 'Process Improvement Director', line: 'Mapped the handoffs where jobs stalled between teams, and fixed the slow spots.', tools: [], lane: 'work' },
   { from: 2019, to: 2022, org: 'Online stores', title: 'Web developer and marketing consultant', line: 'Built and repaired online stores, and found where orders and sales got stuck.', tools: [], lane: 'work' },
   { from: 2021, to: 2021, org: 'IBM', title: 'Data Science Professional Certificate', line: 'Trained in data analysis and machine learning with Python.', tools: ['python', 'jupyter'], lane: 'learn' },
