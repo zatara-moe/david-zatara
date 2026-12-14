@@ -13,13 +13,12 @@ import { WORLD_PROJECTS, worldProject, caseStudyHref, type WorldProject } from '
 import { SERVICES } from '../../../data/site';
 const built = CATEGORIES.filter((c) => c.built).map((c) => c.id);
 export function getStaticPaths() {
-  const b = CATEGORIES.filter((c) => c.built).map((c) => c.id);
-  return WORLD_PROJECTS.filter((p) => p.categories.some((c) => b.includes(c))).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  return WORLD_PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 interface Props { p: WorldProject }
 const { p } = Astro.props;
 const cs = p.caseStudy;
-const home = CATEGORIES.find((c) => c.built && p.categories.includes(c.id))!;
+const home = CATEGORIES.find((c) => c.id === p.categories[0])!;
 const cats = p.categories.map((id) => CATEGORIES.find((c) => c.id === id)!).filter(Boolean);
 const related = p.relatedProjects.map((s) => worldProject(s)!).filter(Boolean);
 const service = p.service ? SERVICES.find((s) => s.id === p.service) : undefined;
@@ -29,7 +28,7 @@ const shots = p.media.desktopScreenshots;
 ---
 <World title={`${p.name} case study · David Zatara`} description={p.shortDescription}>
   <div class="w-wrap">
-    <Crumbs items={[{ name: 'Home', href: '/world/' }, { name: home.name, href: `/world/${home.id}/` }, { name: p.name }]} />
+    <Crumbs items={[{ name: 'Home', href: '/world/' }, { name: home.name, href: home.built ? `/world/${home.id}/` : `/world/#${home.id}` }, { name: p.name }]} />
     <section class="w-chero" aria-labelledby="h-cs">
       <div>
         <div class="w-pcard-id" style="margin-bottom:18px">
@@ -45,7 +44,7 @@ const shots = p.media.desktopScreenshots;
           <a class="w-btn w-btn-secondary" href={`/start/${service ? `?type=${service.id}` : ''}`}>Start a project like this</a>
         </div>
       </div>
-      <div class="w-chero-art"><Exhibit project={p} playable vt={`screen-${home.id}`} /></div>
+      {shots.length > 0 && <div class="w-chero-art"><Exhibit project={p} playable vt={`screen-${home.id}`} /></div>}
     </section>
 
     <dl class="w-facts" aria-label="At a glance">
