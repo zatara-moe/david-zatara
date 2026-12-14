@@ -28,5 +28,14 @@
     "EMAIL_FROM": "davidzatara.com <briefs@davidzatara.com>",
     "BRIEF_TO": "hello@davidzatara.com"
   },
+  // Branch and pull request previews (`npx wrangler preview`, run by Workers Builds on non-production branches).
+  // Previews get their own vars. If RESEND_API_KEY isn't available to a preview, the /start planner
+  // there falls back to "open in your email" and sends nothing.
+  "previews": {
+    "vars": {
+      "EMAIL_FROM": "davidzatara.com preview <briefs@davidzatara.com>",
+      "BRIEF_TO": "hello@davidzatara.com"
+    }
+  },
   "observability": { "enabled": true }
 }
