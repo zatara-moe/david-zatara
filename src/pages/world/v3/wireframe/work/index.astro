@@ -1,0 +1,48 @@
+---
+/* V3 work index wireframe: one canonical record per project, filtered by service.
+   Filters wrap onto new lines (no sideways scrolling) and are plain links, so they work without JavaScript. */
+import fs from 'node:fs';
+import Wf from '../../../../../components/world/v3/WfLayout.astro';
+import { PROJECTS, PROJECT_KINDS } from '../../../../../data/site';
+const FILTERS = [['all', 'All'], ['site', 'Websites'], ['app', 'Applications'], ['auto', 'Automation'], ['dir', 'Directories']];
+/* Directories is new; until David confirms, only Shepherd Flagstaff is tagged with it. */
+const kinds = (slug: string) => [...(PROJECT_KINDS[slug] ?? []), ...(slug === 'shepherd-flagstaff' ? ['dir'] : [])];
+const label = Object.fromEntries(FILTERS);
+const list = PROJECTS.filter((p) => p.slug !== 'hope-for-americans' && fs.existsSync(`public/shots/sm/${p.slug}.jpg`));
+---
+<Wf title="V3 wireframe: work | David Zatara" current="work">
+  <section class="wf-sec">
+    <div class="wf-wrap">
+      <p class="wf-note">Work index. Every project once, with a real screenshot. Filters by service wrap to new lines; no sideways scrolling.</p>
+      <p class="wf-eyebrow">Explore my work</p>
+      <h1>Projects you can open today</h1>
+      <p class="wf-lede">Websites, apps and automation I've designed and built. Pick a kind of work to narrow the list.</p>
+      <ul class="wf-filters" aria-label="Filter by service">
+        {FILTERS.map(([id, l]) => <li><a href={id === 'all' ? '?' : `?f=${id}`} data-f={id} aria-current={id === 'all' ? 'true' : undefined}>{l}</a></li>)}
+      </ul>
+      <p class="wf-visually-hidden" aria-live="polite" data-count></p>
+      <ul class="wf-grid">
+        {list.map((p) => (
+          <li data-k={kinds(p.slug).join(' ')}>
+            <article class="wf-card">
+              <img src={`/shots/sm/${p.slug}.jpg`} width="800" height="500" alt="" loading="lazy" />
+              <div>
+                <h2 class="wf-card-h"><a href={p.slug === 'churpie' ? '/world/v3/wireframe/work/churpie/' : `/work/${p.slug}/`}>{p.name}</a></h2>
+                <p>{p.short}</p>
+                <ul class="wf-tags">{kinds(p.slug).map((k) => <li>{label[k]}</li>)}</ul>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var f = new URLSearchParams(location.search).get('f') || 'all', n = 0;
+      document.querySelectorAll('[data-f]').forEach(function (a) { if (a.dataset.f === f) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      document.querySelectorAll('[data-k]').forEach(function (li) { var show = f === 'all' || li.dataset.k.split(' ').indexOf(f) > -1; li.hidden = !show; if (show) n++; });
+      document.querySelector('[data-count]').textContent = n + ' projects shown';
+    })();
+  </script>
+</Wf>

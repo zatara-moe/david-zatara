@@ -1,0 +1,71 @@
+---
+/* V3 project page wireframe, using Churpie. Product first: real media, then what / who / why,
+   then the interactive demo, then how it works. One small miniature ties it to its service. */
+import Wf from '../../../../../components/world/v3/WfLayout.astro';
+import { PROJECTS } from '../../../../../data/site';
+const p = PROJECTS.find((x) => x.slug === 'churpie')!;
+---
+<Wf title="V3 wireframe: Churpie | David Zatara" current="work">
+  <div class="wf-wrap">
+    <nav class="wf-crumbs" aria-label="Breadcrumb"><a href="/world/v3/wireframe/work/">Explore my work</a> / <span aria-current="page">Churpie</span></nav>
+    <p class="wf-note">Project page. A: header with real product media. No illustration in the header.</p>
+    <header class="wf-ph">
+      <div>
+        <h1>Churpie</h1>
+        <p class="wf-lede">{p.short}</p>
+        <ul class="wf-tags" aria-label="Services"><li>Applications</li><li>Automation</li></ul>
+        <div class="wf-actions">
+          <a class="wf-btn wf-btn-primary" href="#demo">Try the demo</a>
+          <a class="wf-btn" href="#reel">Watch a finished reel</a>
+        </div>
+      </div>
+      <div class="wf-ph-media">
+        <div class="wf-browser"><img src="/shots/churpie.jpg" width="1600" height="1000" alt="The churpie home page" /></div>
+        <div class="wf-video" id="reel"><video controls preload="none" poster="/media/churpie-reel-poster.jpg" playsinline aria-label="A finished churpie reel"><source src="/media/churpie-reel.mp4" type="video/mp4" /></video></div>
+      </div>
+    </header>
+
+    <section class="wf-sec" aria-labelledby="glance-h">
+      <p class="wf-note">B: at a glance. The four questions every project answers, in plain words.</p>
+      <h2 id="glance-h">At a glance</h2>
+      <ul class="wf-glance">
+        <li><h3>What it does</h3><p>{p.summary}</p></li>
+        <li><h3>Who it helps</h3><p>{p.who}</p></li>
+        <li><h3>Why it's useful</h3><p>{p.problem} {p.fix}</p></li>
+        <li><h3>My part</h3><p>{p.part}</p></li>
+      </ul>
+    </section>
+
+    <section class="wf-sec" id="demo" aria-labelledby="demo-h">
+      <p class="wf-note">C: interactive demo slot. Reuses the V2 Churpie demo (DemoShell: steps, Back / Next / Start over / Skip, keyboard and screen reader friendly).</p>
+      <div class="wf-demo">
+        <div>
+          <h2 id="demo-h">Try it: make a card in 2 minutes</h2>
+          <p>Pick an occasion, record a pretend clip, invite friends and watch the reel come together. Nothing is sent and nothing is saved.</p>
+          <a class="wf-btn wf-btn-primary" href="/world/v2/work/churpie/#demo-churpie">Open the working demo (V2)</a>
+        </div>
+        <div class="wf-video" style="max-width:220px"><img src="/world/demos/churpie/clip-1.webp" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+      </div>
+    </section>
+
+    <section class="wf-sec" aria-labelledby="how-h">
+      <p class="wf-note">D: how it works. Real screens, three steps. Stacked on phones, three across from 768.</p>
+      <h2 id="how-h">How it works</h2>
+      <ol class="wf-steps">
+        <li><img src="/shots/sm/churpie-start.jpg" width="800" height="500" alt="Starting a card" loading="lazy" /><div><h3>Start a card</h3><p>Pick the occasion and get one link to share.</p></div></li>
+        <li><img src="/shots/sm/churpie-occasion.jpg" width="800" height="500" alt="Choosing an occasion" loading="lazy" /><div><h3>Guests record</h3><p>Everyone records 15 seconds on their own phone, with no sign-in.</p></div></li>
+        <li><img src="/media/churpie-reel-poster.jpg" width="540" height="960" alt="A finished reel" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" /><div><h3>One finished reel</h3><p>The host previews and taps send; the app stitches the clips together.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="wf-sec" aria-labelledby="rel-h">
+      <p class="wf-note">E: related service and next project. The service miniature is the only illustration on the page.</p>
+      <h2 id="rel-h" class="wf-visually-hidden">Related</h2>
+      <div class="wf-related">
+        <div class="wf-art" role="img" aria-label="Placeholder: Applications miniature"><span>M02 Applications</span></div>
+        <div><h3>Have an app idea?</h3><p>I design and build web apps from idea to launch, usually in 2 to 6 weeks.</p><a class="wf-link" href="/world/v3/wireframe/#help">How I can help →</a></div>
+      </div>
+      <p style="margin-top:1.5rem"><a class="wf-link" href="/world/v3/wireframe/#work">Next project: Sherwood Digital →</a></p>
+    </section>
+  </div>
+</Wf>
