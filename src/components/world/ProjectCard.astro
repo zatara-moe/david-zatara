@@ -25,9 +25,9 @@ const shot = p.media.desktopScreenshots[0];
       {p.status && <li class="w-chip" data-status={p.status}>{p.status}</li>}
     </ul>
     <div class="w-pcard-acts">
-      <a class="w-btn w-btn-primary" href={href} aria-label={`View the ${p.name} project`}>View project</a>
-      {quick && <button class="w-btn w-btn-secondary" type="button" data-qp={`qp-${p.slug}`} aria-haspopup="dialog" aria-label={`Quick look at ${p.name}`}>Quick look</button>}
-      {p.websiteUrl && <a class="w-btn w-btn-secondary" href={p.websiteUrl} target="_blank" rel="noopener" aria-label={`Visit ${p.name} (opens in a new tab)`}>Visit site</a>}
+      <a class="w-btn w-btn-primary" href={href} aria-label={`View project: ${p.name}`}>View project</a>
+      {quick && <button class="w-btn w-btn-secondary" type="button" data-qp={`qp-${p.slug}`} aria-haspopup="dialog" aria-label={`Quick look: ${p.name}`}>Quick look</button>}
+      {p.websiteUrl && <a class="w-btn w-btn-secondary" href={p.websiteUrl} target="_blank" rel="noopener" aria-label={`Visit site: ${p.name} (opens in a new tab)`}>Visit site</a>}
     </div>
   </div>
 </article>
