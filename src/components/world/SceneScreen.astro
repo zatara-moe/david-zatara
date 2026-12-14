@@ -1,0 +1,24 @@
+---
+/* One dynamic display painted into an illustration (or into a device component).
+   Positioned by the artwork's own pixel coordinates, so it stays locked to the picture.
+   The media keeps its proportions: a light top-anchored crop when the shapes are close,
+   letterboxing when they are not. */
+import { ART, screenBox } from '../../world/art';
+import { mediaSize, fitFor } from '../../world/media';
+import Sketch from './Sketch.astro';
+interface Props { art: string; screen: string; media?: { src: string; alt?: string; tall?: boolean }; sketch?: boolean; vt?: string; video?: { src: string; poster: string; label: string } }
+const { art, screen, media, sketch = false, vt, video } = Astro.props;
+const a = ART[art];
+const s = a.screens!.find((x) => x.id === screen)!;
+const size = media ? await mediaSize(media.src) : undefined;
+const fit = size ? fitFor(size, s) : 'contain';
+const style = screenBox(a, s) + (vt ? `;view-transition-name:${vt}` : '');
+---
+<div class="w-screen" style={style} data-fit={fit} data-device={s.device} data-dark={s.device === 'phone' ? '' : undefined}>
+  {sketch && <Sketch />}
+  {video ? (
+    <video class="w-shot" src={video.src} poster={video.poster} muted loop playsinline preload="none" aria-label={video.label} data-phone-video></video>
+  ) : media ? (
+    <img class="w-shot" src={media.src} alt="" loading="lazy" decoding="async" width={size!.w} height={size!.h} />
+  ) : null}
+</div>

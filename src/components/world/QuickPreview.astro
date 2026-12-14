@@ -1,0 +1,34 @@
+---
+/* Quick look at a project in a side drawer: a larger screen, a short description and
+   what it does, then the way on to the full case study or the live site.
+   Opened by any element with data-qp="qp-<slug>" (see World.astro). */
+import type { WorldProject } from '../../world/projects';
+interface Props { project: WorldProject; href: string }
+const { project: p, href } = Astro.props;
+const shot = p.media.desktopScreenshots[0];
+const id = `qp-${p.slug}`;
+---
+<dialog class="w-qp" id={id} aria-labelledby={`${id}-h`}>
+  <div class="w-qp-in">
+    <div class="w-qp-top">
+      <ul class="w-chips">
+        {p.type.map((t) => <li class="w-chip">{t}</li>)}
+        {p.status && <li class="w-chip" data-status={p.status}>{p.status}</li>}
+      </ul>
+      <button class="w-qp-close" type="button" data-qp-close aria-label="Close preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <div>
+      {p.brand.tag && <p class="w-eyebrow">{p.brand.tag}</p>}
+      <h2 id={`${id}-h`}>{p.name}</h2>
+    </div>
+    {shot && <div class="w-qp-shot"><img src={shot.src} alt={shot.alt} width="1600" height="1000" loading="lazy" decoding="async" /></div>}
+    <p class="w-lede">{p.description ?? p.shortDescription}</p>
+    {p.caseStudy.features?.length ? <div><h3 class="w-h3" style="margin-bottom:8px">What it does</h3><ul class="w-qp-feat">{p.caseStudy.features.map((f) => <li>{f}</li>)}</ul></div> : null}
+    <div class="w-actions" style="margin-top:auto">
+      <a class="w-btn w-btn-primary" href={href}>Read the case study</a>
+      {p.websiteUrl && <a class="w-btn w-btn-secondary" href={p.websiteUrl} target="_blank" rel="noopener">Visit {p.websiteUrl.replace(/^https:\/\/|\/$/g, '')}<span class="w-sr"> (opens in a new tab)</span></a>}
+    </div>
+  </div>
+</dialog>

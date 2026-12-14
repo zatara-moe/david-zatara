@@ -1,0 +1,19 @@
+---
+/* One <picture> that picks the panoramic (B) or portrait (C) composition.
+   The media query here must match the one in world.css (--w-bp, 1100px),
+   so the overlays switch at exactly the same width as the artwork. */
+import { ART, srcset, artSrc } from '../../world/art';
+interface Props { desktop?: string; mobile: string; eager?: boolean; alt?: string }
+const { desktop, mobile, eager = false, alt = '' } = Astro.props;
+const d = desktop ? ART[desktop] : undefined;
+const m = ART[mobile];
+const BP = '(min-width: 1100px)';
+---
+<picture>
+  {d && <source media={BP} type="image/avif" srcset={srcset(d, 'avif')} sizes="(min-width: 1774px) 1774px, 100vw" />}
+  {d && <source media={BP} type="image/webp" srcset={srcset(d, 'webp')} sizes="(min-width: 1774px) 1774px, 100vw" />}
+  <source type="image/avif" srcset={srcset(m, 'avif')} sizes="(min-width: 760px) 760px, 100vw" />
+  <source type="image/webp" srcset={srcset(m, 'webp')} sizes="(min-width: 760px) 760px, 100vw" />
+  <img class="w-art-img" src={artSrc(m, m.widths[1] ?? m.widths[0], 'webp')} alt={alt} width={m.w} height={m.h}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} />
+</picture>

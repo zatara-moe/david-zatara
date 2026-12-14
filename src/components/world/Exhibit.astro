@@ -1,0 +1,26 @@
+---
+/* The neutral exhibition used on category and case study pages until the closer-view
+   category artwork (group D) is delivered: monitor, tablet and phone from the device
+   kit on a paper plinth, joined by a gold path. Shows one project's real screens. */
+import Device from './Device.astro';
+import type { WorldProject } from '../../world/projects';
+import { mediaFor } from '../../world/projects';
+interface Props { project: WorldProject; vt?: string; playable?: boolean }
+const { project: p, vt, playable = false } = Astro.props;
+const d1 = mediaFor(p, 'desktop'), d2 = mediaFor(p, 'desktop-2'), ph = mediaFor(p, 'phone');
+const video = playable && p.media.video ? { src: p.media.video.src, poster: p.media.video.poster, label: `${p.name}: ${p.media.video.title}` } : undefined;
+---
+<figure class="w-exhibit" aria-label={`${p.name} on a monitor, a tablet and a phone`} data-exhibit>
+  <svg class="w-exhibit-floor" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+    <ellipse cx="200" cy="34" rx="196" ry="24" />
+    <path d="M10 44 C90 58 150 22 200 34 S320 52 392 30" />
+  </svg>
+  <div class="w-ex-monitor" style={vt ? `--vt:${vt}` : undefined}><Device art="E01" media={d1} sizes="(min-width: 960px) 46vw, 86vw" /></div>
+  <div class="w-ex-tablet"><Device art="E02" media={d2} sizes="(min-width: 960px) 20vw, 36vw" /></div>
+  <div class="w-ex-phone">
+    <Device art="E03" media={ph} video={video} sizes="(min-width: 960px) 10vw, 18vw" />
+    {video && <button class="w-exhibit-play" type="button" data-play aria-pressed="false" aria-label={`Play the ${p.name} reel on the phone`}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" /><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg></button>}
+  </div>
+  <figcaption class="w-sr">Screens from {p.name}{d1?.alt ? `: ${d1.alt}` : ''}</figcaption>
+</figure>
