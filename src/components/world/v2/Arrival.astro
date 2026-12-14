@@ -1,0 +1,30 @@
+---
+/* An arrival scene: the illustration with live text placed in its quiet area.
+   Desktop (1100px and up): panoramic art, text inside the painted quiet area.
+   Phones and tablets: portrait art, and the text sits on a sky band that runs
+   straight into the painted sky, overlapping the top of the art by `overlap`
+   (a share of the art's height) so the architecture is visible on the first screen. */
+import ArtPicture from '../ArtPicture.astro';
+interface Props {
+  desktop: string; mobile: string;
+  /** desktop quiet area as fractions of the art: x, y, w */
+  quiet: [number, number, number];
+  /** colour where the mobile sky band meets the art, sampled from its top edge */
+  sky: string;
+  /** how much of the portrait art's height the text may cover (its quiet top) */
+  overlap: number;
+  id?: string; labelledby: string; vt?: string; dark?: boolean;
+}
+const { desktop, mobile, quiet, sky, overlap, id, labelledby, vt } = Astro.props;
+const style = `--qx:${quiet[0]};--qy:${quiet[1]};--qw:${quiet[2]};--sky:${sky};--ov:${overlap}`;
+---
+<section class="v2-arrival" id={id} aria-labelledby={labelledby} style={style}>
+  <div class="v2-arr-stage">
+    <div class="v2-arr-art" style={vt ? `view-transition-name:${vt}` : undefined}>
+      <ArtPicture desktop={desktop} mobile={mobile} eager />
+      <slot name="overlay" />
+    </div>
+    <div class="v2-arr-copy"><slot /></div>
+  </div>
+  <slot name="after" />
+</section>

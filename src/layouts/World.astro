@@ -5,9 +5,18 @@
 import '../styles/world.css';
 import Mark from '../components/world/WorldMark.astro';
 import { SITE } from '../data/site';
-interface Props { title: string; description: string; noindex?: boolean; current?: string }
-const { title, description, noindex = true, current = '' } = Astro.props;
-const nav = [
+interface Props { title: string; description: string; noindex?: boolean; current?: string; v2?: boolean }
+const { title, description, noindex = true, current = '', v2 = false } = Astro.props;
+/* The second experience concept (/world/v2/) keeps the same plain navigation, pointed at its own campus. */
+const navV2 = [
+  { href: '/world/v2/', label: 'Home', id: 'home' },
+  { href: '/world/v2/#campus', label: 'Explore the campus', id: 'campus' },
+  { href: '/services/', label: 'Services', id: 'services' },
+  { href: '/work/', label: 'My Work', id: 'work' },
+  { href: '/about/', label: 'About', id: 'about' },
+];
+const home = v2 ? '/world/v2/' : '/world/';
+const nav = v2 ? navV2 : [
   { href: '/world/', label: 'Home', id: 'home' },
   { href: '/services/', label: 'Services', id: 'services' },
   { href: '/world/#digital-products', label: 'Products', id: 'products' },
@@ -34,7 +43,7 @@ const nav = [
   <a class="w-skip" href="#main">Skip to content</a>
   <header class="w-head">
     <div class="w-head-in">
-      <a class="w-brand" href="/world/" aria-label={`${SITE.name}, home`}><Mark size={34} /><span>{SITE.name}</span></a>
+      <a class="w-brand" href={home} aria-label={`${SITE.name}, home`}><Mark size={34} /><span>{SITE.name}</span></a>
       <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
         <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
       </button>
@@ -61,7 +70,7 @@ const nav = [
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         </ul>
       </nav>
-      <p class="w-foot-note">Preview of the illustrated DavidZatara.com. Artwork is provisional and still in production.</p>
+      <p class="w-foot-note">{v2 ? 'Concept preview of the illustrated DavidZatara.com. Artwork is temporary and still in production.' : 'Preview of the illustrated DavidZatara.com. Artwork is provisional and still in production.'}</p>
     </div>
   </footer>
   <script is:inline>

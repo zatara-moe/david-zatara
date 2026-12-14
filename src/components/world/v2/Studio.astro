@@ -1,0 +1,148 @@
+---
+/* The design studio's interactive objects.
+   Each object in the painting (monitor, tablet, phone, drafting board) shows a small live
+   preview inside its painted surface, and opens a full, accessible demonstration in a dialog.
+   Objects and demos are interchangeable: change OBJECTS to put any demo on any object.
+
+   part="overlay": the previews and hotspots, placed in the artwork (goes in Arrival's overlay slot)
+   part="row":     the same demos as a plain row of buttons, plus the dialogs */
+import { ART, screenBox } from '../../../world/art';
+import WireframeDemo from '../demos/WireframeDemo.astro';
+import DashboardDemo from '../demos/DashboardDemo.astro';
+import MobileFlowDemo from '../demos/MobileFlowDemo.astro';
+import SketchDemo from '../demos/SketchDemo.astro';
+interface Props { part: 'overlay' | 'row'; desktop?: string; mobile?: string }
+const { part, desktop = 'B02', mobile = 'C02' } = Astro.props;
+
+const DEMOS = { wireframe: WireframeDemo, dashboard: DashboardDemo, 'mobile-flow': MobileFlowDemo, sketch: SketchDemo };
+type Obj = { id: string; demo: keyof typeof DEMOS; label: string; title: string; what: string;
+  /** painted screen to use, per artwork */ screen?: Record<string, string>;
+  /** a painted surface that isn't a rectangle: four corners (tl, tr, br, bl) in art pixels, per artwork */ quad?: Record<string, [number, number][]> };
+const OBJECTS: Obj[] = [
+  { id: 'monitor', demo: 'wireframe', label: 'Wireframe to website', title: 'From wireframe to website',
+    what: 'One page for a sample bakery, shown as a wireframe, then with layout and type, then finished.', screen: { B02: 'monitor', C02: 'monitor' } },
+  { id: 'tablet', demo: 'dashboard', label: 'Dashboard', title: 'A dashboard you can read at a glance',
+    what: "The same bakery's orders dashboard. Switch the period and filter the orders.", screen: { B02: 'tablet' } },
+  { id: 'phone', demo: 'mobile-flow', label: 'Phone ordering', title: 'Ordering ahead on a phone',
+    what: 'Three short steps with one decision each, sized for a thumb.', screen: { B02: 'phone', C02: 'phone' } },
+  { id: 'drafting', demo: 'sketch', label: 'Sketch to interface', title: 'From pencil sketch to interface',
+    what: 'Move the slider to turn a pencil sketch of an order card into the working card.', quad: { B02: [[93, 453], [291, 446], [350, 558], [166, 582]] } },
+];
+const arts = [[desktop, 'd'], [mobile, 'm']] as const;
+const bbox = (q: [number, number][]) => { const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+---
+{part === 'overlay' && arts.map(([artId, k]) => {
+  const a = ART[artId];
+  return (
+    <div class={`v2-studio-ov v2-ov-${k}`} data-studio-ov data-w={a.w} data-h={a.h}>
+      {OBJECTS.map((o) => {
+        const sid = o.screen?.[artId]; const s = sid ? a.screens?.find((x) => x.id === sid) : undefined;
+        const q = o.quad?.[artId];
+        if (!s && !q) return null;
+        const Demo = DEMOS[o.demo];
+        if (s) return (
+          <div class={`v2-obj v2-obj-${o.id}`} style={screenBox(a, s)}>
+            <div class="v2-obj-prev" inert><Demo mode="preview" /></div>
+            <button type="button" class="v2-obj-hit" data-demo-open={o.id} aria-haspopup="dialog"><span class="v2-obj-pin">{o.label}</span></button>
+          </div>
+        );
+        const [x0, y0, x1, y1] = bbox(q!);
+        const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
+        const clip = q!.map(([x, y]) => `${(((x - x0) / (x1 - x0)) * 100).toFixed(2)}% ${(((y - y0) / (y1 - y0)) * 100).toFixed(2)}%`).join(',');
+        return (
+          <div class={`v2-obj v2-obj-${o.id} v2-obj-quad`} style={`left:${pct(x0, a.w)};top:${pct(y0, a.h)};width:${pct(x1 - x0, a.w)};height:${pct(y1 - y0, a.h)}`}>
+            <div class="v2-obj-prev v2-quad" inert data-quad={JSON.stringify(q!.map(([x, y]) => [x - x0, y - y0]))} data-qw={x1 - x0}><Demo mode="preview" /></div>
+            <button type="button" class="v2-obj-hit" style={`clip-path:polygon(${clip})`} data-demo-open={o.id} aria-haspopup="dialog" aria-label={o.label}></button>
+            <span class="v2-obj-pin" aria-hidden="true">{o.label}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+})}
+
+{part === 'row' && (
+  <>
+    <div class="w-wrap v2-demo-row-wrap">
+      <h2 class="v2-h-sm" id="h-demos">Try the studio</h2>
+      <p class="w-sub">Each object in the studio opens a small working demonstration, built for a sample bakery.</p>
+      <ul class="v2-demo-row" aria-labelledby="h-demos">
+        {OBJECTS.map((o) => (
+          <li><button type="button" class="v2-demo-btn" data-demo-open={o.id} aria-haspopup="dialog">
+            <span class="v2-demo-obj">{o.id === 'drafting' ? 'Drafting board' : o.id[0].toUpperCase() + o.id.slice(1)}</span>
+            <b>{o.title}</b><span>{o.what}</span></button></li>
+        ))}
+      </ul>
+    </div>
+    {OBJECTS.map((o, i) => {
+      const Demo = DEMOS[o.demo]; const next = OBJECTS[(i + 1) % OBJECTS.length];
+      return (
+        <dialog class="v2-demo-dlg" id={`demo-${o.id}`} aria-labelledby={`demo-h-${o.id}`}>
+          <div class="v2-demo-in">
+            <header class="v2-demo-head">
+              <div><p class="w-eyebrow">Studio demonstration</p><h2 id={`demo-h-${o.id}`}>{o.title}</h2><p class="w-sub">{o.what}</p></div>
+              <button type="button" class="v2-demo-x" data-demo-close aria-label="Close the demonstration">×</button>
+            </header>
+            <Demo mode="full" uid={`full-${o.id}`} />
+            <footer class="v2-demo-foot">
+              <p>Sample project, not a client. Nothing you enter is sent anywhere.</p>
+              <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-demo-open={next.id} data-demo-swap>Next: {next.title}</button>
+            </footer>
+          </div>
+        </dialog>
+      );
+    })}
+  </>
+)}
+
+<script>
+  // Open and close the demonstrations; return focus to whatever opened them.
+  let opener: HTMLElement | null = null;
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const o = t.closest<HTMLElement>('[data-demo-open]');
+    if (o) {
+      const d = document.getElementById(`demo-${o.dataset.demoOpen}`) as HTMLDialogElement | null; if (!d) return;
+      const cur = t.closest('dialog'); if (cur) (cur as HTMLDialogElement).close(); else opener = o;
+      d.showModal(); return;
+    }
+    if (t.closest('[data-demo-close]')) t.closest('dialog')?.close();
+    else if (t.matches('dialog.v2-demo-dlg')) (t as HTMLDialogElement).close();
+  });
+  document.querySelectorAll('dialog.v2-demo-dlg').forEach((d) => d.addEventListener('close', () => {
+    if (!document.querySelector('dialog.v2-demo-dlg[open]')) opener?.focus();
+  }));
+
+  // Small previews cycle through their stages while on screen. Reduced motion shows the last stage, still.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cyclers = [...document.querySelectorAll<HTMLElement>('.v2-obj-prev [data-cycle]')];
+  const visible = new Set<HTMLElement>();
+  cyclers.forEach((c) => { const s = c.dataset.cycle!.split(','); c.dataset.stage = reduce ? s[s.length - 1] : s[0]; });
+  if (!reduce && cyclers.length) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting ? visible.add(en.target as HTMLElement) : visible.delete(en.target as HTMLElement)));
+    cyclers.forEach((c) => io.observe(c));
+    setInterval(() => visible.forEach((c) => {
+      if (!c.offsetParent) return;
+      const s = c.dataset.cycle!.split(','); c.dataset.stage = s[(s.indexOf(c.dataset.stage!) + 1) % s.length];
+    }), 2600);
+  }
+
+  // Fit a flat element onto a painted surface that is seen at an angle (a projective transform).
+  function homography(w: number, h: number, q: number[][]) {
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const den = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / den, hh = (dx1 * dy3 - dx3 * dy1) / den;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, c = x0, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3, f = y0;
+    return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${c},${f},0,1)`;
+  }
+  const quads = [...document.querySelectorAll<HTMLElement>('[data-quad]')];
+  const fit = () => quads.forEach((el) => {
+    const box = el.parentElement!; const s = box.clientWidth / +el.dataset.qw!;
+    if (!s) return;
+    const q = (JSON.parse(el.dataset.quad!) as number[][]).map(([x, y]) => [x * s, y * s]);
+    el.style.width = '300px'; el.style.height = '190px';
+    el.style.transform = homography(300, 190, q);
+  });
+  if (quads.length) { fit(); addEventListener('resize', fit); }
+</script>

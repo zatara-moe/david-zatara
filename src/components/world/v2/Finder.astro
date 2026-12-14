@@ -1,0 +1,88 @@
+---
+/* The guided service finder at the Welcome Pavilion.
+   One question about what the visitor wants to get done, then one recommendation:
+   the service, what it includes, how long it usually takes, an example, and a
+   prefilled start. All wording comes from the services in src/data/site.ts. */
+import Art from './Art.astro';
+import { SERVICES } from '../../../data/site';
+import { WORLD_PROJECTS } from '../../../world/projects';
+
+const GOALS: { id: string; label: string; service?: string }[] = [
+  { id: 'site', label: 'Get a new website', service: 'sites' },
+  { id: 'app', label: 'Turn an idea into an app', service: 'apps' },
+  { id: 'fix', label: 'Fix a slow or broken website', service: 'speed' },
+  { id: 'ada', label: 'Make my website accessible', service: 'access' },
+  { id: 'auto', label: 'Take repetitive work off my team', service: 'ai' },
+  { id: 'design', label: 'Get screens designed for my developers', service: 'design' },
+  { id: 'unsure', label: "I'm not sure yet" },
+];
+const inWorld = new Set(WORLD_PROJECTS.map((p) => p.slug));
+const results = GOALS.map((g) => {
+  const s = g.service ? SERVICES.find((x) => x.id === g.service) : undefined;
+  // Examples come from the service's own proof list, skipping anything not shown in the world (such as Hope for Americans).
+  const example = s?.proof.find(([, href]) => href.startsWith('/work/') && inWorld.has(href.split('/')[2]));
+  return { g, s, example: example ? { name: example[0], href: `/world/work/${example[1].split('/')[2]}/` } : undefined };
+});
+---
+<section class="v2-finder" id="finder" aria-labelledby="h-finder" data-finder>
+  <div class="v2-finder-art" aria-hidden="true"><Art id="F01" sizes="(min-width: 900px) 420px, 100vw" /></div>
+  <div class="v2-finder-desk">
+    <p class="w-eyebrow">Welcome Pavilion</p>
+    <h2 id="h-finder">What would you like to get done?</h2>
+    <div data-step="1">
+      <p class="w-sub" id="v2-f-q">Choose the closest one. You'll get a recommendation in one step.</p>
+      <ul class="v2-goals" aria-labelledby="v2-f-q">
+        {GOALS.map((g) => <li><button type="button" class="v2-goal" data-goal={g.id}>{g.label}</button></li>)}
+      </ul>
+    </div>
+    <div class="v2-result-wrap" aria-live="polite">
+      {results.map(({ g, s, example }) => (
+        <div class="v2-result" data-result={g.id} hidden>
+          <p class="v2-result-for">You chose: {g.label}</p>
+          {s ? (
+            <>
+              <h3 tabindex="-1">{s.title}</h3>
+              <p>{s.line}</p>
+              <ul class="v2-result-gets">{s.gets.slice(0, 3).map((x) => <li>{x}</li>)}</ul>
+              <p class="v2-result-meta">Usually {s.time}{example && <> · Example: <a class="w-link" href={example.href}>{example.name}</a></>}</p>
+              <div class="v2-result-acts">
+                <a class="w-btn w-btn-primary" href={`/start/?type=${s.id}`}>Start this project</a>
+                <a class="w-btn w-btn-secondary" href={`/services/#${s.id}`}>About this service</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <h3 tabindex="-1">Tell me what you want to change</h3>
+              <p>Describe it in your own words. I read every brief myself and reply with how I would approach it, and one fixed price before any work starts.</p>
+              <div class="v2-result-acts"><a class="w-btn w-btn-primary" href="/start/?type=unsure">Start a conversation</a></div>
+            </>
+          )}
+          <button type="button" class="v2-again w-link" data-again>Choose something else</button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const f = document.querySelector<HTMLElement>('[data-finder]');
+  if (f) {
+    const step = f.querySelector<HTMLElement>('[data-step="1"]')!;
+    f.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const g = t.closest<HTMLElement>('[data-goal]');
+      if (g) {
+        step.hidden = true;
+        f.querySelectorAll<HTMLElement>('[data-result]').forEach((r) => (r.hidden = r.dataset.result !== g.dataset.goal));
+        f.querySelector<HTMLElement>(`[data-result="${g.dataset.goal}"] h3`)?.focus();
+        f.dataset.chosen = g.dataset.goal;
+      }
+      if (t.closest('[data-again]')) {
+        const prev = f.dataset.chosen;
+        f.querySelectorAll<HTMLElement>('[data-result]').forEach((r) => (r.hidden = true));
+        step.hidden = false;
+        f.querySelector<HTMLElement>(`[data-goal="${prev}"]`)?.focus();
+      }
+    });
+  }
+</script>

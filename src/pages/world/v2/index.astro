@@ -1,0 +1,27 @@
+---
+/* Second experience concept: a compact homepage for exploring.
+   Arrival → campus directory → welcome desk (service finder) → twilight terrace.
+   The first concept stays at /world/ as the working baseline. */
+import World from '../../../layouts/World.astro';
+import Arrival from '../../../components/world/v2/Arrival.astro';
+import Campus from '../../../components/world/v2/Campus.astro';
+import Finder from '../../../components/world/v2/Finder.astro';
+import Terrace from '../../../components/world/v2/Terrace.astro';
+import '../../../styles/world-v2.css';
+---
+<World v2 title="David Zatara · Websites, apps and automation that make work easier" description="Concept preview: explore what David Zatara builds, one building at a time." current="home">
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/world/art/B01/v04/B01-960.avif 960w, /world/art/B01/v04/B01-1400.avif 1400w, /world/art/B01/v04/B01-1774.avif 1774w" imagesizes="100vw" media="(min-width: 1100px)" />
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/world/art/C01/v04/C01-540.avif 540w, /world/art/C01/v04/C01-820.avif 820w, /world/art/C01/v04/C01-1086.avif 1086w" imagesizes="(min-width: 760px) 760px, 100vw" media="(max-width: 1099.98px)" />
+  <Arrival desktop="B01" mobile="C01" quiet={[0.045, 0.16, 0.285]} sky="#A4BBD7" overlap={0.16} labelledby="h-arrival">
+    <p class="w-eyebrow">David Zatara · Flagstaff, Arizona</p>
+    <h1 id="h-arrival">Websites, apps and automation that make work easier.</h1>
+    <p class="w-lede">I design and build thoughtful digital experiences for businesses, organizations and communities, from the first sketch to a site your team can run.</p>
+    <div class="v2-acts">
+      <a class="w-btn w-btn-primary" href="#campus">Explore the campus</a>
+      <a class="w-btn w-btn-secondary" href="/start/">Start a project</a>
+    </div>
+  </Arrival>
+  <Campus />
+  <Finder />
+  <Terrace />
+</World>

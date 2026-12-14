@@ -1,0 +1,39 @@
+---
+/* Second concept: churpie as the first interactive case study.
+   The demonstration comes first; the full written case study stays one link away. */
+import World from '../../../../layouts/World.astro';
+import Crumbs from '../../../../components/world/Crumbs.astro';
+import ChurpieDemo from '../../../../components/world/demos/ChurpieDemo.astro';
+import Terrace from '../../../../components/world/v2/Terrace.astro';
+import { worldProject } from '../../../../world/projects';
+import '../../../../styles/world-v2.css';
+const p = worldProject('churpie')!;
+const cs = p.caseStudy;
+---
+<World v2 title="churpie · try it · David Zatara" description={p.shortDescription} current="campus">
+  <div class="w-wrap"><Crumbs items={[{ name: 'Campus', href: '/world/v2/?d=digital-products#campus' }, { name: 'Exhibition Pavilion', href: '/world/v2/?d=digital-products#campus' }, { name: 'churpie' }]} /></div>
+  <header class="w-wrap v2-cs-head">
+    <p class="w-eyebrow">Interactive case study</p>
+    <h1>churpie</h1>
+    {cs.hook && <p class="v2-cs-hook">{cs.hook}</p>}
+    <p class="w-lede">{p.shortDescription}</p>
+    <div class="v2-acts">
+      <a class="w-btn w-btn-primary" href="#demo-churpie">Try it now</a>
+      <a class="w-btn w-btn-secondary" href="/world/work/churpie/">Read the full case study</a>
+    </div>
+  </header>
+  <div class="w-wrap"><ChurpieDemo /></div>
+  <section class="w-sec v2-cs-facts" aria-labelledby="h-facts">
+    <div class="w-wrap">
+      <h2 id="h-facts" class="v2-h-sm">About the project</h2>
+      <dl class="v2-facts">
+        {cs.audience && <div><dt>Who it's for</dt><dd>{cs.audience}</dd></div>}
+        {cs.role && <div><dt>My part</dt><dd>{cs.role.join(', ')}</dd></div>}
+        {p.status && <div><dt>Status</dt><dd>{p.status}</dd></div>}
+        {cs.challenge && <div class="v2-facts-wide"><dt>The challenge</dt><dd>{cs.challenge}</dd></div>}
+      </dl>
+      <p><a class="w-link" href="/world/work/churpie/">Design decisions, how it works and the technical solution</a></p>
+    </div>
+  </section>
+  <Terrace />
+</World>

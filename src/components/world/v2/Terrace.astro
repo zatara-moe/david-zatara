@@ -1,0 +1,24 @@
+---
+/* The closing scene: the twilight meeting terrace, where a project conversation starts.
+   Stand-in art is the A03 dusk lighting study until the terrace (B09) is painted.
+   The text sits on the dark sky; a soft code scrim keeps it at 4.5:1 or better until the
+   final art provides a dark enough quiet sky on its own. */
+import Art from './Art.astro';
+import { SITE } from '../../../data/site';
+---
+<section class="v2-terrace" id="terrace" aria-labelledby="h-terrace">
+  <div class="v2-terrace-art" aria-hidden="true"><Art id="T09" sizes="100vw" /></div>
+  <div class="v2-terrace-copy">
+    <p class="v2-terrace-eyebrow">The meeting terrace</p>
+    <h2 id="h-terrace">Let's build something meaningful together.</h2>
+    <ol class="v2-steps">
+      <li><span><b>Tell me</b> what you want to make or improve.</span></li>
+      <li><span><b>I read it myself</b> and reply with how I would approach it.</span></li>
+      <li><span><b>You get one fixed price</b> before any work starts.</span></li>
+    </ol>
+    <div class="v2-terrace-acts">
+      <a class="w-btn v2-btn-ivory" href="/start/">Start a conversation</a>
+      <a class="v2-terrace-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </div>
+</section>

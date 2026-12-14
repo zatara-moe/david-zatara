@@ -1,0 +1,75 @@
+---
+/* Drafting-table demo: a pencil sketch of an order card becomes the real interface.
+   The slider moves between the two; the finished card is real HTML. */
+interface Props { mode: 'preview' | 'full'; uid?: string }
+const { mode, uid = 'sk' } = Astro.props;
+---
+<div class={`sk sk-${mode}`} data-sk data-cycle={mode === 'preview' ? '0,1' : undefined} data-stage="0">
+  {mode === 'full' && (
+    <div class="sk-control">
+      <label for={`${uid}-r`}>From sketch to interface</label>
+      <input id={`${uid}-r`} type="range" min="0" max="100" value="0" data-sk-r aria-valuetext="Sketch" />
+    </div>
+  )}
+  <div class="sk-stage" aria-hidden={mode === 'preview' ? 'true' : undefined}>
+    <svg class="sk-sketch" viewBox="0 0 300 360" preserveAspectRatio={mode === 'preview' ? 'none' : undefined} aria-hidden="true">
+      <g fill="none" stroke="#5a5048" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" d="M14 16 C90 12 210 14 286 17 C288 120 287 250 285 344 C200 347 90 346 15 343 C13 240 12 120 14 16" />
+        <path pathLength="1" d="M34 36 C110 34 190 35 266 37 L265 160 C190 162 110 161 35 159 Z" />
+        <path pathLength="1" d="M60 140 C90 95 120 90 150 120 C175 95 210 100 240 140" />
+        <circle pathLength="1" cx="215" cy="70" r="14" />
+        <path pathLength="1" d="M36 190 C90 188 150 189 196 190 M36 214 C80 213 110 214 140 214" />
+        <path pathLength="1" d="M222 186 L264 186 M36 254 C50 248 62 248 76 254 C62 262 48 262 36 254 M100 246 L100 262 M150 254 L162 254 M156 248 L156 260" />
+        <path pathLength="1" d="M36 290 C110 288 190 289 264 291 C266 303 265 316 263 326 C190 328 110 327 37 325 C35 313 35 301 36 290" />
+        <path pathLength="1" d="M110 308 C130 306 170 307 190 308" />
+      </g>
+    </svg>
+    <div class="sk-ui" role={mode === 'full' ? 'group' : undefined} aria-label={mode === 'full' ? 'The finished order card' : undefined}>
+      <div class="sk-img"></div>
+      <p class="sk-name">Country sourdough <b>$9</b></p>
+      <p class="sk-desc">Baked at dawn. Ready for pickup from 7:30.</p>
+      <div class="sk-qty"><button type="button" aria-label="One fewer" tabindex={mode === 'preview' ? -1 : undefined} data-q="-1">−</button><output data-q-out>1</output><button type="button" aria-label="One more" tabindex={mode === 'preview' ? -1 : undefined} data-q="1">+</button></div>
+      <button type="button" class="sk-add" tabindex={mode === 'preview' ? -1 : undefined}>Add to order</button>
+    </div>
+  </div>
+</div>
+<style>
+  .sk{--t:0;font-family:var(--w-text);color:#1d2433}
+  .sk-control{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;max-width:360px}
+  .sk-control label{font-weight:700}
+  .sk-control input{width:100%;accent-color:var(--w-indigo);min-height:32px}
+  .sk-stage{position:relative;width:min(300px,100%);aspect-ratio:300/360;margin:0 auto;background:#fffdf7;border-radius:10px;box-shadow:0 1px 0 #e3d8c4}
+  .sk-preview{position:absolute;inset:0}
+  .sk-preview .sk-stage{width:100%;height:100%;aspect-ratio:auto;background:#fffdf7;box-shadow:none;container-type:size;border-radius:3px}
+  .sk-preview .sk-ui{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto auto 1fr auto;column-gap:5%;font-size:5cqw;padding:5%}
+  .sk-preview .sk-img{grid-row:1/5;height:100%}
+  .sk-preview .sk-name{margin-top:0}
+  .sk-preview .sk-qty,.sk-preview .sk-desc{display:none}
+  .sk-preview .sk-add{align-self:end;padding:.5em}
+  .sk-sketch{position:absolute;inset:0;width:100%;height:100%;opacity:calc(1 - var(--t));transition:opacity .4s}
+  .sk-ui{position:absolute;inset:0;padding:4.5% 4.6%;display:flex;flex-direction:column;opacity:var(--t);transition:opacity .4s;background:#fff;border-radius:10px;border:1px solid #e8dcc6;font-size:15px}
+  .sk-img{height:34%;border-radius:8px;background:radial-gradient(ellipse 50% 40% at 50% 58%,#c98a4b 0 55%,#a96a33 56% 70%,transparent 71%),radial-gradient(circle at 76% 22%,#fff2d6 0 9%,transparent 10%),#efd9b8}
+  .sk-name{display:flex;justify-content:space-between;font-weight:700;font-family:var(--w-display);font-size:1.15em;margin:.7em 0 .2em}
+  .sk-desc{font-size:.85em;color:#4a5675;margin:0 0 .7em}
+  .sk-qty{display:flex;align-items:center;gap:.8em;margin-bottom:auto}
+  .sk-qty button{width:2em;height:2em;border-radius:50%;border:1.5px solid #cdbfa6;font-weight:700;display:grid;place-items:center}
+  .sk-qty output{font-weight:700;min-width:1.2em;text-align:center}
+  .sk-add{padding:.7em;border-radius:99em;background:#9c4a30;color:#fff;font-weight:700}
+  .sk[data-stage="1"]{--t:1}
+  .sk-preview[data-stage="0"] .sk-sketch path,.sk-preview[data-stage="0"] .sk-sketch circle{stroke-dasharray:1;stroke-dashoffset:1;animation:sk-draw 1.6s ease forwards}
+  @keyframes sk-draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.sk-sketch path,.sk-sketch circle{animation:none!important;stroke-dashoffset:0!important}.sk-sketch,.sk-ui{transition:none}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sk]').forEach((s) => {
+    const r = s.querySelector<HTMLInputElement>('[data-sk-r]');
+    r?.addEventListener('input', () => {
+      const v = +r.value / 100; s.style.setProperty('--t', String(v));
+      r.setAttribute('aria-valuetext', v < 0.34 ? 'Sketch' : v < 0.67 ? 'Halfway between sketch and interface' : 'Finished interface');
+    });
+    s.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-q]'); if (!b) return;
+      const o = s.querySelector('[data-q-out]')!; o.textContent = String(Math.max(1, Math.min(9, +o.textContent! + +b.dataset.q!)));
+    });
+  });
+</script>
