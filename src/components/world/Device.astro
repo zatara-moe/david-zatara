@@ -1,0 +1,16 @@
+---
+/* An independent watercolor device (precision device kit E01–E03): the content sits
+   in the exact screen rectangle and the frame, with its transparent screen, sits on top. */
+import { ART, srcset, artSrc } from '../../world/art';
+import SceneScreen from './SceneScreen.astro';
+interface Props { art: 'E01' | 'E02' | 'E03'; media?: { src: string; alt?: string; tall?: boolean }; class?: string; vt?: string; sizes?: string; video?: { src: string; poster: string; label: string } }
+const { art, media, class: cls = '', vt, sizes = '50vw', video } = Astro.props;
+const a = ART[art];
+---
+<div class={`w-device ${cls}`} style={`--ar:${a.w}/${a.h}`}>
+  <SceneScreen art={art} screen="screen" media={media} vt={vt} video={video} />
+  <picture>
+    <source type="image/avif" srcset={srcset(a, 'avif')} sizes={sizes} />
+    <img class="w-device-frame" src={artSrc(a, a.widths[0], 'webp')} srcset={srcset(a, 'webp')} sizes={sizes} alt="" width={a.w} height={a.h} loading="lazy" decoding="async" />
+  </picture>
+</div>

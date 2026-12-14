@@ -1,0 +1,71 @@
+---
+import World from '../../layouts/World.astro';
+import IllustratedScene from '../../components/world/IllustratedScene.astro';
+import Journey from '../../components/world/Journey.astro';
+import QuickPreview from '../../components/world/QuickPreview.astro';
+import CategoryCard from '../../components/world/CategoryCard.astro';
+import { SCENES } from '../../world/scenes';
+import { CATEGORIES } from '../../world/categories';
+import { featuredIn, caseStudyHref } from '../../world/projects';
+const built = CATEGORIES.filter((c) => c.built).map((c) => c.id);
+const withProject = SCENES.map((s) => ({ s, p: s.category ? (s.screenProject ? undefined : featuredIn(s.category)) : undefined }));
+const previews = withProject.filter((x) => x.p).map((x) => x.p!);
+const FINDER: [string, string][] = [
+  ['I need a new website', '/services/#sites'],
+  ['I have an idea for an app', '/services/#apps'],
+  ['My existing website needs improvement', '/services/#speed'],
+  ['I spend too much time on manual work', '/services/#ai'],
+  ['I need to organize information or resources', '/start/?type=unsure'],
+  ['I want to connect businesses or communities', '/start/?type=unsure'],
+  ['I need a custom digital solution', '/start/?type=unsure'],
+];
+---
+<World title="David Zatara · Websites, apps and automation that make work easier" description="David Zatara designs and builds websites, web apps and automation for businesses, organizations and communities in Flagstaff, Arizona and beyond." current="home">
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/world/art/B01/v04/B01-960.avif 960w, /world/art/B01/v04/B01-1400.avif 1400w, /world/art/B01/v04/B01-1774.avif 1774w" imagesizes="100vw" media="(min-width: 1100px)" />
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/world/art/C01/v04/C01-540.avif 540w, /world/art/C01/v04/C01-820.avif 820w, /world/art/C01/v04/C01-1086.avif 1086w" imagesizes="(min-width: 760px) 760px, 100vw" media="(max-width: 1099.98px)" />
+  <a class="w-skipjourney" href="#explore">Skip to all categories</a>
+  <Journey>
+    {withProject.map(({ s, p }, i) => (
+      <>
+        {i > 0 && <div class="w-seam" aria-hidden="true"></div>}
+        <IllustratedScene scene={s} project={p} first={i === 0} />
+      </>
+    ))}
+  </Journey>
+  {previews.map((p) => <QuickPreview project={p} href={caseStudyHref(p, built)} />)}
+
+  <section class="w-sec" id="explore" aria-labelledby="h-explore">
+    <div class="w-wrap">
+      <div class="w-sec-head"><div>
+        <p class="w-eyebrow">Everything I build</p>
+        <h2 class="w-h2" id="h-explore">Go straight to what you need</h2>
+        <p class="w-sub">Each area of the illustrated campus is one kind of work. Design &amp; Development is open in this preview; the others follow as their artwork is finished.</p>
+      </div></div>
+      <ul class="w-grid" style="list-style:none;margin:0;padding:0">
+        {CATEGORIES.map((c) => <li><CategoryCard c={c} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="w-sec w-sec-alt" aria-labelledby="h-finder">
+    <div class="w-wrap">
+      <div class="w-sec-head"><div>
+        <p class="w-eyebrow">Not sure where to start?</p>
+        <h2 class="w-h2" id="h-finder">Start from what you need</h2>
+      </div></div>
+      <ul class="w-finder">
+        {FINDER.map(([t, href]) => <li><a href={href}>{t}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="w-sec" aria-labelledby="h-cta">
+    <div class="w-wrap">
+      <div class="w-cta">
+        <div><h2 class="w-h2" id="h-cta">Let's build something meaningful together.</h2>
+          <p>Tell me what you want to create or improve. I read every brief myself and reply with how I would approach it, and one fixed price before any work starts.</p></div>
+        <a class="w-btn w-btn-primary" href="/start/">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</World>

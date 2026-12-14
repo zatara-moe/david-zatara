@@ -1,0 +1,15 @@
+---
+import type { Category } from '../../world/categories';
+import { categoryHref } from '../../world/categories';
+interface Props { c: Category; heading?: 'h3' | 'h4' }
+const { c, heading = 'h3' } = Astro.props;
+const H = heading;
+const href = categoryHref(c);
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="w-card w-ccard" href={href} id={href ? undefined : c.id} style={`--cc:${c.accent}`}>
+  <span class="w-ccard-mark" aria-hidden="true"></span>
+  <H>{c.name}</H>
+  <p>{c.line}</p>
+  <span class="w-ccard-foot">{href ? <>Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></> : 'Coming in the next build'}</span>
+</Tag>

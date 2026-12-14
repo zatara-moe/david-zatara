@@ -1,0 +1,154 @@
+---
+/* Case study template. Every section is optional: a project shows only the sections its
+   data supports, in a fixed order, and never an empty placeholder or an invented result. */
+import World from '../../../layouts/World.astro';
+import Crumbs from '../../../components/world/Crumbs.astro';
+import Exhibit from '../../../components/world/Exhibit.astro';
+import ProjectCard from '../../../components/world/ProjectCard.astro';
+import QuickPreview from '../../../components/world/QuickPreview.astro';
+import Logo from '../../../components/Logo.astro';
+import LOGOS from '../../../data/logos.json';
+import { CATEGORIES } from '../../../world/categories';
+import { WORLD_PROJECTS, worldProject, caseStudyHref, type WorldProject } from '../../../world/projects';
+import { SERVICES } from '../../../data/site';
+const built = CATEGORIES.filter((c) => c.built).map((c) => c.id);
+export function getStaticPaths() {
+  const b = CATEGORIES.filter((c) => c.built).map((c) => c.id);
+  return WORLD_PROJECTS.filter((p) => p.categories.some((c) => b.includes(c))).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+interface Props { p: WorldProject }
+const { p } = Astro.props;
+const cs = p.caseStudy;
+const home = CATEGORIES.find((c) => c.built && p.categories.includes(c.id))!;
+const cats = p.categories.map((id) => CATEGORIES.find((c) => c.id === id)!).filter(Boolean);
+const related = p.relatedProjects.map((s) => worldProject(s)!).filter(Boolean);
+const service = p.service ? SERVICES.find((s) => s.id === p.service) : undefined;
+const ALIAS: Record<string, string> = { d1: 'Cloudflare D1', r2: 'Cloudflare R2', turnstile: 'Cloudflare Turnstile', kofi: 'Ko-fi', css: 'CSS', html5: 'HTML', pwa: 'Progressive web app' };
+const toolName = (t: string) => ALIAS[t] ?? (LOGOS as Record<string, { title: string }>)[t]?.title ?? t;
+const shots = p.media.desktopScreenshots;
+---
+<World title={`${p.name} case study · David Zatara`} description={p.shortDescription}>
+  <div class="w-wrap">
+    <Crumbs items={[{ name: 'Home', href: '/world/' }, { name: home.name, href: `/world/${home.id}/` }, { name: p.name }]} />
+    <section class="w-chero" aria-labelledby="h-cs">
+      <div>
+        <div class="w-pcard-id" style="margin-bottom:18px">
+          {p.brand.logo && <span class="w-pcard-logo" style="width:56px;height:56px;border-radius:14px"><img src={p.brand.logo} alt="" width="56" height="56" /></span>}
+          <ul class="w-chips">{p.kind && <li class="w-chip">{p.kind}</li>}{p.status && <li class="w-chip" data-status={p.status}>{p.status}</li>}</ul>
+        </div>
+        <p class="w-eyebrow">Case study</p>
+        <h1 class="w-h1" id="h-cs">{p.name}</h1>
+        {cs.hook && <p class="w-hook" style="font-family:var(--w-display);font-size:clamp(1.3rem,1.1rem + .9vw,1.8rem);line-height:1.25;margin-top:14px">{cs.hook}</p>}
+        {cs.overview && <p class="w-lede" style="margin-top:14px">{cs.overview}</p>}
+        <div class="w-actions">
+          {p.websiteUrl && <a class="w-btn w-btn-primary" href={p.websiteUrl} target="_blank" rel="noopener">Visit {p.websiteUrl.replace(/^https:\/\/|\/$/g, '')}<span class="w-sr"> (opens in a new tab)</span></a>}
+          <a class="w-btn w-btn-secondary" href={`/start/${service ? `?type=${service.id}` : ''}`}>Start a project like this</a>
+        </div>
+      </div>
+      <div class="w-chero-art"><Exhibit project={p} playable vt={`screen-${home.id}`} /></div>
+    </section>
+
+    <dl class="w-facts" aria-label="At a glance">
+      {cs.audience && <div><dt>Who it's for</dt><dd>{cs.audience}</dd></div>}
+      {p.type.length > 0 && <div><dt>What it is</dt><dd>{p.type.join(', ')}</dd></div>}
+      {cs.role?.length ? <div><dt>My part</dt><dd>{cs.role.join(', ')}</dd></div> : null}
+      {p.status && <div><dt>Status</dt><dd>{p.status}</dd></div>}
+      <div><dt>Areas</dt><dd>{cats.map((c, i) => <>{i > 0 && ', '}{c.built ? <a class="w-link" href={`/world/${c.id}/`}>{c.name}</a> : c.name}</>)}</dd></div>
+    </dl>
+
+    {cs.challenge && (
+      <section class="w-cs-sec w-cs-grid" aria-labelledby="h-challenge" style="margin-top:clamp(40px,5vw,72px)">
+        <h2 id="h-challenge">The challenge</h2>
+        <div class="w-cs-body"><p>{cs.challenge}</p>{cs.insight && <p class="w-result" style="font-size:1.25rem"><span class="w-sr">The insight: </span>{cs.insight}</p>}</div>
+      </section>
+    )}
+
+    {cs.approach?.length ? (
+      <section class="w-cs-sec w-cs-grid" aria-labelledby="h-approach">
+        <h2 id="h-approach">Design approach</h2>
+        <ol class="w-decisions">{cs.approach.map(([c, w, t]) => <li class="w-card"><b>{c}</b><p><span>Why</span>{w}</p><p style="margin-top:6px"><span>The trade-off</span>{t}</p></li>)}</ol>
+      </section>
+    ) : null}
+
+    {cs.solution?.length ? (
+      <section class="w-cs-sec w-cs-grid" aria-labelledby="h-solution">
+        <h2 id="h-solution">How it works</h2>
+        <ol class="w-steps w-cs-body">{cs.solution.map((x) => <li>{x}</li>)}</ol>
+      </section>
+    ) : null}
+
+    {(shots.length > 0 || p.media.video) && (
+      <section class="w-cs-sec" aria-labelledby="h-screens">
+        <h2 id="h-screens" class="w-h2" style="margin-bottom:24px">Screens</h2>
+        <div class="w-gallery">
+          {shots.map((s, i) => (
+            <figure>
+              <button type="button" data-lightbox={s.src} data-alt={s.alt} aria-label={`Enlarge: ${s.alt}`}><img src={s.src} alt={s.alt} width="1600" height="1000" loading="lazy" decoding="async" /></button>
+              <figcaption>{s.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {p.media.video && <p class="w-sub" style="margin-top:20px"><b>{p.media.video.title}.</b> {p.media.video.text} Play it on the phone at the top of the page.</p>}
+      </section>
+    )}
+
+    {(cs.technologies?.length || cs.underTheHood?.length) ? (
+      <section class="w-cs-sec w-cs-grid" aria-labelledby="h-tech">
+        <h2 id="h-tech">Technical solution</h2>
+        <div class="w-cs-body">
+          {cs.underTheHood?.length ? <ul class="w-hood">{cs.underTheHood.map((h) => <li>{h}</li>)}</ul> : null}
+          {cs.technologies?.length ? <><h3 class="w-h3" style="margin-top:10px">Technology used</h3><ul class="w-tools">{cs.technologies.map((t) => <li><Logo slug={t} size={18} />{toolName(t)}</li>)}</ul></> : null}
+        </div>
+      </section>
+    ) : null}
+
+    {cs.outcomes?.length ? (
+      <section class="w-cs-sec w-cs-grid" aria-labelledby="h-out">
+        <h2 id="h-out">The result</h2>
+        <div class="w-cs-body">{cs.outcomes.map((o) => <p class="w-result">{o}</p>)}</div>
+      </section>
+    ) : null}
+  </div>
+
+  {related.length > 0 && (
+    <section class="w-sec w-sec-alt" aria-labelledby="h-rel">
+      <div class="w-wrap">
+        <div class="w-sec-head"><div><p class="w-eyebrow">Related projects</p><h2 class="w-h2" id="h-rel">More like {p.name}</h2></div></div>
+        <ul class="w-grid" style="list-style:none;margin:0;padding:0">{related.map((r) => <li><ProjectCard project={r} href={caseStudyHref(r, built)} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+  {related.map((r) => <QuickPreview project={r} href={caseStudyHref(r, built)} />)}
+
+  <section class="w-sec" aria-labelledby="h-cta">
+    <div class="w-wrap"><div class="w-cta">
+      <div>
+        <h2 class="w-h2" id="h-cta">{service ? service.title : 'Have something similar in mind?'}</h2>
+        <p>{service ? `${service.line} Usually ${service.time}, with one fixed price before any work starts.` : 'Tell me what you want to create or improve, and I will reply with how I would approach it.'}</p>
+      </div>
+      <a class="w-btn w-btn-primary" href={`/start/${service ? `?type=${service.id}` : ''}`}>Start a project like this</a>
+    </div></div>
+  </section>
+
+  <dialog class="w-lightbox" aria-label="Enlarged screen" data-lb>
+    <button class="w-qp-close" type="button" data-qp-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    <img alt="" />
+  </dialog>
+  <script is:inline>
+  (function () {
+    // Gallery: open a screen at full size.
+    var lb = document.querySelector('[data-lb]'), im = lb && lb.querySelector('img');
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lightbox]'); if (b && lb) { im.src = b.dataset.lightbox; im.alt = b.dataset.alt || ''; lb.showModal(); }
+      if (e.target === lb) lb.close();
+    });
+    // Phone video: plays only when asked, and pauses when scrolled away.
+    var btn = document.querySelector('[data-play]'), v = document.querySelector('[data-phone-video]');
+    if (!btn || !v) return;
+    btn.addEventListener('click', function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
+    v.addEventListener('play', function () { btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'Pause the reel'); });
+    v.addEventListener('pause', function () { btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Play the reel on the phone'); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) v.pause(); }); }).observe(v);
+  })();
+  </script>
+</World>

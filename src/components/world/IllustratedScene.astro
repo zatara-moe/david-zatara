@@ -1,0 +1,92 @@
+---
+/* =====================================================================
+   IllustratedScene — one chapter of the journey.
+
+   Layers, back to front (each is optional except the artwork and content):
+     BackgroundArtwork      the B (panoramic) or C (portrait) composition
+     PathwayLayer           light that travels along the painted path
+     EnvironmentalLayer     lantern and window glows
+     DeviceDisplayLayer     live screens in the painted displays
+     InteractiveHotspots    one large, labelled target per display group
+     LiveContent            heading, text and actions, always real HTML
+   Everything is driven by the Scene config in src/world/scenes.ts.
+   ===================================================================== */
+import type { Scene, SceneLayout } from '../../world/scenes';
+import { ART } from '../../world/art';
+import type { WorldProject } from '../../world/projects';
+import { mediaFor } from '../../world/projects';
+import ArtPicture from './ArtPicture.astro';
+import SceneScreen from './SceneScreen.astro';
+interface Props { scene: Scene; project?: WorldProject; first?: boolean }
+const { scene: s, project, first = false } = Astro.props;
+const D = ART[s.desktop.art], M = ART[s.mobile.art];
+const H = first ? 'h1' : 'h2';
+const hid = `h-${s.id}`;
+const n = String(s.chapter).padStart(2, '0');
+const vars = [
+  `--ar-d:${D.w}/${D.h}`, `--ar-m:${M.w}/${M.h}`, `--hw-m:${(M.h / M.w).toFixed(5)}`,
+  `--sc-bg-d:${s.desktop.bg}`, `--sc-bg-m:${s.mobile.bg}`,
+  `--qx-d:${s.desktop.quiet.x}`, `--qw-d:${s.desktop.quiet.w}`, `--qh-m:${s.mobile.quiet.h}`, `--sc-band-m:${s.mobile.band ?? 'transparent'}`,
+].join(';');
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+const exit = (l: SceneLayout, a: typeof D) => l.pathExit ? `left:${pct(l.pathExit[0], a.w)};top:${pct(l.pathExit[1], a.h)}` : undefined;
+const screensFor = (l: SceneLayout) => Object.entries(l.screens ?? {});
+const qp = project ? `qp-${project.slug}` : undefined;
+const monitorLabel = project ? `Preview ${project.name}, shown on the studio monitor` : '';
+---
+<section class="w-scene" id={s.id} data-scene={s.id} data-motion={s.motion} aria-labelledby={hid} style={vars}>
+  <div class="w-stage">
+    <div class="w-scene-top"><div class="w-scene-content" data-content>
+      <p class="w-eyebrow">{first ? 'David Zatara · Flagstaff, Arizona' : s.label}</p>
+      <H id={hid} class={first ? 'w-h1' : 'w-h2'}>{s.heading}</H>
+      <p class="w-lede">{s.lede}</p>
+      <div class="w-actions">
+        {s.actions.map((a, i) => (
+          <a class={`w-btn ${a.kind === 'secondary' ? 'w-btn-secondary' : 'w-btn-primary'}`} href={a.href} data-thread-target={i === 0 && !first ? '' : undefined}>{a.label}</a>
+        ))}
+      </div>
+    </div></div>
+    <div class="w-art">
+      <ArtPicture desktop={s.desktop.art} mobile={s.mobile.art} eager={first} />
+
+      {/* Desktop overlays, in B-artwork pixels */}
+      <div class="w-layer w-layer-d" aria-hidden={s.desktop.screens ? undefined : 'true'}>
+        {s.desktop.pathLine && (
+          <svg class="w-pathlight" viewBox={`0 0 ${D.w} ${D.h}`} preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id={`w-soft`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
+              <radialGradient id="w-lamp"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".95" /><stop offset="1" stop-color="#ffe7a8" stop-opacity="0" /></radialGradient>
+            </defs>
+            <path class="glow" d={s.desktop.pathLine} />
+            <path class="spark" d={s.desktop.pathLine} pathLength="1000" />
+            {s.desktop.glows?.map(([x, y]) => <circle class="lamp" cx={x} cy={y} r="34" />)}
+          </svg>
+        )}
+        {screensFor(s.desktop).map(([id, want]) => project && (
+          <SceneScreen art={s.desktop.art} screen={id} media={mediaFor(project, want)} sketch={s.motion === 'sketch-to-screen' && id === 'monitor'} vt={id === 'monitor' ? `screen-${s.category}` : undefined} />
+        ))}
+        {project && D.screens?.find((x) => x.id === 'monitor') && (
+          <button type="button" class="w-screen-hit" data-qp={qp} aria-haspopup="dialog" aria-label={monitorLabel}
+            style={(() => { const m = D.screens!.find((x) => x.id === 'monitor')!; return `left:${pct(m.x, D.w)};top:${pct(m.y, D.h)};width:${pct(m.w, D.w)};height:${pct(m.h, D.h)}`; })()}>
+            <span class="w-screen-tip" aria-hidden="true">Preview {project.name}</span>
+          </button>
+        )}
+        {exit(s.desktop, D) && <i class="w-exit" data-exit style={`position:absolute;${exit(s.desktop, D)}`}></i>}
+      </div>
+
+      {/* Mobile overlays, in C-artwork pixels */}
+      <div class="w-layer w-layer-m" aria-hidden={s.mobile.screens ? undefined : 'true'}>
+        {screensFor(s.mobile).map(([id, want]) => project && (
+          <SceneScreen art={s.mobile.art} screen={id} media={mediaFor(project, want)} sketch={s.motion === 'sketch-to-screen' && id === 'monitor'} />
+        ))}
+        {project && M.screens?.find((x) => x.id === 'monitor') && (
+          <button type="button" class="w-screen-hit" data-qp={qp} aria-haspopup="dialog" aria-label={monitorLabel}
+            style={(() => { const m = M.screens!.find((x) => x.id === 'monitor')!; return `left:${pct(m.x, M.w)};top:${pct(m.y, M.h)};width:${pct(m.w, M.w)};height:${pct(m.h, M.h)}`; })()}>
+            <span class="w-screen-tip" aria-hidden="true">Preview {project.name}</span>
+          </button>
+        )}
+        {exit(s.mobile, M) && <i class="w-exit" data-exit style={`position:absolute;${exit(s.mobile, M)}`}></i>}
+      </div>
+    </div>
+  </div>
+</section>

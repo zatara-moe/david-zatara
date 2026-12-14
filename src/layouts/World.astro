@@ -1,0 +1,87 @@
+---
+/* Layout for the illustrated world (the new DavidZatara.com experience).
+   Kept apart from Base.astro so the live site is untouched while the world is
+   being built. Pages under /world/ are noindex until launch. */
+import '../styles/world.css';
+import Mark from '../components/Mark.astro';
+import { SITE } from '../data/site';
+interface Props { title: string; description: string; noindex?: boolean; current?: string }
+const { title, description, noindex = true, current = '' } = Astro.props;
+const nav = [
+  { href: '/world/', label: 'Home', id: 'home' },
+  { href: '/services/', label: 'Services', id: 'services' },
+  { href: '/world/#digital-products', label: 'Products', id: 'products' },
+  { href: '/world/#directories', label: 'Directories', id: 'directories' },
+  { href: '/work/', label: 'My Work', id: 'work' },
+  { href: '/about/', label: 'About', id: 'about' },
+];
+---
+<!doctype html>
+<html lang="en" class="world">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#F7F1E6" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <slot name="head" />
+</head>
+<body>
+  <a class="w-skip" href="#main">Skip to content</a>
+  <header class="w-head">
+    <div class="w-head-in">
+      <a class="w-brand" href="/world/" aria-label={`${SITE.name}, home`}><Mark size={34} /><span>{SITE.name}</span></a>
+      <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
+        <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
+      </button>
+      <nav class="w-nav" id="w-nav" aria-label="Main">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+        <a class="w-btn w-btn-primary w-btn-sm" href="/start/">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <footer class="w-foot">
+    <div class="w-wrap w-foot-in">
+      <div class="w-foot-brand"><Mark size={30} /><p><b>{SITE.name}</b><br />Product designer and developer in {SITE.place}.</p></div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/work/">My Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/start/">Start a Project</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+      </nav>
+      <p class="w-foot-note">Preview of the illustrated DavidZatara.com. Artwork is provisional and still in production.</p>
+    </div>
+  </footer>
+  <script is:inline>
+    // Mobile menu: a plain disclosure button. Escape closes it and returns focus.
+    (function () {
+      var b = document.querySelector('[data-menu]'), n = document.getElementById('w-nav'); if (!b || !n) return;
+      function set(open) { b.setAttribute('aria-expanded', String(open)); document.documentElement.classList.toggle('w-menu-open', open); }
+      b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+      n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    })();
+  </script>
+  <script is:inline>
+    // Quick previews: any [data-qp="id"] opens <dialog id="id">. Clicking the backdrop closes it.
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-qp]');
+      if (t) { var d = document.getElementById(t.getAttribute('data-qp')); if (d && d.showModal) { e.preventDefault(); d.showModal(); } return; }
+      var dlg = e.target.closest('dialog.w-qp'); if (dlg && e.target === dlg) dlg.close();
+      var c = e.target.closest('[data-qp-close]'); if (c) c.closest('dialog').close();
+    });
+  </script>
+</body>
+</html>

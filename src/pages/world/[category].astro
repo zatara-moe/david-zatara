@@ -1,0 +1,133 @@
+---
+/* Category landing page template. One file serves every category whose `built` flag is on.
+   The page is the same journey, a step closer: the category's environment, what can be
+   built here, the projects (from data, filterable), a featured case study, related
+   categories and a call to action. */
+import World from '../../layouts/World.astro';
+import Crumbs from '../../components/world/Crumbs.astro';
+import Exhibit from '../../components/world/Exhibit.astro';
+import ProjectCard from '../../components/world/ProjectCard.astro';
+import QuickPreview from '../../components/world/QuickPreview.astro';
+import CategoryCard from '../../components/world/CategoryCard.astro';
+import { CATEGORIES, type Category } from '../../world/categories';
+import { projectsIn, featuredIn, caseStudyHref } from '../../world/projects';
+import { SERVICES } from '../../data/site';
+export function getStaticPaths() {
+  return CATEGORIES.filter((c) => c.built).map((c) => ({ params: { category: c.id }, props: { c } }));
+}
+interface Props { c: Category }
+const { c } = Astro.props;
+const built = CATEGORIES.filter((x) => x.built).map((x) => x.id);
+const projects = projectsIn(c.id);
+const feat = featuredIn(c.id);
+const services = c.services.map((id) => SERVICES.find((s) => s.id === id)).filter((s): s is NonNullable<typeof s> => !!s);
+const types = [...new Set(projects.flatMap((p) => p.type))];
+const related = CATEGORIES.filter((x) => x.id !== c.id);
+const href = (p: (typeof projects)[number]) => caseStudyHref(p, built);
+---
+<World title={`${c.name} · David Zatara`} description={c.intro} current="">
+  <div class="w-wrap">
+    <Crumbs items={[{ name: 'Home', href: '/world/' }, { name: c.name }]} />
+    <section class="w-chero" aria-labelledby="h-cat">
+      <div>
+        <p class="w-eyebrow">What I build</p>
+        <h1 class="w-h1" id="h-cat">{c.name}</h1>
+        <p class="w-lede" style="margin-top:18px">{c.intro}</p>
+        <div class="w-actions">
+          <a class="w-btn w-btn-primary" href="#projects">See the projects</a>
+          <a class="w-btn w-btn-secondary" href={c.cta.href}>{c.cta.label}</a>
+        </div>
+      </div>
+      <div class="w-chero-art">
+        {feat && <Exhibit project={feat} vt={`screen-${c.id}`} />}
+        <p class="w-provisional">Neutral exhibit shown until the closer-view {c.name} artwork arrives.</p>
+      </div>
+    </section>
+  </div>
+
+  {services.length > 0 && (
+    <section class="w-sec w-sec-alt" aria-labelledby="h-svc">
+      <div class="w-wrap">
+        <div class="w-sec-head"><div><p class="w-eyebrow">Services</p><h2 class="w-h2" id="h-svc">What I can build for you</h2></div>
+          <a class="w-link" href="/services/">All services</a></div>
+        <ul class="w-grid w-grid-4" style="list-style:none;margin:0;padding:0">
+          {services.map((s) => (
+            <li class="w-card w-scard">
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+              <ul>{s.gets.slice(0, 3).map((g) => <li>{g}</li>)}</ul>
+              <p class="w-meta">Usually {s.time} · <a class="w-link" href={`/start/?type=${s.id}`}>Start this project</a></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {feat && (
+    <section class="w-sec" aria-labelledby="h-feat">
+      <div class="w-wrap">
+        <div class="w-card w-feature">
+          <div class="w-pcard-shot" style="border-radius:10px;border:1px solid var(--w-line)"><img src={feat.media.desktopScreenshots[0]?.src} alt={feat.media.desktopScreenshots[0]?.alt ?? ''} width="1600" height="1000" loading="lazy" decoding="async" /></div>
+          <div>
+            <p class="w-eyebrow">Featured case study</p>
+            <h2 class="w-h2" id="h-feat">{feat.name}</h2>
+            {feat.caseStudy.hook && <p class="w-hook">{feat.caseStudy.hook}</p>}
+            <p class="w-sub">{feat.caseStudy.overview}</p>
+            <div class="w-actions"><a class="w-btn w-btn-primary" href={href(feat)}>Read the case study</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="w-sec" id="projects" aria-labelledby="h-proj" style="padding-top:0">
+    <div class="w-wrap">
+      <div class="w-sec-head"><div><p class="w-eyebrow">Projects</p><h2 class="w-h2" id="h-proj">{c.name} projects</h2></div></div>
+      {types.length > 1 && (
+        <div class="w-filters" role="group" aria-label="Filter projects by type" data-filters>
+          <b>Show</b>
+          <button class="w-filter" type="button" aria-pressed="true" data-filter="">All</button>
+          {types.map((t) => <button class="w-filter" type="button" aria-pressed="false" data-filter={t}>{t}s</button>)}
+          <span class="w-filter-count" aria-live="polite" data-count>{projects.length} projects</span>
+        </div>
+      )}
+      <ul class="w-grid" style="list-style:none;margin:0;padding:0" data-cards>
+        {projects.map((p) => <li data-types={p.type.join('|')}><ProjectCard project={p} href={href(p)} /></li>)}
+      </ul>
+    </div>
+  </section>
+  {projects.map((p) => <QuickPreview project={p} href={href(p)} />)}
+
+  <section class="w-sec w-sec-alt" aria-labelledby="h-rel">
+    <div class="w-wrap">
+      <div class="w-sec-head"><div><p class="w-eyebrow">Keep exploring</p><h2 class="w-h2" id="h-rel">Related areas</h2></div></div>
+      <ul class="w-grid" style="list-style:none;margin:0;padding:0">{related.map((x) => <li><CategoryCard c={x} /></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="w-sec" aria-labelledby="h-cta">
+    <div class="w-wrap"><div class="w-cta">
+      <div><h2 class="w-h2" id="h-cta">{c.cta.heading}</h2><p>{c.cta.text}</p></div>
+      <a class="w-btn w-btn-primary" href={c.cta.href}>{c.cta.label}</a>
+    </div></div>
+  </section>
+
+  <script is:inline>
+  // Project filter. The choice is kept in the address (?type=Website), so Back and reload keep it.
+  (function () {
+    var box = document.querySelector('[data-filters]'); if (!box) return;
+    var items = [].slice.call(document.querySelectorAll('[data-cards] > li')), count = box.querySelector('[data-count]');
+    function apply(t, push) {
+      var n = 0;
+      items.forEach(function (li) { var on = !t || li.dataset.types.split('|').indexOf(t) > -1; li.hidden = !on; if (on) n++; });
+      box.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === t)); });
+      count.textContent = n + (n === 1 ? ' project' : ' projects');
+      if (push) { var u = new URL(location.href); if (t) u.searchParams.set('type', t); else u.searchParams.delete('type'); history.replaceState(history.state, '', u); }
+    }
+    box.addEventListener('click', function (e) { var b = e.target.closest('[data-filter]'); if (b) apply(b.dataset.filter, true); });
+    var start = new URL(location.href).searchParams.get('type');
+    if (start && box.querySelector('[data-filter="' + CSS.escape(start) + '"]')) apply(start, false);
+  })();
+  </script>
+</World>
