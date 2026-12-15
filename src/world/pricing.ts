@@ -37,3 +37,14 @@ export const PROCESS: [string, string][] = [
 export const PAY_COPY = "You'll know the scope, price and payment schedule before work starts. Send a short project brief and I'll review it with you. Once you approve the proposal, the first payment books the work. Larger projects are billed at agreed milestones, such as design approval and approval of the finished site before launch. Invoices are sent by email and paid through Stripe.";
 export const PRICES_PAGE = PRICES_URL;
 export const START_PAGE = START_URL;
+
+/* Services page (scannable): a short name, the price in one consistent format, who it suits, three things you get,
+   and the visitor's own situation for the "Which fits you?" index. Built from the OFFERS scope text above. */
+export const OFFER_CARD: Record<string, { name: string; amount: string; note?: string; fit: string; gets: string[] }> = {
+  fix: { name: 'Fix your current site', amount: 'Free check', note: 'then one fixed quote for the fixes', fit: 'My site is slow, broken or hard to use', gets: ['The free site check shows what to fix first', 'Speed, phone layouts, broken forms and accessibility', 'One fixed price for the fixes'] },
+  launch: { name: 'One-page site', amount: '$2,500', note: 'fixed scope', fit: 'I need a simple site, quickly', gets: ['One phone-friendly page with your words and photos', 'One form, or a link to a tool you already use', 'One round of changes, then launch'] },
+  custom: { name: 'Custom website', amount: 'From $5,000', note: 'most land between $5,000 and $9,000', fit: 'I need a full website for my organization', gets: ['Usually 4 to 6 pages, with content planning', 'Custom design, and an editing setup your team can use', 'Phone, accessibility and search checks, launch and a recorded walkthrough'] },
+  complex: { name: 'Website with more features', amount: 'From $10,000', note: 'quoted from your written requirements', fit: 'My site needs search, booking or a directory', gets: ['Directories, resources, booking or connected tools', 'Content and news set up with you', 'Requirements written down together, then one fixed price'] },
+  automate: { name: 'Workflow automation', amount: 'From $1,500', note: 'one workflow at a time', fit: 'My team repeats the same task every week', gets: ['One clearly defined workflow, using the tools you already have', 'Tested with real examples, with error alerts', 'A person still reviews the exceptions'] },
+  app: { name: 'Web app', amount: 'From $8,000', note: 'a working first version', fit: 'I have an idea for an app', gets: ['A first version built around one core task', 'The accounts, data and connections that task needs, and nothing more', 'Payments tied to milestones you can review'] },
+};

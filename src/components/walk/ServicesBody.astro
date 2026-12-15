@@ -1,64 +1,68 @@
 ---
-/* Services and prices (preview). Each offer: what it lets you do, the price, what's in it, one real project, the next step.
-   "Plan this project" carries the offer into the project brief. Repairs also point to the free site check. */
+/* Services and prices. Built to be scanned: find your situation, see one card per offer in the same shape
+   (name, price, who it's for, three things you get, one example, one button), then how it runs and when you pay. */
 import { PROJECTS } from '../../data/site';
-import { OFFERS, PROCESS, PAY_COPY, START_PAGE } from '../../world/pricing';
+import { OFFERS, OFFER_CARD, PROCESS, START_PAGE } from '../../world/pricing';
 import { WALK } from '../../world/walk';
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug);
-const groups: [string, string, string][] = [['sites', 'Websites', 'From a quick repair to a site built around how your organization works.'], ['build', 'Apps and automation', 'Software for the work your team does every day.']];
+const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and automation']];
 ---
-  <article class="rm rm-svc">
+  <article class="rm rm-svc sv2">
     <header class="sv-head">
       <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={WALK}>Home</a></li><li aria-current="page">Services and prices</li></ol></nav>
       <p class="rm-eyebrow">Services and prices</p>
       <h1>What I build, and what it costs</h1>
-      <p class="rm-lede">Starting prices in plain numbers. You get a written scope and one fixed price before any work starts, so the price doesn't change halfway through.</p>
-      <nav class="sv-jump" aria-label="Jump to"><a class="w-pill" href="#sites">Websites</a> <a class="w-pill" href="#build">Apps and automation</a> <a class="w-pill" href="#steps">How a project runs</a></nav>
+      <p class="rm-lede">Starting prices in plain numbers. Before any work starts, you get a written scope and one fixed price.</p>
     </header>
 
-    {groups.map(([g, h, sub]) => (
+    <nav class="sv-fit" aria-labelledby="fit-h">
+      <h2 id="fit-h">Which one fits you?</h2>
+      <ul role="list">
+        {OFFERS.map((o) => <li><a href={`#${o.id}`}><span>{OFFER_CARD[o.id].fit}</span><b>{OFFER_CARD[o.id].name}</b></a></li>)}
+        <li><a href={`${START_PAGE}?offer=help`}><span>I'm not sure yet</span><b>Help me choose</b></a></li>
+      </ul>
+    </nav>
+
+    {groups.map(([g, h]) => (
       <section class="sv-group" id={g} aria-labelledby={`${g}-h`}>
         <h2 id={`${g}-h`}>{h}</h2>
-        <p class="rm-sub">{sub}</p>
-        <ul class="wk-cards sv-offers" role="list">
-          {OFFERS.filter((o) => o.group === g).map((o) => { const pr = o.proof && P(o.proof[0]); return (
-            <li class="wk-card sv-offer" id={o.id}>
-              <h3 class="wk-card-h">{o.title}</h3>
-              <p class="sv-price">{o.price}{o.range && <span>{o.range}</span>}</p>
-              <p class="sv-msg">{o.msg}</p>
-              <p class="wk-card-d">{o.scope}</p>
-              {pr && <p class="sv-proof"><span>For example</span> <a href={`/work/${pr.slug}/`}><b>{pr.name}</b></a>. {o.proof![1]}</p>}
-              <p class="wk-card-go"><a href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {o.title}</span></a>{o.id === 'fix' && <a href="/tools/">Run the free site check</a>}</p>
+        <ul class="sv-offers2" role="list">
+          {OFFERS.filter((o) => o.group === g).map((o) => { const c = OFFER_CARD[o.id]; const pr = o.proof && P(o.proof[0]); return (
+            <li class="sv-card" id={o.id}>
+              <h3>{c.name}</h3>
+              <p class="sv-amt"><b>{c.amount}</b>{c.note && <span>{c.note}</span>}</p>
+              <p class="sv-fitline">{o.msg}</p>
+              <ul class="sv-gets" role="list">{c.gets.map((x) => <li>{x}</li>)}</ul>
+              {pr && <p class="sv-eg">Example: <a href={`/work/${pr.slug}/`}>{pr.name}</a></p>}
+              {o.id === 'fix' && <p class="sv-eg">Start here: <a href="/tools/">the free site check</a></p>}
+              <p class="sv-act"><a class="w-pill" href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {c.name}</span></a></p>
             </li>
           ); })}
         </ul>
-        {g === 'sites' && <aside class="sv-note" aria-labelledby="need-h"><h3 id="need-h">Start with what you need now.</h3><p>If you're launching a business, running a small nonprofit or working to a fixed budget, tell me what visitors need to do first: give, volunteer, book a call or join a waitlist. I'll suggest a first phase built around that. If a repair or a do-it-yourself page makes more sense for your budget, I'll say so.</p><p>Already have a site? The <a href="/tools/">free site check</a> shows what to fix first. Churches and community groups that can't afford a site can ask <a href="https://sherwooddigital.org/">Sherwood Digital</a>, which builds them for free.</p></aside>}
       </section>
     ))}
 
-    <section class="sv-help" aria-labelledby="help-h">
-      <h2 id="help-h">Know your goal, but not which one fits?</h2>
-      <p>Tell me what you're trying to do and your budget. I'll recommend where to start.</p>
-      <p><a class="w-pill" href={`${START_PAGE}?offer=help`}>Help me choose</a></p>
-    </section>
+    <aside class="sv-tight" aria-labelledby="tight-h">
+      <h2 id="tight-h">On a tight budget?</h2>
+      <p>Tell me the one thing visitors need to do first, like give, volunteer or book a call. I'll suggest a smaller first phase, or say so if a repair or a do-it-yourself page makes more sense. Churches and community groups can ask <a href="https://sherwooddigital.org/">Sherwood Digital</a>, which builds sites for free.</p>
+    </aside>
 
     <section class="sv-steps" id="steps" aria-labelledby="steps-h">
       <h2 id="steps-h">How a project runs</h2>
-      <p class="sv-pay">{PAY_COPY}</p>
-      <ol class="wk-pages" role="list">{PROCESS.map(([a, b], i) => <li><p class="wk-dk">Step {i + 1}</p><h3>{a}</h3><p>{b}</p></li>)}</ol>
+      <ol class="sv-steps4" role="list">{PROCESS.map(([a, b], i) => <li><span class="sv-n" aria-hidden="true">{i + 1}</span><h3>{a}</h3><p>{b}</p></li>)}</ol>
       <h3 class="sv-bill-h">When you pay</h3>
       <dl class="sv-bill">
-        <div><dt>Audits and repairs</dt><dd>Paid in full once you approve the scope.</dd></div>
-        <div><dt>One-page site</dt><dd>Half to book, half when you approve the finished page, before launch.</dd></div>
-        <div><dt>Custom website</dt><dd>40% to book, 30% at design approval, 30% when you approve the finished site, before launch.</dd></div>
-        <div><dt>Apps and larger automations</dt><dd>A paid plan first when needed, then a build proposal with payments tied to milestones you can review.</dd></div>
+        <div><dt>Repairs</dt><dd>In full once you approve the scope.</dd></div>
+        <div><dt>One-page site</dt><dd>Half to book, half before launch.</dd></div>
+        <div><dt>Custom website</dt><dd>40% to book, 30% at design approval, 30% before launch.</dd></div>
+        <div><dt>Apps and automations</dt><dd>Payments tied to milestones you can review.</dd></div>
       </dl>
-      <p class="sv-small">Sending a brief doesn't commit you to anything. No quote is accepted and nothing is charged until you approve a proposal.</p>
+      <p class="sv-small">Invoices come by email and are paid through Stripe. Sending a brief commits you to nothing: nothing is charged until you approve a proposal.</p>
     </section>
 
     <section class="rm-exit" aria-labelledby="exit-h">
       <h2 id="exit-h">Ready when you are</h2>
-      <p>A short brief takes a few minutes. Pick "Help me scope it" for the budget if you're not sure yet.</p>
+      <p>A short brief takes a few minutes. If you're not sure about budget, pick "Help me scope it".</p>
       <p class="rm-actions"><a class="wk-btn" href={START_PAGE}>Start a project</a></p>
     </section>
   </article>

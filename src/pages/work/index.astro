@@ -45,7 +45,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
             <span class="rm-tag">{tag(p.slug)}{p.client ? ' · Client work' : ''}</span>
             <h2 class="wk-card-h">{p.name}</h2>
             <p class="wk-card-d">{p.short}</p>
-            <p class="wk-card-go">{hasCase(p.slug) && <a href={`/work/${p.slug}/`}>Case study<span class="w-visually-hidden">: {p.name}</span></a>}{p.domain && <a class="wk-out" href={`https://${p.domain}/`} target="_blank" rel="noopener">{p.domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
+            <p class="wk-card-go">{hasCase(p.slug) && <a href={`/work/${p.slug}/`}>Case study<span class="w-visually-hidden">: {p.name}</span></a>}{p.domain && <a class="wk-out" href={`https://${p.domain}/`} target="_blank" rel="noopener">Visit {p.domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
           </li>
         ))}
       </ul>
