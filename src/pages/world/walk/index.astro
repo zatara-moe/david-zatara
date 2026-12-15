@@ -1,0 +1,12 @@
+---
+/* The lantern walk (preview, noindex, stand-in art). At launch, src/pages/index.astro renders <WalkHome />
+   inside <World story noindex={false}>; every link in it is already a live permalink. */
+import World from '../../../layouts/World.astro';
+import '../../../styles/exhibits.css';
+import '../../../styles/hall2.css';
+import '../../../styles/walk.css';
+import WalkHome from '../../../components/walk/WalkHome.astro';
+---
+<World title="David Zatara · Websites, apps and automation (lantern walk preview)" description="Preview of the storybook home page." story>
+  <WalkHome />
+</World>

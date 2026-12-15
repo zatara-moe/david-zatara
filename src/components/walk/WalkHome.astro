@@ -1,0 +1,332 @@
+---
+/* The lantern walk (storybook companion to the campus, preview with stand-in art).
+   The visitor carries a lantern down the campus path. The path is the painted footpath leaving the bottom of the
+   hero picture; code carries it on down the white page, into each building's picture and out of the bottom.
+   Reaching a building lights it (stand-in: a code glow; production: a day/lit pair of paintings, batch 8 L0-L9).
+   Stops: arrival, Welcome Pavilion, Design Studio, Exhibition Pavilion, Arcade, Engineering Lab, Gathering Hall,
+   the empty lot at dusk. Every link is a live permalink. */
+import { SITE, PROJECTS, STORY } from '../../data/site';
+import AmalWellPoster from '../world/exhibits/AmalWellPoster.astro';
+import ChurpiePoster from '../world/exhibits/ChurpiePoster.astro';
+import AutomationPoster from '../world/exhibits/AutomationPoster.astro';
+import HallDialogs from '../world/exhibits/HallDialogs.astro';
+
+const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`).replace('/shots/', '/shots/sm/');
+const ART = '/world/art/WALK/v0/';
+
+// question -> [start type, stop it is answered at]
+const QUESTIONS: [string, string, string][] = [
+  ['churpie', 'apps', 'arcade'], ['amallana', 'sites', 'exhibit'], ['integrator', 'ai', 'lab'],
+  ['mama-lamas-kitchen', 'apps', 'arcade'], ['neighbortable', 'community', 'hall'], ['shepherd-flagstaff', 'community', 'hall'],
+];
+const DECISIONS: [string, number][] = [['churpie', 1], ['neighbortable', 0], ['mama-lamas-kitchen', 2]];
+const SITES = ['amallana', 'neighbor-radio', 'moex', 'free-constitution', 'shepherd-flagstaff'];
+const GAMES = ['churpie', 'numbers-world', 'mama-lamas-kitchen', 'neighbortable'];
+const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'luthers-world', 'digital-lutheran-church', 'mama-shepherd', 'shepherd-flagstaff', 'neighbortable'];
+const STEPS = [
+  ['Tell me what you want to make or fix.', 'A few sentences is enough.'],
+  ['You get a written plan and one fixed price.', 'Before any work starts.'],
+  ['I design and build it, and you own all of it.', 'Code, accounts and content.'],
+];
+const moments = STORY.integrator?.moments || [];
+const srcset = (id: string, ext: string) => `${ART}${id}-700.${ext} 700w, ${ART}${id}-1200.${ext} 1200w`;
+const SIZES = '(min-width: 900px) 58vw, 100vw';
+---
+<div class="wk" data-walk>
+  <svg class="wk-svg" aria-hidden="true" focusable="false"><path class="wk-ahead" d="" /><path class="wk-glow" d="" /><path class="wk-lit" d="" /></svg>
+  <div class="wk-lantern" aria-hidden="true" data-lantern>
+    <svg viewBox="0 0 40 56" width="30" height="42"><path d="M14 9a6 6 0 0 1 12 0" fill="none" stroke="#8A6A2A" stroke-width="2.2"/><rect x="11" y="9" width="18" height="5" rx="2" fill="#B98B3A"/><rect x="12" y="14" width="16" height="26" rx="4" fill="rgba(255,250,235,.85)" stroke="#B98B3A" stroke-width="2"/><ellipse class="wk-flame" cx="20" cy="29" rx="4" ry="6.5" fill="#FFC861"/><rect x="10" y="40" width="20" height="5" rx="2" fill="#B98B3A"/></svg>
+  </div>
+
+  <!-- 0 · arrival -->
+  <header class="wk-hero" data-stop="hero">
+    <div class="wk-text">
+      <p class="wk-eyebrow">{SITE.name} · Flagstaff, Arizona</p>
+      <h1>Every building here started as someone's question.</h1>
+      <p class="wk-lede">I design and build websites, apps and automation for businesses, organizations and neighbors. Take the walk: each building shows one kind of work, and it lights up when you get there.</p>
+      <p class="wk-actions"><a class="wk-btn" href="#welcome">Start the walk</a> <a class="wk-link" href="/work/">See all my work</a></p>
+    </div>
+    <figure class="wk-art wk-art-hero" data-art data-out="0.41,0.9" style="--ar:1354/847">
+      <picture><source type="image/avif" srcset={srcset('hero', 'avif')} sizes={SIZES} /><img src={`${ART}hero-1200.webp`} srcset={srcset('hero', 'webp')} sizes={SIZES} width="1354" height="847" alt="The campus in morning light, with a stone path winding toward you between lanterns" fetchpriority="high" /></picture>
+      <span class="wk-lamp" style="--x:23.6%;--y:71.3%"></span><span class="wk-lamp" style="--x:40%;--y:63.3%"></span><span class="wk-lamp" style="--x:51.7%;--y:70.4%"></span>
+    </figure>
+  </header>
+
+  <!-- 1 · Welcome Pavilion: problem solving -->
+  <section class="wk-stop wk-r" id="welcome" data-stop="welcome" style="--dusk:0" aria-labelledby="wel-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Stop 1 · The Welcome Pavilion</p>
+      <h2 id="wel-h">What's your question?</h2>
+      <p>These are real questions people brought me. Pick the one closest to yours and your lantern lights. I'll flag the building that answers it.</p>
+      <ul class="wk-tags" role="list">
+        {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false"><q>{P(s).question}</q></button></li>)}
+        <li><button type="button" class="wk-tag wk-tag-look" data-q="look" data-type="" data-at="" aria-pressed="false">I'm just looking around</button></li>
+      </ul>
+      <p class="wk-hint" aria-live="polite" data-hint></p>
+    </div>
+    <figure class="wk-art" data-art style="--ar:500/400">
+      <picture><source type="image/avif" srcset={srcset('welcome', 'avif')} sizes={SIZES} /><img src={`${ART}welcome-700.webp`} srcset={srcset('welcome', 'webp')} sizes={SIZES} width="500" height="400" alt="" loading="lazy" /></picture>
+      <span class="wk-glowbox" aria-hidden="true"></span>
+    </figure>
+  </section>
+
+  <!-- 2 · Design Studio: design -->
+  <section class="wk-stop" id="studio" data-stop="studio" style="--dusk:.15" aria-labelledby="stu-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Stop 2 · The Design Studio</p>
+      <h2 id="stu-h">Design is a set of decisions</h2>
+      <p>Before anything looks good, it has to work for the people using it. Drag the handle on the board from sketch to screen.</p>
+      <ul class="wk-notes" role="list">
+        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p><a href={`/work/${s}/`}>See the case study<span class="w-visually-hidden">: {P(s).name}</span></a></li>; })}
+      </ul>
+    </div>
+    <figure class="wk-art" data-art style="--ar:620/280">
+      <picture><source type="image/avif" srcset={srcset('studio', 'avif')} sizes={SIZES} /><img src={`${ART}studio-700.webp`} srcset={srcset('studio', 'webp')} sizes={SIZES} width="620" height="280" alt="" loading="lazy" /></picture>
+      <span class="wk-glowbox" aria-hidden="true"></span>
+      <div class="wk-screen wk-sketch" style="--s:50%" data-sketch>
+        <img src={shot('churpie')} alt="The churpie home page" loading="lazy" />
+        <div class="wk-wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="wk-split" aria-hidden="true"></span>
+        <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
+        <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
+      </div>
+    </figure>
+  </section>
+
+  <!-- 3 · Exhibition Pavilion: websites -->
+  <section class="wk-stop wk-r" id="exhibit" data-stop="exhibit" data-at="exhibit" style="--dusk:.3" aria-labelledby="ex-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Stop 3 · The Exhibition Pavilion</p>
+      <h2 id="ex-h">Websites people can actually use</h2>
+      <p class="wk-flag" data-flag>Your question is answered here.</p>
+      <p>Fast, easy to read, and easy for the owner to update. Choose a site to put it in the window.</p>
+      <div class="wk-picker" role="group" aria-label="Choose a website">
+        {SITES.map((s, i) => <button type="button" class="wk-pick" data-show={s} aria-pressed={i === 0 ? 'true' : 'false'}>{P(s).name}</button>)}
+      </div>
+      <div class="wk-about" aria-live="polite">
+        {SITES.map((s, i) => <p data-about={s} hidden={i !== 0}>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
+      </div>
+    </div>
+    <figure class="wk-art" data-art style="--ar:500/230">
+      <picture><source type="image/avif" srcset={srcset('exhibit', 'avif')} sizes={SIZES} /><img src={`${ART}exhibit-700.webp`} srcset={srcset('exhibit', 'webp')} sizes={SIZES} width="500" height="230" alt="" loading="lazy" /></picture>
+      <span class="wk-glowbox" aria-hidden="true"></span>
+      <div class="wk-screen" data-hall>
+        <button class="wk-slide bay-screen is-on" type="button" data-slide="amallana" data-open="dlg-websites" aria-label="Amal Lana: open the live demo"><AmalWellPoster uid="wk-web" /></button>
+        {SITES.slice(1).map((s) => <img class="wk-slide" data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
+      </div>
+    </figure>
+  </section>
+
+  <!-- 4 · The Arcade: apps -->
+  <section class="wk-stop" id="arcade" data-stop="arcade" data-at="arcade" style="--dusk:.45" aria-labelledby="ar-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Stop 4 · The Arcade</p>
+      <h2 id="ar-h">Apps you can play with</h2>
+      <p class="wk-flag" data-flag>Your question is answered here.</p>
+      <p>Every cabinet runs a real product. Press start on each one.</p>
+      <div class="wk-picker" role="group" aria-label="Choose an app">
+        {GAMES.map((s, i) => <button type="button" class="wk-pick wk-start" data-show={s} aria-pressed={i === 0 ? 'true' : 'false'}><span aria-hidden="true">▶</span> {P(s).name}</button>)}
+      </div>
+      <p class="wk-tokens" aria-live="polite"><span data-tokens>1</span> of {GAMES.length} played</p>
+      <div class="wk-about" aria-live="polite">
+        {GAMES.map((s, i) => <p data-about={s} hidden={i !== 0}>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
+      </div>
+    </div>
+    <figure class="wk-art" data-art style="--ar:480/210">
+      <picture><source type="image/avif" srcset={srcset('arcade', 'avif')} sizes={SIZES} /><img src={`${ART}arcade-700.webp`} srcset={srcset('arcade', 'webp')} sizes={SIZES} width="480" height="210" alt="" loading="lazy" /></picture>
+      <span class="wk-glowbox" aria-hidden="true"></span>
+      <div class="wk-cab" data-hall>
+        <span class="wk-marquee" data-marquee>{P('churpie').name}</span>
+        <div class="wk-screen wk-screen-cab">
+          <button class="wk-slide bay-screen is-on" type="button" data-slide="churpie" data-open="dlg-applications" aria-label="churpie: open the demo"><ChurpiePoster uid="wk-app" /></button>
+          {GAMES.slice(1).map((s) => <img class="wk-slide wk-scroll" data-slide={s} src={shot(s)} alt={`${P(s).name}`} loading="lazy" />)}
+        </div>
+        <span class="wk-knobs" aria-hidden="true"><i></i><i></i></span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 5 · Engineering Lab: automation -->
+  <section class="wk-stop wk-r" id="lab" data-stop="lab" data-at="lab" style="--dusk:.6" aria-labelledby="lab-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Stop 5 · The Engineering Lab</p>
+      <h2 id="lab-h">Automation and better processes</h2>
+      <p class="wk-flag" data-flag>Your question is answered here.</p>
+      <p>The routine work runs on its own, and a person approves anything that matters. {P('integrator').short}</p>
+      <ol class="wk-relay" role="list">
+        {moments.map(([, m, g], i) => <li style={`--i:${i}`}><b>{m}</b> {g}</li>)}
+      </ol>
+      <p><a href="/work/integrator/">See how it was built</a></p>
+    </div>
+    <figure class="wk-art" data-art style="--ar:544/270">
+      <picture><source type="image/avif" srcset={srcset('lab', 'avif')} sizes={SIZES} /><img src={`${ART}lab-700.webp`} srcset={srcset('lab', 'webp')} sizes={SIZES} width="544" height="270" alt="" loading="lazy" /></picture>
+      <span class="wk-glowbox" aria-hidden="true"></span>
+      <div class="wk-screen wk-screen-dark" data-hall>
+        <button class="wk-slide bay-screen is-on" type="button" data-open="dlg-automation" aria-label="Back-office automation: open the demo"><AutomationPoster uid="wk-auto" /></button>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 6 · Gathering Hall: community, faith, charity -->
+  <section class="wk-stop" id="hall" data-stop="hall" data-at="hall" style="--dusk:.75" aria-labelledby="hall-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Stop 6 · The Gathering Hall</p>
+      <h2 id="hall-h">Community, faith and charity</h2>
+      <p class="wk-flag" data-flag>Your question is answered here.</p>
+      <p>Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Light a lantern to read about one.</p>
+      <ul class="wk-lanterns" role="list">
+        {TABLE.map((s) => <li><button type="button" class="wk-pl" data-show={s} aria-pressed="false"><span class="wk-pl-ball" aria-hidden="true"></span>{P(s).name}</button></li>)}
+      </ul>
+      <p class="wk-tokens" aria-live="polite" data-hall-count>0 of {TABLE.length} lanterns lit</p>
+      <div class="wk-about" aria-live="polite">
+        {TABLE.map((s) => <p data-about={s} hidden>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
+      </div>
+    </div>
+    <figure class="wk-art" data-art style="--ar:454/290">
+      <picture><source type="image/avif" srcset={srcset('hall', 'avif')} sizes={SIZES} /><img src={`${ART}hall-700.webp`} srcset={srcset('hall', 'webp')} sizes={SIZES} width="454" height="290" alt="" loading="lazy" /></picture>
+      <span class="wk-glowbox" aria-hidden="true"></span>
+      <div class="wk-screen">
+        <img class="wk-slide is-on" data-slide="none" src={shot('sherwood-digital')} alt="The Sherwood Digital home page" loading="lazy" />
+        {TABLE.map((s) => <img class="wk-slide" data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
+      </div>
+    </figure>
+  </section>
+
+  <!-- 7 · the lot at dusk: your project -->
+  <section class="wk-stop wk-r wk-end" id="start" data-stop="lot" style="--dusk:1" aria-labelledby="lot-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">The end of the path</p>
+      <h2 id="lot-h">Your building goes here.</h2>
+      <p>Tell me what you want to make or fix. Here's what happens next:</p>
+      <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true">{i + 1}</span><b>{a}</b> {b}</li>)}</ol>
+      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p><a class="wk-link" href="/how-he-works/">How I work, in detail</a></p>
+    </div>
+    <figure class="wk-art wk-lot" data-art data-end style="--ar:3/2">
+      <svg viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="wk-dusk" cx="50%" cy="40%" r="58%"><stop offset="0" stop-color="#F7DDBF" /><stop offset=".5" stop-color="#ECE0F2" /><stop offset="1" stop-color="#FFFDF8" stop-opacity="0" /></radialGradient></defs>
+        <ellipse cx="300" cy="200" rx="300" ry="200" fill="url(#wk-dusk)" />
+        <g fill="#3A4A72" opacity=".28"><path d="M78 150q34-22 68 0v12H78z" /><path d="M160 146q26-26 60-26t60 26v16H160z" /><rect x="213" y="96" width="5" height="34" /><path d="M370 150q30-20 62 0v12h-62z" /><path d="M448 152q26-16 52 0v10h-52z" /></g>
+        <g class="wk-far-lights" fill="#FFC861"><rect x="96" y="153" width="5" height="4" /><rect x="110" y="153" width="5" height="4" /><rect x="180" y="149" width="5" height="5" /><rect x="196" y="149" width="5" height="5" /><rect x="228" y="149" width="5" height="5" /><rect x="244" y="149" width="5" height="5" /><rect x="388" y="153" width="5" height="4" /><rect x="404" y="153" width="5" height="4" /><rect x="466" y="155" width="5" height="4" /></g>
+        <path d="M200 250 L400 250 L450 334 L150 334 Z" fill="#EFE3CC" />
+        <g stroke="#7A5A2E" stroke-width="5" stroke-linecap="round"><path d="M200 236v18" /><path d="M400 236v18" /><path d="M450 318v22" /><path d="M150 318v22" /></g>
+        <path d="M200 238 L400 238 L450 320 L150 320 Z" fill="none" stroke="#9A8C74" stroke-width=".9" stroke-dasharray="3 3" />
+        <text x="300" y="296" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="17" fill="#9A8566" opacity=".9">your project</text>
+        <g class="wk-post"><rect x="297" y="206" width="6" height="40" fill="#8A6A2A" /><circle class="wk-post-light" cx="300" cy="200" r="9" fill="#FFC861" /></g>
+      </svg>
+    </figure>
+  </section>
+</div>
+
+<HallDialogs />
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-walk]'); if (!root) return;
+    var svg = root.querySelector('.wk-svg'), ahead = svg.querySelector('.wk-ahead'), glow = svg.querySelector('.wk-glow'), lit = svg.querySelector('.wk-lit');
+    var lantern = root.querySelector('[data-lantern]');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 899px)');
+    var stops = [], marks = [], total = 0, table = [], inside = [];
+
+    function rel(el, fx, fy, r) { var b = el.getBoundingClientRect(); return [b.left - r.left + b.width * fx, b.top - r.top + b.height * fy]; }
+    function seg(a, b) { var my = (b[1] - a[1]) * .5; return ' C' + a[0] + ' ' + (a[1] + my) + ' ' + b[0] + ' ' + (b[1] - my) + ' ' + b[0] + ' ' + b[1]; }
+
+    // The path: out of the hero's painted footpath, then into the top of each picture and out of its bottom.
+    // On phones it waits in a lane at the left edge while you read, so it never crosses text.
+    function layout() {
+      var r = root.getBoundingClientRect(), H = root.scrollHeight;
+      svg.setAttribute('width', r.width); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + H);
+      var arts = Array.prototype.slice.call(root.querySelectorAll('[data-art]'));
+      var lane = 14, pts = [], kinds = [];
+      stops = []; marks = []; inside = [];
+      arts.forEach(function (a, i) {
+        var stop = a.closest('[data-stop]');
+        if (i === 0) { var o = (a.dataset.out || '.5,.95').split(','); pts.push(rel(a, +o[0], +o[1], r)); kinds.push(null); return; }
+        if (!a.hasAttribute("data-end")) { var ab = a.getBoundingClientRect(); inside.push([ab.top - r.top + 30, ab.bottom - r.top - 20]); }
+        var top = rel(a, .5, a.hasAttribute("data-end") ? .0 : .04, r), text = stop.querySelector('.wk-text').getBoundingClientRect();
+        if (narrow.matches) {
+          var prev = pts[pts.length - 1];
+          pts.push([lane, Math.max(prev[1] + 60, text.top - r.top - 10)]); kinds.push(null);
+          pts.push([lane, text.bottom - r.top + 10]); kinds.push(null);
+        }
+        pts.push(top); kinds.push(stop);
+        if (a.hasAttribute("data-end")) { var post = a.querySelector('.wk-post-light').getBoundingClientRect(); pts.push([post.left - r.left + post.width / 2, post.top - r.top + post.height / 2]); kinds.push('end'); }
+        else { pts.push(rel(a, .5, 1, r)); kinds.push(null); }
+      });
+      var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      for (var i = 1; i < pts.length; i++) d += seg(pts[i - 1], pts[i]);
+      [ahead, glow, lit].forEach(function (el) { el.setAttribute('d', d); });
+      total = lit.getTotalLength();
+      // a lookup table from length to point, and where each stop begins
+      table = []; var step = 6;
+      for (var L = 0; L <= total; L += step) { var p = lit.getPointAtLength(L); table.push([L, p.x, p.y]); }
+      table.push([total, pts[pts.length - 1][0], pts[pts.length - 1][1]]);
+      kinds.forEach(function (k, i) { if (k && k !== 'end') stops.push([k, pts[i][1]]); });
+      [glow, lit].forEach(function (el) { el.style.strokeDasharray = total + ' ' + total; });
+      draw();
+    }
+    // Walk the lantern to the point of the path level with 58% of the screen, light the path behind it,
+    // and light every building it has reached.
+    function draw() {
+      if (!table.length) return;
+      var r = root.getBoundingClientRect(), y = reduce ? 1e9 : innerHeight * .58 - r.top, k = 0;
+      while (k < table.length - 1 && table[k + 1][2] <= y) k++;
+      if (table[0][2] > y) k = 0;
+      var t = table[k];
+      [glow, lit].forEach(function (el) { el.style.strokeDashoffset = total - t[0]; });
+      lantern.style.transform = 'translate(' + (t[1] - 15) + 'px,' + (t[2] - 36) + 'px)';
+      stops.forEach(function (s) { if (y >= s[1] - 4 && !s[0].classList.contains('is-lit')) light(s[0]); });
+      root.classList.toggle('is-home', t[0] >= total - 2);
+      lantern.classList.toggle('is-inside', inside.some(function (z) { return t[2] > z[0] && t[2] < z[1]; }));
+    }
+    function light(stop) {
+      stop.classList.add('is-lit');
+      if (stop.id === 'lab') stop.classList.add('is-run');
+    }
+    var raf = 0; addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }, { passive: true });
+    new ResizeObserver(function () { layout(); }).observe(root);
+    narrow.addEventListener('change', layout);
+    addEventListener('load', layout); layout();
+    requestAnimationFrame(function () { root.classList.add('is-awake'); });
+
+    // Stop 1: the question you pick lights your lantern, flags the building that answers it and sets /start/.
+    var KEY = 'dz-walk-question';
+    function ask(id) {
+      var b = root.querySelector('[data-q="' + id + '"]'); if (!b) return;
+      root.querySelectorAll('[data-q]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      root.classList.add('has-lantern');
+      root.querySelectorAll('[data-at]').forEach(function (s) { if (s.tagName !== 'BUTTON') s.classList.toggle('is-answer', s.dataset.at === b.dataset.at); });
+      var t = b.dataset.type; t = (t === 'sites' || t === 'apps' || t === 'ai') ? t : '';
+      root.querySelectorAll('[data-start]').forEach(function (a) { a.href = '/start/' + (t ? '?type=' + t : ''); });
+      var hint = root.querySelector('[data-hint]'), at = b.dataset.at && root.querySelector('#' + b.dataset.at);
+      hint.innerHTML = at ? 'Your lantern is lit. The answer is at <a href="#' + at.id + '">' + at.querySelector('.wk-eyebrow').textContent.replace(/^Stop \d · /, '') + '</a>.' : 'Your lantern is lit. Enjoy the walk.';
+    }
+
+    // Pickers: put a site or app in the window, or light a lantern in the hall.
+    var played = { churpie: 1 };
+    function show(btn) {
+      var st = btn.closest('[data-stop]'), id = btn.dataset.show;
+      if (!btn.classList.contains('wk-pl')) st.querySelectorAll('[data-show]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
+      else { btn.setAttribute('aria-pressed', 'true'); btn.classList.add('is-on'); }
+      st.querySelectorAll('[data-slide]').forEach(function (s) { s.classList.toggle('is-on', s.dataset.slide === id); });
+      st.querySelectorAll('[data-about]').forEach(function (p) { p.hidden = p.dataset.about !== id; });
+      var mq = st.querySelector('[data-marquee]'); if (mq) mq.textContent = btn.textContent.replace('▶', '').trim();
+      if (st.id === 'arcade') { played[id] = 1; st.querySelector('[data-tokens]').textContent = Object.keys(played).length; }
+      if (st.id === 'hall') {
+        var n = st.querySelectorAll('.wk-pl.is-on').length, all = st.querySelectorAll('.wk-pl').length;
+        st.querySelector('[data-hall-count]').textContent = n === all ? 'All ' + all + ' lanterns lit. Every one of these was free.' : n + ' of ' + all + ' lanterns lit';
+        st.classList.toggle('is-full', n === all);
+      }
+    }
+    root.addEventListener('click', function (e) {
+      var q = e.target.closest('[data-q]'); if (q) { ask(q.dataset.q); try { sessionStorage.setItem(KEY, q.dataset.q); } catch (x) {} return; }
+      var s = e.target.closest('[data-show]'); if (s) show(s);
+    });
+    try { var saved = sessionStorage.getItem(KEY); if (saved) ask(saved); } catch (x) {}
+
+    // Stop 2: sketch to screen.
+    var sk = root.querySelector('[data-sketch]'), range = sk && sk.querySelector('input');
+    if (range) range.addEventListener('input', function () { sk.style.setProperty('--s', range.value + '%'); });
+  })();
+</script>
