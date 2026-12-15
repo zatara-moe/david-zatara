@@ -5,9 +5,9 @@
    Sends to POST /api/brief (worker/index.js), which emails David the client's request and a proposal draft.
    Nothing here accepts a quote or takes a payment. ?offer=<id> or ?type=<service> preselects the offer. */
 import { SITE, UPWORK } from '../../data/site';
-import { OFFERS, FEATURES, OUTCOMES, BUDGETS, PRICES_PAGE } from '../../world/pricing';
-const offers = OFFERS;
-const data = { offers: OFFERS.map((o) => ({ id: o.id, title: o.title, price: o.price, range: o.range || '', feats: o.feats, includes: o.includes || [], expands: o.expands || [], })), feats: FEATURES, email: SITE.email };
+import { OFFER_CARD, OFFERS, FEATURES, OUTCOMES, BUDGETS, PRICES_PAGE } from '../../world/pricing';
+const offers = OFFERS.map((o) => ({ ...o, title: OFFER_CARD[o.id].name, price: OFFER_CARD[o.id].amount }));
+const data = { offers: OFFERS.map((o) => ({ id: o.id, title: OFFER_CARD[o.id].name, price: OFFER_CARD[o.id].amount, range: OFFER_CARD[o.id].note || '', feats: o.feats, includes: o.includes || [], expands: o.expands || [], })), feats: FEATURES, email: SITE.email };
 const ready: [string, string][] = [['copy', 'Words for the pages'], ['brand', 'Logo and colors'], ['photos', 'Photos']];
 const readyOpts: [string, string][] = [['yes', 'Ready'], ['some', 'Partly'], ['no', 'Not yet']];
 const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Community project or church'], ['prerevenue', 'Pre-revenue business'], ['business', 'Business']];

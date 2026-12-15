@@ -128,3 +128,15 @@ html.sb main .sv-fit a span { color: #3A4560; font-weight: 400; }
 html.sb main .sv-fit a b { color: #6A4D16; }
 html.sb main .sv-fit a:hover b { color: #203052; }
 .sv2 .sv-bill-h { margin-top: 40px; }
+
+/* Hero proof line: rating, experience, code. Quiet, one line on desktop, wraps on phones. */
+html.sb .wk-proof { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; font: 600 .98rem/1.4 'Source Sans 3', sans-serif; color: #4A5570; }
+html.sb .wk-proof > * { position: relative; }
+html.sb .wk-proof > * + *::before { content: '·'; position: absolute; left: -12px; color: #B8862E; }
+html.sb main .wk-proof a { color: #4A5570; text-decoration: none !important; }
+html.sb main .wk-proof a:hover { color: #203052; }
+html.sb .wk-proof span[aria-hidden] { color: #B8862E; }
+.bp-side-ref { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: #FFF9EC; border: 1px solid #F0E4CB; font-size: .98rem; line-height: 1.5; color: #3A4560; }
+html.sb main .wk-proof a::after { content: none !important; }
+@media (max-width: 559.98px) { html.sb .wk-proof { flex-direction: column; gap: 4px; } html.sb .wk-proof > * + *::before { content: none; } }
+html.sb .wk-proof { flex-direction: column; gap: 4px; } html.sb .wk-proof > * + *::before { content: none; }
