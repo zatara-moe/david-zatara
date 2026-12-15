@@ -13,3 +13,6 @@ export const PLACES: Place[] = [
 ];
 /* Kept on the visitor's device only: which buildings they have lit. */
 export const LIT_KEY = 'dz-walk-lit';
+
+/* Every website, for the Websites page (Hope for Americans is not featured anywhere). Featured first. */
+export const WEBSITES = ['moex', 'neighbor-radio', 'amallana', 'free-constitution', 'shepherd-flagstaff', 'sherwood-digital', 'free-scripture', 'fable-pixels', 'luthers-world', 'digital-lutheran-church', 'mama-shepherd'];

@@ -8,6 +8,7 @@ import AmalWellPoster from '../world/exhibits/AmalWellPoster.astro';
 import HallDialogs from '../world/exhibits/HallDialogs.astro';
 import WalkArt from './WalkArt.astro';
 import Rae from './Rae.astro';
+import { WEBSITES } from '../../world/walk';
 
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`).replace('/shots/', '/shots/sm/');
@@ -15,13 +16,14 @@ const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`)
 // question -> [start type, scene where more of that work lives]
 const QUESTIONS: [string, string, string][] = [
   ['churpie', 'apps', 'arcade'], ['amallana', 'sites', 'exhibit'], ['integrator', 'ai', 'lab'],
-  ['mama-lamas-kitchen', 'apps', 'arcade'], ['neighbortable', 'community', 'hall'], ['shepherd-flagstaff', 'community', 'hall'],
+  ['neighbortable', 'community', 'hall'], ['shepherd-flagstaff', 'community', 'hall'],
 ];
 const SCENE: Record<string, string> = { exhibit: 'websites', arcade: 'apps', lab: 'automation', hall: 'free community work' };
-const DECISIONS: [string, number][] = [['churpie', 1], ['neighbortable', 0], ['mama-lamas-kitchen', 2]];
-const SITES = ['moex', 'neighbor-radio', 'free-constitution', 'shepherd-flagstaff', 'amallana'];
-const GAMES = ['churpie', 'numbers-world', 'mama-lamas-kitchen', 'neighbortable'];
-const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'luthers-world', 'digital-lutheran-church', 'mama-shepherd', 'shepherd-flagstaff', 'neighbortable'];
+const DECISIONS: [string, number][] = [['churpie', 1], ['neighbortable', 0], ['integrator', 0]];
+// Featured here; every website is on the Websites page.
+const SITES = ['moex', 'neighbor-radio', 'amallana'];
+const GAMES = ['churpie', 'numbers-world', 'neighbortable'];
+const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'shepherd-flagstaff'];
 const CHORE: Record<string, string> = { money: 'Payments into the books', payroll: 'Hours to payroll', reports: 'Team updates', onboarding: 'Onboarding new clients', orders: 'Orders and stock', sync: 'Customer records', docs: 'Paperwork', answers: 'Answers from your documents' };
 // The live site's automation rules (site.ts AUTOMATION_RULES), in David's own voice.
 const RULES: [string, string][] = [
@@ -80,7 +82,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Questions</p>
       <h2 id="wel-h">What brings you here?</h2>
-      <p>These are questions people really brought me. Tap the one closest to yours, and the answer opens right here.</p>
+      <p class="wk-lede2">These are questions people really brought me. Tap the one closest to yours, and the answer opens right here.</p>
       <ul class="wk-tags" role="list" data-tags>
         {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false" aria-controls="wk-answer"><q>{P(s).question}</q></button></li>)}
         <li class="wk-more-li"><button type="button" class="wk-more" data-more aria-expanded="false">More questions</button></li>
@@ -97,7 +99,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       </div>
       <div class="wk-doorsign">
         <p class="wk-dk">Or start from where you are</p>
-        <ul role="list">{DOORS.map((d) => <li><a class="wk-door" href={DOOR_HREF[d.id] || d.href} data-jump={(DOOR_HREF[d.id] || d.href).startsWith('#') ? '' : undefined}><b>{d.title}</b><span>{d.line}</span>{(d as any).out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul>
+        <ul role="list">{DOORS.map((d) => <li><a class="wk-door" href={DOOR_HREF[d.id] || d.href} data-jump={(DOOR_HREF[d.id] || d.href).startsWith('#') ? '' : undefined}><b class="wk-card-h">{d.title}</b><span class="wk-card-d">{d.line}</span><em class="wk-card-cta">{d.id === 'curious' ? 'About me' : d.cta}</em>{(d as any).out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul>
       </div>
     </div>
     <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
@@ -108,14 +110,14 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Websites</p>
       <h2 id="ex-h">Websites people can actually use</h2>
-      <p>Fast, easy to read, and easy for the owner to update. Here are five I've designed and built. Tap one to see it in the window.</p>
-      <div class="wk-picker" role="group" aria-label="Choose a website">
-        {SITES.map((s, i) => <button type="button" class="wk-pick" data-show={s} aria-pressed={i === 0 ? 'true' : 'false'}>{P(s).name}</button>)}
-      </div>
-      <div class="wk-about" aria-live="polite">
-        {SITES.map((s, i) => <p data-about={s} hidden={i !== 0}>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
-      </div>
-      <p class="wk-inside"><a href="/world/walk/websites/">See every website I've built</a></p>
+      <p class="wk-lede2">Fast, easy to read, and easy for the owner to update. Here are three I've designed and built, each one live today.</p>
+      <ul class="wk-cards wk-sites" role="list">
+        {SITES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
+          <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
+          <p class="wk-card-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live site)</span></a>}</p>
+        </li>)}
+      </ul>
+      <p class="wk-close"><a href="/world/walk/websites/">Browse all {WEBSITES.length} websites</a></p>
     </div>
     <WalkArt id="exhibit" w={1045} h={789} pin="0.5062,0.0203" pout="0.4967,0.986">
       <div class="wk-in wk-screen" style="left:20.96%;top:29.8%;width:58.85%;height:40.94%" data-hall>
@@ -132,11 +134,11 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Apps</p>
       <h2 id="ar-h">Apps people use today</h2>
-      <p>Each one is designed, built and running. Read how it was made, or open the app itself.</p>
+      <p class="wk-lede2">Each one is designed, built and running. Read how it was made, or open the app itself.</p>
       <ul class="wk-cards wk-apps" role="list">
         {GAMES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
-          <b>{P(s).name}</b><span>{P(s).short}</span>
-          <p class="wk-app-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live app)</span></a>}</p>
+          <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
+          <p class="wk-card-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live app)</span></a>}</p>
         </li>)}
       </ul>
     </div>
@@ -160,7 +162,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-text">
       <p class="wk-eyebrow">Automation</p>
       <h2 id="lab-h">Time, money and work, given back</h2>
-      <p class="wk-lead">Hours of copying, checking and chasing, given back to your team.</p>
+      <p class="wk-lede2">Hours of copying, checking and chasing, given back to your team.</p>
       <p>Tools change every year, and last year's custom automation is often this year's built-in button. So I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
       <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
         {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
@@ -178,7 +180,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <summary>How I build every automation, whatever the tools</summary>
         <ol role="list">{RULES.map(([t, d]) => <li><b>{t}</b> {d}</li>)}</ol>
       </details>
-      <p><a href="/services/#automations">See every kind of automation I build</a></p>
+      <p class="wk-close"><a href="/services/#automations">See every kind of automation I build</a></p>
     </div>
     <WalkArt id="lab" w={1142} h={853} pin="0.5079,0.0856" pout="0.5053,0.9789">
       <div class="wk-in wk-screen wk-screen-dark wk-mon" style="left:27.85%;top:38.34%;width:43.52%;height:22.51%" aria-hidden="true">
@@ -195,7 +197,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-text">
       <p class="wk-eyebrow">Design</p>
       <h2 id="stu-h">Design is a set of decisions</h2>
-      <p>Before anything looks good, it has to work for the people using it. Here are three decisions from real projects.</p>
+      <p class="wk-lede2">Before anything looks good, it has to work for the people using it. Here are three decisions from real projects.</p>
       <ul class="wk-notes" role="list">
         {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p><a href={`/work/${s}/`}>See the case study<span class="w-visually-hidden">: {P(s).name}</span></a></li>; })}
       </ul>
@@ -217,9 +219,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">About me</p>
       <h2 id="st-h">From drill sites to web apps</h2>
-      <p>Fifteen years across engineering, an agency of my own, operations and data, and now product design and development. Four habits came with me from each job.</p>
+      <p class="wk-lede2">Fifteen years across engineering, an agency of my own, operations and data, and now product design and development. Four habits came with me from each job.</p>
       <ol class="wk-pages" role="list">{HABITS.map((h) => <li><p class="wk-dk">{h.from}</p><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
-      <p><a href="/about/">Read my story</a></p>
+      <p class="wk-close"><a href="/about/">Read my story</a></p>
     </div>
     <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"><Rae id="study" /></WalkArt>
   </section>
@@ -229,14 +231,12 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-text">
       <p class="wk-eyebrow">Community</p>
       <h2 id="hall-h">Community, faith and charity</h2>
-      <p>Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free. Tap one to see it.</p>
-      <div class="wk-cards wk-cards-hall" role="group" aria-label="Choose a project">
-        {TABLE.map((s) => <button type="button" class="wk-card wk-pl" data-show={s} aria-pressed="false"><span class="wk-pl-ball" aria-hidden="true"><img src="/world/art/WALK/v3/s-plantern.webp" alt="" width="22" height="28" /><img class="on" src="/world/art/WALK/v3/s-plantern-lit.webp" alt="" width="22" height="28" /></span><b>{P(s).name}</b><span>{P(s).short}</span></button>)}
+      <p class="wk-lede2">Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free.</p>
+      <div class="wk-cards wk-cards-hall">
+        {TABLE.map((s) => <div class="wk-card wk-pl" data-hov={s}><b class="wk-card-h"><span class="wk-pl-ball" aria-hidden="true"><img src="/world/art/WALK/v3/s-plantern.webp" alt="" width="22" height="28" /><img class="on" src="/world/art/WALK/v3/s-plantern-lit.webp" alt="" width="22" height="28" /></span>{P(s).name}</b><span class="wk-card-d">{P(s).short}</span><p class="wk-card-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a></p></div>)}
       </div>
-      <div class="wk-about" aria-live="polite">
-        {TABLE.map((s) => <p data-about={s} hidden><a href={`/work/${s}/`}>See how {P(s).name} was built</a></p>)}
-      </div>
-      <p class="wk-church"><a href="https://sherwooddigital.org/">Our church can't afford a website<span class="w-visually-hidden"> (Sherwood Digital, another website)</span></a> Sherwood Digital builds it with you, free, in your name.</p>
+      <a class="wk-callout" href="https://sherwooddigital.org/"><b>Our church can't afford a website</b><span>Sherwood Digital builds it with you, free, in your name.</span><em>Visit Sherwood Digital<span class="w-visually-hidden"> (another website)</span></em></a>
+      <p class="wk-close"><a href="/work/">See all my free work</a></p>
     </div>
     <WalkArt id="hall" w={1328} h={923} pin="0.509,0.0878" pout="0.5226,0.9794" cls="wk-art-hall">
       <div class="wk-frame">
@@ -250,12 +250,19 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     </WalkArt>
   </section>
 
-  <!-- 8 · client reviews, word for word -->
+  <!-- 8 · client reviews, word for word: one lead quote, two beside it -->
   <section class="wk-voices" id="voices" aria-labelledby="vo-h">
-    <p class="wk-eyebrow">Reviews</p>
-    <h2 id="vo-h">In clients' own words</h2>
-    <ul role="list">{VOICES.map((t) => <li><figure><blockquote><p>{t.quote}</p></blockquote><figcaption>{t.who} · {t.role}</figcaption></figure></li>)}</ul>
-    <p class="wk-voices-note">{TESTIMONIALS_NOTE} <a href={UPWORK}>{UPWORK_PROOF.rating} on Upwork from {UPWORK_PROOF.ratings} ratings<span class="w-visually-hidden"> (another website)</span></a></p>
+    <div class="wk-voices-in">
+      <p class="wk-eyebrow">Reviews</p>
+      <h2 id="vo-h">In clients' own words</h2>
+      <div class="wk-quotes">
+        {VOICES.map((t, i) => <figure class={i === 0 ? 'wk-q wk-q-lead' : 'wk-q'}><blockquote><p>{t.quote}</p></blockquote><figcaption><b>{t.who}</b><span>{t.role}</span></figcaption></figure>)}
+      </div>
+      <div class="wk-voices-foot">
+        <a class="w-pill wk-rating" href={UPWORK}><span class="wk-star" aria-hidden="true">★</span>{UPWORK_PROOF.rating} on Upwork · {UPWORK_PROOF.ratings} ratings<span class="w-visually-hidden"> (another website)</span></a>
+        <p>{TESTIMONIALS_NOTE}</p>
+      </div>
+    </div>
   </section>
 
   <!-- 9 · the lot at dusk: start -->
@@ -404,12 +411,20 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     });
     try { var saved = sessionStorage.getItem(KEY); if (saved) ask(saved); } catch (x) {}
 
+    // Community: pointing at a card lights its lantern and hangs its screenshot in the frame.
+    root.querySelectorAll('[data-hov]').forEach(function (c) {
+      function on() { var st = c.closest('[data-stop]'), id = c.dataset.hov; c.classList.add('is-on');
+        st.querySelectorAll('[data-hov]').forEach(function (x) { x.classList.toggle('is-cur', x === c); });
+        st.querySelectorAll('[data-slide]').forEach(function (x) { x.classList.toggle('is-on', x.dataset.slide === id); }); }
+      c.addEventListener('mouseenter', on); c.addEventListener('focusin', on);
+    });
+
     // Apps: pointing at (or focusing) a card puts that app on the cabinet screen. No play button.
     root.querySelectorAll('[data-app]').forEach(function (c) {
       function on() { var st = c.closest('[data-stop]'), id = c.dataset.app;
         st.querySelectorAll('[data-app]').forEach(function (x) { x.classList.toggle('is-on', x === c); });
         st.querySelectorAll('[data-slide]').forEach(function (x) { x.classList.toggle('is-on', x.dataset.slide === id); });
-        st.querySelector('[data-marquee]').textContent = c.querySelector('b').textContent; }
+        var mq = st.querySelector('[data-marquee]'); if (mq) mq.textContent = c.querySelector('b').textContent; }
       c.addEventListener('mouseenter', on); c.addEventListener('focusin', on);
     });
 

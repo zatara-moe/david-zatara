@@ -1,32 +1,33 @@
 ---
-/* The Websites realm (preview). The first realm: what opens when a visitor steps inside the Websites building on the
-   lantern walk. Portfolio first (the wall), then how it's built (the workbench), then the way out.
+/* Websites portfolio (preview). Every website David has built, browsable by shelf, with the same card as the walk:
+   picture, name, one line, then Case study + live site lined up along the bottom. Then how it's built, then the way out.
    All content comes from the live site (site.ts); links are live permalinks, except the walk itself. */
 import World from '../../../../layouts/World.astro';
 import '../../../../styles/exhibits.css';
 import '../../../../styles/walk.css';
 import '../../../../styles/realm.css';
-import { PROJECTS, SERVICES } from '../../../../data/site';
-import { WALK, LIT_KEY } from '../../../../world/walk';
+import { PROJECTS, SERVICES, SHELVES } from '../../../../data/site';
+import { WALK, LIT_KEY, WEBSITES } from '../../../../world/walk';
 import Rae from '../../../../components/walk/Rae.astro';
 
 const ART = '/world/art/WALK/v3/';
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
-const WALL = ['moex', 'neighbor-radio', 'free-constitution', 'shepherd-flagstaff', 'amallana'];
+const WALL = WEBSITES;
+const SH = SHELVES.filter((x) => WALL.some((w) => P(w).shelf === x.id));
 const shot = (slug: string) => P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`;
 const sites = SERVICES.find((s) => s.id === 'sites')!;
 const also = ['access', 'speed'].map((id) => SERVICES.find((s) => s.id === id)!);
 const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.${e} 1200w`;
 ---
-<World title="Websites · David Zatara (realm preview)" description="Websites David Zatara has designed and built." story walk>
+<World title="Websites · David Zatara (preview)" description="Websites David Zatara has designed and built." story walk>
   <article class="rm rm-web" data-realm="exhibit">
     <header class="rm-door">
       <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={`${WALK}#exhibit`}>The walk</a></li><li aria-current="page">Websites</li></ol></nav>
       <div class="rm-door-text">
-        <p class="rm-eyebrow">The Websites realm</p>
+        <p class="rm-eyebrow">Websites · {WALL.length} live today</p>
         <h1>Websites people can actually use</h1>
         <p class="rm-lede">{sites.line} For {sites.who.toLowerCase()}.</p>
-        <p class="rm-actions"><a class="wk-btn" href="/start/?type=sites">Start a website project</a> <a class="rm-go" href="#wall">See the wall</a></p>
+        <p class="rm-actions"><a class="wk-btn" href="/start/?type=sites">Start a website project</a> <a class="rm-go" href="#wall">Browse all {WALL.length}</a></p>
       </div>
       <figure class="rm-door-art" style="--ar:1502/977">
                 <picture class="rm-day"><source type="image/avif" srcset={ss('r-exhibit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}r-exhibit-1200.webp`} srcset={ss('r-exhibit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1502" height="977" alt="Inside the gallery: one oak frame on a stone wall, a bench and two olive trees, with a website in the frame" fetchpriority="high" /></picture>
@@ -37,21 +38,29 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
     </header>
 
     <section class="rm-wall" id="wall" aria-labelledby="wall-h">
-      <h2 id="wall-h">On the wall</h2>
-      <p class="rm-sub">Every one of these is live. Open one to see how it was built.</p>
-      <ul class="rm-frames" role="list">
+      <div class="rm-wall-head">
+        <div>
+          <h2 id="wall-h">Every website I've built</h2>
+          <p class="rm-sub">All live. Pick a shelf, or scroll them all.</p>
+        </div>
+        <div class="rm-filter" role="group" aria-label="Show websites for" data-filter hidden>
+          <button type="button" class="w-pill" aria-pressed="true" data-shelf="all">All <span>{WALL.length}</span></button>
+          {SH.map((x) => <button type="button" class="w-pill" aria-pressed="false" data-shelf={x.id}>{x.title} <span>{WALL.filter((w) => P(w).shelf === x.id).length}</span></button>)}
+        </div>
+      </div>
+      <p class="w-visually-hidden" aria-live="polite" data-count></p>
+      <ul class="wk-cards rm-grid" role="list">
         {WALL.map((s, i) => (
-          <li class={`rm-piece${i === 0 ? ' rm-feature' : ''}`}>
-            <a class="rm-print" href={`/work/${s}/`} tabindex="-1" aria-hidden="true"><img src={shot(s)} alt="" loading={i < 2 ? 'eager' : 'lazy'} /></a>
-            <div class="rm-plate">
-              <h3>{P(s).name}</h3>
-              <dl class="rm-pf"><div><dt>The problem</dt><dd>{P(s).problem}</dd></div><div><dt>What I built</dt><dd>{P(s).fix}</dd></div></dl>
-              <p class="rm-links"><a class="rm-go" href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="rm-go rm-out-link" href={`https://${P(s).domain}/`} target="_blank" rel="noopener">Visit the site<span class="w-visually-hidden">: {P(s).domain} (opens in a new tab)</span></a>}</p>
-            </div>
+          <li class="wk-card rm-site" data-shelf={P(s).shelf}>
+            <a class="rm-print" href={`/work/${s}/`} tabindex="-1" aria-hidden="true"><img src={shot(s)} alt="" width="1280" height="800" loading={i < 3 ? 'eager' : 'lazy'} /></a>
+            <span class="rm-tag">{SHELVES.find((x) => x.id === P(s).shelf)?.title}</span>
+            <h3 class="wk-card-h">{P(s).name}</h3>
+            <p class="wk-card-d">{P(s).short}</p>
+            <p class="wk-card-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}/`} target="_blank" rel="noopener">{P(s).domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
           </li>
         ))}
       </ul>
-      <p class="rm-more"><a class="rm-go" href="/work/">See all my work</a></p>
+      <p class="wk-close"><a class="rm-go" href="/work/">See apps, automation and design too</a></p>
     </section>
 
     <section class="rm-bench" aria-labelledby="bench-h">
@@ -63,7 +72,7 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
         </ol>
       </div>
       <div class="rm-also">
-        <h3>Also in this realm</h3>
+        <h3>Every site also gets</h3>
         {also.map((a) => <div class="rm-card"><h4>{a.title}</h4><p>{a.short || a.line}</p><p class="rm-card-meta">Usually {a.time}. <a class="rm-go" href="/services/">Details</a></p></div>)}
       </div>
     </section>
@@ -72,10 +81,20 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
       <h2 id="exit-h">Want a site like these?</h2>
       <p>Tell me what you want to make or fix. You'll get a written plan and one fixed price before any work starts.</p>
       <p class="rm-actions"><a class="wk-btn" href="/start/?type=sites">Start a website project</a> <a class="rm-go" href={`${WALK}#exhibit`}>Back to the path</a></p>
-      <div class="rm-next"><img src={`${ART}s-sign.webp`} alt="" width="72" height="87" loading="lazy" /><p>Next on the walk<br /><a class="rm-go" href={`${WALK}#arcade`}>Apps you can play with</a></p></div>
+      <div class="rm-next"><img src={`${ART}s-sign.webp`} alt="" width="72" height="87" loading="lazy" /><p>Next on the walk<br /><a class="rm-go" href={`${WALK}#arcade`}>Apps people use today</a></p></div>
     </section>
   </article>
   <script is:inline define:vars={{ LIT_KEY }}>
     (function () { var r = document.querySelector('[data-realm]'); try { if (JSON.parse(localStorage.getItem(LIT_KEY) || '[]').indexOf(r.dataset.realm) > -1) r.classList.add('is-lit'); } catch (e) {} })();
+    (function () {
+      var f = document.querySelector('[data-filter]'); if (!f) return; f.hidden = false;
+      var cards = [].slice.call(document.querySelectorAll('.rm-site')), out = document.querySelector('[data-count]');
+      f.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-shelf]'); if (!b) return; var k = b.dataset.shelf, n = 0;
+        f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        cards.forEach(function (c) { var on = k === 'all' || c.dataset.shelf === k; c.hidden = !on; if (on) n++; });
+        out.textContent = 'Showing ' + n + ' websites';
+      });
+    })();
   </script>
 </World>
