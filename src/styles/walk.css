@@ -320,15 +320,15 @@ img.wk-slide { cursor: default; }
 /* ── Links without underlines (2026-12-15) ──────────────────────────────────────────────
    Text links are brass "go" links: bold, brass ink, a small arrow (the non-colour cue), and a honey
    lantern-glow wash that sweeps in on hover and focus. Buttons are ink pills. No underlines anywhere. */
-.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]) {
+.wk a:where(:not([class]), .wk-link) {
   color: #6A4D16; font-weight: 700; text-decoration: none; border-radius: 3px; padding: 0 .1em;
   background: linear-gradient(transparent 58%, rgba(255,200,97,.5) 58%) no-repeat 0 0 / 0% 100%;
   transition: background-size .35s ease, color .2s; }
-.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail])::after {
+.wk a:where(:not([class]), .wk-link)::after {
   content: '→'; display: inline-block; margin-left: .3em; font-weight: 700; color: #B8862E; transition: translate .25s ease; }
-.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]):hover,
-.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]):focus-visible { color: var(--ink); background-size: 100% 100%; }
-.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]):hover::after { translate: 3px 0; }
+.wk a:where(:not([class]), .wk-link):hover,
+.wk a:where(:not([class]), .wk-link):focus-visible { color: var(--ink); background-size: 100% 100%; }
+.wk a:where(:not([class]), .wk-link):hover::after { translate: 3px 0; }
 .wk-mail { display: inline-flex; align-items: center; gap: .5em; padding: .75rem 1.3rem; border-radius: 999px; border: 1.5px solid #D9C49A; background: #FFFDF8; color: var(--ink); font-weight: 700; text-decoration: none; transition: border-color .25s, box-shadow .25s; }
 .wk-mail::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 8px 2px rgba(255,190,90,.7); }
 .wk-mail:hover { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(213,163,75,.15); }

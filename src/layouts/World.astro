@@ -54,8 +54,7 @@ const nav = story ? navStory : v2 ? navV2 : [
   <a class="w-skip" href="#main">Skip to content</a>
   <header class="w-head">
     <div class="w-head-in">
-      <a class="w-brand" href={home} aria-label={`${SITE.name}, home`}><Mark size={34} /><span>{SITE.name}</span></a>
-      {walk && AVAILABILITY.open && <p class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</p>}
+      <a class="w-brand" href={home} aria-label={`${SITE.name}, home`}><Mark size={34} /><span class="w-brand-name">{SITE.name}{walk && AVAILABILITY.open && <small class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</small>}</span></a>
       <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
         <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
       </button>
@@ -63,7 +62,7 @@ const nav = story ? navStory : v2 ? navV2 : [
         <ul>
           {nav.map((n) => <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>)}
         </ul>
-        {walk && <button class="w-map-btn" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>}
+        {walk && <button class="w-map-btn w-pill" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>}
         <a class={story ? 'st-brush st-brush-sm' : 'w-btn w-btn-primary w-btn-sm'} href="/start/">{walk ? 'Start a project' : story ? "Let's work together" : 'Start a Project'}</a>
       </nav>
     </div>

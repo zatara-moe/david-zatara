@@ -5,7 +5,6 @@
    About me (the Study), Community, client reviews, the lot (start). Every link is a live permalink. */
 import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, DOORS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF } from '../../data/site';
 import AmalWellPoster from '../world/exhibits/AmalWellPoster.astro';
-import ChurpiePoster from '../world/exhibits/ChurpiePoster.astro';
 import HallDialogs from '../world/exhibits/HallDialogs.astro';
 import WalkArt from './WalkArt.astro';
 import Rae from './Rae.astro';
@@ -38,7 +37,7 @@ const STEPS = [
   ['I design and build it, and you own all of it.', 'Code, accounts and content.'],
 ];
 // Hero doors and the chapter bar: plain names, one tap each.
-const HERO_DOORS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['hall', 'Free work for churches'], ['study', 'About me']];
+const HERO_DOORS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['hall', 'Community'], ['study', 'About me']];
 const CHAPTERS: [string, string][] = [['welcome', 'Questions'], ['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['studio', 'Design'], ['study', 'About me'], ['hall', 'Community'], ['voices', 'Reviews'], ['start', 'Start a project']];
 const DOOR_HREF: Record<string, string> = { curious: '#study' };
 const VOICES = [1, 2, 0].map((i) => TESTIMONIALS[i]);
@@ -59,8 +58,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h1>I design and build web apps, AI tools and websites people actually use.</h1>
       <p class="wk-lede">For practices, nonprofits, churches, small businesses and founders. Every building on this path started as someone's question.</p>
       <p class="wk-back" data-back hidden>Welcome back. <a href="#welcome" data-back-link>Pick up where you left off</a></p>
-      <nav class="wk-doors" aria-label="Jump to a kind of work">
-        <ul role="list">{HERO_DOORS.map(([id, name]) => <li><a href={`#${id}`} data-jump>{name}</a></li>)}</ul>
+      <nav class="wk-doors" aria-labelledby="wk-doors-h">
+        <p class="wk-doors-h" id="wk-doors-h">Go straight to</p>
+        <ul role="list">{HERO_DOORS.map(([id, name]) => <li><a class="w-pill" href={`#${id}`} data-jump>{name}</a></li>)}</ul>
       </nav>
       <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
     </div>
@@ -97,7 +97,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       </div>
       <div class="wk-doorsign">
         <p class="wk-dk">Or start from where you are</p>
-        <ul role="list">{DOORS.map((d) => <li><a href={DOOR_HREF[d.id] || d.href} data-jump={(DOOR_HREF[d.id] || d.href).startsWith('#') ? '' : undefined}><b>{d.title}</b><span>{d.line}</span>{(d as any).out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul>
+        <ul role="list">{DOORS.map((d) => <li><a class="wk-door" href={DOOR_HREF[d.id] || d.href} data-jump={(DOOR_HREF[d.id] || d.href).startsWith('#') ? '' : undefined}><b>{d.title}</b><span>{d.line}</span>{(d as any).out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul>
       </div>
     </div>
     <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
@@ -127,34 +127,34 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     </WalkArt>
   </section>
 
-  <!-- 3 · apps -->
+  <!-- 3 · apps: each one goes to its case study or the live app; the cabinet only shows the one you point at -->
   <section class="wk-stop wk-r" id="arcade" data-stop="arcade" style="--dusk:.25" aria-labelledby="ar-h">
     <div class="wk-text">
       <p class="wk-eyebrow">Apps</p>
-      <h2 id="ar-h">Apps you can try</h2>
-      <p>Four apps people use today. Tap one to try it on the screen.</p>
-      <div class="wk-cards" role="group" aria-label="Choose an app">
-        {GAMES.map((s, i) => <button type="button" class="wk-card" data-show={s} aria-pressed={i === 0 ? 'true' : 'false'}><img class="wk-tok" src="/world/art/WALK/v3/s-token.webp" alt="" width="20" height="20" /><b>{P(s).name}</b><span>{P(s).short}</span></button>)}
-      </div>
-      <div class="wk-about" aria-live="polite">
-        {GAMES.map((s, i) => <p data-about={s} hidden={i !== 0}><a href={`/work/${s}/`}>See how {P(s).name} was built</a></p>)}
-      </div>
+      <h2 id="ar-h">Apps people use today</h2>
+      <p>Each one is designed, built and running. Read how it was made, or open the app itself.</p>
+      <ul class="wk-cards wk-apps" role="list">
+        {GAMES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
+          <b>{P(s).name}</b><span>{P(s).short}</span>
+          <p class="wk-app-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live app)</span></a>}</p>
+        </li>)}
+      </ul>
     </div>
     <WalkArt id="arcade" w={1342} h={933} pin="0.4985,0.1597" pout="0.5007,0.9796" cls="wk-art-arcade">
       <div class="wk-in wk-mini" style="left:39.72%;top:51.34%;width:20.86%;height:12.65%" aria-hidden="true">
         {GAMES.map((s, i) => <img class={`wk-slide${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt="" loading="lazy" />)}
       </div>
-      <div class="wk-cab" data-hall>
+      <div class="wk-cab" aria-hidden="true">
         <img class="wk-cab-art" src="/world/art/WALK/v3/s-cabinet.webp" width="743" height="1358" alt="" loading="lazy" />
         <span class="wk-marquee" data-marquee>{P('churpie').name}</span>
         <div class="wk-cab-screen">
-          <button class="wk-slide bay-screen is-on" type="button" data-slide="churpie" data-open="dlg-applications" aria-label="churpie: open the demo"><ChurpiePoster uid="wk-app" /></button>
-          {GAMES.slice(1).map((s) => <img class="wk-slide wk-scroll" data-slide={s} src={shot(s)} alt={`${P(s).name}`} loading="lazy" />)}
+          {GAMES.map((s, i) => <img class={`wk-slide wk-scroll${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt="" loading="lazy" />)}
         </div>
       </div>
       <Rae id="arcade" />
     </WalkArt>
   </section>
+
   <!-- 4 · automation -->
   <section class="wk-stop" id="lab" data-stop="lab" style="--dusk:.38" aria-labelledby="lab-h">
         <div class="wk-text">
@@ -363,6 +363,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       chap.querySelectorAll('[data-chap-link]').forEach(function (a) { var on = cur && a.dataset.chapLink === cur.id; if (on) { a.setAttribute('aria-current', 'location'); chapNow.textContent = 'Jump to · ' + a.textContent; } else a.removeAttribute('aria-current'); });
       if (!cur) chapNow.textContent = 'Jump to';
       chap.classList.toggle('is-shown', hero.getBoundingClientRect().bottom < 80);
+      lantern.classList.toggle('at-scene', !!cur);
     }
     function light(stop) {
       stop.classList.add('is-lit'); summary();
@@ -402,6 +403,15 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       var m = e.target.closest('[data-more]'); if (m) { root.querySelector('[data-tags]').classList.add('is-open'); m.setAttribute('aria-expanded', 'true'); var nx = root.querySelectorAll('[data-tags] .wk-tag')[3]; if (nx) nx.focus(); }
     });
     try { var saved = sessionStorage.getItem(KEY); if (saved) ask(saved); } catch (x) {}
+
+    // Apps: pointing at (or focusing) a card puts that app on the cabinet screen. No play button.
+    root.querySelectorAll('[data-app]').forEach(function (c) {
+      function on() { var st = c.closest('[data-stop]'), id = c.dataset.app;
+        st.querySelectorAll('[data-app]').forEach(function (x) { x.classList.toggle('is-on', x === c); });
+        st.querySelectorAll('[data-slide]').forEach(function (x) { x.classList.toggle('is-on', x.dataset.slide === id); });
+        st.querySelector('[data-marquee]').textContent = c.querySelector('b').textContent; }
+      c.addEventListener('mouseenter', on); c.addEventListener('focusin', on);
+    });
 
     // The ending: the sketched building on the lot is finished and lit when you choose to start.
     var end = root.querySelector('.wk-end');

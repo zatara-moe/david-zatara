@@ -210,3 +210,68 @@ a.rm-door-screen { display: block; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .w-avail-lamp { animation: none; } .w-thread i { transition: none; } }
 .rm-door-art .wk-rae img { width: clamp(78px, 8vw, 116px); height: auto; }
 .rm-door-art .wk-rae .wk-says { white-space: normal; width: max-content; max-width: 13rem; }
+
+/* ── 2026-12-15 12:50 · one button system for the storybook ────────────────────────────────
+   Primary  = ink pill with a small flame (Start a project, one per screen).
+   Secondary = cream pill, brass hairline (Map, doors, email, Help).
+   Choice   = secondary pill; chosen = ink fill (sites, chores).
+   Card     = paper card with a serif title (apps, community, doors under the questions).
+   Text link = brass bold with an arrow (See all my work, case studies). Nothing else. */
+.wk-btn, .rm .wk-btn { display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .7rem 1.5rem; border-radius: 999px; background: #203052; color: #FFFDF8 !important; font: 700 1rem/1 'Source Sans 3', sans-serif; text-decoration: none; box-shadow: 0 6px 16px rgba(32,48,82,.18); transition: box-shadow .25s, background .25s; }
+.wk-btn::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 8px 2px rgba(255,190,90,.8); }
+.wk-btn:hover { background: #2A3D68; box-shadow: 0 0 0 4px rgba(213,163,75,.25), 0 8px 20px rgba(32,48,82,.2); }
+.w-pill, .wk .w-pill, .wk-mail, .w-map-btn, .rh-btn { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; padding: .45rem 1.05rem; border-radius: 999px; border: 1.5px solid #DCC89E; background: #FFFDF8; color: #203052 !important; font: 700 .95rem/1 'Source Sans 3', sans-serif; text-decoration: none; box-shadow: none; transition: border-color .25s, box-shadow .25s, background .25s; }
+.w-pill:hover, .wk-mail:hover, .w-map-btn:hover, .rh-btn:hover { border-color: #D5A34B; background: #FFF8EA; box-shadow: 0 0 0 4px rgba(213,163,75,.14); }
+.w-pill:focus-visible, .w-map-btn:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+.wk .w-pill::before, .wk .w-pill::after { content: none !important; }
+.rh-btn { padding: 0 1rem 0 0; min-height: 50px; box-shadow: 0 6px 18px rgba(32,48,82,.18); }
+
+/* hero: one quiet row of doors under a small label, no bullets */
+.wk-doors { margin: 1.1rem 0 1.3rem; }
+.wk-doors-h { margin: 0 0 .5rem; font: 700 .75rem/1 'Source Sans 3', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #7A5A1E; }
+.wk-doors ul { margin: 0; gap: .45rem; }
+.wk-doors a.w-pill { min-height: 40px; padding: .35rem .95rem; font-size: .92rem; }
+.wk-back { font-size: .98rem; }
+
+/* doors under the questions: paper cards, serif title, plain line */
+.wk .wk-door { display: grid; gap: .25rem; height: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid #E6D3A8; background: #FFFDF8; color: #203052; text-decoration: none; transition: border-color .25s, box-shadow .25s; }
+.wk .wk-door b { font: 600 1.02rem/1.25 'Fraunces', Georgia, serif; }
+.wk .wk-door span { font: 400 .9rem/1.4 'Source Sans 3', sans-serif; color: #4A5570; }
+.wk .wk-door:hover { border-color: #D5A34B; box-shadow: 0 0 0 3px rgba(213,163,75,.14); }
+.wk .wk-door:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+
+/* cards: same radius and border as the doors; the token/lantern art stays small, no extra rings */
+.wk-card { border-radius: 12px; border: 1px solid #E6D3A8; padding: .85rem 1rem; }
+.wk-card b { font: 600 1.02rem/1.25 'Fraunces', Georgia, serif; }
+.wk-card[aria-pressed="true"] { border-color: #203052; box-shadow: 0 0 0 1px #203052, 0 6px 16px rgba(32,48,82,.1); }
+
+/* choice pills: same shape as secondary; chosen = ink */
+.wk-pick { min-height: 40px; padding: .35rem .95rem; border: 1.5px solid #DCC89E; font-size: .92rem; }
+
+/* sticky header: solid white (no painting bleeding through), availability tucked under the name */
+.w-head { background: #FFFFFF !important; backdrop-filter: none !important; }
+.w-brand-name { display: grid; gap: 2px; line-height: 1.1; }
+.w-avail { display: inline-flex !important; align-items: center; gap: .4rem; margin: 0; font: 600 .74rem/1 'Source Sans 3', sans-serif; color: #5A6480; letter-spacing: .01em; }
+.w-avail-lamp { width: 6px; height: 6px; }
+/* chapter bar: part of the header, full width, plain words with a lit dot on the current one */
+main { overflow-x: clip; }
+.wk { overflow-x: visible !important; }
+.wk > .wk-chap { margin: 0 calc(50% - 50vw); padding: 0 max(16px, calc(50vw - 600px)); background: #FFFFFF; border-bottom: 1px solid #EFE5D2; backdrop-filter: none; }
+.wk-chap ol { gap: 2px; padding: 6px 0; }
+.wk-chap ol a { min-height: 34px; padding: .25rem .7rem; border: 0 !important; background: none !important; font-weight: 600; color: #4A5570 !important; border-radius: 999px; }
+.wk-chap ol a:hover { color: #203052 !important; box-shadow: none; }
+.wk-chap ol a[aria-current] { color: #203052 !important; font-weight: 700; }
+@media (max-width: 1099.98px) { .wk > .wk-chap { padding: 6px 16px; } .wk-chap.is-open ol a { background: #FFFDF8 !important; border: 1px solid #EFE5D2 !important; } }
+
+/* Rae: one fox per scene (the walking fox steps aside when a scene's Rae is showing); never over a cabinet */
+.wk-lantern.at-scene .wk-fox { opacity: 0; }
+#arcade .wk-rae { right: auto; left: 0; flex-direction: row; }
+/* apps: cards are not buttons; two links each, the cabinet follows the card you point at */
+.wk-apps { list-style: none; padding: 0; }
+.wk-app { grid-template-columns: 1fr; cursor: default; }
+.wk-app.is-on { border-color: #D5A34B; box-shadow: 0 0 0 3px rgba(213,163,75,.14); background: #fff; }
+.wk-app-go { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .45rem 0 0; font-size: .9rem; }
+.wk .wk-out { color: #4A5570; font-weight: 600; text-decoration: none; }
+.wk .wk-out::after { content: '↗'; margin-left: .25em; color: #B8862E; }
+.wk .wk-out:hover { color: #203052; }
+.wk .wk-out:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }

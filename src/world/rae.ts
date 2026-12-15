@@ -7,7 +7,7 @@ export const RAE_AT: Record<string, RaePose> = {
   welcome: { pose: 'sign', w: 373, h: 640, says: 'Tap a question. The answer opens right here.' },
   studio: { pose: 'drafting', w: 632, h: 640, says: 'Every screen starts as a sketch.' },
   exhibit: { pose: 'print', w: 619, h: 640, says: 'Every one of these is live.' },
-  arcade: { pose: 'token', w: 532, h: 640, says: 'These are real. Give one a try.' },
+  arcade: { pose: 'token', w: 532, h: 640, says: 'Every one of these is running today.' },
   lab: { pose: 'valve', w: 618, h: 640, says: 'Pick a chore that sounds like yours.' },
   hall: { pose: 'plantern', w: 598, h: 640, says: 'Every one of these was free.' },
   start: { pose: 'journal', w: 536, h: 640, says: 'Ready when you are.' },
