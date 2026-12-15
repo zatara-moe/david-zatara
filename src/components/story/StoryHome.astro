@@ -8,10 +8,12 @@ import Scene from './Scene.astro';
 import Bay from '../world/exhibits/Bay.astro';
 import HallDialogs from '../world/exhibits/HallDialogs.astro';
 import { ART as HALL_ART, BAYS } from '../../world/hall2';
-import { ART, SCENES, at, FRAMES_D, FRAMES_M, TABLE, TABLE_D, TABLE_M, quadMatrix } from '../../world/story';
+import { ART, SCENES, SCENES_FLOW, at, FRAMES_D, FRAMES_M, TABLE, TABLE_D, TABLE_M, quadMatrix } from '../../world/story';
 import { SITE, SERVICES, PROOF } from '../../data/site';
 
-const S = SCENES;
+interface Props { flow?: boolean }
+const { flow = false } = Astro.props;
+const S = flow ? SCENES_FLOW : SCENES;
 const svc = (id: string) => SERVICES.find((s) => s.id === id)!;
 const HELP = [
   { id: 'sites', name: 'Websites', shot: '/shots/sm/amallana.jpg', alt: 'amallana.com', title: svc('sites').title, line: svc('sites').line, gets: svc('sites').gets.slice(0, 3), time: svc('sites').time, ex: ['Amal Lana', '/work/amallana/'], more: '/services/#sites' },
@@ -28,7 +30,7 @@ const STEPS = [
 const PW = 640, PH = 330;
 const paperM = quadMatrix(PW, PH, TABLE.paper);
 ---
-<div class="st" data-story>
+<div class:list={["st", { "st-flow": flow }]} data-story>
 
   <!-- 1. Arrival -->
   <section class="st-ch st-arrival">

@@ -30,6 +30,16 @@ export const SCENES = {
   terraceM: { img: 'terrace-m', w: 1024, h: 1536, crop: [0, 0, 1024, 1536], widths: [720] },
 } satisfies Record<string, Scene>;
 
+/* The joined ("flow") version: interiors are cropped so each one is wall at its top and bottom edges, then faded
+   into one continuous plaster wall. The window band shows once (top of the welcome wall) and the floor once (workshop). */
+export const SCENES_FLOW = {
+  ...SCENES,
+  welcomeD: { ...SCENES.welcomeD, crop: [0, 250, 1536, 715] },
+  welcomeM: { ...SCENES.welcomeM, crop: [0, 220, 1024, 1300] },
+  workshopD: { ...SCENES.workshopD, crop: [0, 0, 1536, 1024] },
+  workshopM: { ...SCENES.workshopM, crop: [0, 0, 1024, 1300] },
+} satisfies Record<string, Scene>;
+
 /** Aspect ratio of a scene's crop, for CSS. */
 export const ratio = (s: Scene) => `${s.crop[2]} / ${s.crop[3]}`;
 /** CSS that places the full painting inside the cropped box. */
