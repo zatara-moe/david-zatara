@@ -1,0 +1,12 @@
+---
+/* White-page storybook (framework step 1, preview, noindex). At launch, src/pages/index.astro renders <ThreadHome />
+   inside <World story noindex={false}>; every link in it is already a live permalink. */
+import World from '../../../layouts/World.astro';
+import '../../../styles/exhibits.css';
+import '../../../styles/hall2.css';
+import '../../../styles/thread.css';
+import ThreadHome from '../../../components/thread/ThreadHome.astro';
+---
+<World title="David Zatara · Websites, apps and automation (thread preview)" description="Preview of the storybook home page." story>
+  <ThreadHome />
+</World>
