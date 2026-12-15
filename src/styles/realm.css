@@ -387,3 +387,38 @@ main { overflow-x: clip; }
 .wk-tag[aria-pressed="true"] { filter: none; }
 .wk-tag[aria-pressed="true"]::after { content: '✓ Showing below'; position: absolute; right: 14px; bottom: -15px; padding: 2px 9px; z-index: 2; border-radius: 999px; background: #203052; color: #FFFDF8; font: 700 .72rem/1.4 'Source Sans 3', sans-serif; letter-spacing: .02em; }
 .wk-tag { position: relative; }
+
+/* ── Reading comfort (2026-12-15 13:25): for neurodivergent and Gen X readers ─────────────────
+   Text size and calm mode share the live site's keys (dz-size, dz-easy). Labels in sentence case,
+   no small all-caps; reading text never below 16px; nothing cycles on its own. */
+html.world.t2 { font-size: 112.5%; }
+html.world.t3 { font-size: 125%; }
+html.world.easy *, html.world.easy *::before, html.world.easy *::after { animation: none !important; transition: none !important; }
+html.world.easy .wk-lantern { display: none !important; }
+html.world.easy .wk-mon-flow span { opacity: 1 !important; }
+html.world.easy .rm-door-screen img:first-child { opacity: 1; }
+html.world.easy ::view-transition-group(*), html.world.easy ::view-transition-old(*), html.world.easy ::view-transition-new(*) { animation: none !important; }
+html.world.easy .wk-card:hover, html.world.easy .rm-site:hover { box-shadow: none; }
+/* the websites doorway shows one site and stays still */
+.rm-door-screen img { animation: none !important; }
+.rm-door-screen img:first-child { opacity: 1; }
+/* sentence-case labels instead of tiny spaced capitals */
+.wk-eyebrow, .wk-dk, .rm-eyebrow, .rm-tag, .wk-doors-h, .rm-pf dt, .wk-chore dt, .rm-next p, .nf-cols h2, .wk-sign span, .w-eyebrow {
+  text-transform: none !important; letter-spacing: .01em !important; font-size: .92rem !important; font-weight: 700 !important; }
+.rm-tag { font-size: .85rem !important; }
+/* reading sizes */
+.wk .wk-card-d, .rm .wk-card-d { font-size: 1rem !important; line-height: 1.5 !important; }
+.wk .wk-card-go, .rm .wk-card-go, .wk .wk-card-go a, .rm .wk-card-go a, .wk .wk-card-cta { font-size: .95rem !important; }
+.wk .wk-card-h, .rm .wk-card-h { font-size: 1.15rem !important; }
+.wk-chap a { font-size: .95rem; }
+.wk-lede2, .wk p { max-width: 66ch; }
+.wk .wk-q blockquote, .wk .wk-q p { max-width: none; }
+/* helper reading controls */
+.rh-read { margin-top: 12px; padding-top: 12px; border-top: 1px solid #F0E4CB; display: grid; gap: 8px; }
+.rh-read-h { margin: 0; font: 700 .9rem/1.2 'Source Sans 3', sans-serif; color: #203052; }
+.rh-seg { display: flex; gap: 6px; }
+.rh-seg button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1.5px solid #DCC89E; background: #FFFDF8; color: #203052; font: 700 1rem/1 'Fraunces', Georgia, serif; cursor: pointer; }
+.rh-seg button[aria-pressed="true"], .rh-quiet[aria-pressed="true"] { background: #203052; color: #FFFDF8; border-color: #203052; }
+.rh-seg button:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+.rh-read .rh-quiet { min-height: 44px; justify-self: start; font-size: .9rem; padding: .4rem .9rem; cursor: pointer; }
+@media (max-width: 379.98px) { html.world.t3 { font-size: 112.5%; } }

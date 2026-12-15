@@ -49,6 +49,7 @@ const nav = story ? navStory : v2 ? navV2 : [
   <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <slot name="head" />
+  <script is:inline>(function(){try{var r=document.documentElement,s=localStorage.getItem('dz-size');if(s==='t2'||s==='t3')r.classList.add(s);if(localStorage.getItem('dz-easy')==='1')r.classList.add('easy');}catch(e){}})();</script>
 </head>
 <body>
   <a class="w-skip" href="#main">Skip to content</a>

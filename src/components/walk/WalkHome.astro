@@ -291,9 +291,10 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     var root = document.querySelector('[data-walk]'); if (!root) return;
     var svg = root.querySelector('.wk-svg'), ahead = svg.querySelector('.wk-ahead'), sand = svg.querySelector('.wk-sand'), glow = svg.querySelector('.wk-glow'), lit = svg.querySelector('.wk-lit');
     var lantern = root.querySelector('[data-lantern]');
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 899px)');
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 899px)');
     var stops = [], marks = [], total = 0, table = [], inside = [], played = { churpie: 1 };
 
+    function calm() { return rm || document.documentElement.classList.contains('easy'); }
     function rel(el, fx, fy, r) { var b = el.getBoundingClientRect(); return [b.left - r.left + b.width * fx, b.top - r.top + b.height * fy]; }
     function seg(a, b) { var my = (b[1] - a[1]) * .5; return ' C' + a[0] + ' ' + (a[1] + my) + ' ' + b[0] + ' ' + (b[1] - my) + ' ' + b[0] + ' ' + b[1]; }
 
@@ -339,7 +340,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     // and light every building it has reached.
     function draw() {
       if (!table.length) return;
-      var r = root.getBoundingClientRect(), y = reduce ? 1e9 : innerHeight * .58 - r.top, k = 0;
+      var r = root.getBoundingClientRect(), y = calm() ? 1e9 : innerHeight * .58 - r.top, k = 0;
       while (k < table.length - 1 && table[k + 1][2] <= y) k++;
       if (table[0][2] > y) k = 0;
       var t = table[k];
@@ -430,7 +431,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       a.addEventListener('mouseenter', function () { end.classList.add('is-built'); });
       a.addEventListener('focus', function () { end.classList.add('is-built'); });
       a.addEventListener('click', function (e) {
-        if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || end.classList.contains('was-built')) return;
+        if (calm() || e.metaKey || e.ctrlKey || e.shiftKey || end.classList.contains('was-built')) return;
         e.preventDefault(); end.classList.add('is-built', 'was-built'); setTimeout(function () { location.href = a.href; }, 900);
       });
     });
