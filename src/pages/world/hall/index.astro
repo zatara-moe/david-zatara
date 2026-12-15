@@ -77,7 +77,7 @@ const DLG = [
         if (p.classList.contains('au')) {
           var log = p.closest('.hs') && p.closest('.hs').querySelector('[data-log]');
           var seq = [['read', 300, 'Reading invoice #1042'], ['check', 1500, 'Matched to its client'], ['ok', 2700, 'Waiting for your OK'], ['deliver', 4300, 'Recorded in the books ✓']];
-          requestAnimationFrame(function () { p.dataset.s = 'play'; });
+          p.dataset.k = 'read'; requestAnimationFrame(function () { p.dataset.s = 'play'; });
           seq.forEach(function (st, i) {
             t.push(setTimeout(function () {
               p.dataset.k = st[0];

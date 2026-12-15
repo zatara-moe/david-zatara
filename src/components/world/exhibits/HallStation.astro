@@ -12,9 +12,9 @@ const s = STATIONS.find((x) => x.id === id)!;
 const dev = bbox(s.device.quad);
 const clip = 'polygon(' + s.device.quad.map(([x, y]) => `${((x - dev[0]) / dev[2]) * 100}% ${((y - dev[1]) / dev[3]) * 100}%`).join(',') + ')';
 const INFO: Record<string, { name: string; line: string; href: string; more: string; poster: any; device: string }> = {
-  websites: { name: 'Amal Lana', line: 'Her site, her book and The Well', href: '/work/amallana/', more: '/services/#sites', poster: AmalPoster, device: 'The Waves of Hope page' },
-  applications: { name: 'Churpie', line: 'Group video cards that edit themselves', href: '/work/churpie/', more: '/services/#apps', poster: ChurpiePoster, device: 'A finished Churpie reel' },
-  automation: { name: 'Back-office automation', line: 'Payments, payroll and reports on their own', href: '/work/integrator/', more: '/services/#ai', poster: AutomationPoster, device: 'The run log' },
+  websites: { name: 'Amal Lana', line: 'Her site, book and The Well', href: '/work/amallana/', more: '/services/#sites', poster: AmalPoster, device: 'The Waves of Hope page' },
+  applications: { name: 'Churpie', line: 'Video cards from everyone', href: '/work/churpie/', more: '/services/#apps', poster: ChurpiePoster, device: 'A finished Churpie reel' },
+  automation: { name: 'Back-office automation', line: 'Books and payroll', href: '/work/integrator/', more: '/services/#ai', poster: AutomationPoster, device: 'The run log' },
 };
 const info = INFO[id];
 const Poster = info.poster;
@@ -33,7 +33,7 @@ const P = '/world/exhibits/amal/';
     {s.device.kind === 'console' && <p class="hs-log" data-log>Recorded in the books ✓</p>}
   </div>
   <div class="hs-plaque" style={pct(s.plaque, x0, fw)}>
-    <p><b>{info.name}</b> <span>{info.line}</span></p>
+    <p><b>{info.name}</b><span class="w-visually-hidden">: {info.line}</span></p>
     <p class="hs-links"><a href={info.href}>See the project<span class="w-visually-hidden">: {info.name}</span></a> <a href={info.more}>All {s.heading.toLowerCase()}</a></p>
   </div>
 </div>

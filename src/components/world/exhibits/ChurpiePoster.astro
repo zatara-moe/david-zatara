@@ -6,12 +6,12 @@
    Sizes are in container units, so it reads the same at 370px (three-up hall) and 1280px (dialog). */
 const P = '/world/exhibits/churpie/';
 const PEOPLE = [
-  { n: 'Maria', f: 'maria', sx: 8, sy: 62, sr: -12 },
-  { n: 'Daniel', f: 'daniel', sx: 30, sy: 70, sr: 8 },
-  { n: 'Grace', f: 'grace', sx: 46, sy: 8, sr: -6 },
-  { n: 'Jen', f: 'jen', sx: 60, sy: 66, sr: 10 },
-  { n: 'Sofia', f: 'sofia', sx: 80, sy: 6, sr: 7 },
-  { n: 'Nina', f: 'nina', sx: 86, sy: 58, sr: -9 },
+  { n: 'Maria', f: 'maria', sx: 52, sy: 8, sr: -12 },
+  { n: 'Daniel', f: 'daniel', sx: 66, sy: 64, sr: 8 },
+  { n: 'Grace', f: 'grace', sx: 70, sy: 4, sr: -6 },
+  { n: 'Jen', f: 'jen', sx: 54, sy: 60, sr: 10 },
+  { n: 'Sofia', f: 'sofia', sx: 85, sy: 12, sr: 7 },
+  { n: 'Nina', f: 'nina', sx: 84, sy: 62, sr: -9 },
 ];
 const bird = await import('node:fs').then((fs) => fs.readFileSync('public' + P + 'bird-card.svg', 'utf8').replace('<svg ', '<svg aria-hidden="true" focusable="false" '));
 ---
@@ -45,7 +45,7 @@ const bird = await import('node:fs').then((fs) => fs.readFileSync('public' + P +
   .cp-mark { margin: 0 0 3cqh; font: 700 3.2cqw/1 'DM Sans', sans-serif; color: var(--pink); letter-spacing: -.02em; }
   .cp-h { margin: 0; font: 400 7.6cqw/1.02 'DM Serif Display', Georgia, serif; letter-spacing: -.01em; }
   .cp-h em { color: var(--pink); }
-  .cp-sub { margin: 4cqh 0 0; font: 700 2.5cqw/1.3 'DM Sans', sans-serif; color: #5B4A50; }
+  .cp-sub { margin: 4cqh 0 0; font: 700 max(11px, 2.5cqw)/1.3 'DM Sans', sans-serif; color: #5B4A50; }
   .cp-card { position: absolute; left: 55%; top: 15%; width: 38%; height: 70%; background: #fff; border-radius: 2cqw; z-index: 1;
     box-shadow: 0 1.4cqw 3.5cqw -1cqw rgba(60,20,30,.35); transform: rotate(-3deg); }
   .cp-play { position: absolute; left: 50%; top: 50%; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; border-radius: 50%; background: var(--pink); display: grid; place-items: center; z-index: 4;
@@ -54,7 +54,7 @@ const bird = await import('node:fs').then((fs) => fs.readFileSync('public' + P +
   .cp-tile { position: absolute; left: var(--gx); top: var(--gy); width: 10.4cqw; height: 29cqh; border-radius: 1.2cqw; overflow: hidden; z-index: 2; background: #eee;
     transform: rotate(-3deg); transition: left .9s cubic-bezier(.5,0,.2,1), top .9s cubic-bezier(.5,0,.2,1), transform .9s, border-radius .9s; transition-delay: calc(var(--i) * 90ms); }
   .cp-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cp-tile b { position: absolute; left: 6%; bottom: 5%; font: 700 2cqw/1 'DM Sans', sans-serif; color: #fff; background: var(--pink); border-radius: .6cqw; padding: .4cqw .7cqw; }
+  .cp-tile b { position: absolute; left: 6%; bottom: 5%; font: 700 max(9px, 2cqw)/1 'DM Sans', sans-serif; color: #fff; background: var(--pink); border-radius: .6cqw; padding: .4cqw .7cqw; }
   .cp-bird { position: absolute; right: 1%; top: 2%; width: 17cqw; z-index: 5; transition: transform 1s cubic-bezier(.3,.7,.3,1) 2.3s, opacity .3s 2.3s; }
   .cp-bird svg { width: 100%; height: auto; display: block; }
   .cp-play { transition: transform .5s cubic-bezier(.3,1.6,.5,1) 2s, opacity .3s 2s; }
@@ -63,8 +63,8 @@ const bird = await import('node:fs').then((fs) => fs.readFileSync('public' + P +
   .cp[data-s="start"] .cp-tile::after { content: ''; position: absolute; right: 8%; top: 6%; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #E5323B; }
   .cp[data-s="start"] .cp-bird { transform: translate(-90cqw, 30cqh) rotate(-8deg); opacity: 0; transition: none; }
   .cp[data-s="start"] .cp-play { transform: scale(0); opacity: 0; transition: none; }
-  .cp[data-s="start"] .cp-copy { opacity: .0; }
-  .cp-copy { transition: opacity .6s .2s; }
+  .cp[data-s="start"] .cp-card { opacity: 0; transform: rotate(-3deg) scale(.92); transition: none; }
+  .cp-card { transition: opacity .5s .7s, transform .5s .7s; }
   @container (max-width: 420px) { .cp-sub { display: none; } .cp-h { font-size: 8.4cqw; } }
   @media (prefers-reduced-motion: reduce) { .cp * { transition: none !important; } }
 </style>

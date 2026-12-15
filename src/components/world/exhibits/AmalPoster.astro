@@ -34,15 +34,17 @@ const P = '/world/exhibits/amal/';
     -webkit-mask-image: linear-gradient(to top, #000, transparent 60%); mask-image: linear-gradient(to top, #000, transparent 60%); }
   .al-copy { position: absolute; left: 57%; top: 3%; width: 27%; text-align: center; transition: opacity 1s 2.2s; }
   .al-logo { width: 100%; height: auto; display: block; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
-  .al-tag { margin: -3cqh 0 0; font: 400 2.9cqw/1.15 'Fraunces', Georgia, serif; color: #1F2E55; }
+  .al-tag { margin: -3cqh 0 0; font: 400 max(12px, 2.9cqw)/1.15 'Fraunces', Georgia, serif; color: #1F2E55; }
   .al-tag em { font-style: italic; }
   .al-credit { position: absolute; left: 3%; bottom: 3%; margin: 0; font: 600 max(9px, 1.7cqw)/1 'Source Sans 3', system-ui, sans-serif; color: #F4F1EA; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
   .al-drop { position: absolute; left: 34%; top: 61%; width: 2.6cqw; opacity: 0; }
   .al-rings { position: absolute; left: 35.3%; top: 66%; width: 0; height: 0; }
   .al-rings i { position: absolute; left: 0; top: 0; width: 60cqw; height: 14cqw; margin: -7cqw 0 0 -30cqw; border-radius: 50%; border: .3cqw solid rgba(255,255,255,.55); opacity: 0; transform: scale(.02); }
   /* start: a still, empty surface */
-  .al[data-s="start"] .al-well, .al[data-s="start"] .al-refl, .al[data-s="start"] .al-book, .al[data-s="start"] .al-book-refl, .al[data-s="start"] .al-copy { opacity: 0; transition: none; }
-  .al[data-s="start"] .al-well:not(.al-refl) { transform: translateY(2cqh); }
+  .al[data-s="start"] .al-refl, .al[data-s="start"] .al-book, .al[data-s="start"] .al-book-refl { opacity: 0; transition: none; }
+  .al[data-s="start"] .al-copy { opacity: .55; transition: none; }
+  .al[data-s="start"] .al-well:not(.al-refl) { opacity: .4; filter: blur(.3cqw); transition: none; }
+  .al-well:not(.al-refl) { transition: opacity 1.2s .9s, filter 1.2s .9s; }
   .al[data-s="play"] .al-drop { animation: al-fall .8s cubic-bezier(.5,0,1,1) forwards; }
   .al[data-s="play"] .al-rings i { animation: al-ring 2.4s cubic-bezier(.2,.6,.3,1) forwards; }
   .al[data-s="play"] .al-rings i:nth-child(2) { animation-delay: .35s; }

@@ -38,7 +38,7 @@ const STEPS = [
   .au-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .au-rail { stroke: rgba(167,198,213,.55); stroke-width: 2.4; fill: none; stroke-linecap: round; }
   .au-rail-glow { stroke: #D5A34B; stroke-width: .9; fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 4.6s linear .3s; }
-  .au-head { position: absolute; left: 6%; top: 8%; font: 600 3.1cqw/1 'Fraunces', Georgia, serif; color: #F4EFE4; }
+  .au-head { position: absolute; left: 6%; top: 8%; font: 600 max(12px, 3.1cqw)/1 'Fraunces', Georgia, serif; color: #F4EFE4; }
   .au-tray { position: absolute; left: 4%; top: 38%; width: 10%; height: 30%; }
   .au-tray i { position: absolute; inset: 0; background: #F7F1E6; border-radius: .6cqw; box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.4); }
   .au-tray i:nth-child(1) { transform: rotate(-8deg) translate(-6%, 4%); background: #E8DCC6; }
@@ -46,12 +46,12 @@ const STEPS = [
   .au-tray i:nth-child(3)::before, .au-tray i:nth-child(3)::after { content: ''; position: absolute; left: 14%; right: 14%; height: 6%; top: 22%; background: #B9AE9A; border-radius: 1cqw; box-shadow: 0 2.6cqh 0 #CFC5B2, 0 5.2cqh 0 #CFC5B2, 0 7.8cqh 0 #CFC5B2; }
   .au-pod { position: absolute; left: var(--x); top: 36%; width: 15%; height: 32%; margin-left: -7.5%; border-radius: 4cqw 4cqw 1.4cqw 1.4cqw; background: rgba(167,198,213,.14); border: .35cqw solid rgba(167,198,213,.6);
     display: grid; place-items: end center; padding-bottom: 6%; transition: background .3s, border-color .3s, box-shadow .3s; }
-  .au-pod b { font: 700 2.5cqw/1 'Source Sans 3', sans-serif; letter-spacing: .02em; }
+  .au-pod b { font: 700 max(10px, 2.5cqw)/1 'Source Sans 3', sans-serif; letter-spacing: .02em; }
   .au-dot { position: absolute; top: 14%; left: 50%; width: 2.2cqw; height: 2.2cqw; margin-left: -1.1cqw; border-radius: 50%; background: #4F6A8A; transition: background .3s, box-shadow .3s; }
-  .au-hand { position: absolute; left: 66%; top: 74%; transform: translateX(-50%); font: 700 2.3cqw/1 'Source Sans 3', sans-serif; color: #16243C; background: #D5A34B; border-radius: 99px; padding: .9cqw 1.8cqw; opacity: .95; }
+  .au-hand { position: absolute; left: 66%; top: 74%; transform: translateX(-50%); font: 700 max(10px, 2.3cqw)/1 'Source Sans 3', sans-serif; color: #16243C; background: #D5A34B; border-radius: 99px; padding: .9cqw 1.8cqw; opacity: .95; }
   .au-out { position: absolute; right: 3.5%; top: 38%; width: 11%; height: 30%; border-radius: .8cqw; background: #F7F1E6; color: #203052; display: grid; align-content: center; justify-items: center; gap: .6cqh; box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.4); }
-  .au-out b { font: 700 2.4cqw/1 'Fraunces', serif; } .au-out span { font: 700 1.9cqw/1 'Source Sans 3', sans-serif; color: #2D6A4A; }
-  .au-doc { position: absolute; left: 77%; top: 15%; transform: translateX(-50%); min-width: 34cqw; text-align: center; background: #F7F1E6; color: #203052; border-radius: 1cqw; padding: 1.3cqw 2cqw; font: 700 2.7cqw/1.15 'Source Sans 3', sans-serif;
+  .au-out b { font: 700 max(10px, 2.4cqw)/1 'Fraunces', serif; } .au-out span { font: 700 max(9px, 1.9cqw)/1 'Source Sans 3', sans-serif; color: #2D6A4A; }
+  .au-doc { position: absolute; left: 77%; top: 15%; transform: translateX(-50%); min-width: 34cqw; text-align: center; background: #F7F1E6; color: #203052; border-radius: 1cqw; padding: 1.3cqw 2cqw; font: 700 max(11px, 2.7cqw)/1.15 'Source Sans 3', sans-serif;
     box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.45); transition: left .9s cubic-bezier(.5,0,.3,1); }
   .au-doc::after { content: ''; position: absolute; left: 50%; bottom: -1.2cqw; margin-left: -1.2cqw; border: 1.2cqw solid transparent; border-bottom: 0; border-top-color: #F7F1E6; }
   .au-doc span { display: none; } .au-doc span[data-k="deliver"] { display: inline; }
