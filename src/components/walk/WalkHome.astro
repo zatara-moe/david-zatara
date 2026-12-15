@@ -10,6 +10,7 @@ import AmalWellPoster from '../world/exhibits/AmalWellPoster.astro';
 import ChurpiePoster from '../world/exhibits/ChurpiePoster.astro';
 import HallDialogs from '../world/exhibits/HallDialogs.astro';
 import WalkArt from './WalkArt.astro';
+import Rae from './Rae.astro';
 
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`).replace('/shots/', '/shots/sm/');
@@ -43,7 +44,9 @@ const moments = STORY.integrator?.moments || [];
 <div class="wk" data-walk>
   <svg class="wk-svg" aria-hidden="true" focusable="false"><defs><filter id="wk-brush" x="-5%" y="-1%" width="110%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="5" /></filter></defs><path class="wk-sand" d="" /><path class="wk-ahead" d="" /><path class="wk-glow" d="" /><path class="wk-lit" d="" /></svg>
   <div class="wk-lantern" aria-hidden="true" data-lantern>
-    <span class="wk-cue">Scroll to walk</span><img class="wk-lan-off" src="/world/art/WALK/v3/s-lantern.webp" width="28" height="62" alt="" /><img class="wk-lan-on" src="/world/art/WALK/v3/s-lantern-lit.webp" width="28" height="62" alt="" />
+    <span class="wk-cue">Scroll to walk with Rae</span>
+    <span class="wk-fox"><img class="wk-fox-a" src="/world/art/RAE/v1/walk-a.webp" width="100" height="64" alt="" /><img class="wk-fox-b" src="/world/art/RAE/v1/walk-b.webp" width="101" height="64" alt="" /></span>
+    <span class="wk-lamp-only"><img class="wk-lan-off" src="/world/art/WALK/v3/s-lantern.webp" width="28" height="62" alt="" /><img class="wk-lan-on" src="/world/art/WALK/v3/s-lantern-lit.webp" width="28" height="62" alt="" /></span>
   </div>
 
   <nav class="wk-rail" aria-label="The walk">
@@ -79,7 +82,7 @@ const moments = STORY.integrator?.moments || [];
       </ul>
       <p class="wk-hint" aria-live="polite" data-hint></p>
     </div>
-    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837" />
+    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
   </section>
 
   <!-- 2 · Design Studio: design -->
@@ -100,6 +103,7 @@ const moments = STORY.integrator?.moments || [];
         <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
         <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
       </div>
+      <Rae id="studio" />
     </WalkArt>
   </section>
 
@@ -123,6 +127,7 @@ const moments = STORY.integrator?.moments || [];
         <button class="wk-slide bay-screen is-on" type="button" data-slide="amallana" data-open="dlg-websites" aria-label="Amal Lana: open the live demo"><AmalWellPoster uid="wk-web" /></button>
         {SITES.slice(1).map((s) => <img class="wk-slide" data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
       </div>
+      <Rae id="exhibit" />
     </WalkArt>
   </section>
 
@@ -154,6 +159,7 @@ const moments = STORY.integrator?.moments || [];
           {GAMES.slice(1).map((s) => <img class="wk-slide wk-scroll" data-slide={s} src={shot(s)} alt={`${P(s).name}`} loading="lazy" />)}
         </div>
       </div>
+      <Rae id="arcade" />
     </WalkArt>
   </section>
 
@@ -188,6 +194,7 @@ const moments = STORY.integrator?.moments || [];
         <div class="wk-mon-flow"><span>By hand</span><i></i><span>Connected</span><i></i><span>Checked</span><i></i><span>Done</span></div>
         <p class="wk-mon-s">Saves time · money · work</p>
       </div>
+      <Rae id="lab" />
     </WalkArt>
   </section>
 
@@ -214,30 +221,32 @@ const moments = STORY.integrator?.moments || [];
           {TABLE.map((s) => <img class="wk-slide" data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
         </div>
       </div>
+      <Rae id="hall" />
     </WalkArt>
   </section>
 
   <!-- 7 · the lot at dusk: your project -->
   <section class="wk-stop wk-r wk-end" id="start" data-stop="lot" style="--dusk:1" aria-labelledby="lot-h">
-    <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench.webp" alt="" width="260" height="232" loading="lazy" /><span>Almost there<b>Your project</b></span></div>
+    <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench2.webp" alt="" width="280" height="189" loading="lazy" /><span>Almost there<b>Your project</b></span></div>
     <div class="wk-text">
       <p class="wk-eyebrow">The end of the path</p>
       <h2 id="lot-h">Your building goes here.</h2>
       <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>
       <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true"><img src="/world/art/WALK/v3/s-stake.webp" alt="" width="12" height="60" /><b>{i + 1}</b></span><b>{a}</b> {b}</li>)}</ol>
-      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-      <p><a class="wk-link" href="/how-he-works/">How I work, in detail</a></p>
+      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <span class="wk-mailbox"><img src="/world/art/WALK/v3/s-mailbox.webp" alt="" width="34" height="69" loading="lazy" /><a class="wk-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></span></p>
+      <p><a class="wk-link" href="/about/#method">How I work, in detail</a></p>
     </div>
-    <WalkArt id="lot" w={1141} h={779} lit={false} pin="0.555,0.03" way="0.6,0.24;0.76,0.38;0.87,0.5;0.84,0.63;0.74,0.72" end cls="wk-lot">
-      <span class="wk-post-light" style="left:66.8%;top:79.5%" data-endpoint></span>
+    <WalkArt id="lot2" w={1149} h={778} pin="0.555,0.12" way="0.6,0.24;0.76,0.38;0.87,0.5;0.84,0.63;0.74,0.72" end cls="wk-lot" alt="An empty lot at dusk with a pencil sketch of a new pavilion inside its stakes; it becomes a finished, lit building when you start a project">
+      <span class="wk-post-light" style="left:66.6%;top:80.5%" data-endpoint></span>
+      <Rae id="start" />
     </WalkArt>
   </section>
 
-  <div class="wk-nightband" aria-hidden="true">
-    <picture><source type="image/avif" srcset="/world/art/WALK/v3/night-720.avif 720w, /world/art/WALK/v3/night-1200.avif 1200w" sizes="100vw" /><img src="/world/art/WALK/v3/night-1200.webp" srcset="/world/art/WALK/v3/night-720.webp 720w, /world/art/WALK/v3/night-1200.webp 1200w" sizes="100vw" width="1536" height="541" alt="" loading="lazy" decoding="async" /></picture>
-  </div>
 </div>
+  <div class="wk-nightband" aria-hidden="true">
+    <picture><source media="(max-width: 699px)" type="image/avif" srcset="/world/art/WALK/v3/night-tall-720.avif 720w, /world/art/WALK/v3/night-tall-1200.avif 1200w" sizes="100vw" /><source media="(max-width: 699px)" type="image/webp" srcset="/world/art/WALK/v3/night-tall-720.webp 720w, /world/art/WALK/v3/night-tall-1200.webp 1200w" sizes="100vw" /><source type="image/avif" srcset="/world/art/WALK/v3/night-720.avif 720w, /world/art/WALK/v3/night-1200.avif 1200w" sizes="100vw" /><img src="/world/art/WALK/v3/night-1200.webp" srcset="/world/art/WALK/v3/night-720.webp 720w, /world/art/WALK/v3/night-1200.webp 1200w" sizes="100vw" width="1536" height="541" alt="" loading="lazy" decoding="async" /></picture>
+  </div>
 
 <HallDialogs />
 
@@ -297,7 +306,11 @@ const moments = STORY.integrator?.moments || [];
       if (table[0][2] > y) k = 0;
       var t = table[k];
       [glow, lit, sand].forEach(function (el) { el.style.strokeDashoffset = total - t[0]; });
-      lantern.style.transform = 'translate(' + (t[1] - 14) + 'px,' + (t[2] - 58) + 'px)';
+      lantern.style.transform = 'translate(' + t[1] + 'px,' + t[2] + 'px)';
+      var ahead = table[Math.min(table.length - 1, k + 4)], dx = ahead[1] - t[1];
+      if (Math.abs(dx) > 2) lantern.classList.toggle('is-left', dx < 0);
+      lantern.classList.toggle('is-b', Math.floor(t[0] / 16) % 2 === 1);
+      lantern.classList.toggle('in-lane', narrow.matches && t[1] < 40);
       stops.forEach(function (s) { if (y >= s[1] - 4 && !s[0].classList.contains('is-lit')) light(s[0]); });
       root.classList.toggle('is-home', t[0] >= total - 2);
       root.classList.toggle('is-walking', t[0] > 40);
@@ -306,7 +319,7 @@ const moments = STORY.integrator?.moments || [];
     }
     function light(stop) {
       stop.classList.add('is-lit'); summary();
-      try { var lit = JSON.parse(localStorage.getItem('dz-walk-lit') || '[]'); if (lit.indexOf(stop.id) < 0) { lit.push(stop.id); localStorage.setItem('dz-walk-lit', JSON.stringify(lit)); } } catch (e) {}
+      try { var lit = JSON.parse(localStorage.getItem('dz-walk-lit') || '[]'); if (lit.indexOf(stop.id) < 0) { lit.push(stop.id); localStorage.setItem('dz-walk-lit', JSON.stringify(lit)); dispatchEvent(new Event('dz-lit')); } } catch (e) {}
       if (stop.id === 'lab') stop.classList.add('is-run');
     }
     var raf = 0; addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }, { passive: true });
@@ -349,6 +362,17 @@ const moments = STORY.integrator?.moments || [];
       var m = e.target.closest('[data-more]'); if (m) { root.querySelector('[data-tags]').classList.add('is-open'); m.setAttribute('aria-expanded', 'true'); var nx = root.querySelectorAll('[data-tags] .wk-tag')[3]; if (nx) nx.focus(); }
     });
     try { var saved = sessionStorage.getItem(KEY); if (saved) ask(saved); } catch (x) {}
+
+    // The ending: the sketched building on the lot is finished and lit when you choose to start.
+    var end = root.querySelector('.wk-end');
+    root.querySelectorAll('[data-start]').forEach(function (a) {
+      a.addEventListener('mouseenter', function () { end.classList.add('is-built'); });
+      a.addEventListener('focus', function () { end.classList.add('is-built'); });
+      a.addEventListener('click', function (e) {
+        if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || end.classList.contains('was-built')) return;
+        e.preventDefault(); end.classList.add('is-built', 'was-built'); setTimeout(function () { location.href = a.href; }, 900);
+      });
+    });
 
     // At the lot: what you did on the walk.
     function summary() {

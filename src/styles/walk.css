@@ -365,3 +365,49 @@ img.wk-slide { cursor: default; }
 .wk-sand { stroke-width: 7; opacity: .5; }
 .wk-glow { stroke-width: 6; filter: blur(3px); stroke: rgba(230,170,70,.3); }
 .wk-lit { stroke-width: 2; }
+
+/* 2026-12-15 12:00 · Rae the Fox walks the path (replaces the floating lantern; "Quiet Rae" brings the lantern back) */
+.wk-lantern { width: 0; height: 0; }
+.wk-fox, .wk-lamp-only { position: absolute; display: block; }
+.wk-fox { left: -50px; top: -60px; width: 100px; height: 64px; transition: opacity .3s; }
+.wk-fox img { position: absolute; left: 0; bottom: 0; width: 100px; height: auto; filter: drop-shadow(0 4px 3px rgba(32,48,82,.18)); animation: wk-trot .5s ease-in-out infinite alternate; animation-play-state: paused; }
+.wk.is-walking .wk-fox img { animation-play-state: running; }
+.wk-fox-b { opacity: 0; }
+.wk-lantern.is-b .wk-fox-a { opacity: 0; }
+.wk-lantern.is-b .wk-fox-b { opacity: 1; }
+.wk-lantern.is-left .wk-fox { transform: scaleX(-1); }
+@keyframes wk-trot { from { translate: 0 0; } to { translate: 0 -2px; } }
+.wk-lamp-only { left: -14px; top: -58px; display: none; }
+.wk-lantern .wk-cue { left: 46px; top: -66px; }
+.rae-quiet .wk-fox { display: none; }
+.rae-quiet .wk-lamp-only { display: block; }
+.wk.has-lantern .wk-fox img { filter: drop-shadow(0 0 8px rgba(255,190,90,.55)) drop-shadow(0 4px 3px rgba(32,48,82,.18)); }
+
+/* Rae at each place: arrives when the building lights, with one short line on a paper tag */
+.wk-rae { position: absolute; left: 1%; bottom: -2%; z-index: 4; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; opacity: 0; translate: 0 10px; transition: opacity .7s ease .5s, translate .7s ease .5s; }
+.wk-stop.wk-r .wk-rae { left: auto; right: 1%; flex-direction: row-reverse; }
+.wk-rae img { width: clamp(78px, 9vw, 122px); height: auto; filter: drop-shadow(0 6px 6px rgba(32,48,82,.16)); }
+.wk-says { margin: 0 0 18px; max-width: 13.5rem; padding: .45rem .7rem .45rem .9rem; background: #FFFDF8; border: 1px solid #E6D3A8; border-radius: 4px 10px 10px 4px; box-shadow: 0 3px 10px rgba(32,48,82,.1); font: 600 .9rem/1.3 'Source Sans 3', sans-serif; color: #2B3550; position: relative; }
+.wk-says::before { content: ''; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #C9A25C; }
+.wk-stop.is-lit .wk-rae { opacity: 1; translate: 0 0; }
+.rae-quiet .wk-rae { display: none; }
+@media (max-width: 899.98px) { .wk-says { font-size: .82rem; max-width: 11rem; margin-bottom: 10px; } .wk-rae img { width: 72px; } }
+@media (max-width: 479.98px) { .wk-says { display: none; } }
+
+/* The ending: a sketch on the lot; it becomes a finished, lit building when you start */
+.wk-end.is-lit .wk-art > .wk-night { opacity: 0; }
+.wk-end.is-built .wk-art > .wk-night { opacity: 1; transition-duration: .8s; transition-delay: 0s; }
+.wk-mailbox { display: inline-flex; align-items: flex-end; gap: .5rem; }
+.wk-mailbox img { width: 30px; height: auto; margin-bottom: -2px; }
+
+/* Night: the campus at night sinks into the indigo last page instead of fading to white */
+.wk-nightband { -webkit-mask-image: none; mask-image: none; background: linear-gradient(#fff 0 45%, #1E2B4A 92%); margin-bottom: 0 !important; }
+.wk-nightband::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, #1E2B4A); }
+.wk { padding-bottom: 0 !important; }
+.wk-nightband { margin: 20px 0 0 !important; }
+.wk.is-home .wk-rail { opacity: 0; pointer-events: none; visibility: hidden; }
+.wk-rail { transition: opacity .4s, visibility .4s; }
+/* phones: beside the text the path runs in a thin lane, so Rae hands over to the small lantern there */
+.wk-lantern.in-lane .wk-fox { opacity: 0; }
+.wk-lantern.in-lane .wk-lamp-only { display: block; }
+@media (max-width: 899.98px) { .wk-lantern .wk-cue { left: -70px; top: -96px; } .wk-fox, .wk-fox img { width: 80px; } .wk-fox { left: -40px; top: -50px; } }

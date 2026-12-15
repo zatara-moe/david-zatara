@@ -1,13 +1,19 @@
 ---
-/* The campus map: a way around that doesn't depend on following the lantern. Opens from the header on every walk and
-   realm page. Stand-in art: each place is a round crop of its own painting on a code-drawn path, until the painted
-   map (Batch 11, K4) arrives. Places the visitor has lit glow (localStorage 'dz-walk-lit', device only). */
+/* The campus map (David's painted map, Batch 11 K4): a way around that doesn't depend on following the path.
+   Opens from the header Map button and from Rae's helper on every walk and realm page. Each place is a link over its
+   building, its name written live on the painted blank tag. Places the visitor has lit get a small flame and a glow
+   (localStorage 'dz-walk-lit', on the device only); Rae's head marks the last place lit. On narrow phones the map
+   turns into a list so every name stays readable. */
 import { PLACES, WALK, LIT_KEY } from '../../world/walk';
+import { RAE } from '../../world/rae';
 const ART = '/world/art/WALK/v3/';
-// station positions on the 2:3 sheet, bottom to top (x%, y%)
-const POS: [number, number][] = [[22, 87], [52, 74], [22, 61], [52, 48], [22, 35], [52, 22], [32, 9]];
+// [building centre x, y, tag centre x, y] in % of the painting, measured from map-1200
+const POS: Record<string, [number, number, number, number]> = {
+  welcome: [28, 81, 17.5, 89], studio: [71, 67, 87, 75], exhibit: [25, 55, 12, 62], arcade: [50, 43, 75, 48],
+  lab: [69, 30, 87, 34], hall: [30, 21, 14.5, 27.5], start: [55, 10, 81.5, 13],
+};
+const SHORT: Record<string, string> = { welcome: 'Questions', start: 'Your project' };
 ---
-<button class="w-map-float" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>
 <dialog class="cm" id="campus-map" aria-labelledby="cm-h">
   <div class="cm-sheet">
     <div class="cm-head">
@@ -16,19 +22,18 @@ const POS: [number, number][] = [[22, 87], [52, 74], [22, 61], [52, 48], [22, 35
       <button class="cm-close" type="button" data-map-close aria-label="Close the map">×</button>
     </div>
     <div class="cm-map">
-      <svg class="cm-path" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M22 125 L22 108.75 C 22 100, 52 100, 52 92.5 C 52 84, 22 84, 22 76.25 C 22 68, 52 68, 52 60 C 52 52, 22 52, 22 43.75 C 22 35, 52 35, 52 27.5 C 52 19, 32 19, 32 11.25" />
-      </svg>
+      <picture class="cm-paint" aria-hidden="true"><source type="image/avif" srcset={`${ART}map-720.avif 720w, ${ART}map-1200.avif 1017w`} sizes="(min-width: 700px) 600px, 100vw" /><img src={`${ART}map-720.webp`} srcset={`${ART}map-720.webp 720w, ${ART}map-1200.webp 1017w`} sizes="(min-width: 700px) 600px, 100vw" width="1017" height="1533" alt="" loading="lazy" /></picture>
       <ol role="list">
-        {PLACES.map((p, i) => (
-          <li class="cm-place" data-place={p.id} style={`--x:${POS[i][0]}%;--y:${POS[i][1]}%`}>
+        {PLACES.map((p) => { const q = POS[p.id]; return (
+          <li class="cm-place" data-place={p.id} style={`--bx:${q[0]}%;--by:${q[1]}%;--tx:${q[2]}%;--ty:${q[3]}%`}>
             <a class="cm-go" href={`${WALK}#${p.id}`} data-map-go>
-              <span class="cm-pic" aria-hidden="true"><img src={`${ART}${p.art}${p.id === "start" ? "" : "-lit"}-720.webp`} alt="" width="72" height="72" loading="lazy" /></span>
-              <span class="cm-tag"><b>{p.name}</b><span>{p.line}</span></span>
+              <span class="cm-spot" aria-hidden="true"></span>
+              <span class="cm-tag"><b>{SHORT[p.id] || p.name}</b><span class="cm-line">{p.line}</span></span>
             </a>
-            {p.realm && <a class="cm-in" href={p.realm}>Step inside</a>}
+            <img class="cm-here" src={`${RAE}peek.webp`} width="48" height="40" alt="" aria-hidden="true" />
+            {p.realm && <a class="cm-in" href={p.realm}>Step inside<span class="w-visually-hidden"> the {p.name} realm</span></a>}
           </li>
-        ))}
+        ); })}
       </ol>
     </div>
   </div>
@@ -38,9 +43,11 @@ const POS: [number, number][] = [[22, 87], [52, 74], [22, 61], [52, 48], [22, 35
     var d = document.getElementById('campus-map'); if (!d) return;
     function mark() {
       var lit = []; try { lit = JSON.parse(localStorage.getItem(LIT_KEY) || '[]'); } catch (e) {}
-      d.querySelectorAll('[data-place]').forEach(function (li) { li.classList.toggle('is-lit', lit.indexOf(li.dataset.place) > -1); });
+      var last = lit[lit.length - 1];
+      d.querySelectorAll('[data-place]').forEach(function (li) { li.classList.toggle('is-lit', lit.indexOf(li.dataset.place) > -1); li.classList.toggle('is-here', li.dataset.place === last); });
     }
-    document.querySelectorAll('[data-map-open]').forEach(function (b) { b.addEventListener('click', function () { mark(); d.showModal(); }); });
+    window.dzOpenMap = function () { mark(); d.showModal(); };
+    document.querySelectorAll('[data-map-open]').forEach(function (b) { b.addEventListener('click', window.dzOpenMap); });
     d.querySelector('[data-map-close]').addEventListener('click', function () { d.close(); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.querySelectorAll('[data-map-go]').forEach(function (a) { a.addEventListener('click', function () { d.close(); }); });

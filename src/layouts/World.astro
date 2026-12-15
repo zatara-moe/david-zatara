@@ -4,9 +4,12 @@
    being built. Pages under /world/ are noindex until launch. */
 import '../styles/world.css';
 import Mark from '../components/world/WorldMark.astro';
-import { SITE } from '../data/site';
+import { SITE, AVAILABILITY } from '../data/site';
 import { STORY_HOME } from '../world/story';
 import CampusMap from '../components/walk/CampusMap.astro';
+import RaeHelper from '../components/walk/RaeHelper.astro';
+import NightFooter from '../components/walk/NightFooter.astro';
+import { LIT_KEY, PLACES } from '../world/walk';
 interface Props { title: string; description: string; noindex?: boolean; current?: string; v2?: boolean; story?: boolean; walk?: boolean }
 const { title, description, noindex = true, current = '', v2 = false, story = false, walk = false } = Astro.props;
 /* The second experience concept (/world/v2/) keeps the same plain navigation, pointed at its own campus. */
@@ -19,8 +22,8 @@ const navV2 = [
 ];
 /* The storybook home uses the live site's real URLs, so it can replace the current theme as is. */
 const navStory = [
-  { href: '/work/', label: 'Explore my work', id: 'work' },
-  { href: '/services/', label: 'How I can help', id: 'services' },
+  { href: '/work/', label: 'Work', id: 'work' },
+  { href: '/services/', label: 'Services', id: 'services' },
   { href: '/about/', label: 'About', id: 'about' },
 ];
 const home = story ? STORY_HOME : v2 ? '/world/v2/' : '/world/';
@@ -52,6 +55,7 @@ const nav = story ? navStory : v2 ? navV2 : [
   <header class="w-head">
     <div class="w-head-in">
       <a class="w-brand" href={home} aria-label={`${SITE.name}, home`}><Mark size={34} /><span>{SITE.name}</span></a>
+      {walk && AVAILABILITY.open && <p class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</p>}
       <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
         <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
       </button>
@@ -60,15 +64,16 @@ const nav = story ? navStory : v2 ? navV2 : [
           {nav.map((n) => <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>)}
         </ul>
         {walk && <button class="w-map-btn" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>}
-        <a class={story ? 'st-brush st-brush-sm' : 'w-btn w-btn-primary w-btn-sm'} href="/start/">{story ? "Let's work together" : 'Start a Project'}</a>
+        <a class={story ? 'st-brush st-brush-sm' : 'w-btn w-btn-primary w-btn-sm'} href="/start/">{walk ? 'Start a project' : story ? "Let's work together" : 'Start a Project'}</a>
       </nav>
     </div>
+    {walk && <div class="w-thread" aria-hidden="true"><i data-thread></i></div>}
   </header>
   {walk && <CampusMap />}
   <main id="main" tabindex="-1">
     <slot />
   </main>
-  <footer class="w-foot">
+  {walk ? <NightFooter /> : <footer class="w-foot">
     <div class="w-wrap w-foot-in">
       <div class="w-foot-brand"><Mark size={30} /><p><b>{SITE.name}</b><br />Product designer and developer in {SITE.place}.</p></div>
       <nav aria-label="Footer">
@@ -82,7 +87,16 @@ const nav = story ? navStory : v2 ? navV2 : [
       </nav>
       <p class="w-foot-note">{v2 ? 'Concept preview of the illustrated DavidZatara.com. Artwork is temporary and still in production.' : 'Preview of the illustrated DavidZatara.com. Artwork is provisional and still in production.'}</p>
     </div>
-  </footer>
+  </footer>}
+  {walk && <RaeHelper />}
+  {walk && <script is:inline define:vars={{ LIT_KEY, N: PLACES.length }}>
+    // The brass thread under the header fills as the visitor lights places (device only).
+    (function () {
+      var t = document.querySelector('[data-thread]'); if (!t) return;
+      function fill() { var n = 0; try { n = JSON.parse(localStorage.getItem(LIT_KEY) || '[]').length; } catch (e) {} t.style.transform = 'scaleX(' + Math.min(1, n / N) + ')'; }
+      fill(); addEventListener('storage', fill); addEventListener('dz-lit', fill);
+    })();
+  </script>}
   <script is:inline>
     // Mobile menu: a plain disclosure button. Escape closes it and returns focus.
     (function () {

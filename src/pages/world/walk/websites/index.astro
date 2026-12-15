@@ -8,6 +8,7 @@ import '../../../../styles/walk.css';
 import '../../../../styles/realm.css';
 import { PROJECTS, SERVICES } from '../../../../data/site';
 import { WALK, LIT_KEY } from '../../../../world/walk';
+import Rae from '../../../../components/walk/Rae.astro';
 
 const ART = '/world/art/WALK/v3/';
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
@@ -27,10 +28,11 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
         <p class="rm-lede">{sites.line} For {sites.who.toLowerCase()}.</p>
         <p class="rm-actions"><a class="wk-btn" href="/start/?type=sites">Start a website project</a> <a class="rm-go" href="#wall">See the wall</a></p>
       </div>
-      <figure class="rm-door-art" style="--ar:1045/789">
-                <picture class="rm-day"><source type="image/avif" srcset={ss('exhibit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}exhibit-1200.webp`} srcset={ss('exhibit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1045" height="789" alt="The gallery pavilion where the websites hang, in morning light" fetchpriority="high" /></picture>
-        <picture class="rm-lit" aria-hidden="true"><source type="image/avif" srcset={ss('exhibit-lit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}exhibit-lit-1200.webp`} srcset={ss('exhibit-lit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1045" height="789" alt="" /></picture>
+      <figure class="rm-door-art" style="--ar:1502/977">
+                <picture class="rm-day"><source type="image/avif" srcset={ss('r-exhibit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}r-exhibit-1200.webp`} srcset={ss('r-exhibit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1502" height="977" alt="Inside the gallery: one oak frame on a stone wall, a bench and two olive trees, with a website in the frame" fetchpriority="high" /></picture>
+        <picture class="rm-lit" aria-hidden="true"><source type="image/avif" srcset={ss('r-exhibit-lit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}r-exhibit-lit-1200.webp`} srcset={ss('r-exhibit-lit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1502" height="977" alt="" /></picture>
         <a class="rm-door-screen" href="#wall" tabindex="-1" aria-hidden="true">{WALL.map((w) => <img src={shot(w).replace('/shots/', '/shots/sm/')} alt="" loading="lazy" />)}</a>
+        <Rae id="websites" />
       </figure>
     </header>
 
