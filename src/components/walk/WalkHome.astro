@@ -34,10 +34,16 @@ const srcset = (id: string, ext: string) => `${ART}${id}-700.${ext} 700w, ${ART}
 const SIZES = '(min-width: 900px) 58vw, 100vw';
 ---
 <div class="wk" data-walk>
-  <svg class="wk-svg" aria-hidden="true" focusable="false"><path class="wk-ahead" d="" /><path class="wk-glow" d="" /><path class="wk-lit" d="" /></svg>
+  <svg class="wk-svg" aria-hidden="true" focusable="false"><defs><filter id="wk-brush" x="-5%" y="-1%" width="110%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="5" /></filter></defs><path class="wk-sand" d="" /><path class="wk-ahead" d="" /><path class="wk-glow" d="" /><path class="wk-lit" d="" /></svg>
   <div class="wk-lantern" aria-hidden="true" data-lantern>
-    <svg viewBox="0 0 40 56" width="30" height="42"><path d="M14 9a6 6 0 0 1 12 0" fill="none" stroke="#8A6A2A" stroke-width="2.2"/><rect x="11" y="9" width="18" height="5" rx="2" fill="#B98B3A"/><rect x="12" y="14" width="16" height="26" rx="4" fill="rgba(255,250,235,.85)" stroke="#B98B3A" stroke-width="2"/><ellipse class="wk-flame" cx="20" cy="29" rx="4" ry="6.5" fill="#FFC861"/><rect x="10" y="40" width="20" height="5" rx="2" fill="#B98B3A"/></svg>
+    <span class="wk-cue">Scroll to walk</span><svg viewBox="0 0 40 56" width="30" height="42"><path d="M14 9a6 6 0 0 1 12 0" fill="none" stroke="#8A6A2A" stroke-width="2.2"/><rect x="11" y="9" width="18" height="5" rx="2" fill="#B98B3A"/><rect x="12" y="14" width="16" height="26" rx="4" fill="rgba(255,250,235,.85)" stroke="#B98B3A" stroke-width="2"/><ellipse class="wk-flame" cx="20" cy="29" rx="4" ry="6.5" fill="#FFC861"/><rect x="10" y="40" width="20" height="5" rx="2" fill="#B98B3A"/></svg>
   </div>
+
+  <nav class="wk-rail" aria-label="The walk">
+    <ol role="list">
+      {[['welcome','Welcome Pavilion'],['studio','Design Studio'],['exhibit','Exhibition Pavilion'],['arcade','The Arcade'],['lab','Engineering Lab'],['hall','Gathering Hall'],['start','Your project']].map(([id, name]) => <li><a href={`#${id}`} data-rail><span class="wk-post-dot" aria-hidden="true"></span><span class="wk-rail-name">{name}</span></a></li>)}
+    </ol>
+  </nav>
 
   <!-- 0 · arrival -->
   <header class="wk-hero" data-stop="hero">
@@ -59,8 +65,9 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
       <p class="wk-eyebrow">Stop 1 · The Welcome Pavilion</p>
       <h2 id="wel-h">What's your question?</h2>
       <p>These are real questions people brought me. Pick the one closest to yours and your lantern lights. I'll flag the building that answers it.</p>
-      <ul class="wk-tags" role="list">
+      <ul class="wk-tags" role="list" data-tags>
         {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false"><q>{P(s).question}</q></button></li>)}
+        <li class="wk-more-li"><button type="button" class="wk-more" data-more aria-expanded="false">More questions</button></li>
         <li><button type="button" class="wk-tag wk-tag-look" data-q="look" data-type="" data-at="" aria-pressed="false">I'm just looking around</button></li>
       </ul>
       <p class="wk-hint" aria-live="polite" data-hint></p>
@@ -87,7 +94,7 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
       <div class="wk-screen wk-sketch" style="--s:50%" data-sketch>
         <img src={shot('churpie')} alt="The churpie home page" loading="lazy" />
         <div class="wk-wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="wk-split" aria-hidden="true"></span>
+        <span class="wk-split" aria-hidden="true"><em>Drag</em></span>
         <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
         <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
       </div>
@@ -198,6 +205,7 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
     <div class="wk-text">
       <p class="wk-eyebrow">The end of the path</p>
       <h2 id="lot-h">Your building goes here.</h2>
+      <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>
       <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true">{i + 1}</span><b>{a}</b> {b}</li>)}</ol>
       <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
@@ -224,10 +232,10 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
 <script is:inline>
   (function () {
     var root = document.querySelector('[data-walk]'); if (!root) return;
-    var svg = root.querySelector('.wk-svg'), ahead = svg.querySelector('.wk-ahead'), glow = svg.querySelector('.wk-glow'), lit = svg.querySelector('.wk-lit');
-    var lantern = root.querySelector('[data-lantern]');
+    var svg = root.querySelector('.wk-svg'), ahead = svg.querySelector('.wk-ahead'), sand = svg.querySelector('.wk-sand'), glow = svg.querySelector('.wk-glow'), lit = svg.querySelector('.wk-lit');
+    var lantern = root.querySelector('[data-lantern]'), rail = Array.prototype.slice.call(root.querySelectorAll('[data-rail]'));
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 899px)');
-    var stops = [], marks = [], total = 0, table = [], inside = [];
+    var stops = [], marks = [], total = 0, table = [], inside = [], played = { churpie: 1 };
 
     function rel(el, fx, fy, r) { var b = el.getBoundingClientRect(); return [b.left - r.left + b.width * fx, b.top - r.top + b.height * fy]; }
     function seg(a, b) { var my = (b[1] - a[1]) * .5; return ' C' + a[0] + ' ' + (a[1] + my) + ' ' + b[0] + ' ' + (b[1] - my) + ' ' + b[0] + ' ' + b[1]; }
@@ -256,14 +264,14 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
       });
       var d = 'M' + pts[0][0] + ' ' + pts[0][1];
       for (var i = 1; i < pts.length; i++) d += seg(pts[i - 1], pts[i]);
-      [ahead, glow, lit].forEach(function (el) { el.setAttribute('d', d); });
+      [sand, ahead, glow, lit].forEach(function (el) { el.setAttribute('d', d); });
       total = lit.getTotalLength();
       // a lookup table from length to point, and where each stop begins
       table = []; var step = 6;
       for (var L = 0; L <= total; L += step) { var p = lit.getPointAtLength(L); table.push([L, p.x, p.y]); }
       table.push([total, pts[pts.length - 1][0], pts[pts.length - 1][1]]);
       kinds.forEach(function (k, i) { if (k && k !== 'end') stops.push([k, pts[i][1]]); });
-      [glow, lit].forEach(function (el) { el.style.strokeDasharray = total + ' ' + total; });
+      [glow, lit, sand].forEach(function (el) { el.style.strokeDasharray = total + ' ' + total; });
       draw();
     }
     // Walk the lantern to the point of the path level with 58% of the screen, light the path behind it,
@@ -274,14 +282,16 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
       while (k < table.length - 1 && table[k + 1][2] <= y) k++;
       if (table[0][2] > y) k = 0;
       var t = table[k];
-      [glow, lit].forEach(function (el) { el.style.strokeDashoffset = total - t[0]; });
+      [glow, lit, sand].forEach(function (el) { el.style.strokeDashoffset = total - t[0]; });
       lantern.style.transform = 'translate(' + (t[1] - 15) + 'px,' + (t[2] - 36) + 'px)';
       stops.forEach(function (s) { if (y >= s[1] - 4 && !s[0].classList.contains('is-lit')) light(s[0]); });
       root.classList.toggle('is-home', t[0] >= total - 2);
+      root.classList.toggle('is-walking', t[0] > 40);
+      rail.forEach(function (a) { var st = root.querySelector(a.getAttribute('href')); a.classList.toggle('is-lit', st && st.classList.contains('is-lit')); });
       lantern.classList.toggle('is-inside', inside.some(function (z) { return t[2] > z[0] && t[2] < z[1]; }));
     }
     function light(stop) {
-      stop.classList.add('is-lit');
+      stop.classList.add('is-lit'); summary();
       if (stop.id === 'lab') stop.classList.add('is-run');
     }
     var raf = 0; addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }, { passive: true });
@@ -304,7 +314,6 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
     }
 
     // Pickers: put a site or app in the window, or light a lantern in the hall.
-    var played = { churpie: 1 };
     function show(btn) {
       var st = btn.closest('[data-stop]'), id = btn.dataset.show;
       if (!btn.classList.contains('wk-pl')) st.querySelectorAll('[data-show]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
@@ -321,12 +330,25 @@ const SIZES = '(min-width: 900px) 58vw, 100vw';
     }
     root.addEventListener('click', function (e) {
       var q = e.target.closest('[data-q]'); if (q) { ask(q.dataset.q); try { sessionStorage.setItem(KEY, q.dataset.q); } catch (x) {} return; }
-      var s = e.target.closest('[data-show]'); if (s) show(s);
+      var s = e.target.closest('[data-show]'); if (s) { show(s); summary(); return; }
+      var m = e.target.closest('[data-more]'); if (m) { root.querySelector('[data-tags]').classList.add('is-open'); m.setAttribute('aria-expanded', 'true'); var nx = root.querySelectorAll('[data-tags] .wk-tag')[3]; if (nx) nx.focus(); }
     });
     try { var saved = sessionStorage.getItem(KEY); if (saved) ask(saved); } catch (x) {}
 
+    // At the lot: what you did on the walk.
+    function summary() {
+      var out = root.querySelector('[data-summary]'); if (!out) return;
+      var b = root.querySelectorAll('.wk-stop.is-lit:not(.wk-end)').length, apps = Object.keys(played).length, lan = root.querySelectorAll('.wk-pl.is-on').length;
+      var parts = ['You lit ' + b + ' of 6 buildings'];
+      if (apps > 1) parts.push('played ' + apps + ' apps');
+      if (lan) parts.push('lit ' + lan + (lan === 1 ? ' lantern' : ' lanterns'));
+      var q = root.querySelector('[data-q][aria-pressed="true"]');
+      out.textContent = parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' + (q && q.dataset.q !== 'look' ? ' Your question: ' + q.textContent.trim() : '');
+      out.hidden = b < 2;
+    }
+
     // Stop 2: sketch to screen.
     var sk = root.querySelector('[data-sketch]'), range = sk && sk.querySelector('input');
-    if (range) range.addEventListener('input', function () { sk.style.setProperty('--s', range.value + '%'); });
+    if (range) range.addEventListener('input', function () { sk.style.setProperty('--s', range.value + '%'); sk.classList.add('is-used'); });
   })();
 </script>
