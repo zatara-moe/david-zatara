@@ -361,3 +361,7 @@ img.wk-slide { cursor: default; }
   .w-nav ul a::after { left: auto; right: 6px; bottom: 50%; margin: 0 0 -3px; }
   .w-nav a.st-brush { justify-content: center; min-height: 48px; }
 }
+/* 2026-12-15 10:54: a finer thread (David: lines too thick) */
+.wk-sand { stroke-width: 7; opacity: .5; }
+.wk-glow { stroke-width: 6; filter: blur(3px); stroke: rgba(230,170,70,.3); }
+.wk-lit { stroke-width: 2; }

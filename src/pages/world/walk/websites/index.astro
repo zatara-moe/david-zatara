@@ -6,13 +6,12 @@ import World from '../../../../layouts/World.astro';
 import '../../../../styles/exhibits.css';
 import '../../../../styles/walk.css';
 import '../../../../styles/realm.css';
-import AmalWellPoster from '../../../../components/world/exhibits/AmalWellPoster.astro';
 import { PROJECTS, SERVICES } from '../../../../data/site';
 import { WALK, LIT_KEY } from '../../../../world/walk';
 
 const ART = '/world/art/WALK/v3/';
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
-const WALL = ['amallana', 'neighbor-radio', 'moex', 'free-constitution', 'shepherd-flagstaff'];
+const WALL = ['moex', 'neighbor-radio', 'free-constitution', 'shepherd-flagstaff', 'amallana'];
 const shot = (slug: string) => P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`;
 const sites = SERVICES.find((s) => s.id === 'sites')!;
 const also = ['access', 'speed'].map((id) => SERVICES.find((s) => s.id === id)!);
@@ -29,8 +28,7 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
         <p class="rm-actions"><a class="wk-btn" href="/start/?type=sites">Start a website project</a> <a class="rm-go" href="#wall">See the wall</a></p>
       </div>
       <figure class="rm-door-art" style="--ar:1045/789">
-        <span class="rm-stub" aria-hidden="true"></span>
-        <picture class="rm-day"><source type="image/avif" srcset={ss('exhibit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}exhibit-1200.webp`} srcset={ss('exhibit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1045" height="789" alt="The gallery pavilion where the websites hang, in morning light" fetchpriority="high" /></picture>
+                <picture class="rm-day"><source type="image/avif" srcset={ss('exhibit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}exhibit-1200.webp`} srcset={ss('exhibit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1045" height="789" alt="The gallery pavilion where the websites hang, in morning light" fetchpriority="high" /></picture>
         <picture class="rm-lit" aria-hidden="true"><source type="image/avif" srcset={ss('exhibit-lit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}exhibit-lit-1200.webp`} srcset={ss('exhibit-lit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1045" height="789" alt="" /></picture>
         <a class="rm-door-screen" href="#wall" tabindex="-1" aria-hidden="true">{WALL.map((w) => <img src={shot(w).replace('/shots/', '/shots/sm/')} alt="" loading="lazy" />)}</a>
       </figure>
@@ -38,20 +36,14 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
 
     <section class="rm-wall" id="wall" aria-labelledby="wall-h">
       <h2 id="wall-h">On the wall</h2>
-      <p class="rm-sub">Every one of these is live. Step up to a frame to see how it was built.</p>
+      <p class="rm-sub">Every one of these is live. Open one to see how it was built.</p>
       <ul class="rm-frames" role="list">
         {WALL.map((s, i) => (
           <li class={`rm-piece${i === 0 ? ' rm-feature' : ''}`}>
-            <div class="rm-frame">
-              <img class="rm-frame-art" src={`${ART}s-frame.webp`} width="1432" height="929" alt="" loading={i < 2 ? 'eager' : 'lazy'} />
-              <div class="rm-frame-in">
-                {i === 0 ? <AmalWellPoster uid="rm" live /> : <img src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />}
-              </div>
-            </div>
+            <a class="rm-print" href={`/work/${s}/`} tabindex="-1" aria-hidden="true"><img src={shot(s)} alt="" loading={i < 2 ? 'eager' : 'lazy'} /></a>
             <div class="rm-plate">
               <h3>{P(s).name}</h3>
               <dl class="rm-pf"><div><dt>The problem</dt><dd>{P(s).problem}</dd></div><div><dt>What I built</dt><dd>{P(s).fix}</dd></div></dl>
-              {i === 0 && <p class="rm-try">Try it: pick a water in the frame.</p>}
               <p class="rm-links"><a class="rm-go" href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="rm-go rm-out-link" href={`https://${P(s).domain}/`} target="_blank" rel="noopener">Visit the site<span class="w-visually-hidden">: {P(s).domain} (opens in a new tab)</span></a>}</p>
             </div>
           </li>
