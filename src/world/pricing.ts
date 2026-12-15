@@ -1,3 +1,4 @@
+import { PRICES_URL, START_URL } from './theme';
 /* Preview pricing and project-brief data (2026-12-15), from David's brief. NOT live yet: the live site still says
    prices live on Upwork only. Prices are David's to confirm before launch. Upwork packages are a tighter
    scope and are not referenced here (David, 2026-12-15).
@@ -34,5 +35,5 @@ export const PROCESS: [string, string][] = [
   ['Launch and take ownership.', 'Your accounts, a recorded walkthrough and 30 days of fixes for the agreed work. Hosting, software and ongoing help are listed separately in the proposal.'],
 ];
 export const PAY_COPY = "You'll know the scope, price and payment schedule before work starts. Send a short project brief and I'll review it with you. Once you approve the proposal, the first payment books the work. Larger projects are billed at agreed milestones, such as design approval and approval of the finished site before launch. Invoices are sent by email and paid through Stripe.";
-export const PRICES_PAGE = '/world/walk/services/';
-export const START_PAGE = '/world/walk/start/';
+export const PRICES_PAGE = PRICES_URL;
+export const START_PAGE = START_URL;

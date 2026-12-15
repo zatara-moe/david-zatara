@@ -1,4 +1,5 @@
 ---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 /* The last page of the storybook (footer), at night: Rae asleep beside the dimmed lantern, one line from David,
    and five columns built from the live site. Realms not yet built link to their live services section. */
 import { SITE, UPWORK, GITHUB, AVAILABILITY } from '../../data/site';
@@ -6,7 +7,7 @@ import { WALK } from '../../world/walk';
 import { RAE } from '../../world/rae';
 import Mark from '../world/WorldMark.astro';
 const COLS: [string, [string, string, boolean?][]][] = [
-  ['What I build', [['All work', '/work/'], ['Websites', '/world/walk/websites/'], ['Apps and automation', '/world/walk/services/#build'], ['Services and prices', '/world/walk/services/'], ['Free community work', '/world/walk/#hall']]],
+  ['What I build', [['All work', '/work/'], ['Websites', WEBSITES_URL], ['Apps and automation', PRICES_URL + '#build'], ['Services and prices', '/world/walk/services/'], ['Free community work', '/world/walk/#hall']]],
   ['The Study', [['My story', '/about/#story'], ['How I work', '/about/#method'], ['Press', '/about/#press'], ['How numbers are checked', '/how-numbers-are-checked/']]],
   ['Free', [['Free site check', '/tools/'], ['Sherwood Digital', 'https://sherwooddigital.org/', true]]],
   ['Elsewhere', [['Upwork', UPWORK, true], ['GitHub', GITHUB, true]]],
@@ -24,7 +25,7 @@ const COLS: [string, [string, string, boolean?][]][] = [
     <div class="nf-cols">
       {COLS.map(([h, links]) => <nav aria-label={h}><h2>{h}</h2><ul role="list">{links.map(([t, u, out]) => <li><a href={u}>{t}{out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul></nav>)}
       <nav aria-label="Start"><h2>Start</h2><ul role="list">
-        <li><a href="/world/walk/start/">Start a project</a></li>
+        <li><a href={START_URL}>Start a project</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         {AVAILABILITY.open && <li class="nf-avail"><span aria-hidden="true"></span>{AVAILABILITY.text}</li>}
       </ul></nav>

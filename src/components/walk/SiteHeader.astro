@@ -1,4 +1,5 @@
 ---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 /* The storybook header, shared by the walk pages (World.astro walk) and every Base.astro page in storybook mode:
    brand + availability, Work · Services and prices · About · Contact, the map, Start a project, the progress thread. */
 import Mark from '../world/WorldMark.astro';
@@ -10,23 +11,23 @@ const { current = '' } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/work/', label: 'Work', id: 'work' },
-  { href: '/world/walk/services/', label: 'Services and prices', id: 'services' },
+  { href: PRICES_URL, label: 'Services and prices', id: 'services' },
   { href: '/about/', label: 'About', id: 'about' },
-  { href: '/world/walk/start/', label: 'Contact', id: 'contact' },
+  { href: START_URL, label: 'Contact', id: 'contact' },
 ];
 const on = (n: { href: string; id: string }) => current === n.id || (n.href !== '/' && path.startsWith(n.href));
 ---
 <a class="w-skip" href="#main">Skip to content</a>
 <header class="w-head">
   <div class="w-head-in">
-    <a class="w-brand" href="/world/walk/"><Mark size={34} /><span class="w-brand-name">{SITE.name}{AVAILABILITY.open && <small class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</small>}</span></a>
+    <a class="w-brand" href={HOME}><Mark size={34} /><span class="w-brand-name">{SITE.name}{AVAILABILITY.open && <small class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</small>}</span></a>
     <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
       <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
     </button>
     <nav class="w-nav" id="w-nav" aria-label="Main">
       <ul>{nav.map((n) => <li><a href={n.href} aria-current={on(n) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
       <button class="w-map-btn w-pill" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>
-      <a class="wk-btn wk-btn-sm" href="/world/walk/start/">Start a project</a>
+      <a class="wk-btn wk-btn-sm" href={START_URL}>Start a project</a>
     </nav>
   </div>
   <div class="w-thread" aria-hidden="true"><i data-thread></i></div>

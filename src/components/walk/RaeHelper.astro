@@ -1,4 +1,5 @@
 ---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 /* Rae's helper: Rae peeking from the bottom corner on every storybook page (replaces the floating Map button).
    Opens a small card: the map, the four doors from the live site, start a project, back to the walk, and
    "Quiet Rae" (hides Rae and brings back the plain lantern; saved on this device). */
@@ -13,7 +14,7 @@ import { RAE, RAE_QUIET } from '../../world/rae';
       <li><button type="button" class="rh-go" data-rh-map>Open the map</button></li>
       {DOORS.filter((d) => d.id !== 'curious').map((d) => <li><a class="rh-go" href={d.href}>{d.title}</a></li>)}
       <li><a class="rh-go" href={WALK}>Take the walk from the start</a></li>
-      <li><a class="rh-go rh-start" href="/world/walk/start/">Start a project</a></li>
+      <li><a class="rh-go rh-start" href={START_URL}>Start a project</a></li>
     </ul>
     <div class="rh-read">
       <p class="rh-read-h" id="rh-size-h">Text size</p>

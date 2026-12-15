@@ -1,25 +1,13 @@
 ---
-/* Start a project (preview of the new /start/): the four-step project brief. */
+/* Preview of the project brief. At launch (STORYBOOK) it lives at /start/ and this address redirects there. */
 import World from '../../../../layouts/World.astro';
 import '../../../../styles/exhibits.css';
 import '../../../../styles/walk.css';
 import '../../../../styles/realm.css';
-import BriefPlanner from '../../../../components/walk/BriefPlanner.astro';
-import { WALK } from '../../../../world/walk';
+import StartBody from '../../../../components/walk/StartBody.astro';
+import { STORYBOOK, START_URL } from '../../../../world/theme';
+if (STORYBOOK) return Astro.redirect(START_URL, 301);
 ---
 <World title="Start a project · David Zatara (preview)" description="Send David Zatara a short project brief." story walk>
-  <article class="rm rm-start">
-    <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={WALK}>Home</a></li><li aria-current="page">Start a project</li></ol></nav>
-    <div class="bp-wrap">
-      <BriefPlanner />
-      <aside class="bp-side" aria-label="Who reads it">
-        <figure class="wk-me"><img src="/david-zatara.jpg" alt="" width="72" height="72" /><figcaption><b>David Zatara</b> You work with me directly, from this brief to launch.</figcaption></figure>
-        <ol class="bp-side-steps" role="list">
-          <li><b>You send a brief.</b> A few minutes, no commitment.</li>
-          <li><b>I reply with a proposal.</b> Scope, one fixed price, payment schedule. Or a smaller first phase, or a question.</li>
-          <li><b>You approve, then pay to book.</b> Invoices come by email and are paid through Stripe.</li>
-        </ol>
-      </aside>
-    </div>
-  </article>
+  <StartBody />
 </World>

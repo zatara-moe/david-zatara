@@ -7,6 +7,8 @@ import '../../../styles/hall2.css';
 import '../../../styles/walk.css';
 import '../../../styles/realm.css';
 import WalkHome from '../../../components/walk/WalkHome.astro';
+import { STORYBOOK, HOME } from '../../../world/theme';
+if (STORYBOOK) return Astro.redirect(HOME, 301);
 ---
 <World title="David Zatara · Websites, apps and automation (lantern walk preview)" description="Preview of the storybook home page." story walk>
   <WalkHome />

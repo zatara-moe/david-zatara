@@ -11,11 +11,13 @@ import { BRAND, SITE, GROUPS, PROJECTS, STORY, FEATURED, PROJECT_KINDS, type Pro
 import { CASE_SEO } from '../../data/seo';
 import { EVIDENCE } from '../../data/evidence';
 import Evidence from '../../components/Evidence.astro';
-import { STORYBOOK } from '../../world/theme';
+import { STORYBOOK, START_URL, PRICES_URL } from '../../world/theme';
+import { hasPageElsewhere } from '../../world/walk';
 const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 export function getStaticPaths() {
-  // Featured projects first, then every other project, so every card on the site has a page to open.
-  const SHOWN = [...FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!), ...PROJECTS.filter((p) => !FEATURED.includes(p.slug))];
+  // Featured projects first, then every other project that has no page elsewhere. The free projects in ALSO have their
+  // pages on hopeforamericans.net (public/_redirects sends /work/<slug>/ there), so cards link to their live sites.
+  const SHOWN = [...FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!), ...PROJECTS.filter((p) => !FEATURED.includes(p.slug) && !hasPageElsewhere(p.slug))];
   return SHOWN.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: SHOWN[(i - 1 + SHOWN.length) % SHOWN.length], next: SHOWN[(i + 1) % SHOWN.length] } }));
 }
 interface Props { p: Project; prev: Project; next: Project }
@@ -112,7 +114,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       {!p.client && <div><dt>Cost</dt><dd>Free to use</dd></div>}
     </dl>
     {seo && <section class="cs-sec" aria-labelledby="h-faq"><h2 id="h-faq">Questions about {p.name}</h2><div class="faq">{seo.faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div></section>}
-    {STORYBOOK && <aside class="sb-cta" aria-labelledby="h-cta"><div><h2 id="h-cta">Want something like {p.name}?</h2><p>Tell me what you want people to be able to do. You'll get a written scope and one fixed price before any work starts.</p></div><p class="sb-cta-acts"><a class="wk-btn" href={`/world/walk/start/?type=${(PROJECT_KINDS[p.slug] || ['site'])[0] === 'app' ? 'apps' : (PROJECT_KINDS[p.slug] || ['site'])[0] === 'auto' ? 'ai' : 'sites'}`}>Start a project</a> <a class="sb-cta-link" href="/world/walk/services/">See prices →</a></p></aside>}
+    {STORYBOOK && <aside class="sb-cta" aria-labelledby="h-cta"><div><h2 id="h-cta">Want something like {p.name}?</h2><p>Tell me what you want people to be able to do. You'll get a written scope and one fixed price before any work starts.</p></div><p class="sb-cta-acts"><a class="wk-btn" href={`${START_URL}?type=${(PROJECT_KINDS[p.slug] || ['site'])[0] === 'app' ? 'apps' : (PROJECT_KINDS[p.slug] || ['site'])[0] === 'auto' ? 'ai' : 'sites'}`}>Start a project</a> <a class="sb-cta-link" href={PRICES_URL}>See prices →</a></p></aside>}
     <section class="block" aria-labelledby="h-more">
       <h2 class="h3" id="h-more">More case studies</h2>
       <p class="sub">{STORYBOOK ? 'More of how I work.' : 'These projects show more of how he works.'}</p>

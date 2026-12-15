@@ -1,4 +1,6 @@
 ---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
+import { hasCase } from '../../world/walk';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import FeaturedGrid from '../../components/FeaturedGrid.astro';
@@ -16,14 +18,14 @@ const tag = (slug: string) => KIND.filter(([k]) => kinds(slug).includes(k)).map(
 const shot = (slug: string) => { const p = PROJECTS.find((x) => x.slug === slug)!; return p.shots?.[0]?.src.replace('/shots/', '/shots/sm/') || (slug === 'integrator' ? '/shots/sm/integrator.svg' : `/shots/sm/${slug}.jpg`); };
 const shown = STORYBOOK ? ALL : FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Work by David Zatara', url: `${SITE.url}/work/`,
-  mainEntity: { '@type': 'ItemList', itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/work/${p.slug}/`, name: p.name })) } };
+  mainEntity: { '@type': 'ItemList', itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: hasCase(p.slug) ? `${SITE.url}/work/${p.slug}/` : `https://${p.domain}/`, name: p.name })) } };
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work/` }] };
 ---
 <Base title="Work: web apps, AI tools and websites · David Zatara" description="Case studies by David Zatara: web apps, websites and automation, each with the problem, the build and the result." schema={[list, crumbs]}>
   {STORYBOOK ? (
     <article class="rm rm-work">
-      <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href="/world/walk/">Home</a></li><li aria-current="page">Work</li></ol></nav>
+      <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={HOME}>Home</a></li><li aria-current="page">Work</li></ol></nav>
       <div class="rm-wall-head wk-work-head">
         <div>
           <p class="rm-eyebrow">Work · {ALL.length} projects</p>
@@ -39,18 +41,18 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
       <ul class="wk-cards rm-grid" role="list">
         {ALL.map((p, i) => (
           <li class="wk-card rm-site" data-shelf={kinds(p.slug).join(' ')}>
-            <a class="rm-print" href={`/work/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={shot(p.slug)} alt="" width="800" height="500" loading={i < 3 ? 'eager' : 'lazy'} /></a>
+            <a class="rm-print" href={hasCase(p.slug) ? `/work/${p.slug}/` : `https://${p.domain}/`} tabindex="-1" aria-hidden="true"><img src={shot(p.slug)} alt="" width="800" height="500" loading={i < 3 ? 'eager' : 'lazy'} /></a>
             <span class="rm-tag">{tag(p.slug)}{p.client ? ' · Client work' : ''}</span>
             <h2 class="wk-card-h">{p.name}</h2>
             <p class="wk-card-d">{p.short}</p>
-            <p class="wk-card-go"><a href={`/work/${p.slug}/`}>Case study<span class="w-visually-hidden">: {p.name}</span></a>{p.domain && <a class="wk-out" href={`https://${p.domain}/`} target="_blank" rel="noopener">{p.domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
+            <p class="wk-card-go">{hasCase(p.slug) && <a href={`/work/${p.slug}/`}>Case study<span class="w-visually-hidden">: {p.name}</span></a>}{p.domain && <a class="wk-out" href={`https://${p.domain}/`} target="_blank" rel="noopener">{p.domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
           </li>
         ))}
       </ul>
       <section class="rm-exit" aria-labelledby="exit-h">
         <h2 id="exit-h">Want something like these?</h2>
         <p>Tell me what you want to make or fix. You'll get a written scope and one fixed price before any work starts.</p>
-        <p class="rm-actions"><a class="wk-btn" href="/world/walk/start/">Start a project</a> <a class="rm-go" href="/world/walk/services/">See prices</a></p>
+        <p class="rm-actions"><a class="wk-btn" href={START_URL}>Start a project</a> <a class="rm-go" href={PRICES_URL}>See prices</a></p>
       </section>
     </article>
   ) : (

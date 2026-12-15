@@ -1,4 +1,5 @@
 ---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 /* The walk (storybook home, preview). A portfolio first: every scene gives its answer in its first lines; the
    lantern, Rae and the lighting buildings are mood, never a puzzle. Rushed and returning visitors use the hero's
    doors, the chapter bar or the map instead of scrolling. Order: question, Websites, Apps, Automation, Design,
@@ -7,7 +8,7 @@ import { PRICES_PAGE } from '../../world/pricing';
 import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, DOORS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF } from '../../data/site';
 import WalkArt from './WalkArt.astro';
 import Rae from './Rae.astro';
-import { WEBSITES } from '../../world/walk';
+import { WEBSITES, hasCase } from '../../world/walk';
 
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`).replace('/shots/', '/shots/sm/');
@@ -63,7 +64,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <p class="wk-doors-h" id="wk-doors-h">Go straight to</p>
         <ul role="list">{HERO_DOORS.map(([id, name]) => <li><a class="w-pill" href={`#${id}`} data-jump>{name}</a></li>)}</ul>
       </nav>
-      <p class="wk-actions"><a class="wk-btn" href="/world/walk/start/" data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
+      <p class="wk-actions"><a class="wk-btn" href={START_URL} data-base={START_URL} data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
     </div>
     <WalkArt id="hero" w={1255} h={905} lit={false} pout="0.48,0.93" cls="wk-art-hero" eager alt="The campus in morning light: glass pavilions, a lookout tower and a stone path winding toward you between lanterns" sizes="(min-width: 900px) 58vw, 100vw">
       <span class="wk-lamp" style="--x:32%;--y:64.5%"></span><span class="wk-lamp" style="--x:42.8%;--y:51.5%"></span><span class="wk-lamp" style="--x:55.3%;--y:57%"></span>
@@ -92,7 +93,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
             <p class="wk-dk">{P(s).name}</p>
             <p><b>The problem.</b> {a.problem}</p>
             <p><b>What I built.</b> {a.built}</p>
-            <p class="wk-ans-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a> <a href={`#${at}`} data-jump>More {SCENE[at].toLowerCase()} on this page</a></p>
+            <p class="wk-ans-go">{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>} <a href={`#${at}`} data-jump>More {SCENE[at].toLowerCase()} on this page</a></p>
           </div>
         ); })}
       </div>
@@ -114,10 +115,10 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <ul class="wk-cards wk-sites" role="list">
         {SITES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
           <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
-          <p class="wk-card-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live site)</span></a>}</p>
+          <p class="wk-card-go">{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>}{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live site)</span></a>}</p>
         </li>)}
       </ul>
-      <p class="wk-close"><a href="/world/walk/websites/">Browse all {WEBSITES.length} websites</a></p>
+      <p class="wk-close"><a href={WEBSITES_URL}>Browse all {WEBSITES.length} websites</a></p>
     </div>
     <WalkArt id="exhibit" w={1045} h={789} pin="0.5062,0.0203" pout="0.4967,0.986">
       <div class="wk-in wk-screen" style="left:20.96%;top:29.8%;width:58.85%;height:40.94%" data-hall>
@@ -138,7 +139,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <ul class="wk-cards wk-apps" role="list">
         {GAMES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
           <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
-          <p class="wk-card-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live app)</span></a>}</p>
+          <p class="wk-card-go">{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>}{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live app)</span></a>}</p>
         </li>)}
       </ul>
     </div>
@@ -200,7 +201,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h2 id="stu-h">Design is a set of decisions</h2>
       <p class="wk-lede2">Before anything looks good, it has to work for the people using it. Here are three decisions from real projects.</p>
       <ul class="wk-notes" role="list">
-        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a></li>; })}
+        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p>{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>}</li>; })}
       </ul>
     </div>
     <WalkArt id="studio" w={1223} h={837} pin="0.4865,0.0143" pout="0.4873,0.9677">
@@ -235,7 +236,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h2 id="hall-h">Community, faith and charity</h2>
       <p class="wk-lede2">Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free.</p>
       <div class="wk-cards wk-cards-hall">
-        {TABLE.map((s) => <div class="wk-card wk-pl" data-hov={s}><b class="wk-card-h"><span class="wk-pl-ball" aria-hidden="true"><img src="/world/art/WALK/v3/s-plantern.webp" alt="" width="22" height="28" /><img class="on" src="/world/art/WALK/v3/s-plantern-lit.webp" alt="" width="22" height="28" /></span>{P(s).name}</b><span class="wk-card-d">{P(s).short}</span><p class="wk-card-go"><a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a></p></div>)}
+        {TABLE.map((s) => <div class="wk-card wk-pl" data-hov={s}><b class="wk-card-h"><span class="wk-pl-ball" aria-hidden="true"><img src="/world/art/WALK/v3/s-plantern.webp" alt="" width="22" height="28" /><img class="on" src="/world/art/WALK/v3/s-plantern-lit.webp" alt="" width="22" height="28" /></span>{P(s).name}</b><span class="wk-card-d">{P(s).short}</span><p class="wk-card-go">{hasCase(s) ? <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a> : <a class="wk-out" href={`https://${P(s).domain}/`} target="_blank" rel="noopener">{P(s).domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p></div>)}
       </div>
       <a class="wk-callout" href="https://sherwooddigital.org/"><b>Our church can't afford a website</b><span>Sherwood Digital builds it with you, free, in your name.</span><em>Visit Sherwood Digital<span class="w-visually-hidden"> (another website)</span></em></a>
       <p class="wk-close"><a href="/work/">See all my free work</a></p>
@@ -276,7 +277,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>
       <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true"><img src="/world/art/WALK/v3/s-stake.webp" alt="" width="12" height="60" /><b>{i + 1}</b></span><b>{a}</b> {b}</li>)}</ol>
-      <p class="wk-actions"><a class="wk-btn" href="/world/walk/start/" data-start>Start a project</a> <a class="wk-link" href={PRICES_PAGE}>See prices</a></p>
+      <p class="wk-actions"><a class="wk-btn" href={START_URL} data-base={START_URL} data-start>Start a project</a> <a class="wk-link" href={PRICES_PAGE}>See prices</a></p>
       <figure class="wk-me wk-me-sm"><img src="/david-zatara.jpg" alt="" width="64" height="64" loading="lazy" /><figcaption>I read every brief myself and reply by email.</figcaption></figure>
       <p><a class="wk-link" href="/about/#method">How I work, in detail</a></p>
     </div>
@@ -394,7 +395,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       root.querySelectorAll('[data-ans]').forEach(function (a) { a.hidden = a.dataset.ans !== id; });
       root.classList.add('has-lantern');
       var t = b.dataset.type; t = (t === 'sites' || t === 'apps' || t === 'ai') ? t : '';
-      root.querySelectorAll('[data-start]').forEach(function (a) { a.href = '/world/walk/start/' + (t ? '?type=' + t : ''); });
+      root.querySelectorAll('[data-start]').forEach(function (a) { a.href = a.dataset.base + (t ? '?type=' + t : ''); });
       summary();
     }
 

@@ -18,6 +18,8 @@ const shot = (slug: string) => P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`;
 const sites = SERVICES.find((s) => s.id === 'sites')!;
 const also = ['access', 'speed'].map((id) => SERVICES.find((s) => s.id === id)!);
 const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.${e} 1200w`;
+import { STORYBOOK, WEBSITES_URL } from '../../../../world/theme';
+if (STORYBOOK) return Astro.redirect(WEBSITES_URL, 301);
 ---
 <World title="Websites · David Zatara (preview)" description="Websites David Zatara has designed and built." story walk>
   <article class="rm rm-web" data-realm="exhibit">

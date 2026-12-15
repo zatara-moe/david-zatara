@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import ToolWall from '../../components/ToolWall.astro';
+import { SITE, SERVICES, UPWORK, AUTOMATIONS, AUTOMATION_RULES, AFTER_LAUNCH } from '../../data/site';
+const aiPkg = SERVICES.find((v) => v.id === 'ai')?.upwork;
+import Testimonials from '../../components/Testimonials.astro';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE.url}/services/` }] };
+const offers = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Services by David Zatara', itemListElement: SERVICES.map((v, i) => ({
+  '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: v.title, description: v.line, provider: { '@id': `${SITE.url}/#david` }, areaServed: 'US' } })) };
+const steps = [
+  ['Tell him what you need', 'A few lines about what you are building or what is broken, and a link if there is one.'],
+  ['Get a plan and a fixed quote', 'A short written plan, what you will get, and one price before any work starts.'],
+  ['Watch it come together', 'Preview links as the work progresses, so you can react early instead of at the end.'],
+  ['Test, launch and hand off', 'Accessibility and speed checks before launch, then a one-page guide so your team can make simple updates.'],
+];
+---
+<Base title="Services: web apps, AI, websites and accessibility · David Zatara" description="Hire David Zatara for web apps and MVPs, AI integration, websites, WCAG accessibility audits and speed fixes on WordPress, Wix and Shopify." schema={[crumbs, offers]}>
+  <div class="wrap">
+    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }]} />
+    <section class="page-head">
+      <p class="kick">Services</p>
+      <h1>What David builds, and how a project runs</h1>
+      <p class="lede">One senior person who uses modern AI tools, so you get the range of a product team at a freelancer's rate. Every project starts with a written plan and a fixed quote.</p>
+      <div class="ctas"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div>
+    </section>
+
+    <nav class="svc-index" aria-label="Services on this page">
+      <ol>{SERVICES.map((v, i) => <li><a href={`#${v.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{v.title}</a></li>)}</ol>
+    </nav>
+
+    <section class="block svc-block" aria-label="Services">
+      <ol class="svc-list">{SERVICES.map((v, i) => (
+        <li class="svc" id={v.id}>
+          <div class="svc-main">
+            <p class="svc-num">{String(i + 1).padStart(2, '0')}</p>
+            <h2>{v.title}</h2>
+            <p class="svc-line">{v.line}</p>
+            <dl class="svc-facts"><div><dt>Best for</dt><dd>{v.who}</dd></div><div><dt>Typical timeline</dt><dd>{v.time}</dd></div></dl>
+          </div>
+          <div class="svc-side">
+            <p class="svc-label">What you get</p>
+            <ul class="svc-gets">{v.gets.map((g) => <li><Icon name="check" /><span>{g}</span></li>)}</ul>
+            <div class="svc-foot">
+              {v.proof.length > 0 && <div class="svc-proof"><p class="svc-label">See it in</p><ul>{v.proof.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>}
+              <a class="go svc-go" href={`/start/?type=${v.id}#plan`}>Start this project <Icon name="arrow" stroke={2} /></a>
+              {v.upwork && <a class="svc-pkg" href={v.upwork} target="_blank" rel="noopener">Also available as a fixed-price package on Upwork<span class="sr-only"> (opens in a new tab)</span> <Icon name="out" stroke={2} /></a>}
+            </div>
+          </div>
+        </li>
+      ))}</ol>
+    </section>
+
+    <section class="block" id="automations" aria-labelledby="h-auto">
+      <div class="sec-title"><div><p class="kick">Automation</p><h2 class="h3" id="h-auto">Common automations he builds</h2><p class="sub">Email and CRM tools now handle simple auto-replies and sorting on their own. These are the jobs that cross several tools, where those built-in features stop. The tools named are only examples: he works with what you already use, or suggests a better fit.</p></div></div>
+      <ul class="auto-grid">{AUTOMATIONS.map((x) => (
+        <li class="card auto-card" id={`auto-${x.id}`}>
+          <h3><span class="mi"><Icon name={x.icon} /></span>{x.title}</h3>
+          <dl>
+            <div><dt>When it hurts</dt><dd>{x.pain}</dd></div>
+            <div><dt>What changes</dt><dd>{x.changes}</dd></div>
+          </dl>
+          <p class="auto-meta"><span>Typical: {x.time}</span>{x.done && <a href={x.done}>Built for a client</a>}</p>
+          <details class="auto-how"><summary>Details<span aria-hidden="true"></span></summary>
+            <dl>
+              <div><dt>What gets connected</dt><dd>{x.connect}</dd></div>
+              <div><dt>The safety check</dt><dd>{x.check}</dd></div>
+              <div><dt>{x.done ? 'How it went' : 'How it usually goes'}</dt><dd><ol>{x.steps.map((t) => <li>{t}</li>)}</ol></dd></div>
+            </dl>
+          </details>
+        </li>
+      ))}</ul>
+      <div class="auto-rules"><h3>How he builds every automation</h3><ol>{AUTOMATION_RULES.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol></div>
+      <div class="auto-after"><p><b>After launch:</b> {AFTER_LAUNCH}</p>
+        <div class="auto-ctas"><a class="btn" href="/start/?type=ai#plan">Plan an automation <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div>
+        {aiPkg && <a class="svc-pkg" href={aiPkg} target="_blank" rel="noopener">One workflow, automated with a review step, is also a fixed-price package on Upwork<span class="sr-only"> (opens in a new tab)</span> <Icon name="out" stroke={2} /></a>}</div>
+    </section>
+
+    <section class="block" aria-labelledby="h-ba">
+      <div class="sec-title"><div><p class="kick">Accessibility fixes</p><h2 class="h3" id="h-ba">What a fix looks like</h2><p class="sub">Real failing colors from the MOEx audit, and the passing color the audit recommends for each. Drag the handle to compare. Each fix keeps the brand and clears the WCAG 2.2 AA bar.</p></div><a class="go" href="/files/sample-wcag-audit.pdf">The full sample report (PDF) <Icon name="down" stroke={2} /></a></div>
+      <BeforeAfter />
+    </section>
+
+    <ToolWall />
+
+    <section class="block" aria-labelledby="h-steps">
+      <h2 class="h3" id="h-steps">How a project runs</h2>
+      <p class="sub">The same four steps for a two-day fix or a six-week build.</p>
+      <ol class="svc-steps">{steps.map(([t, d], i) => <li class="card"><small>{i + 1}</small><b>{t}</b><p>{d}</p></li>)}</ol>
+      <p class="svc-note">David works on Mountain Time (Arizona, which doesn't change its clocks) and answers every message himself. He uses AI coding tools to work faster. He reviews, tests and stands behind every line, and you own everything: the code, the hosting and the accounts.</p>
+    </section>
+
+    <Testimonials from={3} count={3} id="h-said-svc" />
+
+    <section class="block" aria-labelledby="h-go">
+      <div class="card svc-cta">
+        <div><h2 id="h-go">Have something in mind?</h2><p>Send a few lines about it. David reads every message and replies with how he would approach it.</p></div>
+        <div class="ctas"><a class="btn" href="/start/">Start a project <Icon name="arrow" stroke={2} /></a><a class="btn line" href={UPWORK} target="_blank" rel="noopener">Hire on Upwork <Icon name="out" stroke={2} /></a></div>
+      </div>
+    </section>
+  </div>
+</Base>
