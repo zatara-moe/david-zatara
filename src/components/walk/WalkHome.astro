@@ -116,6 +116,7 @@ const moments = STORY.integrator?.moments || [];
       <div class="wk-about" aria-live="polite">
         {SITES.map((s, i) => <p data-about={s} hidden={i !== 0}>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
       </div>
+      <p class="wk-inside"><a href="/world/walk/websites/">Step inside the Websites realm</a></p>
     </div>
     <WalkArt id="exhibit" w={1045} h={789} pin="0.5062,0.0203" pout="0.4967,0.986">
       <div class="wk-in wk-screen" style="left:20.96%;top:29.8%;width:58.85%;height:40.94%" data-hall>
@@ -305,6 +306,7 @@ const moments = STORY.integrator?.moments || [];
     }
     function light(stop) {
       stop.classList.add('is-lit'); summary();
+      try { var lit = JSON.parse(localStorage.getItem('dz-walk-lit') || '[]'); if (lit.indexOf(stop.id) < 0) { lit.push(stop.id); localStorage.setItem('dz-walk-lit', JSON.stringify(lit)); } } catch (e) {}
       if (stop.id === 'lab') stop.classList.add('is-run');
     }
     var raf = 0; addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }, { passive: true });
