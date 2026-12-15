@@ -1,27 +1,80 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import SiteIcon from '../../components/SiteIcon.astro';
 import FeaturedGrid from '../../components/FeaturedGrid.astro';
 import Body from '../../components/Body.astro';
 import WorkFilter from '../../components/WorkFilter.astro';
-import { SITE, PROJECTS, FEATURED } from '../../data/site';
-const shown = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
+import { SITE, PROJECTS, FEATURED, PROJECT_KINDS } from '../../data/site';
+import { STORYBOOK } from '../../world/theme';
+/* Storybook: one browsable portfolio of everything (not Hope for Americans), filter by kind, the walk's card.
+   Mama Lama's Kitchen is listed but never first. */
+const ORDER = ['moex', 'churpie', 'neighbor-radio', 'integrator', 'neighbortable', 'amallana', 'numbers-world', 'free-constitution', 'shepherd-flagstaff', 'sherwood-digital', 'free-scripture', 'fable-pixels', 'luthers-world', 'digital-lutheran-church', 'mama-shepherd', 'mama-lamas-kitchen'];
+const ALL = ORDER.map((s) => PROJECTS.find((p) => p.slug === s)!).filter(Boolean);
+const kinds = (slug: string) => PROJECT_KINDS[slug] || ['site'];
+const KIND: [string, string][] = [['site', 'Websites'], ['app', 'Apps'], ['auto', 'Automation']];
+const tag = (slug: string) => KIND.filter(([k]) => kinds(slug).includes(k)).map(([, n]) => n.replace(/s$/, '')).join(' · ');
+const shot = (slug: string) => { const p = PROJECTS.find((x) => x.slug === slug)!; return p.shots?.[0]?.src.replace('/shots/', '/shots/sm/') || (slug === 'integrator' ? '/shots/sm/integrator.svg' : `/shots/sm/${slug}.jpg`); };
+const shown = STORYBOOK ? ALL : FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 const list = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Work by David Zatara', url: `${SITE.url}/work/`,
   mainEntity: { '@type': 'ItemList', itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/work/${p.slug}/`, name: p.name })) } };
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/work/` }] };
 ---
-<Base title="Work: web apps, AI tools and websites · David Zatara" description="Case studies by David Zatara: web apps, websites and free tools, each with the problem, the build and the result." schema={[list, crumbs]}>
-  <div class="wrap">
-    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }]} />
-    <section class="page-head">
-      <p class="kick">Work</p>
-      <h1>Featured work</h1>
-      <p class="lede">Web apps, websites and free tools he designed and built. Each case study opens with the moment it was built for, then shows how it was built: the product thinking, the engineering and the design.</p>
-    </section>
-    <section class="block sec-first" aria-label="Featured work"><WorkFilter /><FeaturedGrid /></section>
-    <section class="block" aria-label="Everything so far"><Body /></section>
-  </div>
+<Base title="Work: web apps, AI tools and websites · David Zatara" description="Case studies by David Zatara: web apps, websites and automation, each with the problem, the build and the result." schema={[list, crumbs]}>
+  {STORYBOOK ? (
+    <article class="rm rm-work">
+      <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href="/world/walk/">Home</a></li><li aria-current="page">Work</li></ol></nav>
+      <div class="rm-wall-head wk-work-head">
+        <div>
+          <p class="rm-eyebrow">Work · {ALL.length} projects</p>
+          <h1>Everything I've designed and built</h1>
+          <p class="rm-lede">Web apps, websites and automation. Each case study starts with the problem, then shows what was built and how it went.</p>
+        </div>
+      </div>
+      <div class="rm-filter" role="group" aria-label="Show" data-filter hidden>
+        <button type="button" class="w-pill" aria-pressed="true" data-shelf="all">All <span>{ALL.length}</span></button>
+        {KIND.map(([k, n]) => <button type="button" class="w-pill" aria-pressed="false" data-shelf={k}>{n} <span>{ALL.filter((p) => kinds(p.slug).includes(k)).length}</span></button>)}
+      </div>
+      <p class="w-visually-hidden" aria-live="polite" data-count></p>
+      <ul class="wk-cards rm-grid" role="list">
+        {ALL.map((p, i) => (
+          <li class="wk-card rm-site" data-shelf={kinds(p.slug).join(' ')}>
+            <a class="rm-print" href={`/work/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={shot(p.slug)} alt="" width="800" height="500" loading={i < 3 ? 'eager' : 'lazy'} /></a>
+            <span class="rm-tag">{tag(p.slug)}{p.client ? ' · Client work' : ''}</span>
+            <h2 class="wk-card-h">{p.name}</h2>
+            <p class="wk-card-d">{p.short}</p>
+            <p class="wk-card-go"><a href={`/work/${p.slug}/`}>Case study<span class="w-visually-hidden">: {p.name}</span></a>{p.domain && <a class="wk-out" href={`https://${p.domain}/`} target="_blank" rel="noopener">{p.domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
+          </li>
+        ))}
+      </ul>
+      <section class="rm-exit" aria-labelledby="exit-h">
+        <h2 id="exit-h">Want something like these?</h2>
+        <p>Tell me what you want to make or fix. You'll get a written scope and one fixed price before any work starts.</p>
+        <p class="rm-actions"><a class="wk-btn" href="/world/walk/start/">Start a project</a> <a class="rm-go" href="/world/walk/services/">See prices</a></p>
+      </section>
+    </article>
+  ) : (
+    <div class="wrap">
+      <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }]} />
+      <section class="page-head">
+        <p class="kick">Work</p>
+        <h1>Featured work</h1>
+        <p class="lede">Web apps, websites and free tools he designed and built. Each case study opens with the moment it was built for, then shows how it was built: the product thinking, the engineering and the design.</p>
+      </section>
+      <section class="block sec-first" aria-label="Featured work"><WorkFilter /><FeaturedGrid /></section>
+      <section class="block" aria-label="Everything so far"><Body /></section>
+    </div>
+  )}
+  <script is:inline>
+    (function () {
+      var f = document.querySelector('[data-filter]'); if (!f) return; f.hidden = false;
+      var cards = [].slice.call(document.querySelectorAll('.rm-site')), out = document.querySelector('[data-count]');
+      f.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-shelf]'); if (!b) return; var k = b.dataset.shelf, n = 0;
+        f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        cards.forEach(function (c) { var on = k === 'all' || c.dataset.shelf.split(' ').indexOf(k) > -1; c.hidden = !on; if (on) n++; });
+        out.textContent = 'Showing ' + n + ' projects';
+      });
+    })();
+  </script>
 </Base>

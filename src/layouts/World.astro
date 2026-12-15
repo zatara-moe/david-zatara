@@ -10,6 +10,7 @@ import CampusMap from '../components/walk/CampusMap.astro';
 import RaeHelper from '../components/walk/RaeHelper.astro';
 import NightFooter from '../components/walk/NightFooter.astro';
 import { LIT_KEY, PLACES } from '../world/walk';
+import SiteHeader from '../components/walk/SiteHeader.astro';
 interface Props { title: string; description: string; noindex?: boolean; current?: string; v2?: boolean; story?: boolean; walk?: boolean }
 const { title, description, noindex = true, current = '', v2 = false, story = false, walk = false } = Astro.props;
 /* The second experience concept (/world/v2/) keeps the same plain navigation, pointed at its own campus. */
@@ -53,10 +54,11 @@ const nav = story ? navStory : v2 ? navV2 : [
   <script is:inline>(function(){try{var r=document.documentElement,s=localStorage.getItem('dz-size');if(s==='t2'||s==='t3')r.classList.add(s);if(localStorage.getItem('dz-easy')==='1')r.classList.add('easy');}catch(e){}})();</script>
 </head>
 <body>
+  {walk ? <SiteHeader current={current} /> : <Fragment>
   <a class="w-skip" href="#main">Skip to content</a>
   <header class="w-head">
     <div class="w-head-in">
-      <a class="w-brand" href={home} aria-label={`${SITE.name}, home`}><Mark size={34} /><span class="w-brand-name">{SITE.name}{walk && AVAILABILITY.open && <small class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</small>}</span></a>
+      <a class="w-brand" href={home}><Mark size={34} /><span class="w-brand-name">{SITE.name}{walk && AVAILABILITY.open && <small class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</small>}</span></a>
       <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
         <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
       </button>
@@ -70,7 +72,7 @@ const nav = story ? navStory : v2 ? navV2 : [
     </div>
     {walk && <div class="w-thread" aria-hidden="true"><i data-thread></i></div>}
   </header>
-  {walk && <CampusMap />}
+  </Fragment>}
   <main id="main" tabindex="-1">
     <slot />
   </main>
@@ -90,7 +92,7 @@ const nav = story ? navStory : v2 ? navV2 : [
     </div>
   </footer>}
   {walk && <RaeHelper />}
-  {walk && <script is:inline define:vars={{ LIT_KEY, N: PLACES.length }}>
+  {false && <script is:inline define:vars={{ LIT_KEY, N: PLACES.length }}>
     // The brass thread under the header fills as the visitor lights places (device only).
     (function () {
       var t = document.querySelector('[data-thread]'); if (!t) return;
@@ -98,7 +100,7 @@ const nav = story ? navStory : v2 ? navV2 : [
       fill(); addEventListener('storage', fill); addEventListener('dz-lit', fill);
     })();
   </script>}
-  <script is:inline>
+  {!walk && <script is:inline>
     // Mobile menu: a plain disclosure button. Escape closes it and returns focus.
     (function () {
       var b = document.querySelector('[data-menu]'), n = document.getElementById('w-nav'); if (!b || !n) return;
@@ -107,7 +109,7 @@ const nav = story ? navStory : v2 ? navV2 : [
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
       n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     })();
-  </script>
+  </script>}
   <script is:inline>
     // Quick previews: any [data-qp="id"] opens <dialog id="id">. Clicking the backdrop closes it.
     document.addEventListener('click', function (e) {

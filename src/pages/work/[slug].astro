@@ -13,7 +13,8 @@ import { EVIDENCE } from '../../data/evidence';
 import Evidence from '../../components/Evidence.astro';
 const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 export function getStaticPaths() {
-  const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
+  // Featured projects first, then every other project, so every card on the site has a page to open.
+  const SHOWN = [...FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!), ...PROJECTS.filter((p) => !FEATURED.includes(p.slug))];
   return SHOWN.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: SHOWN[(i - 1 + SHOWN.length) % SHOWN.length], next: SHOWN[(i + 1) % SHOWN.length] } }));
 }
 interface Props { p: Project; prev: Project; next: Project }

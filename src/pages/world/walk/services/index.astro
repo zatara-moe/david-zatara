@@ -1,6 +1,6 @@
 ---
 /* Services and prices (preview). Each offer: what it lets you do, the price, what's in it, one real project, the next step.
-   "Plan this project" carries the offer into the project brief; the $245 checkup goes to its Upwork package. */
+   "Plan this project" carries the offer into the project brief. Repairs also point to the free site check. */
 import World from '../../../../layouts/World.astro';
 import '../../../../styles/exhibits.css';
 import '../../../../styles/walk.css';
@@ -33,9 +33,7 @@ const groups: [string, string, string][] = [['sites', 'Websites', 'From a quick 
               <p class="sv-msg">{o.msg}</p>
               <p class="wk-card-d">{o.scope}</p>
               {pr && <p class="sv-proof"><span>For example</span> <a href={`/work/${pr.slug}/`}><b>{pr.name}</b></a>. {o.proof![1]}</p>}
-              <p class="wk-card-go">{o.id === 'fix'
-                ? <a class="wk-out" href={o.upwork![1]} target="_blank" rel="noopener">{o.upwork![0]}<span class="w-visually-hidden"> (opens in a new tab)</span></a>
-                : <><a href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {o.title}</span></a>{o.upwork && <a class="wk-out" href={o.upwork[1]} target="_blank" rel="noopener">{o.upwork[0]}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</>}</p>
+              <p class="wk-card-go"><a href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {o.title}</span></a>{o.id === 'fix' && <a href="/tools/">Run the free site check</a>}</p>
             </li>
           ); })}
         </ul>

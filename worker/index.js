@@ -26,6 +26,7 @@ export const SOURCES = { upwork: 'Upwork', search: 'Search (Google or other)', r
 // Version 2 briefs (the four-step brief): offer, outcome, launch vs later features, readiness, deadline, organization.
 // Ids mirror src/world/pricing.ts. Billing defaults are what David proposes; nothing here quotes or charges.
 export const OFFERS = {
+  fix: ['Fix the site you have', 'Quoted after a free check', '100% upfront after scope approval'],
   launch: ['Launch a one-page site', '$2,500 fixed scope', '50% to book, 50% at staging approval before launch'],
   custom: ['Build a custom website', 'From $5,000 (typical $5,000 to $9,000)', '40% to book, 30% at design approval, 30% at staging approval before launch'],
   complex: ['Build a website with more features', 'From $10,000, quoted from requirements', 'Milestones written into the proposal'],
@@ -57,7 +58,7 @@ export function validate(b) {
     brief.v = 2; brief.offer = clean(b.offer, 20); brief.outcome = clean(b.outcome, 20); brief.first = clean(b.first, 200);
     brief.date = clean(b.date, 10); brief.deadline = clean(b.deadline, 10); brief.kind = clean(b.kind, 20);
     if (!OFFERS[brief.offer]) return { error: 'Please pick where you\'d like to start.' };
-    brief.type = { launch: 'sites', custom: 'sites', complex: 'sites', automate: 'ai', app: 'apps', help: 'unsure' }[brief.offer];
+    brief.type = { fix: 'speed', launch: 'sites', custom: 'sites', complex: 'sites', automate: 'ai', app: 'apps', help: 'unsure' }[brief.offer];
     if (!OUTCOMES[brief.outcome]) return { error: 'Please pick what it should help you do most.' };
     const f = b.feats && typeof b.feats === 'object' ? b.feats : {};
     brief.now = []; brief.later = [];

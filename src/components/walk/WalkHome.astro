@@ -110,7 +110,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-eyebrow">Websites</p>
       <h2 id="ex-h">Websites people can actually use</h2>
       <p class="wk-lede2">Fast, easy to read, and easy for the owner to update. Here are three I've designed and built, each one live today.</p>
-      <p class="wk-price"><b>Custom websites from $5,000</b> · one-page sites $2,500 · repairs from $245 <a href={`${PRICES_PAGE}#sites`}>See prices</a></p>
+      <p class="wk-price"><b>Custom websites from $5,000</b> · one-page sites $2,500 · repairs quoted after a free check <a href={`${PRICES_PAGE}#sites`}>See prices</a></p>
       <ul class="wk-cards wk-sites" role="list">
         {SITES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
           <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
@@ -134,7 +134,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-eyebrow">Apps</p>
       <h2 id="ar-h">Apps people use today</h2>
       <p class="wk-lede2">Each one is designed, built and running. Read how it was made, or open the app itself.</p>
-      <p class="wk-price"><b>Web apps from $8,000</b> · a plan and clickable prototype first, from $495 <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
+      <p class="wk-price"><b>Web apps from $8,000</b> · built around one core task first <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
       <ul class="wk-cards wk-apps" role="list">
         {GAMES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
           <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
@@ -163,7 +163,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-eyebrow">Automation</p>
       <h2 id="lab-h">Time, money and work, given back</h2>
       <p class="wk-lede2">Hours of copying, checking and chasing, given back to your team.</p>
-      <p class="wk-price"><b>Automations from $1,500</b> · a workflow map and plan first, from $195 <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
+      <p class="wk-price"><b>Automations from $1,500</b> · one workflow at a time, tested on real examples <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
       <p>Tools change every year, and last year's custom automation is often this year's built-in button. So I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
       <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
         {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}

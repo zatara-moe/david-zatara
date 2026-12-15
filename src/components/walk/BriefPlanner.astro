@@ -6,8 +6,8 @@
    Nothing here accepts a quote or takes a payment. ?offer=<id> or ?type=<service> preselects the offer. */
 import { SITE, UPWORK } from '../../data/site';
 import { OFFERS, FEATURES, OUTCOMES, BUDGETS, PRICES_PAGE } from '../../world/pricing';
-const offers = OFFERS.filter((o) => o.id !== 'fix');
-const data = { offers: OFFERS.map((o) => ({ id: o.id, title: o.title, price: o.price, range: o.range || '', feats: o.feats, includes: o.includes || [], expands: o.expands || [], upwork: o.upwork || null })), feats: FEATURES, email: SITE.email };
+const offers = OFFERS;
+const data = { offers: OFFERS.map((o) => ({ id: o.id, title: o.title, price: o.price, range: o.range || '', feats: o.feats, includes: o.includes || [], expands: o.expands || [], })), feats: FEATURES, email: SITE.email };
 const ready: [string, string][] = [['copy', 'Words for the pages'], ['brand', 'Logo and colors'], ['photos', 'Photos']];
 const readyOpts: [string, string][] = [['yes', 'Ready'], ['some', 'Partly'], ['no', 'Not yet']];
 const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Community project or church'], ['prerevenue', 'Pre-revenue business'], ['business', 'Business']];
@@ -30,7 +30,6 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
           {offers.map((o) => <label class="bp-offer"><input type="radio" name="offer" value={o.id} /><span><b>{o.title}</b><em>{o.price}</em></span></label>)}
           <label class="bp-offer"><input type="radio" name="offer" value="help" /><span><b>Help me choose</b><em>I know my goal, not the service</em></span></label>
         </div>
-        <p class="bp-hint">Only need a quick repair? <a class="wk-out" href={OFFERS[0].upwork![1]} target="_blank" rel="noopener">The $245 checkup is on Upwork<span class="w-visually-hidden"> (opens in a new tab)</span></a></p>
       </div>
       <div class="bp-q" role="radiogroup" aria-labelledby="bp-out-h">
         <p class="bp-qh" id="bp-out-h">What should it help you do most?</p>
@@ -82,7 +81,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
         <p><b>Working with a tight budget?</b> Tell me the one thing visitors need to be able to do when you launch. I'll look at what can fit now and what could wait.</p>
         <label class="bp-qh" for="bpFirst">The one thing visitors need to do at launch <small>(optional)</small></label>
         <input id="bpFirst" name="first" type="text" maxlength="200" placeholder="For example: find our hours and sign up to volunteer" />
-        <p class="bp-hint" data-hassite hidden>You already have a site, so the <a href="/tools/">free site check</a> or the <a class="wk-out" href={OFFERS[0].upwork![1]} target="_blank" rel="noopener">$245 checkup on Upwork<span class="w-visually-hidden"> (opens in a new tab)</span></a> may be the quickest start.</p>
+        <p class="bp-hint" data-hassite hidden>You already have a site, so the <a href="/tools/">free site check</a> and a focused repair may be the quickest start.</p>
       </div>
       <div class="bp-q bp-two">
         <div><label class="bp-qh" for="bpDate">Target date <small>(optional)</small></label><input id="bpDate" name="date" type="date" /></div>
@@ -231,7 +230,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
     var token = tsBox && window.turnstile ? window.turnstile.getResponse(tsId) : '';
     if (tsBox && !token) { loadTs(); say('Please finish the quick robot check above, then send again.', 'error'); return; }
     var feats = {}; picks('now').forEach(function (id) { feats[id] = 'now'; }); picks('later').forEach(function (id) { feats[id] = 'later'; });
-    var o = offer(), body = { v: 2, offer: val('offer'), type: o ? ({ launch: 'sites', custom: 'sites', complex: 'sites', automate: 'ai', app: 'apps' })[o.id] : 'unsure', outcome: val('outcome'), what: v.what.value, feats: feats,
+    var o = offer(), body = { v: 2, offer: val('offer'), type: o ? ({ fix: 'speed', launch: 'sites', custom: 'sites', complex: 'sites', automate: 'ai', app: 'apps' })[o.id] : 'unsure', outcome: val('outcome'), what: v.what.value, feats: feats,
       link: v.link.value, ready: { copy: val('r_copy'), brand: val('r_brand'), photos: val('r_photos') }, budget: val('budget'), first: v.first.value, date: v.date.value, deadline: val('deadline'), kind: val('kind'),
       name: v.name.value, email: v.email.value, org: v.org.value, source: val('source'), dz_extra: v.dz_extra.value, elapsed: Date.now() - started, turnstile: token };
     send.disabled = true; say('Sending your brief…'); alt.hidden = true;
@@ -245,7 +244,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
       .then(function () { send.disabled = false; });
   });
 
-  var start = restore(), qs = new URLSearchParams(location.search), pre = qs.get('offer') || ({ sites: 'custom', apps: 'app', ai: 'automate', speed: 'help', access: 'help', design: 'help' })[qs.get('type')];
+  var start = restore(), qs = new URLSearchParams(location.search), pre = qs.get('offer') || ({ sites: 'custom', apps: 'app', ai: 'automate', speed: 'fix', access: 'fix', design: 'help' })[qs.get('type')];
   if (pre) { var r = form.querySelector('input[name="offer"][value="' + pre + '"]'); if (r) r.checked = true; }
   features(); tight(); go(start, false);
 })();
