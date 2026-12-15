@@ -78,7 +78,7 @@ img.wk-slide { cursor: default; }
 
 /* stop 2: notes and the sketch slider */
 .wk-notes { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .9rem; }
-.wk-notes li { padding: .2rem 0 .2rem 1rem; border-left: 3px solid #E6D3A8; opacity: .45; transform: translateY(8px); transition: opacity .7s ease, transform .7s ease, border-color .7s; }
+.wk-notes li { padding: .2rem 0 .2rem 1rem; border-left: 3px solid #E6D3A8; opacity: .88; transform: translateY(8px); transition: opacity .7s ease, transform .7s ease, border-color .7s; }
 .wk-notes li:nth-child(2) { transition-delay: .35s; } .wk-notes li:nth-child(3) { transition-delay: .7s; }
 .is-lit .wk-notes li { opacity: 1; transform: none; border-color: var(--gold); }
 .wk-notes p { margin: 0 0 .3rem; }
@@ -115,7 +115,7 @@ img.wk-slide { cursor: default; }
 
 /* stop 5: the relay lights like dominoes */
 .wk-relay { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .55rem; }
-.wk-relay li { padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; opacity: .4; transform: translateX(-8px); transition: opacity .6s ease, transform .6s ease, border-color .6s; transition-delay: calc(var(--i) * .45s + .3s); }
+.wk-relay li { padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; opacity: .88; transform: translateX(-8px); transition: opacity .6s ease, transform .6s ease, border-color .6s; transition-delay: calc(var(--i) * .45s + .3s); }
 .wk-relay li b { color: var(--ink); }
 .is-run .wk-relay li { opacity: 1; transform: none; border-color: #E6D3A8; }
 
@@ -272,3 +272,6 @@ img.wk-slide { cursor: default; }
   .wk-frame { width: 78%; margin-top: -10%; }
   .wk-nightband { margin: 30px -16px -80px; }
 }
+
+/* Review 2026-12-15: warm the painted dusk haze toward apricot so it reads as evening, not a lavender smudge */
+.wk-art > .wk-night img { filter: sepia(.14) saturate(.9) hue-rotate(-6deg); }
