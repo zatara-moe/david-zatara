@@ -127,3 +127,18 @@ html.world:has(.rm) body { background: #FFFFFF; }
 .rm-door-art .rm-lit { z-index: 0; }
 
 @media (max-width: 899.98px) { .rm-stub { display: none; } .rm-door-art { margin-top: 10px; } }
+
+/* first-visit fixes (2026-12-15 10:44) */
+.rm-pf { margin: .3rem 0 0; display: grid; gap: .45rem; }
+.rm-pf dt { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6A4D16; }
+.rm-pf dd { margin: .1rem 0 0; line-height: 1.45; }
+.rm-try { display: inline-flex; align-items: center; gap: .45rem; margin-top: .7rem !important; padding: .3rem .7rem; border-radius: 999px; background: #FFF7E6; color: #6A4D16; font-weight: 700; font-size: .9rem; }
+.rm-try::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 8px 2px rgba(255,190,90,.8); }
+@media (min-width: 900px) { .rm-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 56px; } }
+a.rm-door-screen { display: block; cursor: pointer; }
+/* phones: the map is one tap away without opening the menu */
+@media (max-width: 1099.98px) {
+  .w-map-float { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid #D9C49A; background: #FFFDF8; color: var(--rm-ink); font: 700 .95rem/1 'Source Sans 3', sans-serif; box-shadow: 0 8px 22px rgba(32,48,82,.22); cursor: pointer; }
+  .w-map-float:focus-visible { outline: 3px solid var(--rm-gold); outline-offset: 3px; }
+}
+@media (min-width: 1100px) { .w-map-float { display: none; } }

@@ -21,7 +21,7 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
 <World title="Websites · David Zatara (realm preview)" description="Websites David Zatara has designed and built." story walk>
   <article class="rm rm-web" data-realm="exhibit">
     <header class="rm-door">
-      <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={`${WALK}#exhibit`}>The path</a></li><li aria-current="page">Websites</li></ol></nav>
+      <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={`${WALK}#exhibit`}>The walk</a></li><li aria-current="page">Websites</li></ol></nav>
       <div class="rm-door-text">
         <p class="rm-eyebrow">The Websites realm</p>
         <h1>Websites people can actually use</h1>
@@ -32,7 +32,7 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
         <span class="rm-stub" aria-hidden="true"></span>
         <picture class="rm-day"><source type="image/avif" srcset={ss('exhibit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}exhibit-1200.webp`} srcset={ss('exhibit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1045" height="789" alt="The gallery pavilion where the websites hang, in morning light" fetchpriority="high" /></picture>
         <picture class="rm-lit" aria-hidden="true"><source type="image/avif" srcset={ss('exhibit-lit', 'avif')} sizes="(min-width: 900px) 50vw, 100vw" /><img src={`${ART}exhibit-lit-1200.webp`} srcset={ss('exhibit-lit', 'webp')} sizes="(min-width: 900px) 50vw, 100vw" width="1045" height="789" alt="" /></picture>
-        <div class="rm-door-screen" aria-hidden="true">{WALL.map((w) => <img src={shot(w).replace('/shots/', '/shots/sm/')} alt="" loading="lazy" />)}</div>
+        <a class="rm-door-screen" href="#wall" tabindex="-1" aria-hidden="true">{WALL.map((w) => <img src={shot(w).replace('/shots/', '/shots/sm/')} alt="" loading="lazy" />)}</a>
       </figure>
     </header>
 
@@ -50,8 +50,9 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
             </div>
             <div class="rm-plate">
               <h3>{P(s).name}</h3>
-              <p>{P(s).short}</p>
-              <p class="rm-links"><a class="rm-go" href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="rm-go rm-out-link" href={`https://${P(s).domain}/`} target="_blank" rel="noopener">Visit {P(s).domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
+              <dl class="rm-pf"><div><dt>The problem</dt><dd>{P(s).problem}</dd></div><div><dt>What I built</dt><dd>{P(s).fix}</dd></div></dl>
+              {i === 0 && <p class="rm-try">Try it: pick a water in the frame.</p>}
+              <p class="rm-links"><a class="rm-go" href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a>{P(s).domain && <a class="rm-go rm-out-link" href={`https://${P(s).domain}/`} target="_blank" rel="noopener">Visit the site<span class="w-visually-hidden">: {P(s).domain} (opens in a new tab)</span></a>}</p>
             </div>
           </li>
         ))}
@@ -77,7 +78,7 @@ const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.
       <h2 id="exit-h">Want a site like these?</h2>
       <p>Tell me what you want to make or fix. You'll get a written plan and one fixed price before any work starts.</p>
       <p class="rm-actions"><a class="wk-btn" href="/start/?type=sites">Start a website project</a> <a class="rm-go" href={`${WALK}#exhibit`}>Back to the path</a></p>
-      <div class="rm-next"><img src={`${ART}s-sign.webp`} alt="" width="72" height="87" loading="lazy" /><p>Next realm<br /><a class="rm-go" href={`${WALK}#arcade`}>Apps you can play with</a></p></div>
+      <div class="rm-next"><img src={`${ART}s-sign.webp`} alt="" width="72" height="87" loading="lazy" /><p>Next on the walk<br /><a class="rm-go" href={`${WALK}#arcade`}>Apps you can play with</a></p></div>
     </section>
   </article>
   <script is:inline define:vars={{ LIT_KEY }}>
