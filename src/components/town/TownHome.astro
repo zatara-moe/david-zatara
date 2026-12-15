@@ -1,0 +1,110 @@
+---
+/* Picture-book town (pilot). The home page as one walk down Main Street, afternoon to moonlight:
+   opening page (the Peaks) · trailhead (what are you hoping to build?) · places David built, each lit as you reach it
+   and framed in pine boughs · David's workshop · the empty lot (your project) · night.
+   The ground is one repeating street tile, so there are no seams; places are transparent paintings set on its plots.
+   Every link is a live permalink, so this can become the home page unchanged.
+   Art in /world/art/TOWN/v0/ is the first test set: some pieces are still the earlier ink style. */
+import { SITE, PROJECTS } from '../../data/site';
+const A = '/world/art/TOWN/v0/';
+const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+const pic = (name: string, w: number, alt = '', cls = '') => ({ name, w, alt, cls });
+const CHOICES = [
+  ['sites', 'A website'], ['apps', 'An app'], ['ai', 'Automation'], ['directories', 'A directory'], ['all', 'Just looking'],
+];
+const STEPS = [
+  ['Tell me what you want to make or fix.', 'A few sentences is enough.'],
+  ['You get a written plan and one fixed price.', 'Before any work starts.'],
+  ['I design and build it, and you own all of it.', 'Code, accounts and content.'],
+];
+type Stop = { id: string; art: string; place: string; kinds: string[]; eyebrow: string; title: string; line: string; shot?: string; shotAlt?: string; link?: [string, string]; steps?: boolean };
+const STOPS: Stop[] = [
+  { id: 'post-office', art: 'po', place: 'The post office', kinds: ['apps'], eyebrow: 'App · churpie', title: P('churpie').short, line: P('churpie').summary, shot: '/shots/sm/churpie.jpg', shotAlt: 'The churpie home page', link: ['See how churpie was built', '/work/churpie/'] },
+  { id: 'spring', art: 'spring', place: 'The spring', kinds: ['sites'], eyebrow: 'Website · Amal Lana', title: P('amallana').short, line: P('amallana').summary, shot: '/shots/sm/amallana.jpg', shotAlt: 'The Amal Lana home page', link: ['See how it was built', '/work/amallana/'] },
+  { id: 'workshop', art: 'workshop', place: "David's workshop", kinds: ['sites', 'apps', 'ai', 'directories'], eyebrow: 'How I work', title: 'Three steps and one fixed price', line: 'No hourly meter. You know the price, the plan and what you will own before anything is built.', steps: true, link: ['How I work, in detail', '/how-he-works/'] },
+];
+---
+<div class="st tw" data-town>
+
+  <!-- Opening page: the Peaks -->
+  <section class="tw-open" aria-labelledby="tw-h1">
+    <picture class="tw-open-art">
+      <source type="image/avif" srcset={`${A}ground-top-900.avif 900w, ${A}ground-top-1536.avif 1536w`} sizes="100vw" />
+      <img src={`${A}ground-top-1536.webp`} srcset={`${A}ground-top-900.webp 900w, ${A}ground-top-1536.webp 1536w`} sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high" />
+    </picture>
+    <div class="tw-hero st-paper">
+      <p class="st-eyebrow">{SITE.name} · Flagstaff, Arizona</p>
+      <h1 id="tw-h1">Websites, apps and automation people actually use.</h1>
+      <p class="st-lede">Walk down Main Street to see what I've built for the people here, then tell me what we should build for you.</p>
+      <p class="st-actions"><a class="st-brush" href="#trailhead">Take the walk</a> <a class="st-plaque" href="/work/">Skip the walk: see all my work</a></p>
+    </div>
+  </section>
+
+  <!-- Main Street: one repeating ground; each stop sits on a pair of plots, its frame across the street -->
+  <div class="tw-street">
+    <section class="tw-stop is-board" id="trailhead" aria-labelledby="tw-trail-h">
+      <div class="tw-spr"><img src={`${A}trailhead-600.webp`} alt="" width="600" height="600" loading="lazy" /><span class="tw-sign" aria-hidden="true"><span>The trailhead</span></span></div>
+      <div class="tw-frame">
+        <p class="st-eyebrow">The notice board</p>
+        <h2 id="tw-trail-h">What are you hoping to build?</h2>
+        <p>Pick one and I'll light the places that match it. You can change it at any stop.</p>
+        <div class="tw-choices" role="group" aria-label="What are you hoping to build?">
+          {CHOICES.map(([id, label]) => <button type="button" class="tw-choice" data-choice={id} aria-pressed="false">{label}</button>)}
+        </div>
+      </div>
+    </section>
+
+    {STOPS.map((s, i) => (
+      <section class:list={['tw-stop', { 'is-flip': i % 2 === 0 }]} id={s.id} data-kinds={s.kinds.join(' ')} aria-labelledby={`tw-${s.id}-h`}>
+        <div class="tw-spr"><img src={`${A}${s.art}-600.webp`} alt="" width="600" height="600" loading="lazy" /><span class="tw-sign" aria-hidden="true"><span>{s.place}</span></span><span class="tw-lantern" aria-hidden="true"></span></div>
+        <div class="tw-frame">
+          <p class="st-eyebrow">{s.eyebrow}<span class="tw-match"> · matches your choice</span></p>
+          <h2 id={`tw-${s.id}-h`}>{s.title}</h2>
+          {s.shot && <a class="tw-shot" href={s.link![1]}><img src={s.shot} alt={s.shotAlt} loading="lazy" decoding="async" /></a>}
+          {s.steps ? <ol class="tw-steps">{STEPS.map(([a, b]) => <li><b>{a}</b> {b}</li>)}</ol> : <p>{s.line}</p>}
+          {s.link && <p class="st-actions"><a class="st-plaque" href={s.link[1]}>{s.link[0]}</a></p>}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <!-- The empty lot, at dusk: the visitor's project -->
+  <section class="tw-lot" id="your-lot" aria-labelledby="tw-lot-h">
+    <picture class="tw-lot-art">
+      <source type="image/avif" srcset={`${A}ground-bot-900.avif 900w, ${A}ground-bot-1536.avif 1536w`} sizes="100vw" />
+      <img src={`${A}ground-bot-1536.webp`} srcset={`${A}ground-bot-900.webp 900w, ${A}ground-bot-1536.webp 1536w`} sizes="100vw" width="1536" height="1024" alt="" loading="lazy" />
+    </picture>
+    <img class="tw-lot-spr" src={`${A}lot-600.webp`} alt="" width="600" height="600" loading="lazy" />
+    <div class="tw-frame tw-lot-card">
+      <p class="st-eyebrow">The empty lot</p>
+      <h2 id="tw-lot-h">What should we build here?</h2>
+      <p>Tell me what you want to make or fix. You get a short written plan and one fixed price before any work starts.</p>
+      <p class="st-actions"><a class="st-brush" href="/start/" data-start>Start a project</a> <a class="st-plaque" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </section>
+
+  <!-- Night: the whole town lit under the moon (placeholder sky until the N1 painting) -->
+  <div class="tw-night" aria-hidden="true"><span class="tw-moon"></span></div>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-town]'); if (!root) return;
+    var KEY = 'dz-town-choice';
+    function apply(id) {
+      root.querySelectorAll('[data-choice]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.choice === id)); });
+      root.querySelectorAll('[data-kinds]').forEach(function (s) { s.classList.toggle('is-match', !!id && id !== 'all' && s.dataset.kinds.split(' ').indexOf(id) > -1); });
+      var t = id && id !== 'all' ? (id === 'directories' ? 'sites' : id) : '';
+      root.querySelectorAll('[data-start]').forEach(function (a) { a.href = '/start/' + (t ? '?type=' + t : ''); });
+    }
+    var saved = null; try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    if (saved) apply(saved);
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-choice]'); if (!b) return;
+      apply(b.dataset.choice); try { sessionStorage.setItem(KEY, b.dataset.choice); } catch (e2) {}
+    });
+    // A place lights up once you reach it.
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-lit'); io.unobserve(e.target); } }); }, { threshold: .45 });
+    root.querySelectorAll('.tw-stop, .tw-lot').forEach(function (s) { io.observe(s); });
+  })();
+</script>
