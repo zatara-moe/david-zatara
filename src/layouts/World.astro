@@ -5,8 +5,9 @@
 import '../styles/world.css';
 import Mark from '../components/world/WorldMark.astro';
 import { SITE } from '../data/site';
-interface Props { title: string; description: string; noindex?: boolean; current?: string; v2?: boolean }
-const { title, description, noindex = true, current = '', v2 = false } = Astro.props;
+import { STORY_HOME } from '../world/story';
+interface Props { title: string; description: string; noindex?: boolean; current?: string; v2?: boolean; story?: boolean }
+const { title, description, noindex = true, current = '', v2 = false, story = false } = Astro.props;
 /* The second experience concept (/world/v2/) keeps the same plain navigation, pointed at its own campus. */
 const navV2 = [
   { href: '/world/v2/', label: 'Home', id: 'home' },
@@ -15,8 +16,14 @@ const navV2 = [
   { href: '/work/', label: 'My Work', id: 'work' },
   { href: '/about/', label: 'About', id: 'about' },
 ];
-const home = v2 ? '/world/v2/' : '/world/';
-const nav = v2 ? navV2 : [
+/* The storybook home uses the live site's real URLs, so it can replace the current theme as is. */
+const navStory = [
+  { href: '/work/', label: 'Explore my work', id: 'work' },
+  { href: '/services/', label: 'How I can help', id: 'services' },
+  { href: '/about/', label: 'About', id: 'about' },
+];
+const home = story ? STORY_HOME : v2 ? '/world/v2/' : '/world/';
+const nav = story ? navStory : v2 ? navV2 : [
   { href: '/world/', label: 'Home', id: 'home' },
   { href: '/services/', label: 'Services', id: 'services' },
   { href: '/world/#digital-products', label: 'Products', id: 'products' },
@@ -26,7 +33,7 @@ const nav = v2 ? navV2 : [
 ];
 ---
 <!doctype html>
-<html lang="en" class="world">
+<html lang="en" class={story ? 'world story' : 'world'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -51,7 +58,7 @@ const nav = v2 ? navV2 : [
         <ul>
           {nav.map((n) => <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>)}
         </ul>
-        <a class="w-btn w-btn-primary w-btn-sm" href="/start/">Start a Project</a>
+        <a class={story ? 'st-brush st-brush-sm' : 'w-btn w-btn-primary w-btn-sm'} href="/start/">{story ? "Let's work together" : 'Start a Project'}</a>
       </nav>
     </div>
   </header>

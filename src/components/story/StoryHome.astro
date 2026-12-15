@@ -1,0 +1,191 @@
+---
+/* The storybook home page. One day at the studio campus, morning to golden hour:
+   1 Arrival · 2 Welcome wall (how I can help) · 3 Exhibition Hall (what I've built) · 4 Workshop (how I work) · 5 Terrace (let's talk).
+   Every chapter stands on a painting; headings sit on teal signs, links on oak plaques, buttons are an indigo brush wash,
+   longer content on deckle-edged paper. Desktop (>= 1000px) and phones use different paintings and hotspots.
+   All links use the live site's URLs, so this component can become the real home page unchanged. */
+import Scene from './Scene.astro';
+import Bay from '../world/exhibits/Bay.astro';
+import HallDialogs from '../world/exhibits/HallDialogs.astro';
+import { ART as HALL_ART, BAYS } from '../../world/hall2';
+import { ART, SCENES, at, FRAMES_D, FRAMES_M, TABLE, TABLE_D, TABLE_M, quadMatrix } from '../../world/story';
+import { SITE, SERVICES, PROOF } from '../../data/site';
+
+const S = SCENES;
+const svc = (id: string) => SERVICES.find((s) => s.id === id)!;
+const HELP = [
+  { id: 'sites', name: 'Websites', shot: '/shots/sm/amallana.jpg', alt: 'amallana.com', title: svc('sites').title, line: svc('sites').line, gets: svc('sites').gets.slice(0, 3), time: svc('sites').time, ex: ['Amal Lana', '/work/amallana/'], more: '/services/#sites' },
+  { id: 'apps', name: 'Applications', shot: '/shots/sm/churpie.jpg', alt: 'churpie', title: svc('apps').title, line: svc('apps').line, gets: svc('apps').gets.slice(0, 3), time: svc('apps').time, ex: ['Churpie', '/work/churpie/'], more: '/services/#apps' },
+  { id: 'ai', name: 'Automation', shot: '/world/exhibits/auto/au-plate-800.webp', alt: 'the automation exhibit', title: svc('ai').title, line: svc('ai').line, gets: svc('ai').gets.slice(0, 3), time: svc('ai').time, ex: ['Back-office automation', '/work/integrator/'], more: '/services/#ai' },
+  { id: 'directories', name: 'Directories', shot: '/shots/sm/shepherd-flagstaff.jpg', alt: 'Shepherd Flagstaff', title: 'A directory people can search', line: 'Searchable listings that help people find local businesses, services and resources.', gets: ['Categories and filters that match how people search', 'Listings your team can update', 'Phone-first search and maps'], time: '', ex: ['Shepherd Flagstaff', '/work/shepherd-flagstaff/'], more: '/services/', draft: true },
+];
+const STEPS = [
+  ['Tell me what you want to make or fix.', 'A few sentences is enough.'],
+  ['You get a written plan and one fixed price.', 'Before any work starts.'],
+  ['I design and build it, and you own all of it.', 'Code, accounts and content.'],
+];
+/* Writing on the drafting paper: a 640 x 330 sheet mapped onto the painted paper (in table pixels). */
+const PW = 640, PH = 330;
+const paperM = quadMatrix(PW, PH, TABLE.paper);
+---
+<div class="st" data-story>
+
+  <!-- 1. Arrival -->
+  <section class="st-ch st-arrival">
+    <Scene scene={S.arrivalD} class="st-d" eager>
+      <div class="st-hero" style={at(S.arrivalD, [64, 70, 700, 560])}>
+        <p class="st-eyebrow">{SITE.name} · Flagstaff, Arizona</p>
+        <h1 id="st-h1">Websites, apps and automation people actually use.</h1>
+        <p class="st-lede">I plan, design and build the whole project, and you own everything when we're done.</p>
+        <p class="st-actions"><a class="st-brush" href="#hall">Explore my work</a> <a class="st-plaque" href="#help">Not sure where to start?</a></p>
+        <ul class="st-proof">{PROOF.slice(0, 3).map(([n, t, href]) => <li><a href={href}><b>{n}</b> {t}</a></li>)}</ul>
+      </div>
+    </Scene>
+    <Scene scene={S.arrivalM} class="st-m" eager sizes="(max-width: 999px) 100vw, 640px">
+      <div class="st-hero" style={at(S.arrivalM, [56, 60, 912, 760])}>
+        <p class="st-eyebrow">{SITE.name} · Flagstaff, Arizona</p>
+        <h1 class="st-h1">Websites, apps and automation people actually use.</h1>
+        <p class="st-lede">I plan, design and build the whole project, and you own everything when we're done.</p>
+        <p class="st-actions"><a class="st-brush" href="#hall">Explore my work</a> <a class="st-plaque" href="#help-m">Not sure where to start?</a></p>
+      </div>
+    </Scene>
+  </section>
+
+  <!-- 2. Welcome wall: how I can help -->
+  <section class="st-ch st-welcome" id="help">
+    <Scene scene={S.welcomeD} class="st-d">
+      <h2 class="st-sign" id="st-help-h" style={at(S.welcomeD, [548, 418, 440, 62])}><span>How I can help</span></h2>
+      {HELP.map((h, i) => (
+        <>
+          <button class="st-frame" type="button" style={at(S.welcomeD, FRAMES_D[i])} data-help={h.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="st-help-card">
+            <img src={h.shot} alt="" loading="lazy" decoding="async" /><span class="w-visually-hidden">{h.name}</span>
+          </button>
+          <span class="st-plaque st-frame-label" style={at(S.welcomeD, [FRAMES_D[i][0] + 18, 728, FRAMES_D[i][2] - (i === 2 ? 76 : 36), 42])} aria-hidden="true">{h.name}</span>
+        </>
+      ))}
+      <a class="st-plaque st-bench" style={at(S.welcomeD, [560, 896, 416, 58])} href="/start/?type=unsure">Not sure? Tell me what you need</a>
+    </Scene>
+    <Scene scene={S.welcomeM} class="st-m" sizes="(max-width: 999px) 100vw, 640px">
+      <h2 class="st-sign" style={at(S.welcomeM, [292, 302, 440, 50])}><span>How I can help</span></h2>
+      {HELP.map((h, i) => (
+        <button class="st-frame" type="button" style={at(S.welcomeM, FRAMES_M[i])} data-help={h.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="st-help-card" id={i === 0 ? 'help-m' : undefined}>
+          <img src={h.shot} alt="" loading="lazy" decoding="async" /><span class="st-plaque st-frame-tag">{h.name}</span>
+        </button>
+      ))}
+      <a class="st-plaque st-bench" style={at(S.welcomeM, [232, 1290, 560, 70])} href="/start/?type=unsure">Not sure? Tell me what you need</a>
+    </Scene>
+    <div class="st-paper st-help-card" id="st-help-card" aria-live="polite">
+      {HELP.map((h, i) => (
+        <div class="st-help" data-help-card={h.id} hidden={i !== 0}>
+          <p class="st-eyebrow">{h.name}{h.draft && <span class="st-draft"> · draft for your review</span>}</p>
+          <h3>{h.title}</h3>
+          <p>{h.line}</p>
+          <ul>{h.gets.map((g) => <li>{g}</li>)}</ul>
+          <p class="st-meta">{h.time && <span>Usually {h.time.toLowerCase()}. </span>}Example: <a href={h.ex[1]}>{h.ex[0]}</a></p>
+          <p class="st-actions"><a class="st-brush st-brush-sm" href={`/start/?type=${h.id === 'directories' ? 'sites' : h.id}`}>Start with this</a> <a class="st-plaque" href={h.more}>More about {h.name.toLowerCase()}</a></p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Exhibition Hall: what I've built -->
+  <section class="st-ch st-hall eh" id="hall">
+    <div class="h2-hall" data-hall>
+      <picture>
+        <source type="image/avif" srcset={`${HALL_ART}hall-900.avif 900w, ${HALL_ART}hall-1536.avif 1536w`} sizes="100vw" />
+        <img class="h2-back" src={`${HALL_ART}hall-1536.webp`} srcset={`${HALL_ART}hall-900.webp 900w, ${HALL_ART}hall-1536.webp 1536w`} sizes="100vw" width="1536" height="824" alt="" loading="lazy" />
+      </picture>
+      <h2 class="st-sign st-hall-sign" id="st-hall-h"><span>What I've built</span></h2>
+      {BAYS.map((b) => <div class="h2-slot"><Bay id={b.id} uid={b.id} /></div>)}
+      <a class="st-plaque st-hall-all" href="/work/">See all my work</a>
+    </div>
+    <div class="h2-column">
+      <h2 class="st-sign st-hall-sign-m"><span>What I've built</span></h2>
+      {BAYS.map((b) => <div class="h2-room" data-hall><Bay id={b.id} uid={b.id + '-m'} /></div>)}
+      <a class="st-plaque st-hall-all-m" href="/work/">See all my work</a>
+    </div>
+  </section>
+
+  <!-- 4. Workshop: how I work -->
+  <section class="st-ch st-workshop" id="how">
+    <Scene scene={S.workshopD} class="st-d">
+      <div class="st-paper st-how-card" style={at(S.workshopD, [70, 190, 560, 0]).replace(/;height:[^;]*/, '')}>
+        <p class="st-eyebrow">How I work</p>
+        <h2 id="st-how-h">Three steps and one fixed price</h2>
+        <p>No hourly meter. You know the price, the plan and what you will own before anything is built.</p>
+        <p class="st-actions"><a class="st-plaque" href="/how-he-works/">How I work, in detail</a></p>
+      </div>
+      <div class="st-table" style={at(S.workshopD, TABLE_D)} data-table>
+        <img class="st-table-art" src={`${ART}table-600.webp`} alt="" width="600" height="600" loading="lazy" />
+        <div class="st-sheet-k">
+          <ol class="st-sheet" style={`width:${PW}px;height:${PH}px;transform:${paperM}`}>
+            {STEPS.map(([a, b], i) => <li style={`--i:${i}`}><i>{i + 1}</i><b>{a}</b> {b}</li>)}
+            <span class="st-stamp" aria-hidden="true">Fixed price</span>
+          </ol>
+        </div>
+        <img class="st-pencil" src={`${ART}pencil-240.webp`} alt="" width="240" height="240" loading="lazy" />
+      </div>
+    </Scene>
+    <div class="st-m st-how-m">
+      <Scene scene={S.workshopM} sizes="(max-width: 999px) 100vw, 640px" class="st-how-scene">
+        <img class="st-table-m" style={at(S.workshopM, TABLE_M)} src={`${ART}table-600.webp`} alt="" width="600" height="600" loading="lazy" />
+      </Scene>
+      <div class="st-paper st-how-card">
+        <p class="st-eyebrow">How I work</p>
+        <h2 class="st-h2">Three steps and one fixed price</h2>
+        <ol class="st-steps">{STEPS.map(([a, b]) => <li><b>{a}</b> {b}</li>)}</ol>
+        <p class="st-actions"><a class="st-plaque" href="/how-he-works/">How I work, in detail</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Terrace: let's work together -->
+  <section class="st-ch st-terrace" id="contact">
+    <Scene scene={S.terraceD} class="st-d">
+      <div class="st-close" style={at(S.terraceD, [100, 190, 720, 600])}>
+        <p class="st-eyebrow">The terrace</p>
+        <h2 id="st-close-h">Let's work together</h2>
+        <p class="st-lede">Tell me what you want to make or fix. You get a short written plan and one fixed price before any work starts.</p>
+        <p class="st-actions"><a class="st-brush" href="/start/">Start a project</a> <a class="st-plaque" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div class="st-env" style={at(S.terraceD, [1044, 588, 112, 112])} aria-hidden="true">
+        <img class="st-env-c" src={`${ART}env-closed-400.webp`} alt="" width="400" height="395" loading="lazy" />
+        <img class="st-env-o" src={`${ART}env-open-400.webp`} alt="" width="400" height="400" loading="lazy" />
+      </div>
+    </Scene>
+    <Scene scene={S.terraceM} class="st-m" sizes="(max-width: 999px) 100vw, 640px">
+      <div class="st-close" style={at(S.terraceM, [60, 90, 904, 760])}>
+        <p class="st-eyebrow">The terrace</p>
+        <h2 class="st-h2">Let's work together</h2>
+        <p class="st-lede">Tell me what you want to make or fix. You get a short written plan and one fixed price before any work starts.</p>
+        <p class="st-actions"><a class="st-brush" href="/start/">Start a project</a> <a class="st-plaque" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div class="st-env" style={at(S.terraceM, [452, 1110, 120, 120])} aria-hidden="true">
+        <img class="st-env-c" src={`${ART}env-closed-400.webp`} alt="" width="400" height="395" loading="lazy" />
+        <img class="st-env-o" src={`${ART}env-open-400.webp`} alt="" width="400" height="400" loading="lazy" />
+      </div>
+    </Scene>
+  </section>
+</div>
+
+<HallDialogs />
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-story]'); if (!root) return;
+    // Welcome wall: a frame chooses which service the paper card shows.
+    root.addEventListener('click', function (e) {
+      var f = e.target.closest('[data-help]'); if (!f) return;
+      var id = f.dataset.help;
+      root.querySelectorAll('[data-help]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.help === id)); });
+      root.querySelectorAll('[data-help-card]').forEach(function (c) { c.hidden = c.dataset.helpCard !== id; });
+    });
+    // Workshop: scale the writing on the drafting paper with the table, then write the steps once in view.
+    var tables = root.querySelectorAll('[data-table]');
+    var ro = new ResizeObserver(function (es) { es.forEach(function (e) { e.target.style.setProperty('--k', e.contentRect.width / 1254); }); });
+    tables.forEach(function (t) { ro.observe(t); });
+    // Each chapter plays its one motion once when it comes into view.
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: .4 });
+    root.querySelectorAll('.st-scene').forEach(function (s) { io.observe(s); });
+  })();
+</script>
