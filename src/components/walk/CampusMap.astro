@@ -17,8 +17,8 @@ const SHORT: Record<string, string> = { welcome: 'Questions', start: 'Your proje
 <dialog class="cm" id="campus-map" aria-labelledby="cm-h">
   <div class="cm-sheet">
     <div class="cm-head">
-      <h2 id="cm-h">The campus map</h2>
-      <p>Go anywhere. Places you've lit glow.</p>
+      <h2 id="cm-h">Map</h2>
+      <p>Tap a name to go straight there. Places you've already seen glow.</p>
       <button class="cm-close" type="button" data-map-close aria-label="Close the map">×</button>
     </div>
     <div class="cm-map">
@@ -31,7 +31,7 @@ const SHORT: Record<string, string> = { welcome: 'Questions', start: 'Your proje
               <span class="cm-tag"><b>{SHORT[p.id] || p.name}</b><span class="cm-line">{p.line}</span></span>
             </a>
             <img class="cm-here" src={`${RAE}peek.webp`} width="48" height="40" alt="" aria-hidden="true" />
-            {p.realm && <a class="cm-in" href={p.realm}>Step inside<span class="w-visually-hidden"> the {p.name} realm</span></a>}
+            {p.realm && <a class="cm-in" href={p.realm}>Open the page<span class="w-visually-hidden">: {p.name}</span></a>}
           </li>
         ); })}
       </ol>

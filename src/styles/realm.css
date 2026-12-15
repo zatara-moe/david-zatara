@@ -363,3 +363,27 @@ main { overflow-x: clip; }
 .rm .wk-close { margin-top: 28px; padding-top: 18px; border-top: 1px solid #EFE4CC; }
 .rm .wk-card-go { align-self: stretch; }
 @media (max-width: 559.98px) { .rm-filter { gap: 6px; } .rm-filter .w-pill { min-height: 40px; padding: .3rem .8rem; font-size: .88rem; } }
+
+/* ── Buttons and links, one family (2026-12-15 13:20) ─────────────────────────────────────────
+   Five kinds only, each with one job, so a visitor never has to guess what something does:
+   1 primary  .wk-btn       ink pill + flame dot. Only "Start a project".
+   2 secondary .w-pill       cream pill, brass edge. Ways around: Map, doors, filters, email, rating.
+   3 choice   .wk-pick/.wk-tag/filter  pressed = ink fill + aria-pressed; never navigates.
+   4 text link (brass, bold, →) goes somewhere on this site. Project pages are always "Case study".
+   5 external  .wk-out  (grey, ↗) opens the live site in a new tab, labelled as such.
+   Same focus ring everywhere (3px honey, offset 3px), targets ≥ 44px for buttons, ≥ 30px for inline
+   links, no movement on hover beyond a colour wash, and nothing that only works on hover. */
+.wk-btn-sm { min-height: 44px; padding: .55rem 1.2rem; font-size: .95rem; }
+.w-head .wk-btn { box-shadow: none; }
+.wk-btn:hover, .rm .wk-btn:hover { background: #2A3D66; box-shadow: 0 0 0 4px rgba(213,163,75,.22); transform: none; }
+.wk-btn:focus-visible, .w-pill:focus-visible, .wk-pick:focus-visible, .wk-tag:focus-visible, .wk-door:focus-visible, .wk-out:focus-visible, .rh-go:focus-visible, .rh-quiet:focus-visible, .rh-btn:focus-visible, .nf-pill:focus-visible, .cm-go:focus-visible, .cm-in:focus-visible, .cm-close:focus-visible, .wk-chap a:focus-visible, .wk-chap-btn:focus-visible, .wk-more:focus-visible, .w-head a:focus-visible { outline: 3px solid #D5A34B !important; outline-offset: 3px; }
+.cm-close, .eh-close { width: 44px; height: 44px; display: inline-grid; place-items: center; }
+.cm-in { min-height: 32px; display: inline-flex; align-items: center; padding: .3rem .8rem; font-size: .82rem; border: 1px solid #DCC89E; }
+.rm-print, .rm-door-screen { text-decoration: none; }
+.rm-piece:not(.rm-feature) .rm-frame:hover, .rm-print:hover { transform: none; }
+.rh-quiet { min-height: 36px; }
+.wk-ans-go a + a { color: #4A5570; }
+/* the chosen question reads as chosen without relying on the knob's glow: ink edge, white paper, a check */
+.wk-tag[aria-pressed="true"] { filter: none; }
+.wk-tag[aria-pressed="true"]::after { content: '✓ Showing below'; position: absolute; right: 14px; bottom: -15px; padding: 2px 9px; z-index: 2; border-radius: 999px; background: #203052; color: #FFFDF8; font: 700 .72rem/1.4 'Source Sans 3', sans-serif; letter-spacing: .02em; }
+.wk-tag { position: relative; }

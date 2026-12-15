@@ -63,7 +63,7 @@ const nav = story ? navStory : v2 ? navV2 : [
           {nav.map((n) => <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>)}
         </ul>
         {walk && <button class="w-map-btn w-pill" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>}
-        <a class={story ? 'st-brush st-brush-sm' : 'w-btn w-btn-primary w-btn-sm'} href="/start/">{walk ? 'Start a project' : story ? "Let's work together" : 'Start a Project'}</a>
+        <a class={walk ? 'wk-btn wk-btn-sm' : story ? 'st-brush st-brush-sm' : 'w-btn w-btn-primary w-btn-sm'} href="/start/">{walk ? 'Start a project' : story ? "Let's work together" : 'Start a Project'}</a>
       </nav>
     </div>
     {walk && <div class="w-thread" aria-hidden="true"><i data-thread></i></div>}

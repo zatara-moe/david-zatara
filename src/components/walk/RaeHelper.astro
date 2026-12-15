@@ -10,7 +10,7 @@ import { RAE, RAE_QUIET } from '../../world/rae';
   <div class="rh-card" id="rh-card" hidden>
     <p class="rh-h">Rae can take you anywhere.</p>
     <ul role="list" class="rh-list">
-      <li><button type="button" class="rh-go" data-rh-map>Open the campus map</button></li>
+      <li><button type="button" class="rh-go" data-rh-map>Open the map</button></li>
       {DOORS.filter((d) => d.id !== 'curious').map((d) => <li><a class="rh-go" href={d.href}>{d.title}</a></li>)}
       <li><a class="rh-go" href={WALK}>Take the walk from the start</a></li>
       <li><a class="rh-go rh-start" href="/start/">Start a project</a></li>
