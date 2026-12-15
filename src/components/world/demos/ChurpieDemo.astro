@@ -1,0 +1,267 @@
+---
+/* churpie, simplified: start a card, share one link, collect 15-second clips,
+   preview, and let the reel assemble itself. Everything is simulated in the browser
+   with the demo clips from the churpie reel. Nothing is recorded or sent. */
+import DemoShell from './DemoShell.astro';
+const GUESTS = [
+  { id: 'g1', name: 'Maria', place: 'Flagstaff, AZ', img: '/world/demos/churpie/clip-1.webp' },
+  { id: 'g2', name: 'the Okafors', place: 'Tucson, AZ', img: '/world/demos/churpie/clip-2.webp' },
+  { id: 'g3', name: 'the Reyes family', place: '', img: '/world/demos/churpie/clip-3.webp' },
+  { id: 'g4', name: 'everyone at the lake', place: '', img: '/world/demos/churpie/clip-4.webp' },
+];
+const OCCASIONS = [['birthday', 'Birthday', 'Happy birthday'], ['getwell', 'Get well', 'Get well soon'], ['farewell', 'Farewell', 'We will miss you']];
+// The steps the video service does, as described in the churpie case study.
+const ASSEMBLY = [
+  'Framing every clip with a blurred fill, so there are no black bars',
+  'Leveling the sound',
+  'Lowering the music under the voices',
+  'Adding name stickers',
+  'Adding a title card and an end card',
+];
+const stages = [
+  { id: 'start', label: 'Start a card', next: 'Create the card' },
+  { id: 'share', label: 'Share one link' },
+  { id: 'record', label: 'Friends record 15 seconds' },
+  { id: 'preview', label: 'Preview and send', next: 'Make the reel' },
+  { id: 'assemble', label: 'The reel edits itself' },
+  { id: 'open', label: 'The card arrives' },
+  { id: 'done', label: "That's churpie" },
+];
+---
+<DemoShell id="churpie" title="Make a group video card in a minute" stages={stages}
+  intro="A simplified churpie with sample clips. You play the host; four friends record. Nothing is recorded or sent.">
+  <div class="cd" data-churpie>
+    <section data-stage="start">
+      <h3 tabindex="-1">Who is the card for?</h3>
+      <div class="cd-field">
+        <label for="cd-name">Their first name</label>
+        <input id="cd-name" type="text" value="Maya" maxlength="24" autocomplete="off" data-cd-name />
+      </div>
+      <fieldset class="cd-occ"><legend>What's the occasion?</legend>
+        {OCCASIONS.map(([v, l, t], i) => <label><input type="radio" name="cd-occ" value={v} data-title={t} checked={i === 0} /><span>{l}</span></label>)}
+      </fieldset>
+      <p class="cd-hint">churpie softens its colours, music and words for get-well and farewell cards.</p>
+    </section>
+
+    <section data-stage="share" hidden>
+      <h3 tabindex="-1">Share one link</h3>
+      <p>Everyone gets the same link. It opens straight to the camera on any phone, with no sign-in and nothing to download.</p>
+      <p class="cd-link"><span aria-hidden="true">🔗</span> <span data-cd-link>churpie.me/c/for-maya</span> <span class="cd-sample">sample link</span></p>
+      <button type="button" class="w-btn w-btn-primary w-btn-sm" data-cd-send>Send the link to four friends</button>
+      <ul class="cd-invites" aria-live="polite">
+        {GUESTS.map((g) => <li data-guest={g.id}><b>{g.name}</b> <span data-inv>Not sent yet</span></li>)}
+      </ul>
+    </section>
+
+    <section data-stage="record" hidden>
+      <h3 tabindex="-1">Friends record 15 seconds each</h3>
+      <p>Press each friend's button to simulate their clip arriving. <span data-cd-count aria-live="polite">0 of 4 clips in.</span></p>
+      <ul class="cd-tiles">
+        {GUESTS.map((g) => (
+          <li class="cd-tile" data-tile={g.id}>
+            <div class="cd-frame">
+              <img src={g.img} alt="" width="270" height="480" loading="lazy" hidden data-shot />
+              <svg class="cd-ring" viewBox="0 0 40 40" aria-hidden="true" hidden><circle cx="20" cy="20" r="17" pathLength="1" /></svg>
+              <span class="cd-sec" aria-hidden="true" hidden>15</span>
+            </div>
+            <p class="cd-who"><b>{g.name}</b></p>
+            <button type="button" class="cd-rec" data-rec={g.id}>Record {g.name}'s clip</button>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="w-link cd-all" data-cd-all>Record all four at once</button>
+      <div class="cd-field cd-note">
+        <label for="cd-note">Add your own written note (optional)</label>
+        <textarea id="cd-note" rows="2" maxlength="140" data-cd-note placeholder="Guests who'd rather not record can write instead."></textarea>
+      </div>
+    </section>
+
+    <section data-stage="preview" hidden>
+      <h3 tabindex="-1">Preview every clip, then send</h3>
+      <p>As the host you see everything before it goes out, and you can leave any clip out.</p>
+      <ul class="cd-tiles cd-tiles-sm">
+        {GUESTS.map((g) => (
+          <li class="cd-tile" data-ptile={g.id}>
+            <div class="cd-frame"><img src={g.img} alt={`Clip from ${g.name}`} width="270" height="480" loading="lazy" /></div>
+            <label class="cd-inc"><input type="checkbox" checked data-inc={g.id} /> Include {g.name}</label>
+          </li>
+        ))}
+      </ul>
+      <p class="cd-notecard" data-cd-notecard hidden></p>
+    </section>
+
+    <section data-stage="assemble" hidden>
+      <h3 tabindex="-1">The reel edits itself</h3>
+      <p>No video editor. The video service does the work:</p>
+      <ol class="cd-assembly" aria-live="polite">
+        {ASSEMBLY.map((a) => <li data-asm>{a}</li>)}
+      </ol>
+      <p class="cd-ready" data-cd-ready hidden>Done. The reel is ready to send.</p>
+    </section>
+
+    <section data-stage="open" hidden>
+      <h3 tabindex="-1" data-cd-for>A card for Maya</h3>
+      <div class="cd-envelope" data-cd-env>
+        <button type="button" class="cd-open" data-cd-open><span>Open the card</span><small data-cd-from>From 4 friends</small></button>
+        <div class="cd-reel" hidden data-cd-reel>
+          <video muted playsinline controls preload="none" poster="/media/churpie-reel-poster.jpg" data-cd-video aria-label="The finished group video card">
+            <source src="/media/churpie-reel.mp4" type="video/mp4" />
+          </video>
+          <p class="cd-title" aria-hidden="true" data-cd-titlecard>Happy birthday, Maya</p>
+        </div>
+      </div>
+      <p class="cd-small">Demo clips, shown without sound. In the real app, clips the host left out aren't in the reel.</p>
+    </section>
+
+    <section data-stage="done" hidden>
+      <h3 tabindex="-1">That's churpie</h3>
+      <p>One link. Everyone records. The reel edits itself. The host sends one finished reel from everyone, without editing a single clip.</p>
+      <div class="cd-acts">
+        <a class="w-btn w-btn-primary" href="https://churpie.me/" target="_blank" rel="noopener">Make a real card at churpie.me<span class="w-visually-hidden"> (opens in a new tab)</span></a>
+        <a class="w-btn w-btn-secondary" href="/world/work/churpie/">Read how it was built</a>
+        <a class="w-link" href="/start/?type=apps">Start a project like this</a>
+      </div>
+    </section>
+  </div>
+</DemoShell>
+
+<style>
+  .cd{min-height:420px}
+  .cd h3{font-size:1.5rem;margin-bottom:10px}
+  .cd p{margin-bottom:12px;color:var(--w-ink-2);max-width:40rem}
+  .cd-field{display:flex;flex-direction:column;gap:6px;margin:14px 0;max-width:320px}
+  .cd-field label,.cd-occ legend{font-weight:700;color:var(--w-ink)}
+  .cd-field input,.cd-field textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--w-line-2);border-radius:10px;background:#fff;color:var(--w-ink)}
+  .cd-note{max-width:460px}
+  .cd-occ{border:0;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}
+  .cd-occ legend{margin-bottom:8px;padding:0}
+  .cd-occ label{position:relative}
+  .cd-occ input{position:absolute;opacity:0;inset:0;margin:0}
+  .cd-occ span{display:inline-block;padding:9px 16px;border:1.5px solid var(--w-line-2);border-radius:999px;font-weight:600;background:#fff}
+  .cd-occ input:checked+span{background:var(--w-indigo);border-color:var(--w-indigo);color:var(--w-ivory)}
+  .cd-occ input:focus-visible+span{outline:3px solid var(--w-indigo);outline-offset:3px}
+  .cd-hint,.cd-small{font-size:.95rem}
+  .cd-link{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--w-line-2);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--w-ink)!important}
+  .cd-sample{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--w-ink-3)}
+  .cd-invites{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;max-width:420px}
+  .cd-invites li{display:flex;justify-content:space-between;padding:8px 12px;background:#fff;border:1px solid var(--w-line);border-radius:10px}
+  .cd-invites li.is-sent span{color:#3d5a3b;font-weight:700}
+  .cd-tiles{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:640px}
+  .cd-tiles-sm{max-width:520px}
+  .cd-frame{position:relative;aspect-ratio:9/16;border-radius:12px;background:#e9dfcf;overflow:hidden;display:grid;place-items:center}
+  .cd-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cd-ring{width:56%;transform:rotate(-90deg)}
+  .cd-ring circle{fill:none;stroke:#b65d40;stroke-width:3.4;stroke-dasharray:1;stroke-dashoffset:1}
+  .cd-tile.is-rec .cd-ring circle{animation:cd-ring 1.8s linear forwards}
+  @keyframes cd-ring{to{stroke-dashoffset:0}}
+  .cd-sec{position:absolute;font-weight:800;font-size:1.3rem;color:var(--w-ink)}
+  .cd-who{margin:6px 0!important;font-size:.95rem}
+  .cd-rec{font-size:.85rem;font-weight:700;padding:6px 10px;border-radius:999px;border:1.5px solid var(--w-indigo);width:100%;line-height:1.2}
+  .cd-tile.is-in .cd-rec{border-color:#3d5a3b;color:#3d5a3b}
+  .cd-all{margin-bottom:6px}
+  .cd-inc{display:flex;gap:6px;align-items:flex-start;font-size:.9rem;margin-top:6px;line-height:1.25}
+  .cd-inc input{width:18px;height:18px;accent-color:var(--w-indigo);flex:none;margin-top:1px}
+  .cd-tile.is-out .cd-frame{opacity:.35}
+  .cd-notecard{background:#fff;border:1px solid var(--w-line);border-radius:10px;padding:10px 14px;font-style:italic}
+  .cd-assembly{padding-left:0;list-style:none;display:grid;gap:8px;max-width:520px}
+  .cd-assembly li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:#fff;border:1px solid var(--w-line);color:var(--w-ink-3)}
+  .cd-assembly li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--w-line-2);flex:none}
+  .cd-assembly li.is-done{color:var(--w-ink)}
+  .cd-assembly li.is-done::before{background:#526C50 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/100%;border-color:#526C50}
+  .cd-ready{font-weight:700;color:#3d5a3b!important}
+  .cd-envelope{position:relative;width:min(300px,100%);aspect-ratio:9/16;border-radius:16px;background:linear-gradient(160deg,#f3d7b5,#e7b98d);box-shadow:0 10px 26px #2030521f;overflow:hidden;margin-bottom:12px}
+  .cd-open{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--w-display);font-size:1.4rem;color:#5b2f1c}
+  .cd-open small{font-family:var(--w-text);font-size:.95rem;color:#5b2f1c}
+  .cd-reel,.cd-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .cd-title{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-family:var(--w-display);font-size:1.8rem;color:#fff;background:#203052e6;margin:0!important;max-width:none!important;animation:cd-title 2.6s ease forwards;pointer-events:none}
+  @keyframes cd-title{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
+  .cd-acts{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:8px}
+  @media (max-width:560px){.cd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-frame{aspect-ratio:4/5}}
+  @media (prefers-reduced-motion:reduce){.cd-tile.is-rec .cd-ring circle{animation:none;stroke-dashoffset:0}.cd-title{animation-duration:.01s;animation-delay:2.5s}}
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-churpie]');
+  const shell = root?.closest<HTMLElement>('[data-demo-shell]');
+  if (root && shell) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const $$ = <T extends HTMLElement = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+    const recorded = new Set<string>();
+    const timers: number[] = [];
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, reduce ? 0 : ms));
+    const name = () => ($<HTMLInputElement>('[data-cd-name]').value.trim() || 'Maya');
+    const title = () => (root.querySelector<HTMLInputElement>('input[name="cd-occ"]:checked')?.dataset.title ?? 'Happy birthday');
+    const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'friend';
+    const count = () => { $('[data-cd-count]').textContent = `${recorded.size} of 4 clips in.`; shell.dataset.hold = String(recorded.size === 0); };
+
+    const record = (id: string) => {
+      if (recorded.has(id)) return;
+      const tile = root.querySelector<HTMLElement>(`[data-tile="${id}"]`)!;
+      const btn = tile.querySelector<HTMLButtonElement>('[data-rec]')!;
+      const ring = tile.querySelector<SVGElement>('.cd-ring')!, sec = tile.querySelector<HTMLElement>('.cd-sec')!;
+      btn.disabled = true; btn.textContent = 'Recording… (sped up)';
+      ring.hidden = false; sec.hidden = false; tile.classList.add('is-rec');
+      let n = 15; const tick = window.setInterval(() => { n = Math.max(0, n - 1); sec.textContent = String(n); }, reduce ? 1 : 120);
+      later(() => {
+        clearInterval(tick); recorded.add(id);
+        ring.hidden = true; sec.hidden = true; tile.classList.remove('is-rec'); tile.classList.add('is-in');
+        tile.querySelector<HTMLElement>('[data-shot]')!.hidden = false;
+        btn.textContent = 'Clip in ✓'; count();
+      }, 1900);
+    };
+    const reset = () => {
+      timers.splice(0).forEach(clearTimeout); recorded.clear();
+      $$('[data-tile]').forEach((t) => { t.classList.remove('is-in', 'is-rec'); t.querySelector<HTMLElement>('[data-shot]')!.hidden = true; const b = t.querySelector<HTMLButtonElement>('[data-rec]')!; b.disabled = false; b.textContent = `Record ${t.querySelector('b')!.textContent}'s clip`; });
+      $$('[data-guest]').forEach((g) => { g.classList.remove('is-sent'); g.querySelector('[data-inv]')!.textContent = 'Not sent yet'; });
+      $<HTMLButtonElement>('[data-cd-send]').disabled = false;
+      $$<HTMLInputElement>('[data-inc]').forEach((c) => { c.checked = true; c.closest('.cd-tile')!.classList.remove('is-out'); });
+      $$('[data-asm]').forEach((a) => a.classList.remove('is-done'));
+      const v = $<HTMLVideoElement>('[data-cd-video]'); v.pause(); $('[data-cd-reel]').hidden = true; $('[data-cd-open]').hidden = false;
+    };
+
+    shell.addEventListener('demo:stage', ((e: CustomEvent) => {
+      const st = e.detail.stage as string;
+      if (st === 'share') $('[data-cd-link]').textContent = `churpie.me/c/for-${slug(name())}`;
+      if (st === 'record') count();
+      if (st === 'preview') {
+        $$<HTMLElement>('[data-ptile]').forEach((t) => (t.hidden = !recorded.has(t.dataset.ptile!)));
+        const note = $<HTMLTextAreaElement>('[data-cd-note]').value.trim(); const nc = $('[data-cd-notecard]');
+        nc.hidden = !note; nc.textContent = note ? `Your note: “${note}”` : '';
+      }
+      if (st === 'assemble') {
+        shell.dataset.hold = 'true'; $('[data-cd-ready]').hidden = true;
+        const items = $$('[data-asm]'); items.forEach((a) => a.classList.remove('is-done'));
+        items.forEach((a, k) => later(() => a.classList.add('is-done'), 650 * (k + 1)));
+        later(() => { $('[data-cd-ready]').hidden = false; shell.dataset.hold = 'false'; }, 650 * items.length + 300);
+      }
+      if (st === 'open') {
+        const n = name(); const inc = $$<HTMLInputElement>('[data-inc]').filter((c) => c.checked && recorded.has(c.dataset.inc!)).length || 4;
+        $('[data-cd-for]').textContent = `A card for ${n}`;
+        $('[data-cd-from]').textContent = `From ${inc} friend${inc === 1 ? '' : 's'}`;
+        $('[data-cd-titlecard]').textContent = `${title()}, ${n}`;
+      }
+    }) as EventListener);
+    shell.addEventListener('demo:reset', reset);
+    shell.addEventListener('demo:skip', () => { $$('[data-rec]').forEach((b) => record((b as HTMLElement).dataset.rec!)); });
+
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-cd-send]')) {
+        (t.closest('[data-cd-send]') as HTMLButtonElement).disabled = true;
+        $$('[data-guest]').forEach((g, k) => later(() => { g.classList.add('is-sent'); g.querySelector('[data-inv]')!.textContent = 'Link sent ✓'; }, 250 * (k + 1)));
+      }
+      const r = t.closest<HTMLElement>('[data-rec]'); if (r) record(r.dataset.rec!);
+      if (t.closest('[data-cd-all]')) $$('[data-rec]').forEach((b, k) => later(() => record((b as HTMLElement).dataset.rec!), 200 * k));
+      if (t.closest('[data-cd-open]')) {
+        $('[data-cd-open]').hidden = true; const reel = $('[data-cd-reel]'); reel.hidden = false;
+        const tc = $('[data-cd-titlecard]'); tc.style.animation = 'none'; void tc.offsetWidth; tc.style.animation = '';
+        const v = $<HTMLVideoElement>('[data-cd-video]'); v.currentTime = 0; v.play().catch(() => {}); v.focus();
+      }
+    });
+    root.addEventListener('change', (e) => {
+      const c = (e.target as HTMLElement).closest<HTMLInputElement>('[data-inc]');
+      if (c) c.closest('.cd-tile')!.classList.toggle('is-out', !c.checked);
+    });
+  }
+</script>

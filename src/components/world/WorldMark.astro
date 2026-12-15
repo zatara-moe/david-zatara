@@ -1,0 +1,13 @@
+---
+/* The original nine-dot Z mark, unchanged in shape, coloured for the illustrated world:
+   the Z takes the text colour (deep indigo on paper, warm ivory on dark), the dots a light tint of it. */
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { size?: number }
+const { size = 34 } = Astro.props;
+const svg = fs.readFileSync(path.join(process.cwd(), 'public/logo.svg'), 'utf8')
+  .replace('fill="#0F54FD"', 'fill="currentColor"')
+  .replace('fill="#DBE0E9"', 'fill="currentColor" fill-opacity=".2"')
+  .replace('<svg ', `<svg class="w-mark" width="${size}" height="${size}" aria-hidden="true" focusable="false" `);
+---
+<Fragment set:html={svg} />

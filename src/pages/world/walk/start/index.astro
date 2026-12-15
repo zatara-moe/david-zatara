@@ -1,0 +1,13 @@
+---
+/* Preview of the project brief. At launch (STORYBOOK) it lives at /start/ and this address redirects there. */
+import World from '../../../../layouts/World.astro';
+import '../../../../styles/exhibits.css';
+import '../../../../styles/walk.css';
+import '../../../../styles/realm.css';
+import StartBody from '../../../../components/walk/StartBody.astro';
+import { STORYBOOK, START_URL } from '../../../../world/theme';
+if (STORYBOOK) return Astro.redirect(START_URL, 301);
+---
+<World title="Start a project · David Zatara (preview)" description="Send David Zatara a short project brief." story walk>
+  <StartBody />
+</World>

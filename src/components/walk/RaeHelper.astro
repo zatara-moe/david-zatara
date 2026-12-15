@@ -1,0 +1,54 @@
+---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
+/* Rae's helper: Rae peeking from the bottom corner on every storybook page (replaces the floating Map button).
+   Opens a small card: the map, the four doors from the live site, start a project, back to the walk, and
+   "Quiet Rae" (hides Rae and brings back the plain lantern; saved on this device). */
+import { DOORS } from '../../data/site';
+import { WALK } from '../../world/walk';
+import { RAE, RAE_QUIET } from '../../world/rae';
+---
+<div class="rh" data-rh>
+  <div class="rh-card" id="rh-card" hidden>
+    <p class="rh-h">Go anywhere, or change how the page reads.</p>
+    <ul role="list" class="rh-list">
+      <li><button type="button" class="rh-go" data-rh-map>Open the map</button></li>
+      {DOORS.filter((d) => d.id !== 'curious').map((d) => <li><a class="rh-go" href={d.href}>{d.title}</a></li>)}
+      <li><a class="rh-go" href={WALK}>Take the walk from the start</a></li>
+      <li><a class="rh-go rh-start" href={START_URL}>Start a project</a></li>
+    </ul>
+    <div class="rh-read">
+      <p class="rh-read-h" id="rh-size-h">Text size</p>
+      <div class="rh-seg" role="group" aria-labelledby="rh-size-h">
+        <button type="button" data-size="" aria-pressed="true">A<span class="w-visually-hidden"> standard</span></button>
+        <button type="button" data-size="t2" aria-pressed="false" style="font-size:1.1em">A<span class="w-visually-hidden"> larger</span></button>
+        <button type="button" data-size="t3" aria-pressed="false" style="font-size:1.25em">A<span class="w-visually-hidden"> largest</span></button>
+      </div>
+      <button type="button" class="rh-quiet" data-rh-easy aria-pressed="false">Calm mode: nothing moves</button>
+      <button type="button" class="rh-quiet" data-rh-quiet aria-pressed="false">Quiet Rae</button>
+    </div>
+  </div>
+  <button type="button" class="rh-btn" aria-expanded="false" aria-controls="rh-card" data-rh-btn>
+    <img src={`${RAE}peek.webp`} width="76" height="63" alt="" /><span>Help<span class="w-visually-hidden"> from Rae, your guide</span></span>
+  </button>
+</div>
+<script is:inline define:vars={{ RAE_QUIET }}>
+  (function () {
+    var w = document.querySelector('[data-rh]'); if (!w) return;
+    var b = w.querySelector('[data-rh-btn]'), c = w.querySelector('#rh-card'), q = w.querySelector('[data-rh-quiet]');
+    function set(open) { b.setAttribute('aria-expanded', String(open)); c.hidden = !open; if (open) { var f = c.querySelector('.rh-go'); if (f) f.focus(); } }
+    b.addEventListener('click', function () { set(c.hidden); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !c.hidden) { set(false); b.focus(); } });
+    document.addEventListener('click', function (e) { if (!c.hidden && !w.contains(e.target)) set(false); });
+    w.querySelector('[data-rh-map]').addEventListener('click', function () { set(false); if (window.dzOpenMap) window.dzOpenMap(); });
+    function quiet(on) { document.documentElement.classList.toggle('rae-quiet', on); q.setAttribute('aria-pressed', String(on)); q.textContent = on ? 'Bring Rae back' : 'Quiet Rae'; }
+    try { quiet(localStorage.getItem(RAE_QUIET) === '1'); } catch (e) {}
+    q.addEventListener('click', function () { var on = q.getAttribute('aria-pressed') !== 'true'; quiet(on); try { localStorage.setItem(RAE_QUIET, on ? '1' : '0'); } catch (e) {} });
+    // Reading choices share the live site's keys (dz-size, dz-easy), so a visitor's choice follows them across davidzatara.com.
+    var r = document.documentElement, ez = w.querySelector('[data-rh-easy]'), sz = [].slice.call(w.querySelectorAll('[data-size]'));
+    function st(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function sync() { var cur = r.classList.contains('t3') ? 't3' : r.classList.contains('t2') ? 't2' : ''; sz.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.size === cur)); }); ez.setAttribute('aria-pressed', String(r.classList.contains('easy'))); }
+    sz.forEach(function (x) { x.addEventListener('click', function () { r.classList.remove('t2', 't3'); if (x.dataset.size) r.classList.add(x.dataset.size); st('dz-size', x.dataset.size); sync(); window.dispatchEvent(new Event('resize')); }); });
+    ez.addEventListener('click', function () { var on = !r.classList.contains('easy'); r.classList.toggle('easy', on); st('dz-easy', on ? '1' : '0'); sync(); window.dispatchEvent(new Event('dz-calm')); window.dispatchEvent(new Event('resize')); });
+    sync();
+  })();
+</script>

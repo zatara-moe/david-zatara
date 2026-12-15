@@ -7,13 +7,17 @@ import Moments from '../../components/Moments.astro';
 import Dial from '../../components/Dial.astro';
 import Gallery from '../../components/Gallery.astro';
 import Sources from '../../components/Sources.astro';
-import { BRAND, SITE, GROUPS, PROJECTS, STORY, FEATURED, type Project } from '../../data/site';
+import { BRAND, SITE, GROUPS, PROJECTS, STORY, FEATURED, PROJECT_KINDS, type Project } from '../../data/site';
 import { CASE_SEO } from '../../data/seo';
 import { EVIDENCE } from '../../data/evidence';
 import Evidence from '../../components/Evidence.astro';
+import { STORYBOOK, START_URL, PRICES_URL } from '../../world/theme';
+import { hasPageElsewhere } from '../../world/walk';
 const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 export function getStaticPaths() {
-  const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
+  // Featured projects first, then every other project that has no page elsewhere. The free projects in ALSO have their
+  // pages on hopeforamericans.net (public/_redirects sends /work/<slug>/ there), so cards link to their live sites.
+  const SHOWN = [...FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!), ...PROJECTS.filter((p) => !FEATURED.includes(p.slug) && !hasPageElsewhere(p.slug))];
   return SHOWN.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: SHOWN[(i - 1 + SHOWN.length) % SHOWN.length], next: SHOWN[(i + 1) % SHOWN.length] } }));
 }
 interface Props { p: Project; prev: Project; next: Project }
@@ -55,7 +59,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <h2 id="h-short">In short</h2>
         <dl>
           {short.problem && <div><dt>The problem</dt><dd>{short.problem}</dd></div>}
-          {short.built && <div><dt>What he built</dt><dd>{short.built}</dd></div>}
+          {short.built && <div><dt>{STORYBOOK ? 'What I built' : 'What he built'}</dt><dd>{short.built}</dd></div>}
           {short.result && <div><dt>The result</dt><dd>{short.result}</dd></div>}
         </dl>
         <nav class="cs-toc" aria-label="On this page" hidden><b>On this page</b><ul data-toc></ul></nav>
@@ -97,7 +101,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         {(st?.built ?? p.did ?? []).length > 0 && <section class="cs-sec"><h2>What's inside</h2><ol class="steps">{(st?.built ?? p.did ?? []).map((d) => <li class="card"><span>{d}</span></li>)}</ol></section>}
         {st?.decisions && <section class="cs-sec" aria-labelledby="h-dec"><h2 id="h-dec">Design decisions</h2><p>The choices that shaped {p.name}, why each one was made, and what it cost.</p>
           <ol class="decisions">{st.decisions.map(([c, w, t], i) => <li class="card"><small>Decision {i + 1}</small><b>{c}</b><p><span>Why</span>{w}</p><p><span>The trade-off</span>{t}</p></li>)}</ol></section>}
-        {st?.note && <section class="cs-sec"><h2>In his words</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>David, from the page about {p.name} on hopeforamericans.net</cite></blockquote></section>}
+        {st?.note && <section class="cs-sec"><h2>{STORYBOOK ? 'In my words' : 'In his words'}</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>{STORYBOOK ? `From my page about ${p.name} on hopeforamericans.net` : `David, from the page about ${p.name} on hopeforamericans.net`}</cite></blockquote></section>}
         {st?.hood && <section class="cs-sec"><h2>Under the hood</h2><ul class="hood">{st.hood.map((h) => <li><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
         {st?.reviews && <section class="cs-sec" aria-labelledby="h-rev"><h2 id="h-rev">What the client said</h2><ul class="cs-reviews">{st.reviews.map((r) => <li class="card"><span class="upw-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul></section>}
         <section class="cs-sec"><h2>{p.domain ? 'What a visitor walks away with' : 'What the team walks away with'}</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{ev?.walkaway ?? st?.result ?? p.result}</span></div></section>
@@ -110,9 +114,10 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       {!p.client && <div><dt>Cost</dt><dd>Free to use</dd></div>}
     </dl>
     {seo && <section class="cs-sec" aria-labelledby="h-faq"><h2 id="h-faq">Questions about {p.name}</h2><div class="faq">{seo.faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div></section>}
+    {STORYBOOK && <aside class="sb-cta" aria-labelledby="h-cta"><div><h2 id="h-cta">Want something like {p.name}?</h2><p>Tell me what you want people to be able to do. You'll get a written scope and one fixed price before any work starts.</p></div><p class="sb-cta-acts"><a class="wk-btn" href={`${START_URL}?type=${(PROJECT_KINDS[p.slug] || ['site'])[0] === 'app' ? 'apps' : (PROJECT_KINDS[p.slug] || ['site'])[0] === 'auto' ? 'ai' : 'sites'}`}>Start a project</a> <a class="sb-cta-link" href={PRICES_URL}>See prices →</a></p></aside>}
     <section class="block" aria-labelledby="h-more">
       <h2 class="h3" id="h-more">More case studies</h2>
-      <p class="sub">These projects show more of how he works.</p>
+      <p class="sub">{STORYBOOK ? 'More of how I work.' : 'These projects show more of how he works.'}</p>
       <div class="related">{others.map((x) => <a href={`/work/${x.slug}/`}><SiteIcon src={x.icon} size={40} /><span>{x.name}</span></a>)}</div>
     </section>
     <nav class="pager" aria-label="More websites">

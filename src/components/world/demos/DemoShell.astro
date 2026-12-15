@@ -1,0 +1,74 @@
+---
+/* The shell for interactive case-study demonstrations (reusable).
+   A demo is a short sequence of stages. The shell gives every demo the same
+   progress list, Back / Next / Start over controls, focus handling, a live
+   announcement for screen readers and reduced-motion behaviour. The demo itself
+   only provides its stages, as children:
+
+     <DemoShell id="churpie" title="…" stages={[{ id: 'start', label: 'Start a card' }, …]}>
+       <section data-stage="start">…</section>
+       …
+     </DemoShell>
+
+   Demo scripts listen for `demo:stage` on the shell element (detail: { stage, index })
+   and can hold Next with `shell.dataset.hold = 'true'` until the visitor has done the step.
+   Register new demos in src/world/demos.ts so case studies show them. */
+interface Props { id: string; title: string; intro?: string; stages: { id: string; label: string; next?: string }[] }
+const { id, title, intro, stages } = Astro.props;
+---
+<section class="dm" id={`demo-${id}`} aria-labelledby={`dm-h-${id}`} data-demo-shell data-stages={JSON.stringify(stages)}>
+  <header class="dm-head">
+    <p class="w-eyebrow">Try it yourself</p>
+    <h2 id={`dm-h-${id}`}>{title}</h2>
+    {intro && <p class="w-sub">{intro}</p>}
+  </header>
+  <div class="dm-body">
+    <ol class="dm-steps" aria-label="Steps">
+      {stages.map((s, i) => <li data-step={s.id} aria-current={i === 0 ? 'step' : undefined}><span class="dm-n">{i + 1}</span><span class="dm-l">{s.label}</span></li>)}
+    </ol>
+    <div class="dm-stage-wrap">
+      <slot />
+      <div class="dm-controls">
+        <button type="button" class="w-btn w-btn-secondary w-btn-sm" data-dm-back>Back</button>
+        <button type="button" class="w-btn w-btn-primary" data-dm-next>Next</button>
+        <button type="button" class="dm-restart w-link" data-dm-restart hidden>Start over</button>
+        <button type="button" class="dm-skip w-link" data-dm-skip>Skip to the finished card</button>
+      </div>
+      <p class="w-visually-hidden" aria-live="polite" data-dm-live></p>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-demo-shell]').forEach((shell) => {
+    const stages = JSON.parse(shell.dataset.stages!) as { id: string; label: string; next?: string }[];
+    const back = shell.querySelector<HTMLButtonElement>('[data-dm-back]')!;
+    const next = shell.querySelector<HTMLButtonElement>('[data-dm-next]')!;
+    const restart = shell.querySelector<HTMLButtonElement>('[data-dm-restart]')!;
+    const skip = shell.querySelector<HTMLButtonElement>('[data-dm-skip]')!;
+    const live = shell.querySelector<HTMLElement>('[data-dm-live]')!;
+    let i = 0;
+    const go = (n: number, focus = true) => {
+      i = Math.max(0, Math.min(stages.length - 1, n));
+      const s = stages[i];
+      shell.querySelectorAll<HTMLElement>('[data-stage]').forEach((el) => (el.hidden = el.dataset.stage !== s.id));
+      shell.querySelectorAll<HTMLElement>('[data-step]').forEach((el, k) => {
+        el.toggleAttribute('aria-current', k === i); if (k === i) el.setAttribute('aria-current', 'step');
+        el.classList.toggle('is-done', k < i);
+        if (k === i && el.parentElement!.scrollWidth > el.parentElement!.clientWidth) el.parentElement!.scrollTo({ left: el.offsetLeft - 8 });
+      });
+      back.hidden = i === 0; skip.hidden = i >= stages.length - 2;
+      next.hidden = i === stages.length - 1; restart.hidden = i !== stages.length - 1;
+      next.textContent = s.next ?? 'Next';
+      shell.dataset.hold = 'false'; next.disabled = false;
+      live.textContent = `Step ${i + 1} of ${stages.length}: ${s.label}`;
+      shell.dispatchEvent(new CustomEvent('demo:stage', { detail: { stage: s.id, index: i } }));
+      if (focus) shell.querySelector<HTMLElement>(`[data-stage="${s.id}"] h3`)?.focus();
+    };
+    new MutationObserver(() => (next.disabled = shell.dataset.hold === 'true')).observe(shell, { attributes: true, attributeFilter: ['data-hold'] });
+    next.addEventListener('click', () => go(i + 1));
+    back.addEventListener('click', () => go(i - 1));
+    restart.addEventListener('click', () => { shell.dispatchEvent(new CustomEvent('demo:reset')); go(0); });
+    skip.addEventListener('click', () => { shell.dispatchEvent(new CustomEvent('demo:skip')); go(stages.length - 2); });
+    go(0, false);
+  });
+</script>

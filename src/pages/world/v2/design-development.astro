@@ -1,0 +1,63 @@
+---
+/* Second concept: a category as a destination. The Design Studio is the first one.
+   Arrival in the building → its interactive objects → the work made there → how to hire → onward along the path. */
+import World from '../../../layouts/World.astro';
+import Arrival from '../../../components/world/v2/Arrival.astro';
+import Studio from '../../../components/world/v2/Studio.astro';
+import Art from '../../../components/world/v2/Art.astro';
+import Terrace from '../../../components/world/v2/Terrace.astro';
+import Crumbs from '../../../components/world/Crumbs.astro';
+import ProjectCard from '../../../components/world/ProjectCard.astro';
+import { category } from '../../../world/categories';
+import { projectsIn, caseStudyHref } from '../../../world/projects';
+import { SERVICES } from '../../../data/site';
+import { DEMOS } from '../../../world/demos';
+import '../../../styles/world-v2.css';
+const c = category('design-development')!;
+const projects = projectsIn(c.id);
+const services = c.services.map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
+const href = (slug: string) => (DEMOS[slug] ? `/world/v2/work/${slug}/` : caseStudyHref(projects.find((p) => p.slug === slug)!));
+---
+<World v2 title={`${c.name} · David Zatara`} description={c.intro} current="campus">
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/world/art/B02/b02-r1/B02-960.avif 960w, /world/art/B02/b02-r1/B02-1400.avif 1400w, /world/art/B02/b02-r1/B02-1774.avif 1774w" imagesizes="100vw" media="(min-width: 1100px)" />
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/world/art/C02/v04/C02-540.avif 540w, /world/art/C02/v04/C02-820.avif 820w, /world/art/C02/v04/C02-1086.avif 1086w" imagesizes="(min-width: 760px) 760px, 100vw" media="(max-width: 1099.98px)" fetchpriority="high" />
+  <div class="w-wrap"><Crumbs items={[{ name: 'Campus', href: '/world/v2/?d=design-development#campus' }, { name: 'Design Studio' }]} /></div>
+  <Arrival desktop="B02" mobile="C02" quiet={[0.705, 0.2, 0.255]} sky="#FCECD9" overlap={0.1} labelledby="h-studio" vt="v2-destination">
+    <Studio part="overlay" slot="overlay" />
+    <p class="w-eyebrow">The Design Studio</p>
+    <h1 id="h-studio">{c.name}</h1>
+    <p class="w-lede">{c.intro}</p>
+    <div class="v2-acts">
+      <a class="w-btn w-btn-primary" href="#h-demos">Try the studio</a>
+      <a class="w-btn w-btn-secondary" href="/start/">Start a project</a>
+    </div>
+    <Studio part="row" slot="after" />
+  </Arrival>
+
+  <section class="w-sec v2-made" aria-labelledby="h-made">
+    <div class="w-wrap">
+      <p class="w-eyebrow">Made in the studio</p>
+      <h2 id="h-made">Websites and apps I've designed and built</h2>
+      <ul class="v2-shelf">
+        {projects.map((p) => <li><ProjectCard project={p} href={href(p.slug)} quick={false} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="w-sec w-sec-alt v2-hire" aria-labelledby="h-hire">
+    <div class="w-wrap">
+      <p class="w-eyebrow">Work with me</p>
+      <h2 id="h-hire">What I can build for you</h2>
+      <ul class="v2-svc">
+        {services.map((s) => <li><h3>{s.title}</h3><p>{s.line}</p><p class="v2-svc-meta">Usually {s.time} · <a class="w-link" href={`/start/?type=${s.id}`}>Start this project</a></p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <nav class="w-wrap v2-onward" aria-label="Along the path">
+    <a class="v2-onward-card" href="/world/v2/?d=welcome#finder"><span class="v2-onward-dir">Back along the path</span><span class="v2-onward-pic"><Art id="F01" sizes="200px" /></span><b>Welcome Pavilion</b><span>Not sure where to start?</span></a>
+    <a class="v2-onward-map w-btn w-btn-secondary" href="/world/v2/?d=design-development#campus">Back to the campus map</a>
+    <a class="v2-onward-card" href="/world/v2/?d=digital-products#campus"><span class="v2-onward-dir">Next on the path</span><span class="v2-onward-pic"><Art id="P-digital-products" sizes="200px" /></span><b>Exhibition Pavilion</b><span>Digital Products</span></a>
+  </nav>
+  <Terrace />
+</World>

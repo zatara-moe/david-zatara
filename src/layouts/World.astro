@@ -1,13 +1,36 @@
 ---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../world/theme';
 /* Layout for the illustrated world (the new DavidZatara.com experience).
    Kept apart from Base.astro so the live site is untouched while the world is
    being built. Pages under /world/ are noindex until launch. */
 import '../styles/world.css';
-import Mark from '../components/Mark.astro';
-import { SITE } from '../data/site';
-interface Props { title: string; description: string; noindex?: boolean; current?: string }
-const { title, description, noindex = true, current = '' } = Astro.props;
-const nav = [
+import Mark from '../components/world/WorldMark.astro';
+import { SITE, AVAILABILITY } from '../data/site';
+import { STORY_HOME } from '../world/story';
+import CampusMap from '../components/walk/CampusMap.astro';
+import RaeHelper from '../components/walk/RaeHelper.astro';
+import NightFooter from '../components/walk/NightFooter.astro';
+import { LIT_KEY, PLACES } from '../world/walk';
+import SiteHeader from '../components/walk/SiteHeader.astro';
+interface Props { title: string; description: string; noindex?: boolean; current?: string; v2?: boolean; story?: boolean; walk?: boolean }
+const { title, description, noindex = true, current = '', v2 = false, story = false, walk = false } = Astro.props;
+/* The second experience concept (/world/v2/) keeps the same plain navigation, pointed at its own campus. */
+const navV2 = [
+  { href: '/world/v2/', label: 'Home', id: 'home' },
+  { href: '/world/v2/#campus', label: 'Explore the campus', id: 'campus' },
+  { href: '/services/', label: 'Services', id: 'services' },
+  { href: '/work/', label: 'My Work', id: 'work' },
+  { href: '/about/', label: 'About', id: 'about' },
+];
+/* The storybook home uses the live site's real URLs, so it can replace the current theme as is. */
+const navStory = [
+  { href: '/work/', label: 'Work', id: 'work' },
+  { href: walk ? PRICES_URL : '/services/', label: walk ? 'Services and prices' : 'Services', id: 'services' },
+  { href: '/about/', label: 'About', id: 'about' },
+  ...(walk ? [{ href: START_URL, label: 'Contact', id: 'contact' }] : []),
+];
+const home = walk ? HOME : story ? STORY_HOME : v2 ? '/world/v2/' : '/world/';
+const nav = story ? navStory : v2 ? navV2 : [
   { href: '/world/', label: 'Home', id: 'home' },
   { href: '/services/', label: 'Services', id: 'services' },
   { href: '/world/#digital-products', label: 'Products', id: 'products' },
@@ -17,7 +40,7 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang="en" class="world">
+<html lang="en" class={story ? 'world story' : 'world'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -27,14 +50,16 @@ const nav = [
   <meta name="theme-color" content="#F7F1E6" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <slot name="head" />
+  <script is:inline>(function(){try{var r=document.documentElement,s=localStorage.getItem('dz-size');if(s==='t2'||s==='t3')r.classList.add(s);if(localStorage.getItem('dz-easy')==='1')r.classList.add('easy');}catch(e){}})();</script>
 </head>
 <body>
+  {walk ? <SiteHeader current={current} /> : <Fragment>
   <a class="w-skip" href="#main">Skip to content</a>
   <header class="w-head">
     <div class="w-head-in">
-      <a class="w-brand" href="/world/" aria-label={`${SITE.name}, home`}><Mark size={34} /><span>{SITE.name}</span></a>
+      <a class="w-brand" href={home}><Mark size={34} /><span class="w-brand-name">{SITE.name}{walk && AVAILABILITY.open && <small class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</small>}</span></a>
       <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
         <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
       </button>
@@ -42,14 +67,17 @@ const nav = [
         <ul>
           {nav.map((n) => <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>)}
         </ul>
-        <a class="w-btn w-btn-primary w-btn-sm" href="/start/">Start a Project</a>
+        {walk && <button class="w-map-btn w-pill" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>}
+        <a class={walk ? 'wk-btn wk-btn-sm' : story ? 'st-brush st-brush-sm' : 'w-btn w-btn-primary w-btn-sm'} href={walk ? START_URL : '/start/'}>{walk ? 'Start a project' : story ? "Let's work together" : 'Start a Project'}</a>
       </nav>
     </div>
+    {walk && <div class="w-thread" aria-hidden="true"><i data-thread></i></div>}
   </header>
+  </Fragment>}
   <main id="main" tabindex="-1">
     <slot />
   </main>
-  <footer class="w-foot">
+  {walk ? <NightFooter /> : <footer class="w-foot">
     <div class="w-wrap w-foot-in">
       <div class="w-foot-brand"><Mark size={30} /><p><b>{SITE.name}</b><br />Product designer and developer in {SITE.place}.</p></div>
       <nav aria-label="Footer">
@@ -61,10 +89,19 @@ const nav = [
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         </ul>
       </nav>
-      <p class="w-foot-note">Preview of the illustrated DavidZatara.com. Artwork is provisional and still in production.</p>
+      <p class="w-foot-note">{v2 ? 'Concept preview of the illustrated DavidZatara.com. Artwork is temporary and still in production.' : 'Preview of the illustrated DavidZatara.com. Artwork is provisional and still in production.'}</p>
     </div>
-  </footer>
-  <script is:inline>
+  </footer>}
+  {walk && <RaeHelper />}
+  {false && <script is:inline define:vars={{ LIT_KEY, N: PLACES.length }}>
+    // The brass thread under the header fills as the visitor lights places (device only).
+    (function () {
+      var t = document.querySelector('[data-thread]'); if (!t) return;
+      function fill() { var n = 0; try { n = JSON.parse(localStorage.getItem(LIT_KEY) || '[]').length; } catch (e) {} t.style.transform = 'scaleX(' + Math.min(1, n / N) + ')'; }
+      fill(); addEventListener('storage', fill); addEventListener('dz-lit', fill);
+    })();
+  </script>}
+  {!walk && <script is:inline>
     // Mobile menu: a plain disclosure button. Escape closes it and returns focus.
     (function () {
       var b = document.querySelector('[data-menu]'), n = document.getElementById('w-nav'); if (!b || !n) return;
@@ -73,7 +110,7 @@ const nav = [
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
       n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     })();
-  </script>
+  </script>}
   <script is:inline>
     // Quick previews: any [data-qp="id"] opens <dialog id="id">. Clicking the backdrop closes it.
     document.addEventListener('click', function (e) {

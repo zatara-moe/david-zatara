@@ -27,6 +27,7 @@ const vars = [
   `--ar-d:${D.w}/${D.h}`, `--ar-m:${M.w}/${M.h}`, `--hw-m:${(M.h / M.w).toFixed(5)}`,
   `--sc-bg-d:${s.desktop.bg}`, `--sc-bg-m:${s.mobile.bg}`,
   `--qx-d:${s.desktop.quiet.x}`, `--qw-d:${s.desktop.quiet.w}`, `--qh-m:${s.mobile.quiet.h}`, `--sc-band-m:${s.mobile.band ?? 'transparent'}`,
+  ...(['t', 'r', 'b', 'l'] as const).flatMap((k, i) => [`--f${k}-d:${(s.desktop.feather ?? [6, 4, 8, 4])[i]}%`, `--f${k}-m:${(s.mobile.feather ?? [9, 4, 6, 4])[i]}%`]),
 ].join(';');
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 const exit = (l: SceneLayout, a: typeof D) => l.pathExit ? `left:${pct(l.pathExit[0], a.w)};top:${pct(l.pathExit[1], a.h)}` : undefined;

@@ -1,0 +1,202 @@
+---
+/* V3 homepage wireframe. Order (David, 2026-12-14): compact hero, featured real work,
+   How I can help, Not sure where to start?, closing invitation. */
+import Wf from '../../../../components/world/v3/WfLayout.astro';
+import { SERVICES, PROOF, PROJECTS } from '../../../../data/site';
+const svc = (id: string) => SERVICES.find((s) => s.id === id)!;
+const proj = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+const churpie = proj('churpie');
+const sherwood = proj('sherwood-digital');
+
+/* The four primary service groups, in the visitor's words. Lines come from SERVICES where one exists. */
+const HELP = [
+  { id: 'sites', name: 'Websites', art: 'M01 Websites miniature', line: svc('sites').line, time: svc('sites').time, ex: ['Neighbor Radio', '/work/neighbor-radio/'] },
+  { id: 'apps', name: 'Applications', art: 'M02 Applications miniature', line: svc('apps').line, time: svc('apps').time, ex: ['Churpie', '/world/v3/wireframe/work/churpie/'] },
+  { id: 'ai', name: 'Automation', art: 'M03 Automation miniature', line: svc('ai').line, time: svc('ai').time, ex: ['Back-office automation', '/work/integrator/'] },
+  { id: 'directories', name: 'Directories', art: 'M04 Directories miniature', line: 'Searchable listings that help people find local businesses, services and resources. [Draft line for your review]', time: '', ex: ['Shepherd Flagstaff', '/work/shepherd-flagstaff/'] },
+];
+
+/* Finder goals map to a service; the result text comes from SERVICES. */
+const GOALS = [
+  ['sites', 'Get more customers from my website'],
+  ['apps', 'Turn an idea into a working app'],
+  ['ai', 'Stop doing the same task by hand'],
+  ['directories', 'Help people find local resources'],
+  ['access', 'Make my site usable for everyone'],
+  ['speed', 'Fix a slow or broken website'],
+  ['unsure', 'Something else, or I am not sure yet'],
+];
+const RESULTS: Record<string, { title: string; line: string; gets: string[]; time: string; href: string }> = Object.fromEntries(
+  SERVICES.map((s) => [s.id, { title: s.title, line: s.line, gets: s.gets.slice(0, 3), time: s.time, href: `/start/?type=${s.id}` }]),
+);
+RESULTS.directories = { title: 'A directory people can search', line: HELP[3].line, gets: ['Categories and filters that match how people search', 'Listings your team can update', 'Phone-first search and maps'], time: '', href: '/start/?type=sites' };
+RESULTS.unsure = { title: "Let's talk it through", line: 'Tell me what is going on in a few sentences. You get a short written plan and one fixed price before any work starts.', gets: [], time: '', href: '/start/?type=unsure' };
+---
+<Wf title="V3 wireframe: home | David Zatara">
+  <!-- 1. Compact hero -->
+  <section class="wf-hero" aria-labelledby="hero-h">
+    <div class="wf-wrap">
+      <p class="wf-note">1 · Compact hero. Phone and tablet: text first, short art band below. From 1024: side by side, art never behind text.</p>
+      <div class="wf-hero-grid">
+        <div>
+          <h1 id="hero-h">Websites, apps and automation people actually use.</h1>
+          <p class="wf-lede">I'm David Zatara, a product designer and developer in Flagstaff, Arizona. I plan, design and build the whole project, and you own everything when we're done.</p>
+          <div class="wf-actions">
+            <a class="wf-btn wf-btn-primary" href="#work">Explore my work</a>
+            <a class="wf-btn" href="#finder">Not sure where to start?</a>
+          </div>
+          <ul class="wf-proof">
+            {PROOF.slice(0, 3).map(([n, t]) => <li><b>{n}</b> {t}</li>)}
+          </ul>
+        </div>
+        <div class="wf-art wf-hero-art" role="img" aria-label="Placeholder: hero illustration">
+          <span><b>H01 Hero</b>Northern Arizona arrival scene. Phone 16:9 · tablet 21:9 · desktop 4:3 crops.<br />Reuse B01 / C01 until H01 is painted.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Featured work -->
+  <section class="wf-sec" id="work" aria-labelledby="work-h">
+    <div class="wf-wrap">
+      <p class="wf-note">2 · Featured work. Real screenshots, video and demos. No illustrated screens here.</p>
+      <div class="wf-sec-head">
+        <div><p class="wf-eyebrow">Explore my work</p><h2 id="work-h">Things I've designed and built</h2></div>
+        <a class="wf-link" href="/world/v3/wireframe/work/">See all projects →</a>
+      </div>
+      <div class="wf-feat">
+        <article class="wf-proj wf-proj-feature" aria-labelledby="p-churpie">
+          <div class="wf-proj-media">
+            <div class="wf-browser"><img src="/shots/sm/churpie.jpg" width="800" height="500" alt="The churpie home page" loading="lazy" /></div>
+            <div class="wf-phone"><img src="/media/churpie-reel-poster.jpg" alt="A finished churpie reel playing on a phone" loading="lazy" /></div>
+          </div>
+          <div class="wf-proj-body">
+            <h3 id="p-churpie">Churpie</h3>
+            <p class="wf-proj-what">{churpie.short}</p>
+            <dl class="wf-facts">
+              <div><dt>Who it helps</dt><dd>{churpie.who}</dd></div>
+              <div><dt>Why it's useful</dt><dd>{churpie.fix}</dd></div>
+            </dl>
+            <ul class="wf-tags" aria-label="Services"><li>Applications</li><li>Automation</li></ul>
+            <div class="wf-actions">
+              <a class="wf-btn wf-btn-primary" href="/world/v3/wireframe/work/churpie/#demo">Try the demo</a>
+              <a class="wf-btn" href="/world/v3/wireframe/work/churpie/">See the project</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="wf-proj" aria-labelledby="p-sherwood">
+          <div class="wf-proj-media"><div class="wf-browser"><img src="/shots/sm/sherwood-digital.jpg" width="800" height="500" alt="The Sherwood Digital home page" loading="lazy" /></div></div>
+          <div class="wf-proj-body">
+            <h3 id="p-sherwood">Sherwood Digital</h3>
+            <p class="wf-proj-what">{sherwood.summary}</p>
+            <dl class="wf-facts">
+              <div><dt>Who it helps</dt><dd>{sherwood.who}</dd></div>
+              <div><dt>Why it's useful</dt><dd>{sherwood.fix}</dd></div>
+            </dl>
+            <ul class="wf-tags" aria-label="Services"><li>Websites</li></ul>
+            <a class="wf-link" href="/work/sherwood-digital/">See the project →</a>
+          </div>
+        </article>
+
+        <article class="wf-proj" aria-labelledby="p-well">
+          <div class="wf-proj-media"><div class="wf-browser"><div class="wf-art wf-shot-missing" style="aspect-ratio:16/10;border-radius:0;border:0" role="img" aria-label="Placeholder: The Well screenshot"><span><b>Screenshot needed</b>The Well, 1600×1000 home page</span></div></div></div>
+          <div class="wf-proj-body">
+            <h3 id="p-well">The Well <span class="wf-muted">[placeholder]</span></h3>
+            <p class="wf-proj-what">[What it does, in one sentence. Not in the site data yet.]</p>
+            <dl class="wf-facts">
+              <div><dt>Who it helps</dt><dd>[Who uses it]</dd></div>
+              <div><dt>Why it's useful</dt><dd>[The problem it solves]</dd></div>
+            </dl>
+            <ul class="wf-tags" aria-label="Services"><li>[Service]</li></ul>
+            <a class="wf-link" href="/world/v3/wireframe/work/">See the project →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How I can help -->
+  <section class="wf-sec" id="help" aria-labelledby="help-h">
+    <div class="wf-wrap">
+      <p class="wf-note">3 · How I can help. Four labelled services, each with its own architectural miniature. One column on phones, 2×2 from 600, four across from 1280.</p>
+      <div class="wf-sec-head"><div><p class="wf-eyebrow">How I can help</p><h2 id="help-h">What I can build for you</h2></div></div>
+      <ul class="wf-help">
+        {HELP.map((h) => (
+          <li class="wf-svc">
+            <div class="wf-art" role="img" aria-label={`Placeholder: ${h.name} miniature`}><span>{h.art}</span></div>
+            <h3>{h.name}</h3>
+            <p>{h.line}</p>
+            <div class="wf-svc-meta">
+              <span>Example: <a href={h.ex[1]}>{h.ex[0]}</a></span>
+              {h.time && <span class="wf-muted">Usually {h.time}</span>}
+              <a class="wf-link" href={`/services/#${h.id}`} aria-label={`More about ${h.name}`}>Learn more →</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="wf-also">Also: <a href="/services/#access">Accessibility audits</a>, <a href="/services/#design">Product design for your team</a> and <a href="/services/#speed">Fixing a slow or broken site</a>.</p>
+    </div>
+  </section>
+
+  <!-- 4. Not sure where to start? -->
+  <section class="wf-sec" id="finder" aria-labelledby="finder-h">
+    <div class="wf-wrap">
+      <p class="wf-note">4 · Guided finder. One question, big tap targets, answer appears beside (desktop) or below (phone) and is announced.</p>
+      <div class="wf-finder-head">
+        <div><p class="wf-eyebrow">Not sure where to start?</p><h2 id="finder-h">Tell me what you want to get done</h2><p class="wf-lede">Pick the closest one. You'll see what I'd suggest, how long it usually takes and a way to start.</p></div>
+        <div class="wf-art wf-finder-art" role="img" aria-label="Placeholder: Welcome Pavilion miniature"><span><b>M05</b>Welcome Pavilion miniature (optional accent)</span></div>
+      </div>
+      <div class="wf-finder">
+        <fieldset>
+          <legend>What do you want to get done?</legend>
+          {GOALS.map(([id, label], i) => <label class="wf-opt"><input type="radio" name="goal" value={id} checked={i === 0} data-goal />{label}</label>)}
+        </fieldset>
+        <div class="wf-result" aria-live="polite" data-result>
+          {Object.entries(RESULTS).map(([id, r]) => (
+            <div data-r={id} hidden={id !== 'sites'}>
+              <p class="wf-eyebrow">I'd suggest</p>
+              <h3>{r.title}</h3>
+              <p>{r.line}</p>
+              {r.gets.length > 0 && <ul>{r.gets.map((g) => <li>{g}</li>)}</ul>}
+              {r.time && <p class="wf-muted">Usually {r.time}.</p>}
+              <a class="wf-btn wf-btn-primary" href={r.href}>Start with this</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Closing invitation -->
+  <section class="wf-close" aria-labelledby="close-h">
+    <div class="wf-wrap">
+      <p class="wf-note">5 · Closing invitation. Phone/tablet: text on paper, art below fading in from the top. Wide desktop (1280+): text sits in the painting's own quiet sky. No dark overlay.</p>
+      <div class="wf-close-grid">
+        <div class="wf-close-copy">
+          <h2 id="close-h">Let's work together</h2>
+          <p class="wf-lede">Tell me what you want to make or fix. You get a short written plan and one fixed price before any work starts.</p>
+          <div class="wf-actions"><a class="wf-btn wf-btn-primary" href="/start/">Start a project</a><a class="wf-btn" href="/about/">About me</a></div>
+        </div>
+        <div class="wf-art wf-close-art" role="img" aria-label="Placeholder: closing illustration">
+          <span class="q" style="left:2%;top:5%;width:42%;height:62%">Quiet sky: plain wash, no detail (desktop type area)</span>
+          <span style="position:absolute;right:4%;bottom:10%;max-width:48%"><b>Q01 Closing scene</b>Terrace at golden hour, detail kept to the right and bottom. Top 20% fades into paper on phones.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var box = document.querySelector('[data-result]');
+      document.querySelectorAll('[data-goal]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          box.querySelectorAll('[data-r]').forEach(function (d) { d.hidden = d.getAttribute('data-r') !== r.value; });
+          // On phones the answer sits below the options: bring its top into view if it is off screen.
+          var rc = box.getBoundingClientRect();
+          if (rc.top > innerHeight - 80) box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+      });
+    })();
+  </script>
+</Wf>

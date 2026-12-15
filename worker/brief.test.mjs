@@ -1,7 +1,7 @@
 // Tests for POST /api/brief. Run: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { handleBrief, validate } from './index.js';
+import worker, { handleBrief, validate, message } from './index.js';
 
 const good = { type: 'sites', stage: 'new', timing: 'month', budget: '1to5', what: 'A booking page for my practice', goal: 'Patients book without calling', org: 'Lee Physical Therapy', source: 'search', link: 'https://example.com', name: 'Pat Lee', email: 'pat@example.com', dz_extra: '', elapsed: 9000, turnstile: 'tok' };
 const req = (body, init = {}) => new Request('https://davidzatara.com/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), ...init });
@@ -80,3 +80,21 @@ test('found on Upwork: no email is sent, and the visitor is pointed back to Upwo
   assert.equal(f.calls.filter((c) => c.url.includes('resend')).length, 0);
   assert.notEqual(r.status, 200);
 });
+
+const v2 = { v: 2, offer: 'launch', outcome: 'donations', what: 'A page for our food pantry with volunteer signup', feats: { donate: 'now', directory: 'later' }, ready: { copy: 'some', photos: 'yes' }, budget: 'u25', first: 'Sign up to volunteer', date: '2027-03-01', deadline: 'fixed', kind: 'nonprofit', name: 'Pat Lee', email: 'pat@example.com', org: 'Westside Pantry', source: 'search', link: '', dz_extra: '', elapsed: 9000, turnstile: 'tok' };
+test('v2: a low-budget nonprofit brief validates, keeps launch and later apart, and drafts a proposal without prices', () => {
+  const r = validate(v2); assert.ok(r.brief, r.error);
+  assert.deepEqual(r.brief.now, ['donate']); assert.deepEqual(r.brief.later, ['directory']); assert.equal(r.brief.type, 'sites');
+  const m = message(r.brief);
+  assert.match(m.text, /Needed at launch: Donations or volunteer signup/); assert.match(m.text, /Ideas for later: Searchable directory/);
+  assert.match(m.text, /Price: \[David\]/); assert.match(m.text, /first phase/); assert.match(m.subject, /Under \$2,500/);
+  assert.match(m.text, /triggers no payment/);
+});
+test('v2: unknown offer, outcome, feature or date is rejected', () => {
+  assert.match(validate({ ...v2, offer: 'x' }).error, /start/);
+  assert.match(validate({ ...v2, outcome: 'x' }).error, /help you do/);
+  assert.match(validate({ ...v2, feats: { hack: 'now' } }).error, /features/);
+  assert.match(validate({ ...v2, feats: { donate: 'maybe' } }).error, /features/);
+  assert.match(validate({ ...v2, date: 'tomorrow' }).error, /date/);
+});
+test('v2: help me choose maps to unsure', () => { assert.equal(validate({ ...v2, offer: 'help' }).brief.type, 'unsure'); });

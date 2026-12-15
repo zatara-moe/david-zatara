@@ -69,6 +69,21 @@ export const ART: Record<string, Art> = {
     screens: [{ id: 'screen', device: 'tablet', x: 109, y: 112, w: 1200, h: 900, radius: 22, ratioOk: true }] },
   E03: { id: 'E03', title: 'Phone component', version: 'v1', stage: 'technical', w: 1178, h: 2328, widths: [260, 520], paper: 'transparent', layer: 'frame-above-content',
     screens: [{ id: 'screen', device: 'phone', x: 139, y: 244, w: 900, h: 1950, radius: 84, ratioOk: true }] },
+
+  /* ---- Temporary concept artwork for the second experience concept (/world/v2/).
+     Cut from the A01–A03 art-direction boards by scripts/world-art.mjs; the boards themselves are untouched.
+     None of these is production art: A01 contains people and has no quiet areas, and the crops are low resolution. */
+  A01: { id: 'A01', title: 'Master world (stand-in for the campus directory base plate)', version: 'ref', stage: 'draft', w: 1774, h: 887, widths: [900, 1400, 1774], paper: '#f6e7cf',
+    notes: 'Reference board used as a temporary campus map. Production needs the base plate plus separate building layers (see the concept doc).' },
+  T09: { id: 'T09', title: 'Twilight terrace (stand-in: A03 dusk lighting study)', version: 'a03-dusk', stage: 'draft', w: 881, h: 437, widths: [887], paper: '#6d6aa8' },
+  F01: { id: 'F01', title: 'Welcome pavilion (stand-in: A01 crop)', version: 'a01-crop', stage: 'draft', w: 480, h: 400, widths: [480], paper: '#f6e7cf' },
+  'P-design-development': { id: 'P-design-development', title: 'Building postcard, design-development (stand-in: A02 crop)', version: 'a02', stage: 'draft', w: 752, h: 325, widths: [480, 760], paper: '#f6e7cf' },
+  'P-digital-products': { id: 'P-digital-products', title: 'Building postcard, digital-products (stand-in: A02 crop)', version: 'a02', stage: 'draft', w: 752, h: 325, widths: [480, 760], paper: '#f6e7cf' },
+  'P-directories': { id: 'P-directories', title: 'Building postcard, directories (stand-in: A02 crop)', version: 'a02', stage: 'draft', w: 752, h: 312, widths: [480, 760], paper: '#f6e7cf' },
+  'P-education': { id: 'P-education', title: 'Building postcard, education (stand-in: A02 crop)', version: 'a02', stage: 'draft', w: 752, h: 312, widths: [480, 760], paper: '#f6e7cf' },
+  'P-faith-community': { id: 'P-faith-community', title: 'Building postcard, faith-community (stand-in: A02 crop)', version: 'a02', stage: 'draft', w: 752, h: 316, widths: [480, 760], paper: '#f6e7cf' },
+  'P-publishing-wellbeing': { id: 'P-publishing-wellbeing', title: 'Building postcard, publishing-wellbeing (stand-in: A02 crop)', version: 'a02', stage: 'draft', w: 752, h: 316, widths: [480, 760], paper: '#f6e7cf' },
+  'P-business-automation': { id: 'P-business-automation', title: 'Building postcard, business-automation (stand-in: A01 crop)', version: 'a01', stage: 'draft', w: 504, h: 240, widths: [480], paper: '#f6e7cf' },
 };
 
 export const artSrc = (a: Art, w: number, ext: 'avif' | 'webp') => `/world/art/${a.id}/${a.version}/${a.id}-${w}.${ext}`;

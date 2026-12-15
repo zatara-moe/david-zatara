@@ -27,8 +27,11 @@ export type SceneLayout = {
   screens?: Record<string, 'desktop' | 'desktop-2' | 'phone'>;
   /** background behind the art when the layout is wider or taller than the artwork */
   bg: string;
-  /** portrait only: the band behind the text above the art; it should end in the colour at the art's top edge */
+  /** portrait only: the band behind the text above the art */
   band?: string;
+  /** how far each edge of the artwork fades into the page paper, in % of the artwork (top, right, bottom, left).
+      Wider on the quiet side, where the painted paper meets the page paper. */
+  feather?: [t: number, r: number, b: number, l: number];
 };
 
 export type Scene = {
@@ -60,7 +63,7 @@ export const SCENES: Scene[] = [
       { label: 'Start a project', href: '/start/', kind: 'secondary' },
     ],
     desktop: {
-      art: 'B01', bg: '#fbebd5',
+      art: 'B01', bg: '#F7F1E6', feather: [7, 4, 9, 14],
       quiet: { x: 0.045, y: 0.16, w: 0.285, h: 0.62 }, align: 'start',
       pathExit: [1090, 887],
       // traced from B01 v2: the walkway from the bottom edge up to the dome steps
@@ -68,7 +71,7 @@ export const SCENES: Scene[] = [
       glows: [[742, 682], [961, 590], [1121, 650]],
     },
     mobile: {
-      art: 'C01', bg: '#fbebd5', band: 'linear-gradient(#F7F1E6, #fbebd5)',
+      art: 'C01', bg: '#F7F1E6', feather: [10, 4, 8, 4], band: '#F7F1E6',
       quiet: { x: 0, y: 0, w: 1, h: 0.04 },
       pathExit: [500, 1448],
     },
@@ -81,13 +84,13 @@ export const SCENES: Scene[] = [
     actions: [{ label: 'Explore design and development', href: '/world/design-development/', kind: 'primary' }],
     category: 'design-development',
     desktop: {
-      art: 'B02', bg: '#fcebd5',
+      art: 'B02', bg: '#F7F1E6', feather: [7, 16, 9, 4],
       quiet: { x: 0.705, y: 0.2, w: 0.255, h: 0.6 }, align: 'start',
       pathExit: [930, 887],
       screens: { monitor: 'desktop', tablet: 'desktop-2', phone: 'phone' },
     },
     mobile: {
-      art: 'C02', bg: '#fbebd5', band: 'linear-gradient(#fbebd5, #fcecd9)',
+      art: 'C02', bg: '#F7F1E6', feather: [12, 4, 8, 4], band: '#F7F1E6',
       quiet: { x: 0, y: 0, w: 1, h: 0.14 },
       pathExit: [560, 1448],
       screens: { monitor: 'desktop', phone: 'phone' },

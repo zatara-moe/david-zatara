@@ -43,3 +43,12 @@
 /how-he-works/ /about/#method 301
 /press /about/#press 301
 /press/ /about/#press 301
+# Storybook previews, now at the real addresses (launch, Dec 2026).
+/world/walk/services/ /services/ 301
+/world/walk/services /services/ 301
+/world/walk/start/ /start/ 301
+/world/walk/start /start/ 301
+/world/walk/websites/ /work/ 301
+/world/walk/websites /work/ 301
+/world/walk/ / 301
+/world/walk / 301

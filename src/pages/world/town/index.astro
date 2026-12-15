@@ -1,0 +1,11 @@
+---
+/* Picture-book town home (pilot preview, noindex). When it is approved, src/pages/index.astro renders <TownHome /> inside
+   <World story noindex={false}> and STORY_HOME in src/world/story.ts becomes '/'. No other link changes. */
+import World from '../../../layouts/World.astro';
+import '../../../styles/story.css';
+import '../../../styles/town.css';
+import TownHome from '../../../components/town/TownHome.astro';
+---
+<World title="David Zatara · Websites, apps and automation (town preview)" description="Preview of the storybook home page." story>
+  <TownHome />
+</World>

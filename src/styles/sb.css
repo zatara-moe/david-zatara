@@ -1,0 +1,69 @@
+/* Storybook skin for the Base.astro pages (html.sb): the live site's token set re-pointed at the storybook brand —
+   white page, indigo ink, brass and honey accents, Fraunces headings, Source Sans 3 text — and its shared components
+   (cards, buttons, kickers, ledes, links) dressed like the walk. Content and structure stay as they are. */
+html.sb, html.sb[data-theme] {
+  --line-strong: #E6D3A8;
+  --bg: #FFFFFF; --card: #FFFDF8; --soft: #FFF9EC; --grid: #EFE4CC; --line: #EFE4CC; --edge: #C9B48A;
+  --ink: #203052; --ink-2: #3B4867; --ink-3: #4A5570;
+  --cobalt: #203052; --cobalt-2: #2A3D66; --on-cobalt: #FFFDF8; --link: #6A4D16; --tint: #D5A34B1f;
+  --hi: #D5A34B; --hi-text: #6A4D16; --hi-ink: #203052; --hi-soft: #FFF6E3; --gold-ink: #6A4D16;
+  --sky: #FFF9EC; --lav: #FFF6E3; --panel: #203052;
+  --p1: #FFF6E3; --p2: #F1DDB0; --p3: #D5A34B; --p4: #6A4D16;
+  --shadow: 0 1px 2px rgba(32,48,82,.05), 0 8px 22px rgba(32,48,82,.07); --shadow-h: 0 2px 6px rgba(32,48,82,.08), 0 16px 34px rgba(32,48,82,.12);
+  --f: 'Source Sans 3', system-ui, sans-serif; --d: 'Fraunces', Georgia, serif; --m: var(--f);
+  --rc: 14px; --rb: 12px;
+  background: #FFFFFF; font-size: 100%;
+}
+html.sb.t2 { font-size: 112.5%; } html.sb.t3 { font-size: 125%; }
+html.sb body { background: #FFFFFF; color: var(--ink); font-family: var(--f); font-size: 1.0625rem; }
+html.sb body::before { background: #FFFFFF; }
+html.sb main h1, html.sb main h2, html.sb main h3, html.sb main h4 { font-family: var(--d); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+html.sb main h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.08; }
+html.sb main h2 { line-height: 1.15; }
+html.sb .kick { text-transform: none; letter-spacing: .01em; font-size: .95rem; color: #6A4D16; }
+html.sb .kick::before { background: #D5A34B; width: 18px; }
+html.sb .lede { color: var(--ink-2); }
+/* links: brass, bold, no underline, honey wash on hover */
+html.sb main a:where(:not([class])) { color: #6A4D16; font-weight: 700; text-decoration: none; background: linear-gradient(transparent 60%, rgba(255,200,97,.45) 60%) no-repeat 0 0 / 0% 100%; transition: background-size .3s; }
+html.sb main a:where(:not([class])):hover { background-size: 100% 100%; }
+/* buttons: ink pill with the flame for the primary, cream pill for the rest */
+html.sb .btn { display: inline-flex; align-items: center; gap: .5em; min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px; background: #203052; color: #FFFDF8; border: 0; font: 700 1rem/1 var(--f); box-shadow: 0 6px 16px rgba(32,48,82,.16); }
+html.sb .btn:hover { background: #2A3D66; box-shadow: 0 0 0 4px rgba(213,163,75,.22); transform: none; }
+html.sb .btn.line, html.sb .btn.ghost, html.sb .as-btn { background: #FFFDF8; color: #203052; border: 1.5px solid #DCC89E; box-shadow: none; }
+html.sb .btn.line:hover, html.sb .as-btn:hover { border-color: #D5A34B; background: #FFF8EA; }
+html.sb .go { color: #6A4D16; font-weight: 700; }
+/* cards */
+html.sb .card { background: #FFFDF8; border: 1px solid #E6D3A8; border-radius: 14px; box-shadow: none; }
+html.sb a.card:hover, html.sb .card:hover { border-color: #D5A34B; box-shadow: 0 0 0 3px rgba(213,163,75,.12), 0 8px 20px rgba(32,48,82,.06); transform: none; }
+html.sb .bubble { background: #FFF9EC; border: 1px solid #EBD6A8; color: var(--ink); }
+html.sb .faq details { border-color: #EFE4CC; }
+html.sb .faq summary { font-family: var(--f); font-weight: 700; color: var(--ink); }
+html.sb .facts dt, html.sb .cs-short dt { color: #6A4D16; text-transform: none; letter-spacing: .01em; }
+html.sb .cs-short { background: #FFF9EC; border-color: #EBD6A8; }
+html.sb mark { background: linear-gradient(transparent 70%, #FFD98A 70% 92%, transparent 92%); }
+html.sb :focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+html.sb main { padding-bottom: 40px; }
+html.sb .wrap { max-width: 80rem; padding-left: clamp(18px, 4vw, 48px); padding-right: clamp(18px, 4vw, 48px); }
+html.sb .wk-out, html.sb .wk-card-go a { text-decoration: none; }
+html.sb main a, html.sb main p a, html.sb .ev-num { text-decoration: none !important; }
+
+/* case study polish (portfolio review, 2026-12-15) */
+html.sb .hook, html.sb .hook.big { font-family: var(--d); font-weight: 600; letter-spacing: -.01em; color: #203052; }
+html.sb .crumbs a { color: #6A4D16; font-weight: 700; }
+html.sb .hood li span { color: #EFE7D6; }
+html.sb .hood li svg { background: rgba(255,200,97,.14); color: #FFC861; }
+html.sb .related a { background: #FFFDF8; border-color: #E6D3A8; color: #203052; font-family: var(--d); font-weight: 600; }
+html.sb .related a:hover { border-color: #D5A34B; }
+html.sb .pager a { background: #FFFDF8; border: 1px solid #E6D3A8; box-shadow: none; }
+html.sb .pager a b { font-family: var(--d); font-weight: 600; color: #203052; }
+.sb-cta { margin: 56px 0 0; padding: 30px clamp(20px, 4vw, 44px); border-radius: 18px; background: #203052; color: #EFE7D6; display: grid; gap: 14px 32px; align-items: center; }
+@media (min-width: 860px) { .sb-cta { grid-template-columns: minmax(0, 1fr) auto; } }
+html.sb .sb-cta h2 { color: #FFFDF8; margin: 0 0 6px; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.sb-cta p { margin: 0; line-height: 1.55; max-width: 56ch; }
+.sb-cta .sb-cta-acts { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+html.sb .sb-cta .wk-btn { background: #FFC861; color: #203052 !important; box-shadow: none; }
+html.sb .sb-cta .wk-btn::before { background: #203052; box-shadow: none; }
+html.sb .sb-cta .sb-cta-link { color: #FFC861; font-weight: 700; text-decoration: none; }
+.sb-404 { display: grid; gap: 20px 40px; align-items: center; }
+@media (min-width: 860px) { .sb-404 { grid-template-columns: minmax(0, 1fr) 260px; } }
+.sb-404 img { width: min(240px, 60vw); height: auto; }

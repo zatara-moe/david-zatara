@@ -1,14 +1,17 @@
 ---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../world/theme';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { STORYBOOK } from '../world/theme';
+import { RAE } from '../world/rae';
 ---
 <Base title="Page not found · David Zatara" description="This page moved or no longer exists." noindex>
   <div class="wrap">
-    <section class="page-head" style="padding-block:72px 40px">
+    <section class={STORYBOOK ? 'page-head sb-404' : 'page-head'} style="padding-block:72px 40px"><div>
       <p class="kick">Page not found</p>
       <h1>This page moved or no longer exists</h1>
       <p class="lede">Try one of these instead.</p>
-      <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn" href="/">Home <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">Work</a><a class="btn line" href="/about/">About</a><a class="btn line" href="/tools/">Free site check</a></div>
-    </section>
+      <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn" href={HOME}>Home <Icon name="arrow" stroke={2} /></a><a class="btn line" href="/work/">Work</a><a class="btn line" href="/about/">About</a><a class="btn line" href="/tools/">Free site check</a>{STORYBOOK && <button type="button" class="btn line" data-map-open aria-haspopup="dialog">Open the map</button>}</div>
+    </div>{STORYBOOK && <img src={`${RAE}map.webp`} alt="Rae the fox holding a map" width="240" height="307" />}</section>
   </div>
 </Base>

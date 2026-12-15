@@ -1,0 +1,199 @@
+---
+/* The interactive campus directory.
+   - Each building has a code-rendered label pin (a real <button>). Pins are in path order, so Tab follows the path.
+   - Pointer users can also hover or click the building itself (an SVG outline that mirrors the pin).
+   - Choosing a building selects it: its outline glows, the painted path lights up to it, and a panel
+     beside it says what happens there, with a way in.
+   - Below the map, the same destinations as a plain row of buttons, for direct access.
+   - Phones get the map at a readable height that pans sideways; choosing a building scrolls it into view.
+   The selection is kept in the URL (?d=…) so Back returns to the same building. */
+import Art from './Art.astro';
+import { DESTINATIONS, MAP, points, pinStyle } from '../../../world/campus';
+import { category } from '../../../world/categories';
+import { projectsIn } from '../../../world/projects';
+const built = new Set(['design-development']);
+const dests = [...DESTINATIONS].sort((a, b) => a.order - b.order);
+const info = dests.map((d) => {
+  const c = d.category ? category(d.category) : undefined;
+  const work = d.category ? projectsIn(d.category).slice(0, 3).map((p) => p.name) : [];
+  const href = d.feature === 'finder' ? '#finder' : d.category && built.has(d.category) ? `/world/v2/${d.category}/` : undefined;
+  const cta = d.feature === 'finder' ? 'Find the right service' : href ? `Enter the ${d.building}` : undefined;
+  return { d, c, work, href, cta, postcard: d.category ? `P-${d.category}` : 'F01' };
+});
+---
+<section class="v2-campus" id="campus" aria-labelledby="h-campus" data-campus>
+  <div class="w-wrap v2-campus-head">
+    <p class="w-eyebrow">Explore the campus</p>
+    <h2 id="h-campus">Find what you need on the campus</h2>
+    <p class="w-sub">Each building is one kind of work. Choose one to see what happens inside, or pick from the list below the map.</p>
+  </div>
+
+  <div class="v2-map" data-map tabindex="-1">
+    <div class="v2-map-in" style={`aspect-ratio:${MAP.w}/${MAP.h}`} data-map-in data-w={MAP.w}>
+      <Art id={MAP.art} sizes="(min-width: 1100px) min(100vw, 1774px), 1000px" class="v2-map-img" />
+      <svg class="v2-map-fx" viewBox={`0 0 ${MAP.w} ${MAP.h}`} preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="v2-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter>
+          <filter id="v2-feather" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10" /></filter>
+          <mask id="v2-spot" maskUnits="userSpaceOnUse" x="0" y="0" width={MAP.w} height={MAP.h}>
+            <rect width={MAP.w} height={MAP.h} fill="white" />
+            <polygon points="" fill="black" filter="url(#v2-feather)" data-spot />
+          </mask>
+        </defs>
+        <rect class="v2-map-dim" width={MAP.w} height={MAP.h} mask="url(#v2-spot)" />
+        <path class="v2-map-path" d={MAP.path} pathLength="1" />
+        {dests.map((d) => <polygon class="v2-bldg" data-dest={d.id} points={points(d)} />)}
+      </svg>
+      <ol class="v2-pins" aria-label="Campus buildings">
+        {info.map(({ d, c }) => (
+          <li style={pinStyle(d)} class="v2-pin-li">
+            <button class="v2-pin" type="button" data-dest={d.id} aria-pressed="false" aria-controls="v2-panel" aria-describedby={`v2-pd-${d.id}`}>
+              <span class="v2-pin-dot" aria-hidden="true"></span>
+              <span class="v2-pin-label">{c ? c.name : d.building}</span>
+            </button>
+            <span class="v2-pin-desc" id={`v2-pd-${d.id}`} hidden>{d.building}. {d.line}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="v2-map-hint" data-hint aria-hidden="true">Choose a building to look inside</p>
+
+      <div class="v2-panel" id="v2-panel" data-panel hidden>
+        {info.map(({ d, c, work, href, cta, postcard }) => (
+          <article class="v2-card" data-card={d.id} hidden aria-labelledby={`v2-ct-${d.id}`}>
+            <div class="v2-card-pic" data-vt-pic><Art id={postcard} sizes="320px" /></div>
+            <div class="v2-card-body">
+              <p class="v2-card-bldg">{d.building}</p>
+              <h3 id={`v2-ct-${d.id}`}>{c ? c.name : 'Not sure where to start?'}</h3>
+              <p>{d.line}</p>
+              {work.length > 0 && <p class="v2-card-work"><span>Work here includes</span> {work.join(', ')}</p>}
+              <div class="v2-card-acts">
+                {href ? <a class="w-btn w-btn-primary w-btn-sm" href={href} data-enter>{cta}</a>
+                      : <span class="v2-card-soon">This building opens in a later build</span>}
+                <button class="v2-card-close" type="button" data-close aria-label="Close">×</button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="w-wrap">
+    <nav class="v2-dest-row" aria-label="Campus destinations, as a list">
+      <ul>
+        {info.map(({ d, c }) => (
+          <li><button type="button" class="v2-chip" data-dest={d.id} aria-pressed="false" aria-controls="v2-panel">{c ? c.name : d.building}</button></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-campus]');
+  if (root) {
+    const mapIn = root.querySelector<HTMLElement>('[data-map-in]')!;
+    const map = root.querySelector<HTMLElement>('[data-map]')!;
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const hint = root.querySelector<HTMLElement>('[data-hint]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
+    let current: string | null = null;
+
+    const hover = (id: string | null) => {
+      all('.v2-bldg').forEach((p) => p.classList.toggle('is-hover', p.dataset.dest === id));
+      all('.v2-pin').forEach((p) => p.classList.toggle('is-hover', p.dataset.dest === id));
+    };
+
+    const place = (id: string) => {
+      // Put the panel next to the building without covering it: below it when there's room, else above, else beside.
+      if (matchMedia('(max-width: 899.98px)').matches) { panel.style.left = panel.style.top = ''; return; }
+      const poly = root.querySelector<SVGPolygonElement>(`.v2-bldg[data-dest="${id}"]`)!;
+      const W = mapIn.clientWidth, H = mapIn.clientHeight, k = W / +mapIn.dataset.w!;
+      const pts = poly.getAttribute('points')!.split(' ').map((p) => p.split(',').map(Number));
+      const xs = pts.map((p) => p[0] * k), ys = pts.map((p) => p[1] * k);
+      const b = { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), btm: Math.max(...ys) };
+      const pw = panel.offsetWidth, ph = panel.offsetHeight, gap = 14;
+      let left = (b.l + b.r) / 2 - pw / 2, top: number;
+      if (b.btm + gap + ph <= H - 8) top = b.btm + gap;
+      else if (b.t - gap - ph >= 8) top = b.t - gap - ph;
+      else { top = Math.max(8, Math.min(H - ph - 8, b.t)); left = b.l > W - b.r ? b.l - pw - gap : b.r + gap; }
+      left = Math.max(12, Math.min(W - pw - 12, left));
+      panel.style.left = `${left}px`; panel.style.top = `${top}px`;
+    };
+
+    const select = (id: string | null, opts: { focusPanel?: boolean; scroll?: boolean; push?: boolean } = {}) => {
+      current = id;
+      mapIn.dataset.selected = id ?? '';
+      const poly = root.querySelector<SVGPolygonElement>(`.v2-bldg[data-dest="${id}"]`);
+      root.querySelector('[data-spot]')!.setAttribute('points', poly ? poly.getAttribute('points')! : '');
+      all('[data-dest]').forEach((el) => {
+        if (el.matches('button')) el.setAttribute('aria-pressed', String(el.dataset.dest === id));
+        el.classList.toggle('is-selected', el.dataset.dest === id);
+      });
+      all('[data-card]').forEach((c) => (c.hidden = c.dataset.card !== id));
+      panel.hidden = !id;
+      if (hint) hint.hidden = !!id;
+      if (id) {
+        place(id);
+        if (opts.scroll && map.scrollWidth > map.clientWidth) {
+          const pin = root.querySelector<HTMLElement>(`.v2-pin[data-dest="${id}"]`)!.parentElement!;
+          map.scrollTo({ left: pin.offsetLeft - map.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+        }
+        if (opts.focusPanel) root.querySelector<HTMLElement>(`[data-card="${id}"] h3`)?.setAttribute('tabindex', '-1');
+      }
+      if (opts.push !== false) {
+        const u = new URL(location.href);
+        if (id) u.searchParams.set('d', id); else u.searchParams.delete('d');
+        history.replaceState(history.state, '', u);
+      }
+    };
+
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-close]')) {
+        const id = current; select(null);
+        root.querySelector<HTMLElement>(`.v2-pin[data-dest="${id}"]`)?.focus();
+        return;
+      }
+      const enter = t.closest<HTMLAnchorElement>('[data-enter]');
+      if (enter) {
+        // Shared-element transition: the postcard becomes the next page's arrival art.
+        const pic = enter.closest('[data-card]')?.querySelector<HTMLElement>('[data-vt-pic]');
+        if (pic && !reduce) pic.style.viewTransitionName = 'v2-destination';
+        return;
+      }
+      const d = t.closest<HTMLElement>('[data-dest]');
+      if (d && !t.closest('[data-card]')) {
+        const id = d.dataset.dest!;
+        select(current === id && d.matches('.v2-pin, .v2-bldg') ? null : id, { scroll: !d.matches('.v2-pin') });
+      }
+    });
+    root.addEventListener('pointerover', (e) => {
+      const d = (e.target as HTMLElement).closest<HTMLElement>('.v2-bldg, .v2-pin');
+      hover(d ? d.dataset.dest! : null);
+    });
+    root.addEventListener('pointerleave', () => hover(null));
+    root.addEventListener('focusin', (e) => {
+      const d = (e.target as HTMLElement).closest<HTMLElement>('.v2-pin');
+      hover(d ? d.dataset.dest! : null);
+      if (d && map.scrollWidth > map.clientWidth) {
+        const li = d.parentElement!;
+        const l = li.offsetLeft - map.scrollLeft;
+        if (l < 40 || l > map.clientWidth - 40) map.scrollTo({ left: li.offsetLeft - map.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && current) {
+        const id = current; select(null);
+        root.querySelector<HTMLElement>(`.v2-pin[data-dest="${id}"]`)?.focus();
+      }
+    });
+    addEventListener('resize', () => current && place(current));
+
+    // Start where the visitor left off, and centre the phone map on the entrance.
+    const start = new URL(location.href).searchParams.get('d');
+    if (map.scrollWidth > map.clientWidth) map.scrollLeft = (map.scrollWidth - map.clientWidth) * 0.3;
+    if (start && root.querySelector(`[data-card="${start}"]`)) select(start, { scroll: true, push: false });
+  }
+</script>

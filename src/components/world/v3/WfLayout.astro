@@ -1,0 +1,72 @@
+---
+/* V3 wireframe shell (/world/v3/wireframe/). Mid-fidelity, mobile-first wireframes for review.
+   Real typography, logo, palette and product screenshots; every illustration is a labelled
+   placeholder that names the artwork it needs. Separate from V1 (/world/) and V2 (/world/v2/). */
+import '../../../styles/wireframe-v3.css';
+import Mark from '../WorldMark.astro';
+import { SITE } from '../../../data/site';
+interface Props { title: string; current?: string }
+const { title, current = '' } = Astro.props;
+const nav = [
+  { href: '/world/v3/wireframe/work/', label: 'Explore my work', id: 'work' },
+  { href: '/world/v3/wireframe/#help', label: 'How I can help', id: 'help' },
+  { href: '/about/', label: 'About', id: 'about' },
+];
+---
+<!doctype html>
+<html lang="en" class="wf">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F7F1E6" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+  <a class="wf-skip" href="#main">Skip to content</a>
+  <header class="wf-head">
+    <p class="wf-banner">V3 wireframe for review. Illustrations are placeholders; screenshots are real.</p>
+    <div class="wf-head-in">
+      <a class="wf-brand" href="/world/v3/wireframe/" aria-label={`${SITE.name}, home`}><Mark size={32} /><span>{SITE.name}</span></a>
+      <button class="wf-menu-btn" type="button" aria-expanded="false" aria-controls="wf-nav" data-menu>Menu</button>
+      <nav class="wf-nav" id="wf-nav" aria-label="Main">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+        <a class="wf-btn wf-btn-primary wf-btn-sm" href="/start/">Let's work together</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="wf-foot">
+    <div class="wf-wrap wf-foot-in">
+      <div class="wf-foot-brand"><Mark size={28} /><p><b>{SITE.name}</b><br />Product designer and developer in {SITE.place}.</p></div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/world/v3/wireframe/work/">Explore my work</a></li>
+          <li><a href="/world/v3/wireframe/#help">How I can help</a></li>
+          <li><a href="/world/v3/wireframe/#finder">Not sure where to start?</a></li>
+          <li><a href="/start/">Let's work together</a></li>
+          <li><a href="/world/v2/#campus">Explore the campus&nbsp;<span class="wf-muted">(optional illustrated map)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <p class="wf-width" aria-hidden="true"><span data-w></span></p>
+  <script is:inline>
+    (function () {
+      var b = document.querySelector('[data-menu]');
+      function set(o) { b.setAttribute('aria-expanded', String(o)); document.documentElement.classList.toggle('wf-menu-open', o); }
+      b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+      var w = document.querySelector('[data-w]');
+      function show() { var x = document.documentElement.clientWidth; w.textContent = x + 'px · ' + (x < 600 ? 'phone' : x < 1024 ? 'tablet' : 'desktop') + ' layout'; }
+      show(); addEventListener('resize', show);
+      if (/[?&]shot/.test(location.search)) document.documentElement.classList.add('wf-shot');
+    })();
+  </script>
+</body>
+</html>

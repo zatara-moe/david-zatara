@@ -1,0 +1,119 @@
+/* Storybook home. The UI is made of the world's materials: teal signs, oak plaques (N4), an indigo brush wash (N6)
+   and deckle-edged paper (N5). Desktop scenes from 1000px; below that the phone paintings, up to 640px wide,
+   on the same plaster tone so there is never a blank band. */
+.story body { background: #F3E4CC; }
+.st { --ink: #203052; --ivory: #FBF4E4; overflow-x: clip; }
+.st-scene { position: relative; overflow: hidden; container-type: inline-size; }
+.st-scene > picture { position: absolute; inset: 0; } .st-paint { position: absolute; }
+.st-paint { display: block; max-width: none; -webkit-user-drag: none; }
+.st-scene > :not(picture) { position: absolute; }
+.st-d { display: none; }
+.st-m { max-width: 640px; margin: 0 auto; }
+@media (min-width: 1000px) { .st-d { display: block; max-width: 1536px; margin: 0 auto; } .st-m { display: none; } }
+
+/* chapters overlap a little and tear along a deckle edge, like stacked pages */
+.st-ch { position: relative; }
+.st-ch:not(:last-child) { -webkit-mask: url(/world/art/STORY/deckle-bottom.svg) bottom / 100% 34px no-repeat, linear-gradient(#000, #000) top / 100% calc(100% - 33px) no-repeat;
+  mask: url(/world/art/STORY/deckle-bottom.svg) bottom / 100% 34px no-repeat, linear-gradient(#000, #000) top / 100% calc(100% - 33px) no-repeat; margin-bottom: -18px; }
+.st-arrival { z-index: 5; } .st-welcome { z-index: 4; } .st-hall { z-index: 3; } .st-workshop { z-index: 2; } .st-terrace { z-index: 1; }
+
+/* type */
+.st-eyebrow { margin: 0 0 .5rem; font: 700 .8rem/1.2 'Source Sans 3', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #7A5A1E; }
+.st h1, .st .st-h1 { margin: 0 0 .8rem; font: 600 clamp(2rem, 4.4cqw, 3.6rem)/1.04 'Fraunces', Georgia, serif; letter-spacing: -.015em; color: var(--ink); }
+.st h2, .st .st-h2 { margin: 0 0 .6rem; font: 600 clamp(1.6rem, 3cqw, 2.5rem)/1.08 'Fraunces', Georgia, serif; color: var(--ink); }
+.st-lede { margin: 0 0 1.2rem; font-size: clamp(1.05rem, 1.5cqw, 1.25rem); line-height: 1.5; color: #2B3A5C; max-width: 34rem; }
+.st-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; margin: 0; }
+
+/* materials */
+.st-brush { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .7em 2.2em; color: var(--ivory); font: 700 1.02rem/1.1 'Source Sans 3', sans-serif; text-decoration: none;
+  background: url(/world/art/STORY/v1/brush-480.webp) center / 100% 100% no-repeat; transition: transform .25s, filter .25s; }
+.st-brush:hover { filter: brightness(1.18); transform: translateY(-1px); }
+.st-brush-sm { min-height: 44px; padding: .55em 1.7em; font-size: .95rem; }
+.st-plaque { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .4em 1.25em; color: var(--ink); font: 700 .98rem/1.15 'Source Sans 3', sans-serif; text-align: center;
+  text-decoration: underline; text-decoration-color: rgba(32,48,82,.35); text-underline-offset: .2em;
+  border: 12px solid transparent; border-image: url(/world/art/STORY/v1/plaque-480.webp) 30 fill / 12px stretch; padding: 0 .6em; box-shadow: none; }
+.st-plaque:hover { text-decoration-color: var(--ink); }
+.st-brush:focus-visible, .st-plaque:focus-visible, .st-frame:focus-visible, .st a:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+.st-paper { color: #24345A; border: 28px solid transparent; border-image: url(/world/art/STORY/v1/paper-800.webp) 64 fill / 28px stretch; filter: drop-shadow(0 6px 10px rgba(70,45,20,.18)); }
+.st-sign { margin: 0; display: grid; place-items: center; background: linear-gradient(#4A7A80, #3B6267); border: 3px solid #C99A45; border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), 0 4px 10px rgba(40,30,10,.2); }
+.st-sign span { font: 600 clamp(1.05rem, 2.2cqw, 1.9rem)/1 'Fraunces', Georgia, serif; color: var(--ivory); letter-spacing: .01em; text-shadow: 0 1px 1px rgba(0,0,0,.3); }
+
+/* 1 · arrival: text rests on a soft wash of morning sky */
+.st-hero { display: grid; align-content: start; }
+.st-hero::before, .st-close::before { content: ''; position: absolute; inset: -12% -10% -8% -14%; z-index: -1; background: radial-gradient(closest-side, rgba(250,246,238,.82), rgba(250,246,238,.55) 55%, rgba(250,246,238,0)); }
+.st-m .st-hero { padding-top: 2%; } .st-m .st-hero::before { inset: -6% -8% -10%; }
+.st-proof { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .25rem; font-size: .95rem; }
+.st-proof a { color: #2B3A5C; text-decoration: none; } .st-proof a:hover { text-decoration: underline; } .st-proof b { color: var(--ink); }
+
+/* 2 · welcome wall: each brass frame holds real work and chooses the service on the paper below */
+.st-frame { padding: 0; border: 0; background: #FBF6EC; cursor: pointer; overflow: visible; transition: box-shadow .35s; }
+.st-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.st-frame[aria-pressed="true"] { box-shadow: 0 0 0 3px #E9BE68, 0 0 22px 6px rgba(255,205,110,.55); }
+.st-frame:hover img { filter: brightness(1.05); }
+.st-frame-label { min-height: 0; font-size: max(12px, 1.15cqw); text-decoration: none; pointer-events: none; }
+.st-frame-tag { position: absolute; left: 6%; right: 6%; bottom: -14px; min-height: 30px; font-size: 13px; text-decoration: none; border-width: 8px; border-image-width: 8px; }
+.st-bench { font-size: max(12px, 1.1cqw); }
+.st-m .st-bench { font-size: 14px; }
+.st-help-card { position: relative; z-index: 2; width: min(760px, 92%); margin: -5.5% auto 1.5rem; }
+@media (max-width: 999px) { .st-help-card { margin-top: -14%; } }
+.st-help h3 { margin: 0 0 .4rem; font: 600 1.45rem/1.15 'Fraunces', Georgia, serif; color: var(--ink); }
+.st-help ul { margin: .5rem 0 .8rem; padding-left: 1.2rem; } .st-help li { margin: .2rem 0; }
+.st-meta { font-size: .95rem; color: #3B4867; } .st-meta a { color: var(--ink); font-weight: 700; }
+.st-draft { color: #8A5A1A; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.st-welcome { background: linear-gradient(#DDAE6E, #D3A262); padding-bottom: 2.2rem; }
+
+/* 3 · hall: the sign hangs over the windows */
+.st-hall.eh { padding: 0; background: #EADBC0; }
+.st-hall-sign { position: absolute; left: 36%; width: 28%; top: 1.6%; height: 7.6%; z-index: 2; }
+.h2-column { position: relative; }
+.st-hall-sign-m { position: absolute; left: 18%; right: 18%; top: min(10vw, 58px); height: 52px; z-index: 2; }
+.st-hall-all { position: absolute; right: 3%; top: 2.2%; z-index: 2; }
+.st-hall-all-m { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); z-index: 2; white-space: nowrap; }
+.st-hall .h2-column { padding-bottom: min(30vw, 170px); }
+
+/* 4 · workshop: the plan is written on the drafting table */
+.st-how-card { max-width: none; }
+.st-how-card h2, .st-how-card .st-h2 { font-size: clamp(1.4rem, 2.3cqw, 2rem); }
+.st-how-card p { margin: 0 0 .9rem; }
+.st-table { --k: .5; }
+.st-table-art { width: 100%; height: auto; display: block; }
+.st-sheet-k { position: absolute; left: 0; top: 0; width: 1254px; height: 1254px; transform-origin: 0 0; transform: scale(var(--k)); pointer-events: none; }
+.st-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; padding: 30px 40px 0 44px; box-sizing: border-box; list-style: none; counter-reset: s; display: grid; gap: 14px; align-content: start; color: #1F3366; font: 400 25px/1.22 'Fraunces', Georgia, serif; }
+.st-sheet li { position: relative; padding-left: 46px; }
+.st-sheet li i { position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border: 2px solid #1F3366; border-radius: 50%; display: grid; place-items: center; font: 600 19px/1 'Fraunces', serif; font-style: normal; }
+.st-sheet b { font-weight: 600; display: block; }
+.st-stamp { position: absolute; right: 26px; bottom: 6px; transform: rotate(-9deg); padding: 6px 14px; border: 3px solid rgba(38,62,140,.75); border-radius: 10px; color: rgba(38,62,140,.85); font: 700 21px/1 'Source Sans 3', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.st-pencil { position: absolute; left: 40%; top: 40.5%; width: 26%; height: auto; transform: rotate(45deg); transform-origin: 50% 50%; }
+.st-steps { margin: .2rem 0 1rem; padding-left: 1.3rem; } .st-steps li { margin: 0 0 .55rem; } .st-steps b { display: block; color: var(--ink); }
+/* motion: steps write in, the stamp lands, the pencil moves along the tray */
+.st-scene .st-sheet li, .st-scene .st-stamp { opacity: 0; }
+.st-scene.is-in .st-sheet li { animation: st-write .9s ease-out forwards; animation-delay: calc(.4s + var(--i) * .9s); }
+.st-scene.is-in .st-stamp { animation: st-stamp .45s cubic-bezier(.3,1.6,.6,1) 2.4s forwards; }
+.st-scene.is-in .st-pencil { animation: st-pencil 2.8s ease-in-out .3s 1; }
+@keyframes st-write { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes st-stamp { from { opacity: 0; transform: rotate(-9deg) scale(1.6); } to { opacity: 1; transform: rotate(-9deg) scale(1); } }
+@keyframes st-pencil { 50% { transform: rotate(45deg) translate(14%, 14%); } }
+
+/* 5 · terrace: text in the golden mist; the envelope opens once you arrive */
+.st-close { display: grid; align-content: start; }
+.st-close::before { background: radial-gradient(closest-side, rgba(252,240,226,.75), rgba(252,240,226,0)); }
+.st-env img { position: absolute; inset: 0; width: 100%; height: auto; transition: opacity 1s ease .6s; filter: drop-shadow(0 6px 10px rgba(90,50,20,.25)); }
+.st-env-o { opacity: 0; }
+.st-scene.is-in .st-env-o { opacity: 1; } .st-scene.is-in .st-env-c { opacity: 0; }
+.st-m .st-close .st-actions { flex-direction: column; align-items: flex-start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-scene .st-sheet li, .st-scene .st-stamp { opacity: 1; animation: none !important; }
+  .st-scene .st-pencil { animation: none !important; } .st-env img { transition: none; }
+}
+/* the story header and footer */
+.story .w-head { background: rgba(247,241,230,.92); }
+.story .w-foot { background: #EFE2C8; }
+.story .w-nav a.st-brush, .story .w-nav a.st-brush:hover { color: #FBF4E4; text-decoration: none; }
+
+/* phone workshop: the room, then the plan on paper laid over the wall and floor */
+.st-how-m { background: linear-gradient(#E2B06C, #D7A25E); padding-bottom: 2rem; }
+.st-how-m .st-scene { max-width: 640px; margin: 0 auto; }
+.st-how-m .st-how-card { position: relative; z-index: 2; width: min(560px, 92%); margin: -6% auto 0; }
+@media (min-width: 640px) { .st-how-m .st-how-card { margin-top: -40px; } }
+.st-table-m { position: absolute; height: auto; }

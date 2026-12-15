@@ -7,7 +7,7 @@
    (contrast noted beside each token, measured on --w-ivory).
    ===================================================================== */
 @font-face{font-family:"Fraunces";font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/fraunces-latin-wght.woff2) format("woff2")}
-@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/jakarta-latin.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-display:swap;font-weight:200 900;src:url(/fonts/source-sans-3-latin-wght.woff2) format("woff2")}
 
 :root{
   /* Brief palette (artwork colours) */
@@ -25,13 +25,13 @@
   --w-ink-3:#4A5675;      /* captions, meta          6.5:1 */
   --w-gold-ink:#7A5A1E;   /* gold for text           5.7:1 */
   --w-terra-ink:#9C4A30;  /* terracotta for text     5.4:1 */
-  --w-paper-art:#FBEBD5;  /* the paper tone painted into the artwork */
+  --w-paper-art:#FBEBD5;  /* the paper tone painted into the v0.4 artwork; blended away at the edges */
   --w-card:#FFFCF6;
   --w-line:#E3D8C4;
   --w-line-2:#CDBFA6;
   /* Type */
   --w-display:"Fraunces",Georgia,"Times New Roman",serif;
-  --w-text:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w-text:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
   /* Space and shape */
   --w-max:76rem; --w-gutter:clamp(20px,4vw,48px);
   --w-sec:clamp(64px,8vw,120px);
@@ -48,7 +48,7 @@
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html.world{background:var(--w-ivory);color:var(--w-ink);font-family:var(--w-text);font-size:100%;line-height:1.6;-webkit-font-smoothing:antialiased;scroll-padding-top:84px}
-.world body{margin:0;font-size:1.0625rem}
+.world body{margin:0;font-size:1.125rem}
 .world h1,.world h2,.world h3{font-family:var(--w-display);font-weight:600;line-height:1.1;letter-spacing:-.012em;margin:0;text-wrap:balance;font-variation-settings:"SOFT" 50}
 :where(.world) p{margin:0}
 :where(.world) a{color:inherit}
@@ -67,7 +67,7 @@ html.world{background:var(--w-ivory);color:var(--w-ink);font-family:var(--w-text
 .w-h1{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.6rem)}
 .w-h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.6rem)}
 .w-h3{font-size:clamp(1.2rem,1.05rem + .5vw,1.45rem)}
-.w-lede{font-size:clamp(1.05rem,1rem + .3vw,1.22rem);color:var(--w-ink-2);max-width:40rem}
+.w-lede{font-size:clamp(1.12rem,1.05rem + .35vw,1.3rem);color:var(--w-ink-2);max-width:40rem}
 .w-sub{color:var(--w-ink-2);max-width:42rem;margin-top:12px}
 
 /* ---------- Buttons ---------- */
@@ -129,8 +129,8 @@ html.world{background:var(--w-ivory);color:var(--w-ink);font-family:var(--w-text
   margin-top:calc(var(--qh-m) * -1 * min(100vw,760px) * var(--hw-m) - 28px);z-index:1}
 .w-art picture,.w-art>picture img{position:absolute;inset:0;width:100%;height:100%}
 .w-art img.w-art-img{width:100%;height:100%;object-fit:fill;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 94%,transparent 100%);
-          mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 94%,transparent 100%)}
+  --mask-v:linear-gradient(to bottom,transparent 0,#000 var(--ft-m),#000 calc(100% - var(--fb-m)),transparent 100%);
+  -webkit-mask-image:var(--mask-v);mask-image:var(--mask-v)}
 .w-layer{position:absolute;inset:0;pointer-events:none}
 .w-layer>*{pointer-events:auto}
 .w-layer-d{display:none}
@@ -140,8 +140,8 @@ html.world{background:var(--w-ivory);color:var(--w-ink);font-family:var(--w-text
   .w-stage{display:grid;grid-template-columns:1fr;max-width:1774px;margin:0 auto}
   .w-art{grid-area:1/1;width:100%;margin:0;aspect-ratio:var(--ar-d);align-self:start}
   .w-art img.w-art-img{
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 92%,transparent 100%),linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%);
-            mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 92%,transparent 100%),linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft-d),#000 calc(100% - var(--fb-d)),transparent 100%),linear-gradient(to right,transparent 0,#000 var(--fl-d),#000 calc(100% - var(--fr-d)),transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft-d),#000 calc(100% - var(--fb-d)),transparent 100%),linear-gradient(to right,transparent 0,#000 var(--fl-d),#000 calc(100% - var(--fr-d)),transparent 100%);
     -webkit-mask-composite:source-in;mask-composite:intersect}
   .w-scene-top{grid-area:1/1;align-self:center;background:none;padding:0;position:relative;z-index:3}
   .w-scene-content{margin:0;padding:48px 0;max-width:none;margin-left:calc(var(--qx-d) * 100%);width:calc(var(--qw-d) * 100%)}
@@ -152,7 +152,7 @@ html.world{background:var(--w-ivory);color:var(--w-ink);font-family:var(--w-text
 @media (min-width:1774px){.w-scene-content{padding:64px 0}}
 
 /* Seam between chapters: a strip of paper where one scene's path hands over to the next. */
-.w-seam{height:clamp(56px,7vw,120px);background:linear-gradient(var(--from,var(--w-paper-art)),var(--to,var(--w-paper-art)))}
+.w-seam{height:clamp(56px,7vw,120px);background:var(--w-ivory)}
 
 /* ---------- Golden pathway: light along the painted path (B01) ---------- */
 .w-pathlight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -370,13 +370,14 @@ dialog.w-lightbox .w-qp-close{position:fixed;top:16px;right:16px;background:var(
 /* Between phone and desktop the portrait artwork is centred; fade its sides into the paper too. */
 @media (min-width:761px) and (max-width:1099.98px){
   .w-art img.w-art-img{
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);
-            mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft-m),#000 calc(100% - var(--fb-m)),transparent 100%),linear-gradient(to right,transparent 0,#000 var(--fl-m),#000 calc(100% - var(--fr-m)),transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft-m),#000 calc(100% - var(--fb-m)),transparent 100%),linear-gradient(to right,transparent 0,#000 var(--fl-m),#000 calc(100% - var(--fr-m)),transparent 100%);
     -webkit-mask-composite:source-in;mask-composite:intersect}
 }
-.w-art img.w-art-img{--fade-top-m:9%}
 @media (min-width:1100px) and (max-width:1300px){.w-scene .w-h1{font-size:2.45rem}.w-scene .w-btn{min-height:44px;padding:10px 18px;font-size:.95rem}}
 .w-grid-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .w-scene-top{pointer-events:none}.w-scene-content{pointer-events:auto}
 /* Settle live screens into the watercolor: a faint warm wash, like light from the room. */
 .w-scene .w-screen::after{content:"";position:absolute;inset:0;background:#f1d49c22;mix-blend-mode:multiply;pointer-events:none;z-index:2}
+/* The path light fades out with the artwork's edges, so it never glows over the page paper. */
+.w-pathlight{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft-d),#000 calc(100% - var(--fb-d) * 1.6),transparent calc(100% - var(--fb-d) * .4));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft-d),#000 calc(100% - var(--fb-d) * 1.6),transparent calc(100% - var(--fb-d) * .4))}

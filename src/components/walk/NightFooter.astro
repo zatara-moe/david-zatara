@@ -1,0 +1,35 @@
+---
+import { STORYBOOK, HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
+/* The last page of the storybook (footer), at night: Rae asleep beside the dimmed lantern, one line from David,
+   and five columns built from the live site. Realms not yet built link to their live services section. */
+import { SITE, UPWORK, GITHUB, AVAILABILITY } from '../../data/site';
+import { WALK } from '../../world/walk';
+import { RAE } from '../../world/rae';
+import Mark from '../world/WorldMark.astro';
+const COLS: [string, [string, string, boolean?][]][] = [
+  ['What I build', [['All work', '/work/'], ...(WEBSITES_URL === '/work/' ? [] : [['Websites', WEBSITES_URL]]), ['Apps and automation', PRICES_URL + '#build'], ['Services and prices', PRICES_URL], ['Free community work', HOME + '#hall']]],
+  ['The Study', [['My story', '/about/#story'], ['How I work', '/about/#method'], ['Press', '/about/#press'], ['How numbers are checked', '/how-numbers-are-checked/']]],
+  ['Free', [['Free site check', '/tools/'], ['Sherwood Digital', 'https://sherwooddigital.org/', true]]],
+  ['Elsewhere', [['Upwork', UPWORK, true], ['GitHub', GITHUB, true]]],
+];
+---
+<footer class="nf">
+  <div class="nf-in">
+    <div class="nf-top">
+      <img class="nf-rae" src={`${RAE}asleep.webp`} width="154" height="104" alt="" aria-hidden="true" loading="lazy" />
+      <div>
+        <p class="nf-line">Thanks for walking with me. Every building here started as someone's question.</p>
+        <p class="nf-acts"><a class="nf-pill" href={WALK}>Take the walk again</a> <button type="button" class="nf-pill" data-map-open aria-haspopup="dialog">Open the map</button></p>
+      </div>
+    </div>
+    <div class="nf-cols">
+      {COLS.map(([h, links]) => <nav aria-label={h}><h2>{h}</h2><ul role="list">{links.map(([t, u, out]) => <li><a href={u}>{t}{out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul></nav>)}
+      <nav aria-label="Start"><h2>Start</h2><ul role="list">
+        <li><a href={START_URL}>Start a project</a></li>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        {AVAILABILITY.open && <li class="nf-avail"><span aria-hidden="true"></span>{AVAILABILITY.text}</li>}
+      </ul></nav>
+    </div>
+    <p class="nf-base"><Mark size={22} /><span>{SITE.name} · {SITE.place}</span>{!STORYBOOK && <span>Preview of the storybook DavidZatara.com. Not public yet.</span>}</p>
+  </div>
+</footer>

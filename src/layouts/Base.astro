@@ -2,10 +2,18 @@
 import '../styles/global.css';
 import { SITE, UPWORK, GITHUB } from '../data/site';
 import Mark from '../components/Mark.astro';
+import '../styles/world.css';
+import '../styles/walk.css';
+import '../styles/realm.css';
+import '../styles/sb.css';
+import { STORYBOOK } from '../world/theme';
+import SiteHeader from '../components/walk/SiteHeader.astro';
+import NightFooter from '../components/walk/NightFooter.astro';
+import RaeHelper from '../components/walk/RaeHelper.astro';
 interface Props { title: string; description: string; schema?: object[]; image?: string; noindex?: boolean }
 const { title, description, schema = [], image, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const ogImage = new URL(image || '/og.png', SITE.url).href;
+const ogImage = new URL(image || (STORYBOOK ? '/og-storybook.png' : '/og.png'), SITE.url).href;
 const ogSize = image ? { w: 1600, h: 1000 } : { w: 1200, h: 630 };
 const path = Astro.url.pathname;
 const nav = [
@@ -28,7 +36,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
 const graph = [person, website, ...schema];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class={STORYBOOK ? 'world story sb' : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -37,7 +45,7 @@ const graph = [person, website, ...schema];
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="author" content="David Zatara" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content={STORYBOOK ? '#FFFFFF' : '#ffffff'} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:type" content="website" />
@@ -52,16 +60,20 @@ const graph = [person, website, ...schema];
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
+  {STORYBOOK ? <>
+  <link rel="preload" href="/fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin /></> : <>
   <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/rubik-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/rubik-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin /></>}
   <script is:inline>
     (function(){var r=document.documentElement;function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
     var s=g('dz-size');if(s==='t2'||s==='t3')r.classList.add(s);if(g('dz-easy')==='1')r.classList.add('easy');
-    var d=g('dz-dark');r.dataset.theme=d==='1'?'dark':'light';})();
+    var d=g('dz-dark');r.dataset.theme=(d==='1'&&!r.classList.contains('sb'))?'dark':'light';})();
   </script>
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 </head>
 <body>
+  {STORYBOOK ? <SiteHeader /> : <Fragment>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap">
@@ -89,9 +101,11 @@ const graph = [person, website, ...schema];
       </div>
     </div>
   </header>
+  </Fragment>}
   <main id="main">
     <slot />
   </main>
+  {STORYBOOK ? <Fragment><NightFooter /><RaeHelper /><script is:inline>if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}</script></Fragment> : <Fragment>
   <footer class="foot">
     <div class="wrap fgrid">
       <div class="fbrand"><Mark size={40} /><div><b>David Zatara</b><span class="roles">{SITE.roles.map((r) => <i>{r}</i>)}</span><p>David designs and builds web apps, AI tools and websites, and free websites for his neighbors.</p></div></div>
@@ -129,5 +143,6 @@ const graph = [person, website, ...schema];
     if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}
     })();
   </script>
+  </Fragment>}
 </body>
 </html>

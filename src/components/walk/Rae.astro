@@ -1,0 +1,8 @@
+---
+/* Rae at one place: the pose and a one-line paper tag. Decorative for screen readers (the copy beside it says the same). */
+import { RAE, RAE_AT } from '../../world/rae';
+interface Props { id: string; cls?: string }
+const { id, cls = '' } = Astro.props;
+const r = RAE_AT[id];
+---
+{r && <div class={`wk-rae ${cls}`} data-rae aria-hidden="true"><img src={`${RAE}${r.pose}.webp`} width={Math.round(r.w / 5)} height={Math.round(r.h / 5)} alt="" loading="lazy" decoding="async" /><p class="wk-says">{r.says}</p></div>}

@@ -7,7 +7,7 @@ import { SERVICES, SITE, UPWORK } from '../data/site';
 const data = SERVICES.map((v) => ({ id: v.id, title: v.title, gets: v.gets, time: v.time }));
 const stages = [['new', 'Starting from scratch'], ['improve', 'Improving something that exists'], ['unsure', 'Not sure yet']];
 const timing = [['asap', 'As soon as possible'], ['month', 'Within a month'], ['norush', 'No rush']];
-const budget = [['u1k', 'Under $1,000'], ['1to5', '$1,000 to $5,000'], ['5plus', 'Over $5,000'], ['unsure', 'Not sure yet']];
+const budget = [['u25', 'Under $2,500'], ['25to5', '$2,500 to $4,999'], ['5to10', '$5,000 to $9,999'], ['10plus', '$10,000 or more'], ['unsure', 'Help me scope it']];
 const sources = [['upwork', 'Upwork'], ['search', 'Search'], ['referral', 'Someone referred me'], ['other', 'Somewhere else']];
 ---
 <section class="card plan" id="plan" aria-labelledby="plan-h">
@@ -27,7 +27,7 @@ const sources = [['upwork', 'Upwork'], ['search', 'Search'], ['referral', 'Someo
     <fieldset><legend><span>3</span> When do you need it? <small>(optional)</small></legend>
       <div class="plan-opts">{timing.map(([v, t]) => <label><input type="radio" name="timing" value={v} /><span>{t}</span></label>)}</div>
     </fieldset>
-    <fieldset><legend><span>4</span> Budget range <small>(so the plan fits it)</small></legend>
+    <fieldset><legend><span>4</span> Budget range <small>(so David can suggest the right first step)</small></legend>
       <div class="plan-opts">{budget.map(([v, t]) => <label><input type="radio" name="budget" value={v} required /><span>{t}</span></label>)}</div>
     </fieldset>
     <div class="plan-text">
@@ -132,7 +132,7 @@ const sources = [['upwork', 'Upwork'], ['search', 'Search'], ['referral', 'Someo
     e.preventDefault(); var v = form.elements;
     var need = function (sel, msg, focus) { if (!form.querySelector(sel)) { say(msg, 'error'); var f = form.querySelector(focus); if (f) f.focus(); return false; } return true; };
     if (!need('input[name="type"]:checked', 'Please pick what you need (step 1).', 'input[name="type"]')) return;
-    if (!need('input[name="budget"]:checked', 'Please pick a budget range (step 4). "Not sure yet" is fine.', 'input[name="budget"]')) return;
+    if (!need('input[name="budget"]:checked', 'Please pick a budget range (step 4). "Help me scope it" is fine.', 'input[name="budget"]')) return;
     if (v.what.value.trim().length < 15) { say('Please describe it in a sentence, so David can reply with a real plan.', 'error'); v.what.focus(); return; }
     if (v.name.value.trim().length < 2) { say('Please add your name (step 5).', 'error'); v.name.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.value.trim())) { say('Please check your email address (step 5).', 'error'); v.email.focus(); return; }

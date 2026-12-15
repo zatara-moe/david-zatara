@@ -1,0 +1,16 @@
+---
+/* One painted scene, cropped to its measured box. Children are positioned with at() from src/world/story.ts,
+   so they stay locked to the painting at every width. */
+import { ART, ratio, imgBox, type Scene } from '../../world/story';
+interface Props { scene: Scene; class?: string; eager?: boolean; sizes?: string }
+const { scene, class: cls = '', eager = false, sizes = '100vw' } = Astro.props;
+const src = (ext: string) => scene.widths.map((w) => `${ART}${scene.img}-${w}.${ext} ${w}w`).join(', ');
+const last = scene.widths[scene.widths.length - 1];
+---
+<div class={`st-scene ${cls}`} style={`aspect-ratio:${ratio(scene)}`}>
+  <picture>
+    <source type="image/avif" srcset={src('avif')} sizes={sizes} />
+    <img class="st-paint" style={imgBox(scene)} src={`${ART}${scene.img}-${last}.webp`} srcset={src('webp')} sizes={sizes} width={scene.w} height={scene.h} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  </picture>
+  <slot />
+</div>

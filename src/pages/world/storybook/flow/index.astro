@@ -1,0 +1,14 @@
+---
+/* Storybook home (preview, noindex). When it is approved, src/pages/index.astro renders <StoryHome flow /> inside
+   <World story noindex={false}> and STORY_HOME in src/world/story.ts becomes '/'. No other link changes. */
+import World from '../../../../layouts/World.astro';
+import '../../../../styles/world-v2.css';
+import '../../../../styles/exhibits.css';
+import '../../../../styles/hall2.css';
+import '../../../../styles/story.css';
+import '../../../../styles/story-flow.css';
+import StoryHome from '../../../../components/story/StoryHome.astro';
+---
+<World title="David Zatara · Websites, apps and automation (storybook preview, joined)" description="Preview of the storybook home page." story>
+  <StoryHome flow />
+</World>

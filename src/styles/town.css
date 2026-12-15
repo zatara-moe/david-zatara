@@ -1,0 +1,83 @@
+/* Picture-book town (pilot). One street, afternoon to moonlight. Desktop: each stop is exactly one ground tile
+   (1536 x 1024), so places sit on the painted plots; phones: the same tile, scaled up around the street. */
+.tw { --A: url(/world/art/TOWN/v0/); --ink: #203052; --night: #203052; overflow-x: clip; }
+.tw h1 { margin: 0 0 .7rem; font: 600 clamp(2rem, 3.6vw, 3.3rem)/1.05 'Fraunces', Georgia, serif; letter-spacing: -.015em; color: var(--ink); }
+.tw h2 { margin: 0 0 .5rem; font: 600 clamp(1.35rem, 2vw, 1.8rem)/1.12 'Fraunces', Georgia, serif; color: var(--ink); }
+.tw p { margin: 0 0 .8rem; }
+.tw img { max-width: 100%; }
+
+/* the pine-bough frame: painted once, stretched to fit anything (corners keep their cones) */
+.tw-frame { position: relative; color: #24345A; border: 44px solid transparent; border-image: url(/world/art/TOWN/v0/frame-627.webp) 100 / 64px / 16px stretch;
+  background: #FBF5E8 padding-box; padding: 10px 14px; line-height: 1.5; }
+.tw-frame > :last-child { margin-bottom: 0; }
+
+/* opening page */
+.tw-open { position: relative; z-index: 3; }
+.tw-open-art img { display: block; width: 100%; height: auto; -webkit-mask: linear-gradient(#000 84%, transparent); mask: linear-gradient(#000 84%, transparent); }
+.tw-hero { position: absolute; left: 4%; top: 7%; width: min(600px, 44%); }
+.tw-hero .st-actions { margin-top: .4rem; }
+
+/* Main Street */
+.tw-street { position: relative; margin-top: -8vw; padding-top: 8vw; background: url(/world/art/TOWN/v0/ground-mid-1536.webp) center 8vw / 100% auto repeat-y; }
+.tw-street::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; mix-blend-mode: multiply;
+  background: linear-gradient(rgba(32,48,82,0), rgba(32,48,82,.12) 45%, rgba(32,48,82,.34)); }
+.tw-stop { position: relative; z-index: 1; aspect-ratio: 3 / 2; }
+.tw-spr { position: absolute; left: 4.6%; top: 20%; width: 33.9%; }
+.tw-spr > img { display: block; width: 100%; height: auto; transition: filter 1.4s ease; filter: brightness(.82) saturate(.72); }
+.tw-stop.is-lit .tw-spr > img { filter: brightness(1.04) saturate(1.02) drop-shadow(0 0 22px rgba(255,204,120,.55)); }
+.tw-sign { position: absolute; left: 50%; bottom: -6%; width: 62%; transform: translateX(-50%); aspect-ratio: 480 / 284; background: url(/world/art/TOWN/v0/sign-480.webp) center / 100% 100% no-repeat; }
+.tw-sign span { position: absolute; left: 6%; right: 6%; top: 56%; bottom: 6%; display: grid; place-items: center; text-align: center; font: 600 clamp(.95rem, 1.35vw, 1.3rem)/1.1 'Fraunces', Georgia, serif; color: var(--ink); }
+.tw-stop > .tw-frame { position: absolute; left: 57.5%; top: 21%; width: 38%; }
+.tw-stop.is-flip .tw-spr { left: auto; right: 4.6%; }
+.tw-stop.is-flip > .tw-frame { left: 4.5%; }
+.tw-shot { display: block; margin: .2rem 0 .8rem; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 10px rgba(40,30,10,.18); }
+.tw-shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; }
+.tw-steps { margin: .2rem 0 .9rem; padding-left: 1.3rem; } .tw-steps li { margin: 0 0 .45rem; } .tw-steps b { display: block; color: var(--ink); }
+
+/* the choice at the notice board, and the lanterns it lights */
+.tw-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tw-choice { min-height: 44px; padding: .45rem 1rem; border: 2px solid #C9A25A; border-radius: 999px; background: #FFFDF7; color: var(--ink); font: 600 1rem/1.1 'Source Sans 3', sans-serif; cursor: pointer; transition: background .25s, box-shadow .25s; }
+.tw-choice:hover { background: #FFF4DC; }
+.tw-choice[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #FBF4E4; box-shadow: 0 0 0 3px rgba(213,163,75,.45); }
+.tw-choice:focus-visible, .tw a:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+.tw-match { display: none; text-transform: none; letter-spacing: 0; color: #8A5A1A; }
+.tw-stop.is-match .tw-match { display: inline; }
+.tw-lantern { position: absolute; left: 50%; top: 30%; width: 120%; aspect-ratio: 1.3; transform: translate(-50%, -50%); z-index: -1; border-radius: 50%; opacity: 0; transition: opacity 1s ease;
+  background: radial-gradient(closest-side, rgba(255,206,120,.75), rgba(255,206,120,0)); }
+.tw-stop.is-match .tw-lantern { opacity: 1; animation: tw-glow 3.2s ease-in-out infinite; }
+@keyframes tw-glow { 50% { opacity: .6; } }
+
+/* the empty lot at dusk */
+.tw-lot { position: relative; z-index: 2; margin-top: -6vw; background: linear-gradient(transparent 10%, #2A3A63 70%); }
+.tw-lot-art img { display: block; width: 100%; height: auto; -webkit-mask: linear-gradient(transparent, #000 9%, #000 80%, transparent); mask: linear-gradient(transparent, #000 9%, #000 80%, transparent); }
+.tw-lot::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(rgba(32,48,82,0), rgba(32,48,82,.34) 12%, rgba(32,48,82,.55)); }
+.tw-lot-spr { position: absolute; z-index: 1; left: 35%; top: 22%; width: 30%; height: auto; filter: drop-shadow(0 0 24px rgba(255,204,120,.35)); }
+.tw-lot-card { position: absolute; z-index: 1; left: 66%; top: 12%; width: 31%; }
+
+/* night: the moon over the town */
+.tw-night { position: relative; height: clamp(200px, 26vw, 380px); background:
+  radial-gradient(1.5px 1.5px at 12% 30%, #fff8, transparent), radial-gradient(1.5px 1.5px at 28% 62%, #fff7, transparent), radial-gradient(2px 2px at 44% 22%, #fff9, transparent),
+  radial-gradient(1.5px 1.5px at 58% 48%, #fff6, transparent), radial-gradient(1.5px 1.5px at 66% 18%, #fff8, transparent), radial-gradient(2px 2px at 90% 66%, #fff7, transparent),
+  linear-gradient(#2A3A63, #203052 45%, #18233F); }
+.tw-moon { position: absolute; right: 12%; top: 18%; width: clamp(70px, 8vw, 120px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #FFFBEE, #F3E7C6 70%); box-shadow: 0 0 40px 14px rgba(255,246,214,.28), 0 0 120px 40px rgba(255,246,214,.12); }
+.story:has(.tw) .w-foot { background: #18233F; border-top: 0; }
+.story:has(.tw) .w-foot, .story:has(.tw) .w-foot a, .story:has(.tw) .w-foot p, .story:has(.tw) .w-foot-note, .story:has(.tw) .w-foot span { color: #EFE8D8; }
+
+/* phones and small tablets: the street scaled up around the middle, stops in a column */
+@media (max-width: 999px) {
+  .tw-open-art img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
+  .tw-hero { position: relative; left: auto; top: auto; width: min(560px, 94%); margin: -46% auto 0; }
+  .tw-street { margin-top: -4rem; padding: 6rem 0 4rem; background-size: max(250%, 1100px) auto; }
+  .tw-stop { aspect-ratio: auto; display: grid; justify-items: center; padding: 0 3% 4.5rem; }
+  .tw-spr, .tw-stop.is-flip .tw-spr { position: relative; left: auto; right: auto; top: auto; width: min(68%, 380px); margin-bottom: 2.6rem; }
+  .tw-stop > .tw-frame, .tw-stop.is-flip > .tw-frame { position: relative; left: auto; top: auto; width: min(560px, 100%); border-width: 32px; border-image-width: 46px; border-image-outset: 12px; }
+  .tw-sign span { font-size: clamp(.9rem, 3.6vw, 1.2rem); }
+  .tw-lot { margin-top: -3rem; padding-bottom: 1rem; }
+  .tw-lot-art img { aspect-ratio: 1; object-fit: cover; }
+  .tw-lot-spr { left: 22%; top: 16%; width: 56%; }
+  .tw-lot-card { position: relative; left: auto; top: auto; width: min(560px, 94%); margin: -18% auto 0; border-width: 32px; border-image-width: 46px; border-image-outset: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-spr > img, .tw-lantern { transition: none; } .tw-stop.is-match .tw-lantern { animation: none; }
+}

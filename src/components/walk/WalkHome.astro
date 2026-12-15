@@ -1,0 +1,483 @@
+---
+import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
+/* The walk (storybook home, preview). A portfolio first: every scene gives its answer in its first lines; the
+   lantern, Rae and the lighting buildings are mood, never a puzzle. Rushed and returning visitors use the hero's
+   doors, the chapter bar or the map instead of scrolling. Order: question, Websites, Apps, Automation, Design,
+   About me (the Study), Community, client reviews, the lot (start). Every link is a live permalink. */
+import { PRICES_PAGE } from '../../world/pricing';
+import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, DOORS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF } from '../../data/site';
+import WalkArt from './WalkArt.astro';
+import Rae from './Rae.astro';
+import { WEBSITES, hasCase } from '../../world/walk';
+
+const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`).replace('/shots/', '/shots/sm/');
+
+// question -> [start type, scene where more of that work lives]
+const QUESTIONS: [string, string, string][] = [
+  ['churpie', 'apps', 'arcade'], ['amallana', 'sites', 'exhibit'], ['integrator', 'ai', 'lab'],
+  ['neighbortable', 'community', 'hall'], ['shepherd-flagstaff', 'community', 'hall'],
+];
+const SCENE: Record<string, string> = { exhibit: 'websites', arcade: 'apps', lab: 'automation', hall: 'free community work' };
+const DECISIONS: [string, number][] = [['churpie', 1], ['neighbortable', 0], ['integrator', 0]];
+// Featured here; every website is on the Websites page.
+const SITES = ['moex', 'neighbor-radio', 'amallana'];
+const GAMES = ['churpie', 'numbers-world', 'neighbortable'];
+const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'shepherd-flagstaff'];
+const CHORE: Record<string, string> = { money: 'Payments into the books', payroll: 'Hours to payroll', reports: 'Team updates', onboarding: 'Onboarding new clients', orders: 'Orders and stock', sync: 'Customer records', docs: 'Paperwork', answers: 'Answers from your documents' };
+// The live site's automation rules (site.ts AUTOMATION_RULES), in David's own voice.
+const RULES: [string, string][] = [
+  ['Process first.', 'I map how the work actually happens before choosing any tool.'],
+  ['The simplest tool that works.', "Zapier, Make or n8n when that's enough, and custom code when it isn't. Your tools stay, unless a switch removes real work."],
+  ['A person checks what matters.', 'Anything involving money, customers or AI gets a review step. AI never sends anything on its own.'],
+  ['It tells you when it breaks.', 'Failed steps send an alert right away, and fixes are included for 30 days after launch.'],
+  ['Your data, your accounts.', 'I use the least access needed, nothing is kept on my side, and running costs are known before you start.'],
+];
+const STEPS = [
+  ['Tell me what you want to make or fix.', 'A few sentences is enough.'],
+  ['You get a written plan and one fixed price.', 'Before any work starts.'],
+  ['I design and build it, and you own all of it.', 'Code, accounts and content.'],
+];
+// Hero doors and the chapter bar: plain names, one tap each.
+const HERO_DOORS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['hall', 'Community'], ['study', 'About me']];
+const CHAPTERS: [string, string][] = [['welcome', 'Questions'], ['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['studio', 'Design'], ['study', 'About me'], ['hall', 'Community'], ['voices', 'Reviews'], ['start', 'Start a project']];
+const DOOR_HREF: Record<string, string> = { curious: '#study' };
+const VOICES = [1, 2, 0].map((i) => TESTIMONIALS[i]);
+const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
+---
+<div class="wk" data-walk>
+  <svg class="wk-svg" aria-hidden="true" focusable="false"><defs><filter id="wk-brush" x="-5%" y="-1%" width="110%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="5" /></filter></defs><path class="wk-sand" d="" /><path class="wk-ahead" d="" /><path class="wk-glow" d="" /><path class="wk-lit" d="" /></svg>
+  <div class="wk-lantern" aria-hidden="true" data-lantern>
+    <span class="wk-cue">Scroll, and I'll walk you through</span>
+    <span class="wk-fox"><img class="wk-fox-a" src="/world/art/RAE/v1/walk-a.webp" width="100" height="64" alt="" /><img class="wk-fox-b" src="/world/art/RAE/v1/walk-b.webp" width="101" height="64" alt="" /></span>
+    <span class="wk-lamp-only"><img class="wk-lan-off" src="/world/art/WALK/v3/s-lantern.webp" width="28" height="62" alt="" /><img class="wk-lan-on" src="/world/art/WALK/v3/s-lantern-lit.webp" width="28" height="62" alt="" /></span>
+  </div>
+
+  <!-- hero: who and what first, then the doors -->
+  <header class="wk-hero" data-stop="hero">
+    <div class="wk-text">
+      <p class="wk-eyebrow">{SITE.name} · Flagstaff, Arizona</p>
+      <h1>I design and build web apps, AI tools and websites people actually use.</h1>
+      <p class="wk-lede">For practices, nonprofits, churches, small businesses and founders. Every building on this path started as someone's question.</p>
+      <p class="wk-back" data-back hidden>Welcome back. <a href="#welcome" data-back-link>Pick up where you left off</a></p>
+      <nav class="wk-doors" aria-labelledby="wk-doors-h">
+        <p class="wk-doors-h" id="wk-doors-h">Go straight to</p>
+        <ul role="list">{HERO_DOORS.map(([id, name]) => <li><a class="w-pill" href={`#${id}`} data-jump>{name}</a></li>)}</ul>
+      </nav>
+      <p class="wk-actions"><a class="wk-btn" href={START_URL} data-base={START_URL} data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
+    </div>
+    <WalkArt id="hero" w={1255} h={905} lit={false} pout="0.48,0.93" cls="wk-art-hero" eager alt="The campus in morning light: glass pavilions, a lookout tower and a stone path winding toward you between lanterns" sizes="(min-width: 900px) 58vw, 100vw">
+      <span class="wk-lamp" style="--x:32%;--y:64.5%"></span><span class="wk-lamp" style="--x:42.8%;--y:51.5%"></span><span class="wk-lamp" style="--x:55.3%;--y:57%"></span>
+    </WalkArt>
+  </header>
+
+  <!-- chapters: appears after the hero, marks where you are -->
+  <nav class="wk-chap" aria-label="Chapters" data-chap>
+    <button type="button" class="wk-chap-btn" aria-expanded="false" aria-controls="wk-chap-list" data-chap-btn><span data-chap-now>Jump to</span></button>
+    <ol id="wk-chap-list" role="list">{CHAPTERS.map(([id, name]) => <li><a href={`#${id}`} data-jump data-chap-link={id}>{name}</a></li>)}</ol>
+  </nav>
+
+  <!-- 1 · what brings you here: answers open in place -->
+  <section class="wk-stop wk-r" id="welcome" data-stop="welcome" style="--dusk:0" aria-labelledby="wel-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Questions</p>
+      <h2 id="wel-h">What brings you here?</h2>
+      <p class="wk-lede2">These are questions people really brought me. Tap the one closest to yours, and the answer opens right here.</p>
+      <ul class="wk-tags" role="list" data-tags>
+        {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false" aria-controls="wk-answer"><q>{P(s).question}</q></button></li>)}
+        <li class="wk-more-li"><button type="button" class="wk-more" data-more aria-expanded="false">More questions</button></li>
+      </ul>
+      <div class="wk-answer" id="wk-answer" aria-live="polite">
+        {QUESTIONS.map(([s, t, at]) => { const a = ans(s); return (
+          <div class="wk-ans" data-ans={s} hidden>
+            <p class="wk-dk">{P(s).name}</p>
+            <p><b>The problem.</b> {a.problem}</p>
+            <p><b>What I built.</b> {a.built}</p>
+            <p class="wk-ans-go">{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>} <a href={`#${at}`} data-jump>More {SCENE[at].toLowerCase()} on this page</a></p>
+          </div>
+        ); })}
+      </div>
+      <div class="wk-doorsign">
+        <p class="wk-dk">Or start from where you are</p>
+        <ul role="list">{DOORS.map((d) => <li><a class="wk-door" href={DOOR_HREF[d.id] || d.href} data-jump={(DOOR_HREF[d.id] || d.href).startsWith('#') ? '' : undefined}><b class="wk-card-h">{d.title}</b><span class="wk-card-d">{d.line}</span><em class="wk-card-cta">{d.id === 'curious' ? 'About me' : d.cta}</em>{(d as any).out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul>
+      </div>
+    </div>
+    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
+  </section>
+
+  <!-- 2 · websites -->
+  <section class="wk-stop" id="exhibit" data-stop="exhibit" style="--dusk:.12" aria-labelledby="ex-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Websites</p>
+      <h2 id="ex-h">Websites people can actually use</h2>
+      <p class="wk-lede2">Fast, easy to read, and easy for the owner to update. Here are three I've designed and built, each one live today.</p>
+      <p class="wk-price"><b>Custom websites from $5,000</b> · one-page sites $2,500 · repairs quoted after a free check <a href={`${PRICES_PAGE}#sites`}>See prices</a></p>
+      <ul class="wk-cards wk-sites" role="list">
+        {SITES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
+          <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
+          <p class="wk-card-go">{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>}{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live site)</span></a>}</p>
+        </li>)}
+      </ul>
+      <p class="wk-close"><a href={WEBSITES_URL}>Browse all {WEBSITES.length} websites</a></p>
+    </div>
+    <WalkArt id="exhibit" w={1045} h={789} pin="0.5062,0.0203" pout="0.4967,0.986">
+      <div class="wk-in wk-screen" style="left:20.96%;top:29.8%;width:58.85%;height:40.94%" data-hall>
+        {SITES.map((s, i) =>
+          <img class={`wk-slide${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
+      </div>
+      <Rae id="exhibit" />
+    </WalkArt>
+  </section>
+
+  <!-- 3 · apps: each one goes to its case study or the live app; the cabinet only shows the one you point at -->
+  <section class="wk-stop wk-r" id="arcade" data-stop="arcade" style="--dusk:.25" aria-labelledby="ar-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Apps</p>
+      <h2 id="ar-h">Apps people use today</h2>
+      <p class="wk-lede2">Each one is designed, built and running. Read how it was made, or open the app itself.</p>
+      <p class="wk-price"><b>Web apps from $8,000</b> · built around one core task first <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
+      <ul class="wk-cards wk-apps" role="list">
+        {GAMES.map((s, i) => <li class={`wk-card wk-app${i === 0 ? ' is-on' : ''}`} data-app={s}>
+          <b class="wk-card-h">{P(s).name}</b><span class="wk-card-d">{P(s).short}</span>
+          <p class="wk-card-go">{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>}{P(s).domain && <a class="wk-out" href={`https://${P(s).domain}`}>{P(s).domain}<span class="w-visually-hidden"> (opens the live app)</span></a>}</p>
+        </li>)}
+      </ul>
+    </div>
+    <WalkArt id="arcade" w={1342} h={933} pin="0.4985,0.1597" pout="0.5007,0.9796" cls="wk-art-arcade">
+      <div class="wk-in wk-mini" style="left:39.72%;top:51.34%;width:20.86%;height:12.65%" aria-hidden="true">
+        {GAMES.map((s, i) => <img class={`wk-slide${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt="" loading="lazy" />)}
+      </div>
+      <div class="wk-cab" aria-hidden="true">
+        <img class="wk-cab-art" src="/world/art/WALK/v3/s-cabinet.webp" width="743" height="1358" alt="" loading="lazy" />
+        <span class="wk-marquee" data-marquee>{P('churpie').name}</span>
+        <div class="wk-cab-screen">
+          {GAMES.map((s, i) => <img class={`wk-slide wk-scroll${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt="" loading="lazy" />)}
+        </div>
+      </div>
+      <Rae id="arcade" />
+    </WalkArt>
+  </section>
+
+  <!-- 4 · automation -->
+  <section class="wk-stop" id="lab" data-stop="lab" style="--dusk:.38" aria-labelledby="lab-h">
+        <div class="wk-text">
+      <p class="wk-eyebrow">Automation</p>
+      <h2 id="lab-h">Time, money and work, given back</h2>
+      <p class="wk-lede2">Hours of copying, checking and chasing, given back to your team.</p>
+      <p class="wk-price"><b>Automations from $1,500</b> · one workflow at a time, tested on real examples <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
+      <p>Tools change every year, and last year's custom automation is often this year's built-in button. So I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
+      <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
+        {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
+      </div>
+      <div class="wk-chore-out" aria-live="polite">
+        {AUTOMATIONS.map((a, i) => <div class="wk-chore" data-chore-out={a.id} hidden={i !== 0}><dl>
+          <div><dt>By hand today</dt><dd>{a.pain}</dd></div>
+          <div><dt>After</dt><dd>{a.changes}</dd></div>
+          <div><dt>A person still checks</dt><dd>{a.check}</dd></div>
+        </dl>
+          <p class="wk-chore-note">{a.done ? <>I built this for a growing e-commerce company. <a href={a.done}>Case study</a></> : <>Usually {a.time}. <a href="/services/#automations">Automation service</a></>}</p>
+        </div>)}
+      </div>
+      <details class="wk-rules">
+        <summary>How I build every automation, whatever the tools</summary>
+        <ol role="list">{RULES.map(([t, d]) => <li><b>{t}</b> {d}</li>)}</ol>
+      </details>
+      <p class="wk-close"><a href="/services/#automations">See every kind of automation I build</a></p>
+    </div>
+    <WalkArt id="lab" w={1142} h={853} pin="0.5079,0.0856" pout="0.5053,0.9789">
+      <div class="wk-in wk-screen wk-screen-dark wk-mon" style="left:27.85%;top:38.34%;width:43.52%;height:22.51%" aria-hidden="true">
+        <p class="wk-mon-t" data-mon-title>{CHORE[AUTOMATIONS[0].id]}</p>
+        <div class="wk-mon-flow"><span>By hand</span><i></i><span>Connected</span><i></i><span>Checked</span><i></i><span>Done</span></div>
+        <p class="wk-mon-s">Saves time · money · work</p>
+      </div>
+      <Rae id="lab" />
+    </WalkArt>
+  </section>
+
+  <!-- 5 · design -->
+  <section class="wk-stop wk-r" id="studio" data-stop="studio" style="--dusk:.5" aria-labelledby="stu-h">
+        <div class="wk-text">
+      <p class="wk-eyebrow">Design</p>
+      <h2 id="stu-h">Design is a set of decisions</h2>
+      <p class="wk-lede2">Before anything looks good, it has to work for the people using it. Here are three decisions from real projects.</p>
+      <ul class="wk-notes" role="list">
+        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p>{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>}</li>; })}
+      </ul>
+    </div>
+    <WalkArt id="studio" w={1223} h={837} pin="0.4865,0.0143" pout="0.4873,0.9677">
+      <div class="wk-in wk-sketch" style="left:28.5%;top:17.6%;width:42.7%;height:64.9%;--s:50%" data-sketch>
+        <img src={shot('churpie')} alt="The churpie home page" loading="lazy" />
+        <div class="wk-wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="wk-split" aria-hidden="true"><em>Drag</em></span>
+        <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
+        <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
+      </div>
+      <Rae id="studio" />
+    </WalkArt>
+  </section>
+
+  <!-- 6 · about me: the Study -->
+  <section class="wk-stop" id="study" data-stop="study" style="--dusk:.62" aria-labelledby="st-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">About me</p>
+      <h2 id="st-h">From drill sites to web apps</h2>
+      <p class="wk-lede2">Fifteen years across engineering, an agency of my own, operations and data, and now product design and development. Four habits came with me from each job.</p>
+      <figure class="wk-me"><img src="/david-zatara.jpg" alt="David Zatara" width="112" height="112" loading="lazy" /><figcaption><b>David Zatara</b> Product designer and developer, Flagstaff, Arizona. You work with me directly, from the first message to launch.</figcaption></figure>
+      <ol class="wk-pages" role="list">{HABITS.map((h) => <li><p class="wk-dk">{h.from}</p><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
+      <p class="wk-close"><a href="/about/">Read my story</a></p>
+    </div>
+    <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"><Rae id="study" /></WalkArt>
+  </section>
+
+  <!-- 7 · community -->
+  <section class="wk-stop wk-r" id="hall" data-stop="hall" style="--dusk:.75" aria-labelledby="hall-h">
+        <div class="wk-text">
+      <p class="wk-eyebrow">Community</p>
+      <h2 id="hall-h">Community, faith and charity</h2>
+      <p class="wk-lede2">Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free.</p>
+      <div class="wk-cards wk-cards-hall">
+        {TABLE.map((s) => <div class="wk-card wk-pl" data-hov={s}><b class="wk-card-h"><span class="wk-pl-ball" aria-hidden="true"><img src="/world/art/WALK/v3/s-plantern.webp" alt="" width="22" height="28" /><img class="on" src="/world/art/WALK/v3/s-plantern-lit.webp" alt="" width="22" height="28" /></span>{P(s).name}</b><span class="wk-card-d">{P(s).short}</span><p class="wk-card-go">{hasCase(s) ? <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a> : <a class="wk-out" href={`https://${P(s).domain}/`} target="_blank" rel="noopener">{P(s).domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p></div>)}
+      </div>
+      <a class="wk-callout" href="https://sherwooddigital.org/"><b>Our church can't afford a website</b><span>Sherwood Digital builds it with you, free, in your name.</span><em>Visit Sherwood Digital<span class="w-visually-hidden"> (another website)</span></em></a>
+      <p class="wk-close"><a href="/work/">See all my free work</a></p>
+    </div>
+    <WalkArt id="hall" w={1328} h={923} pin="0.509,0.0878" pout="0.5226,0.9794" cls="wk-art-hall">
+      <div class="wk-frame">
+        <img class="wk-frame-art" src="/world/art/WALK/v3/s-frame.webp" width="1432" height="929" alt="" loading="lazy" />
+        <div class="wk-frame-in">
+          <img class="wk-slide is-on" data-slide="none" src={shot('sherwood-digital')} alt="The Sherwood Digital home page" loading="lazy" />
+          {TABLE.map((s) => <img class="wk-slide" data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
+        </div>
+      </div>
+      <Rae id="hall" />
+    </WalkArt>
+  </section>
+
+  <!-- 8 · client reviews, word for word: one lead quote, two beside it -->
+  <section class="wk-voices" id="voices" aria-labelledby="vo-h">
+    <div class="wk-voices-in">
+      <p class="wk-eyebrow">Reviews</p>
+      <h2 id="vo-h">In clients' own words</h2>
+      <div class="wk-quotes">
+        {VOICES.map((t, i) => <figure class={i === 0 ? 'wk-q wk-q-lead' : 'wk-q'}><blockquote><p>{t.quote}</p></blockquote><figcaption><b>{t.who}</b><span>{t.role}</span></figcaption></figure>)}
+      </div>
+      <div class="wk-voices-foot">
+        <a class="w-pill wk-rating" href={UPWORK}><span class="wk-star" aria-hidden="true">★</span>{UPWORK_PROOF.rating} on Upwork · {UPWORK_PROOF.ratings} ratings<span class="w-visually-hidden"> (another website)</span></a>
+        <p>{TESTIMONIALS_NOTE}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · the lot at dusk: start -->
+  <section class="wk-stop wk-r wk-end" id="start" data-stop="lot" style="--dusk:1" aria-labelledby="lot-h">
+    <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench2.webp" alt="" width="280" height="189" loading="lazy" /><span>Almost there<b>Your project</b></span></div>
+    <div class="wk-text">
+      <p class="wk-eyebrow">The end of the path</p>
+      <h2 id="lot-h">Your building goes here.</h2>
+      <p class="wk-summary" data-summary hidden></p>
+      <p>Tell me what you want to make or fix. Here's what happens next:</p>
+      <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true"><img src="/world/art/WALK/v3/s-stake.webp" alt="" width="12" height="60" /><b>{i + 1}</b></span><b>{a}</b> {b}</li>)}</ol>
+      <p class="wk-actions"><a class="wk-btn" href={START_URL} data-base={START_URL} data-start>Start a project</a> <a class="wk-link" href={PRICES_PAGE}>See prices</a></p>
+      <figure class="wk-me wk-me-sm"><img src="/david-zatara.jpg" alt="" width="64" height="64" loading="lazy" /><figcaption>I read every brief myself and reply by email.</figcaption></figure>
+      <p><a class="wk-link" href="/about/#method">How I work, in detail</a></p>
+    </div>
+    <WalkArt id="lot2" w={1149} h={778} pin="0.555,0.12" way="0.6,0.24;0.76,0.38;0.87,0.5;0.84,0.63;0.74,0.72" end cls="wk-lot" alt="An empty lot at dusk with a pencil sketch of a new pavilion inside its stakes; it becomes a finished, lit building when you start a project">
+      <span class="wk-post-light" style="left:66.6%;top:80.5%" data-endpoint></span>
+      <Rae id="start" />
+    </WalkArt>
+  </section>
+
+</div>
+  <div class="wk-nightband" aria-hidden="true">
+    <picture><source media="(max-width: 699px)" type="image/avif" srcset="/world/art/WALK/v3/night-tall-720.avif 720w, /world/art/WALK/v3/night-tall-1200.avif 1200w" sizes="100vw" /><source media="(max-width: 699px)" type="image/webp" srcset="/world/art/WALK/v3/night-tall-720.webp 720w, /world/art/WALK/v3/night-tall-1200.webp 1200w" sizes="100vw" /><source type="image/avif" srcset="/world/art/WALK/v3/night-720.avif 720w, /world/art/WALK/v3/night-1200.avif 1200w" sizes="100vw" /><img src="/world/art/WALK/v3/night-1200.webp" srcset="/world/art/WALK/v3/night-720.webp 720w, /world/art/WALK/v3/night-1200.webp 1200w" sizes="100vw" width="1536" height="541" alt="" loading="lazy" decoding="async" /></picture>
+  </div>
+
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-walk]'); if (!root) return;
+    var svg = root.querySelector('.wk-svg'), ahead = svg.querySelector('.wk-ahead'), sand = svg.querySelector('.wk-sand'), glow = svg.querySelector('.wk-glow'), lit = svg.querySelector('.wk-lit');
+    var lantern = root.querySelector('[data-lantern]');
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 899px)');
+    var stops = [], marks = [], total = 0, table = [], inside = [], played = { churpie: 1 };
+
+    function calm() { return rm || document.documentElement.classList.contains('easy'); }
+    function rel(el, fx, fy, r) { var b = el.getBoundingClientRect(); return [b.left - r.left + b.width * fx, b.top - r.top + b.height * fy]; }
+    function seg(a, b) { var my = (b[1] - a[1]) * .5; return ' C' + a[0] + ' ' + (a[1] + my) + ' ' + b[0] + ' ' + (b[1] - my) + ' ' + b[0] + ' ' + b[1]; }
+
+    // The path: out of the hero's painted footpath, then into the top of each picture and out of its bottom.
+    // On phones it waits in a lane at the left edge while you read, so it never crosses text.
+    function layout() {
+      var r = root.getBoundingClientRect(), H = root.scrollHeight;
+      svg.setAttribute('width', r.width); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + H);
+      var arts = Array.prototype.slice.call(root.querySelectorAll('[data-art]'));
+      var lane = 14, pts = [], kinds = [];
+      stops = []; marks = []; inside = [];
+      arts.forEach(function (a, i) {
+        var stop = a.closest('[data-stop]');
+        var xy = function (v, dx, dy) { var q = (v || (dx + ',' + dy)).split(','); return rel(a, +q[0], +q[1], r); };
+        if (i === 0) { pts.push(xy(a.dataset.out, .5, .95)); kinds.push(null); return; }
+        var end = a.hasAttribute('data-end'), ab = a.getBoundingClientRect(), text = stop.querySelector('.wk-text').getBoundingClientRect();
+        if (!end) inside.push([ab.top - r.top + ab.height * .12, ab.bottom - r.top - ab.height * .06]);
+        if (narrow.matches) {
+          var prev = pts[pts.length - 1];
+          pts.push([lane, prev[1] + 70]); kinds.push(null);
+          pts.push([lane, Math.max(prev[1] + 140, text.top - r.top - 10)]); kinds.push(null);
+          pts.push([lane, text.bottom - r.top + 10]); kinds.push(null);
+        }
+        pts.push(xy(a.dataset.in, .5, .02)); kinds.push(stop);
+        (a.dataset.way ? a.dataset.way.split(';') : []).forEach(function (w) { pts.push(xy(w)); kinds.push(null); });
+        if (end) { var post = a.querySelector('[data-endpoint]').getBoundingClientRect(); pts.push([post.left - r.left + post.width / 2, post.top - r.top + post.height / 2]); kinds.push('end'); }
+        else { pts.push(xy(a.dataset.out, .5, .98)); kinds.push(null); }
+      });
+      var vo = root.querySelector('#voices'); if (vo) { var vb = vo.getBoundingClientRect(); inside.push([vb.top - r.top - 40, vb.bottom - r.top + 20]); }
+      var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      for (var i = 1; i < pts.length; i++) d += seg(pts[i - 1], pts[i]);
+      [sand, ahead, glow, lit].forEach(function (el) { el.setAttribute('d', d); });
+      total = lit.getTotalLength();
+      // a lookup table from length to point, and where each stop begins
+      table = []; var step = 6;
+      for (var L = 0; L <= total; L += step) { var p = lit.getPointAtLength(L); table.push([L, p.x, p.y]); }
+      table.push([total, pts[pts.length - 1][0], pts[pts.length - 1][1]]);
+      kinds.forEach(function (k, i) { if (k && k !== 'end') stops.push([k, pts[i][1]]); });
+      [glow, lit, sand].forEach(function (el) { el.style.strokeDasharray = total + ' ' + total; });
+      draw();
+    }
+    // Walk the lantern to the point of the path level with 58% of the screen, light the path behind it,
+    // and light every building it has reached.
+    function draw() {
+      if (!table.length) return;
+      var r = root.getBoundingClientRect(), y = calm() ? 1e9 : innerHeight * .58 - r.top, k = 0;
+      while (k < table.length - 1 && table[k + 1][2] <= y) k++;
+      if (table[0][2] > y) k = 0;
+      var t = table[k];
+      [glow, lit, sand].forEach(function (el) { el.style.strokeDashoffset = total - t[0]; });
+      lantern.style.transform = 'translate(' + t[1] + 'px,' + t[2] + 'px)';
+      var ahead = table[Math.min(table.length - 1, k + 4)], dx = ahead[1] - t[1];
+      if (Math.abs(dx) > 2) lantern.classList.toggle('is-left', dx < 0);
+      lantern.classList.toggle('is-b', Math.floor(t[0] / 16) % 2 === 1);
+      lantern.classList.toggle('in-lane', narrow.matches && t[1] < 40);
+      stops.forEach(function (s) { if (y >= s[1] - 4 && !s[0].classList.contains('is-lit')) light(s[0]); });
+      root.classList.toggle('is-home', t[0] >= total - 2);
+      root.classList.toggle('is-walking', t[0] > 40);
+      lantern.classList.toggle('is-inside', inside.some(function (z) { return t[2] > z[0] - 30 && t[2] < z[1]; }));
+      // a jump (chapter link, map, door) fades Rae out and back in at the new scene instead of sliding past everything
+      var sy = scrollY; if (Math.abs(sy - lastY) > innerHeight * 1.2) { lantern.classList.add('is-jump'); clearTimeout(jumpT); jumpT = setTimeout(function () { lantern.classList.remove('is-jump'); }, 450); } lastY = sy;
+      here();
+    }
+    // The scene in the middle of the screen: Rae stands at its door, and the chapter bar marks it.
+    var scenes = Array.prototype.slice.call(root.querySelectorAll('[data-stop]:not([data-stop="hero"]), #voices')), lastY = scrollY, jumpT = 0, hero = root.querySelector('.wk-hero');
+    var chap = root.querySelector('[data-chap]'), chapNow = chap.querySelector('[data-chap-now]');
+    function here() {
+      var mid = innerHeight * .5, cur = null;
+      scenes.forEach(function (sc) { var b = sc.getBoundingClientRect(); var on = b.top <= mid && b.bottom > mid; sc.classList.toggle('is-here', on); if (on) cur = sc; });
+      chap.querySelectorAll('[data-chap-link]').forEach(function (a) { var on = cur && a.dataset.chapLink === cur.id; if (on) { a.setAttribute('aria-current', 'location'); chapNow.textContent = 'Jump to · ' + a.textContent; } else a.removeAttribute('aria-current'); });
+      if (!cur) chapNow.textContent = 'Jump to';
+      chap.classList.toggle('is-shown', hero.getBoundingClientRect().bottom < 80);
+      lantern.classList.toggle('at-scene', !!cur);
+    }
+    function light(stop) {
+      stop.classList.add('is-lit'); summary();
+      try { var lit = JSON.parse(localStorage.getItem('dz-walk-lit') || '[]'); if (lit.indexOf(stop.id) < 0) { lit.push(stop.id); localStorage.setItem('dz-walk-lit', JSON.stringify(lit)); dispatchEvent(new Event('dz-lit')); } } catch (e) {}
+      if (stop.id === 'lab') stop.classList.add('is-run');
+    }
+    var raf = 0; addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; draw(); }); }, { passive: true });
+    new ResizeObserver(function () { layout(); }).observe(root);
+    narrow.addEventListener('change', layout);
+    addEventListener('load', layout); layout();
+    requestAnimationFrame(function () { root.classList.add('is-awake'); });
+
+    // Questions: the answer opens right under the question (the lantern lighting is only a picture), and /start/ learns the type.
+    var KEY = 'dz-walk-question';
+    function ask(id) {
+      var b = root.querySelector('[data-q="' + id + '"]'); if (!b) return;
+      root.querySelectorAll('[data-q]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      root.querySelectorAll('[data-ans]').forEach(function (a) { a.hidden = a.dataset.ans !== id; });
+      root.classList.add('has-lantern');
+      var t = b.dataset.type; t = (t === 'sites' || t === 'apps' || t === 'ai') ? t : '';
+      root.querySelectorAll('[data-start]').forEach(function (a) { a.href = a.dataset.base + (t ? '?type=' + t : ''); });
+      summary();
+    }
+
+    // Pickers: put a site or app in the window, or light a lantern in the hall.
+    function show(btn) {
+      var st = btn.closest('[data-stop]'), id = btn.dataset.show;
+      if (!btn.classList.contains('wk-pl')) st.querySelectorAll('[data-show]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
+      else { btn.setAttribute('aria-pressed', 'true'); btn.classList.add('is-on'); }
+      st.querySelectorAll('[data-slide]').forEach(function (s) { s.classList.toggle('is-on', s.dataset.slide === id); });
+      st.querySelectorAll('[data-about]').forEach(function (p) { p.hidden = p.dataset.about !== id; });
+      var mq = st.querySelector('[data-marquee]'); if (mq) mq.textContent = (btn.querySelector('b') || btn).textContent.trim();
+    }
+    root.addEventListener('click', function (e) {
+      var q = e.target.closest('[data-q]'); if (q) { ask(q.dataset.q); try { sessionStorage.setItem(KEY, q.dataset.q); } catch (x) {} return; }
+      var s = e.target.closest('[data-show]'); if (s) { show(s); return; }
+      var m = e.target.closest('[data-more]'); if (m) { root.querySelector('[data-tags]').classList.add('is-open'); m.setAttribute('aria-expanded', 'true'); var nx = root.querySelectorAll('[data-tags] .wk-tag')[3]; if (nx) nx.focus(); }
+    });
+    try { var saved = sessionStorage.getItem(KEY); if (saved) ask(saved); } catch (x) {}
+
+    // Community: pointing at a card lights its lantern and hangs its screenshot in the frame.
+    root.querySelectorAll('[data-hov]').forEach(function (c) {
+      function on() { var st = c.closest('[data-stop]'), id = c.dataset.hov; c.classList.add('is-on');
+        st.querySelectorAll('[data-hov]').forEach(function (x) { x.classList.toggle('is-cur', x === c); });
+        st.querySelectorAll('[data-slide]').forEach(function (x) { x.classList.toggle('is-on', x.dataset.slide === id); }); }
+      c.addEventListener('mouseenter', on); c.addEventListener('focusin', on);
+    });
+
+    // Apps: pointing at (or focusing) a card puts that app on the cabinet screen. No play button.
+    root.querySelectorAll('[data-app]').forEach(function (c) {
+      function on() { var st = c.closest('[data-stop]'), id = c.dataset.app;
+        st.querySelectorAll('[data-app]').forEach(function (x) { x.classList.toggle('is-on', x === c); });
+        st.querySelectorAll('[data-slide]').forEach(function (x) { x.classList.toggle('is-on', x.dataset.slide === id); });
+        var mq = st.querySelector('[data-marquee]'); if (mq) mq.textContent = c.querySelector('b').textContent; }
+      c.addEventListener('mouseenter', on); c.addEventListener('focusin', on);
+    });
+
+    // The ending: the sketched building on the lot is finished and lit when you choose to start.
+    var end = root.querySelector('.wk-end');
+    end.querySelectorAll('[data-start]').forEach(function (a) {
+      a.addEventListener('mouseenter', function () { end.classList.add('is-built'); });
+      a.addEventListener('focus', function () { end.classList.add('is-built'); });
+      a.addEventListener('click', function (e) {
+        if (calm() || e.metaKey || e.ctrlKey || e.shiftKey || end.classList.contains('was-built')) return;
+        e.preventDefault(); end.classList.add('is-built', 'was-built'); setTimeout(function () { location.href = a.href; }, 900);
+      });
+    });
+
+    // At the lot: the visitor's own question, carried to the planner. No scores.
+    function summary() {
+      var out = root.querySelector('[data-summary]'); if (!out) return;
+      var q = root.querySelector('[data-q][aria-pressed="true"]');
+      out.hidden = !q; if (q) out.textContent = 'You asked: ' + q.textContent.trim() + ' Bring that question to the planner.';
+    }
+
+    // The chapter bar: on phones a "Jump to" button opens the list; any jump closes it.
+    var cb = chap.querySelector('[data-chap-btn]');
+    function chapSet(o) { cb.setAttribute('aria-expanded', String(o)); chap.classList.toggle('is-open', o); }
+    cb.addEventListener('click', function () { chapSet(cb.getAttribute('aria-expanded') !== 'true'); });
+    chap.addEventListener('click', function (e) { if (e.target.closest('a')) chapSet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cb.getAttribute('aria-expanded') === 'true') { chapSet(false); cb.focus(); } });
+    function headH() { var h = document.querySelector('.w-head'); document.documentElement.style.setProperty('--wk-hh', (h ? h.offsetHeight : 64) + 'px'); }
+    headH(); addEventListener('resize', headH);
+
+    // Welcome back: offer the last place this visitor reached (device only).
+    try {
+      var seen = JSON.parse(localStorage.getItem('dz-walk-lit') || '[]'), lastId = seen[seen.length - 1], link = root.querySelector('[data-chap-link="' + lastId + '"]');
+      if (seen.length > 1 && link && lastId !== 'welcome') { var bk = root.querySelector('[data-back]'), bl = bk.querySelector('a'); bl.href = '#' + lastId; bl.textContent = 'Pick up at ' + link.textContent; bk.hidden = false; }
+    } catch (x) {}
+
+    // Stop 5: pick a chore, read what changes, and the lab monitor runs it.
+    var monT = root.querySelector('[data-mon-title]'), mon = root.querySelector('.wk-mon');
+    root.querySelectorAll('[data-chore]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.querySelectorAll('[data-chore]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        root.querySelectorAll('[data-chore-out]').forEach(function (d) { d.hidden = d.dataset.choreOut !== b.dataset.chore; });
+        if (monT) monT.textContent = b.textContent;
+        if (mon) { mon.classList.remove('is-go'); void mon.offsetWidth; mon.classList.add('is-go'); }
+      });
+    });
+
+    // Stop 2: sketch to screen.
+    var sk = root.querySelector('[data-sketch]'), range = sk && sk.querySelector('input');
+    if (range) range.addEventListener('input', function () { sk.style.setProperty('--s', range.value + '%'); sk.classList.add('is-used'); });
+  })();
+</script>

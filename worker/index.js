@@ -21,8 +21,24 @@ export const TYPES = {
 };
 export const STAGES = { new: 'Starting from scratch', improve: 'Improving something that exists', unsure: 'Not sure yet' };
 export const TIMING = { asap: 'As soon as possible', month: 'Within a month', norush: 'No rush' };
-export const BUDGETS = { u1k: 'Under $1,000', '1to5': '$1,000 to $5,000', '5plus': 'Over $5,000', unsure: 'Not sure yet' };
+export const BUDGETS = { u25: 'Under $2,500', '25to5': '$2,500 to $4,999', '5to10': '$5,000 to $9,999', '10plus': '$10,000 or more', unsure: 'Help me scope it', u1k: 'Under $1,000', '1to5': '$1,000 to $5,000', '5plus': 'Over $5,000' };
 export const SOURCES = { upwork: 'Upwork', search: 'Search (Google or other)', referral: 'Someone referred me', other: 'Somewhere else' };
+// Version 2 briefs (the four-step brief): offer, outcome, launch vs later features, readiness, deadline, organization.
+// Ids mirror src/world/pricing.ts. Billing defaults are what David proposes; nothing here quotes or charges.
+export const OFFERS = {
+  fix: ['Fix the site you have', 'Quoted after a free check', '100% upfront after scope approval'],
+  launch: ['Launch a one-page site', '$2,500 fixed scope', '50% to book, 50% at staging approval before launch'],
+  custom: ['Build a custom website', 'From $5,000 (typical $5,000 to $9,000)', '40% to book, 30% at design approval, 30% at staging approval before launch'],
+  complex: ['Build a website with more features', 'From $10,000, quoted from requirements', 'Milestones written into the proposal'],
+  automate: ['Automate a workflow', 'Custom builds from $1,500', 'Paid discovery if needed, then milestone payments'],
+  app: ['Build a web app', 'Custom builds from $8,000', 'Paid discovery if needed, then milestone payments'],
+  help: ['Help me choose', 'To be recommended', 'Depends on the recommended offer'],
+};
+export const OUTCOMES = { inquiries: 'Get more inquiries', bookings: 'Take bookings', donations: 'Collect donations or volunteers', resources: 'Share resources', app: 'Test an app idea', manual: 'Reduce manual work', other: 'Something else' };
+export const FEATURES = { content: 'Content and copy support', booking: 'Online booking', donate: 'Donations or volunteer signup', news: 'News, events or resources', directory: 'Searchable directory', migrate: 'Move an existing site', intake: 'Intake and follow-up automation', support: 'Ongoing support' };
+export const READY = { yes: 'Ready', some: 'Partly', no: 'Not yet' };
+export const DEADLINES = { fixed: 'Tied to a launch, fundraiser or event', flex: 'Flexible' };
+export const KINDS = { nonprofit: 'Nonprofit', community: 'Community project or church', prerevenue: 'Pre-revenue business', business: 'Business' };
 const MIN_MS = 4000;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -38,8 +54,24 @@ export function validate(b) {
     what: clean(b.what, 240), goal: clean(b.goal, 240), link: clean(b.link, 300), name: clean(b.name, 80), email: clean(b.email, 120).toLowerCase(),
     org: clean(b.org, 120), source: clean(b.source, 20),
   };
+  if (b.v === 2) {
+    brief.v = 2; brief.offer = clean(b.offer, 20); brief.outcome = clean(b.outcome, 20); brief.first = clean(b.first, 200);
+    brief.date = clean(b.date, 10); brief.deadline = clean(b.deadline, 10); brief.kind = clean(b.kind, 20);
+    if (!OFFERS[brief.offer]) return { error: 'Please pick where you\'d like to start.' };
+    brief.type = { fix: 'speed', launch: 'sites', custom: 'sites', complex: 'sites', automate: 'ai', app: 'apps', help: 'unsure' }[brief.offer];
+    if (!OUTCOMES[brief.outcome]) return { error: 'Please pick what it should help you do most.' };
+    const f = b.feats && typeof b.feats === 'object' ? b.feats : {};
+    brief.now = []; brief.later = [];
+    for (const [k, v] of Object.entries(f).slice(0, 12)) { if (!FEATURES[k] || (v !== 'now' && v !== 'later')) return { error: 'Please check the features you picked.' }; brief[v].push(k); }
+    const r = b.ready && typeof b.ready === 'object' ? b.ready : {};
+    brief.ready = {}; for (const k of ['copy', 'brand', 'photos']) { const v = clean(r[k], 6); if (v && !READY[v]) return { error: 'Please check what is ready.' }; if (v) brief.ready[k] = v; }
+    if (brief.date && !/^\d{4}-\d{2}-\d{2}$/.test(brief.date)) return { error: 'Please check the target date.' };
+    if (brief.deadline && !DEADLINES[brief.deadline]) return { error: 'Please check the deadline answer.' };
+    if (brief.kind && !KINDS[brief.kind]) return { error: 'Please check the organization type.' };
+    if (/https?:\/\/|www\./i.test(brief.first)) return { error: 'Please keep it to one link, in the link box.' };
+  }
   if (!TYPES[brief.type]) return { error: 'Please pick what you need.' };
-  if (!BUDGETS[brief.budget]) return { error: 'Please pick a budget range. "Not sure yet" is fine.' };
+  if (!BUDGETS[brief.budget]) return { error: 'Please pick a budget range. "Help me scope it" is fine.' };
   if (brief.stage && !STAGES[brief.stage]) return { error: 'Please pick where you are starting.' };
   if (brief.timing && !TIMING[brief.timing]) return { error: 'Please pick when you need it.' };
   if (brief.what.length < 15) return { error: 'Please describe it in a sentence, so David can reply with a real plan.' };
@@ -54,7 +86,42 @@ export function validate(b) {
   return { brief };
 }
 
+// Version 2: the client's request, then a proposal draft David copies into his template and edits.
+// The draft keeps what the client asked for apart from what David quotes: every price, scope and date is left for him.
+export function messageV2(b) {
+  const o = OFFERS[b.offer], list = (ids) => ids.map((k) => FEATURES[k]).join(', ');
+  const ready = Object.entries(b.ready).map(([k, v]) => `${{ copy: 'Words', brand: 'Logo and colors', photos: 'Photos' }[k]}: ${READY[v]}`).join(' · ');
+  const req = [
+    ['Starting point', `${o[0]} (${o[1]})`], ['Main goal', OUTCOMES[b.outcome]], ['What it is', b.what],
+    ['Needed at launch', list(b.now)], ['Ideas for later', list(b.later)], ['Current site', b.link], ['Ready already', ready],
+    ['Budget', BUDGETS[b.budget]], ['First thing visitors need', b.first], ['Target date', b.date], ['Deadline', DEADLINES[b.deadline]], ['Organization', KINDS[b.kind]],
+    ['From', `${b.name} <${b.email}>`], ['Organization name', b.org], ['Found David through', SOURCES[b.source]],
+  ].filter(([, v]) => v);
+  const tight = b.budget === 'u25' || (b.budget === '25to5' && ['custom', 'complex', 'app'].includes(b.offer));
+  const draft = [
+    `PROPOSAL DRAFT for ${b.org || b.name} (edit before sending; nothing below is quoted yet)`, '',
+    '1. Goal and recommended approach',
+    `   Goal: ${OUTCOMES[b.outcome]}. ${b.what}`, b.first ? `   First thing visitors need: ${b.first}` : '', `   Starting point they chose: ${o[0]}. Recommended approach: [David]`,
+    tight ? '   Note: the request may exceed the budget. Consider a first phase now and optional later work.' : '', '',
+    '2. Scope and acceptance',
+    `   Requested at launch: ${list(b.now) || 'none picked'}`, '   Pages / features in scope: [David]', '   Revision rounds: [David]',
+    `   Client supplies: ${ready || 'not stated'} [confirm]`, '   Client reviews before approval: [David]', '',
+    '3. Fixed price and milestones',
+    `   Price: [David]   (published starting price: ${o[1]}; client budget: ${BUDGETS[b.budget]})`, `   Milestones: [David] (default: ${o[2]})`, '   Separate costs (hosting, software, support): [David]', '',
+    '4. Timeline, launch and handoff',
+    `   Target date: ${b.date || 'not given'}${b.deadline ? ` (${DEADLINES[b.deadline]})` : ''}`, '   Needed before work starts: [David]', '   Progress reviews: [David]', '   Handoff: accounts, recorded walkthrough, 30 days of fixes for the agreed work.', '',
+    '5. Optional later work',
+    `   Client ideas for later: ${list(b.later) || 'none'}`, '   Separate price once scoped: [David]',
+  ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+  const subject = `Project brief: ${o[0]} · ${BUDGETS[b.budget]} · ${b.org || b.name}`;
+  const text = 'CLIENT REQUEST\n' + req.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\n' + draft + '\n\nReply to this email to answer them directly. Sending a brief accepts no quote and triggers no payment.';
+  const td = (k, v) => `<tr><td style="padding:6px 16px 6px 0;color:#5b626b;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0">${esc(v)}</td></tr>`;
+  const html = `<div style="font-family:-apple-system,system-ui,sans-serif;font-size:16px;line-height:1.55;color:#111418;max-width:640px"><h2 style="font-size:18px;margin:0 0 12px">New project brief</h2><p style="margin:0 0 6px;color:#5b626b;font-size:13px;text-transform:uppercase;letter-spacing:.06em">What the client asked for</p><table style="border-collapse:collapse">${req.map(([k, v]) => td(k, v)).join('')}</table><p style="margin:22px 0 6px;color:#5b626b;font-size:13px;text-transform:uppercase;letter-spacing:.06em">Proposal draft (copy, then edit)</p><pre style="white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:#f6f4ef;padding:12px 14px;border-radius:8px">${esc(draft)}</pre><p style="color:#5b626b;font-size:13px;margin-top:16px">Sent from the project brief on davidzatara.com. Reply to this email to answer them directly. Sending a brief accepts no quote and triggers no payment.</p></div>`;
+  return { subject, text, html };
+}
+
 export function message(brief) {
+  if (brief.v === 2) return messageV2(brief);
   const rows = [
     ['Need', TYPES[brief.type]], ['Starting point', STAGES[brief.stage]], ['Timing', TIMING[brief.timing]], ['Budget', BUDGETS[brief.budget]],
     ['What it is', brief.what], ['A win would be', brief.goal], ['Link', brief.link], ['From', `${brief.name} <${brief.email}>`],

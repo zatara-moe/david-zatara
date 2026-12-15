@@ -1,0 +1,69 @@
+---
+/* Monitor demo: one page shown as a wireframe, then with layout and type, then finished.
+   A sample bakery, Juniper & Rye, is used across the studio demos. It is not a client.
+   mode="preview": a small, non-interactive version that cycles on its own (inside the painted monitor).
+   mode="full": the version in the demonstration dialog, with a stage switch. */
+interface Props { mode: 'preview' | 'full'; uid?: string }
+const { mode, uid = 'wf' } = Astro.props;
+const stages = [['1', 'Wireframe'], ['2', 'Layout and type'], ['3', 'Finished']];
+---
+<div class={`wf wf-${mode}`} data-stage={mode === 'preview' ? '1' : '1'} data-cycle={mode === 'preview' ? '1,2,3' : undefined} data-wf>
+  {mode === 'full' && (
+    <fieldset class="demo-seg">
+      <legend>Show the page as</legend>
+      {stages.map(([v, l]) => <label><input type="radio" name={`${uid}-stage`} value={v} checked={v === '1'} data-wf-stage /><span>{l}</span></label>)}
+    </fieldset>
+  )}
+  <div class="wf-page" aria-hidden={mode === 'preview' ? 'true' : undefined} role={mode === 'full' ? 'img' : undefined} aria-label={mode === 'full' ? 'Sample bakery home page' : undefined} data-wf-page>
+    <div class="wf-nav"><b class="wf-t">Juniper &amp; Rye</b><span class="wf-t">Menu</span><span class="wf-t">Visit</span><span class="wf-btn wf-t">Order</span></div>
+    <div class="wf-hero">
+      <div class="wf-copy">
+        <p class="wf-h wf-t">Fresh bread every morning</p>
+        <p class="wf-p wf-t">Sourdough, rye and pastries, baked at dawn in Flagstaff. Order ahead and pick up warm.</p>
+        <span class="wf-btn wf-t">Order for pickup</span>
+      </div>
+      <div class="wf-img"><i></i></div>
+    </div>
+    <div class="wf-cards">
+      {['Country sourdough', 'Seeded rye', 'Morning buns'].map((t) => <div class="wf-card"><div class="wf-img wf-img-s"><i></i></div><p class="wf-t">{t}</p></div>)}
+    </div>
+  </div>
+</div>
+<style>
+  .wf{container-type:inline-size;font-family:var(--w-text);color:#1d2433}
+  .wf-preview{position:absolute;inset:0;overflow:hidden;background:#fff}
+  .wf-page{background:#fff;border-radius:6px;overflow:hidden;font-size:clamp(5px,2.4cqw,15px);line-height:1.35;padding:2.2em 3em 3em;transition:background .5s}
+  .wf-full .wf-page{border:1px solid var(--w-line);margin-top:14px;font-size:clamp(9px,1.7cqw,15px)}
+  .wf-nav{display:flex;gap:1.6em;align-items:center;margin-bottom:2.4em}
+  .wf-nav b{margin-right:auto;font-size:1.15em}
+  .wf-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4em;align-items:center}
+  .wf-h{font-size:2.3em;font-weight:700;line-height:1.08;margin:0 0 .5em}
+  .wf-p{margin:0 0 1.2em;max-width:26em}
+  .wf-btn{display:inline-block;padding:.55em 1.2em;border-radius:99em;border:2px solid currentColor;font-weight:700}
+  .wf-img{aspect-ratio:4/3;border-radius:.6em;position:relative;overflow:hidden;background:#e7e7e7}
+  .wf-img i{position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#bbb 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#bbb 50%,transparent calc(50% + 1px));transition:opacity .5s}
+  .wf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4em;margin-top:2.4em}
+  .wf-card p{margin:.6em 0 0;font-weight:600}
+  .wf-img-s{aspect-ratio:3/2}
+  /* Stage 1, wireframe: grey bars for text, crossed boxes for images */
+  [data-stage="1"] .wf-t{color:transparent!important;background:#dedede;border-radius:3px;border-color:transparent!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  [data-stage="1"] .wf-btn{background:#cfcfcf}
+  /* Stage 2: layout and type, still black and white */
+  [data-stage="2"] .wf-h{font-family:var(--w-display)}
+  /* Stage 3: finished */
+  [data-stage="3"] .wf-page{background:#fbf5ea}
+  [data-stage="3"] .wf-h{font-family:var(--w-display);color:#5b2f1c}
+  [data-stage="3"] .wf-nav b{font-family:var(--w-display);color:#5b2f1c}
+  [data-stage="3"] .wf-btn{background:#b65d40;border-color:#b65d40;color:#fff}
+  [data-stage="3"] .wf-img{background:radial-gradient(ellipse 60% 45% at 50% 62%,#c98a4b 0 55%,#a96a33 56% 70%,transparent 71%),radial-gradient(circle at 70% 25%,#f6d9a8,transparent 40%),#efd9b8}
+  [data-stage="3"] .wf-img-s{background:radial-gradient(ellipse 55% 40% at 50% 60%,#b8773e 0 60%,transparent 61%),#f0dfc4}
+  [data-stage="3"] .wf-img i{opacity:0}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wf]').forEach((w) => {
+    w.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.matches('[data-wf-stage]')) w.dataset.stage = t.value;
+    });
+  });
+</script>

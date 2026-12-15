@@ -1,0 +1,92 @@
+---
+/* Tablet demo: the sample bakery's orders dashboard. Sample data only.
+   Switch between this week and this month, and filter the order list. */
+interface Props { mode: 'preview' | 'full'; uid?: string }
+const { mode, uid = 'db' } = Astro.props;
+const DATA = {
+  week: { label: 'This week', kpi: [['Orders', '186'], ['Pickups on time', '97%'], ['Top seller', 'Sourdough']], bars: [['Mon', 18], ['Tue', 22], ['Wed', 25], ['Thu', 24], ['Fri', 34], ['Sat', 41], ['Sun', 22]] },
+  month: { label: 'This month', kpi: [['Orders', '742'], ['Pickups on time', '96%'], ['Top seller', 'Morning buns']], bars: [['Wk 1', 160], ['Wk 2', 171], ['Wk 3', 225], ['Wk 4', 186]] },
+};
+const ORDERS = [
+  ['8:00', 'Country sourdough ×2', 'Pickup'], ['8:15', 'Morning buns ×6', 'Pickup'], ['8:30', 'Seeded rye', 'Delivery'],
+  ['9:00', 'Office box (24 pastries)', 'Delivery'], ['9:30', 'Country sourdough', 'Pickup'],
+];
+const max = (b: (string | number)[][]) => Math.max(...b.map((x) => x[1] as number));
+---
+<div class={`db db-${mode}`} data-db data-cycle={mode === 'preview' ? 'week,month' : undefined} data-stage="week">
+  {mode === 'full' && (
+    <div class="db-controls">
+      <fieldset class="demo-seg"><legend>Period</legend>
+        <label><input type="radio" name={`${uid}-p`} value="week" checked data-db-p /><span>This week</span></label>
+        <label><input type="radio" name={`${uid}-p`} value="month" data-db-p /><span>This month</span></label>
+      </fieldset>
+      <fieldset class="demo-seg"><legend>Show orders for</legend>
+        <label><input type="radio" name={`${uid}-f`} value="all" checked data-db-f /><span>All</span></label>
+        <label><input type="radio" name={`${uid}-f`} value="Pickup" data-db-f /><span>Pickup</span></label>
+        <label><input type="radio" name={`${uid}-f`} value="Delivery" data-db-f /><span>Delivery</span></label>
+      </fieldset>
+    </div>
+  )}
+  <div class="db-app" aria-hidden={mode === 'preview' ? 'true' : undefined}>
+    <p class="db-title">Juniper &amp; Rye orders <span>Sample data</span></p>
+    {Object.entries(DATA).map(([k, d]) => (
+      <div class="db-period" data-period={k}>
+        <ul class="db-kpis">{d.kpi.map(([l, v]) => <li><span>{l}</span><b>{v}</b></li>)}</ul>
+        <figure class="db-chart">
+          <figcaption>Orders, {d.label.toLowerCase()}</figcaption>
+          <ul class="db-bars" style={`--n:${d.bars.length}`}>
+            {d.bars.map(([l, v]) => <li style={`--h:${((v as number) / max(d.bars)) * 100}%`}><span class="db-bar"><span class="db-v">{v}</span></span><span class="db-l">{l}</span></li>)}
+          </ul>
+        </figure>
+      </div>
+    ))}
+    {mode === 'full' && (
+      <div class="db-list">
+        <p class="db-sub" aria-live="polite" data-db-count>Tomorrow morning: 5 orders</p>
+        <table><thead><tr><th scope="col">Time</th><th scope="col">Order</th><th scope="col">Type</th></tr></thead>
+          <tbody>{ORDERS.map(([t, o, k]) => <tr data-kind={k}><td>{t}</td><td>{o}</td><td>{k}</td></tr>)}</tbody></table>
+      </div>
+    )}
+  </div>
+</div>
+<style>
+  .db{container-type:inline-size;font-family:var(--w-text);color:#1d2433}
+  .db-preview{position:absolute;inset:0;background:#fbfaf7;overflow:hidden}
+  .db-controls{display:flex;flex-wrap:wrap;gap:18px 28px;margin-bottom:14px}
+  .db-app{background:#fbfaf7;border-radius:8px;padding:1.4em 1.6em;font-size:clamp(5px,3.2cqw,16px)}
+  .db-full .db-app{border:1px solid var(--w-line);font-size:clamp(12px,2cqw,16px)}
+  .db-title{font-weight:700;margin:0 0 .8em;display:flex;gap:.6em;align-items:baseline;font-family:var(--w-display);font-size:1.25em}
+  .db-title span{font-family:var(--w-text);font-size:.62em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--w-ink-3)}
+  .db-period{display:none}
+  .db[data-stage="week"] [data-period="week"],.db[data-stage="month"] [data-period="month"]{display:block}
+  .db-kpis{list-style:none;margin:0 0 1em;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
+  .db-kpis li{background:#fff;border:1px solid #e8e1d3;border-radius:.6em;padding:.6em .8em;display:flex;flex-direction:column}
+  .db-kpis span{font-size:.8em;color:#4a5675}
+  .db-kpis b{font-size:1.35em;font-family:var(--w-display)}
+  .db-chart{margin:0;background:#fff;border:1px solid #e8e1d3;border-radius:.6em;padding:.8em}
+  .db-chart figcaption{font-size:.85em;font-weight:700;margin-bottom:.5em}
+  .db-bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.6em;height:9em;align-items:end}
+  .db-bars li{display:flex;flex-direction:column;align-items:stretch;height:100%;justify-content:flex-end}
+  .db-bar{display:block;height:var(--h);background:#416B70;border-radius:.35em .35em 0 0;position:relative;transition:height .5s ease}
+  .db-v{position:absolute;top:-1.4em;left:0;right:0;text-align:center;font-size:.75em;font-weight:700}
+  .db-l{font-size:.75em;text-align:center;color:#4a5675;margin-top:.3em}
+  .db-list{margin-top:1em}
+  .db-sub{font-weight:700;margin:0 0 .4em}
+  .db-list table{width:100%;border-collapse:collapse;font-size:.92em;background:#fff}
+  .db-list th,.db-list td{text-align:left;padding:.45em .6em;border-bottom:1px solid #ece5d8}
+  .db-list th{font-size:.85em;color:#4a5675}
+  @media (prefers-reduced-motion:reduce){.db-bar{transition:none}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-db]').forEach((d) => {
+    d.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.matches('[data-db-p]')) d.dataset.stage = t.value;
+      if (t.matches('[data-db-f]')) {
+        let n = 0;
+        d.querySelectorAll<HTMLElement>('tr[data-kind]').forEach((r) => { const show = t.value === 'all' || r.dataset.kind === t.value; r.hidden = !show; if (show) n++; });
+        const c = d.querySelector('[data-db-count]'); if (c) c.textContent = `Tomorrow morning: ${n} ${t.value === 'all' ? '' : t.value.toLowerCase() + ' '}order${n === 1 ? '' : 's'}`;
+      }
+    });
+  });
+</script>

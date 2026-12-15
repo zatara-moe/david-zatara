@@ -1,0 +1,14 @@
+---
+/* One painting on the lantern walk: the day version, the lit version stacked on top (it fades in when your lantern
+   arrives), and whatever live demo sits in the painting's own screen (the slot). `pin`/`pout` are where the painted
+   footpath enters and leaves, as fractions of the picture, so the code path joins it exactly. */
+interface Props { id: string; w: number; h: number; lit?: boolean; pin?: string; pout?: string; way?: string; end?: boolean; cls?: string; alt?: string; eager?: boolean; sizes?: string }
+const { id, w, h, lit = true, pin, pout, way, end = false, cls = '', alt = '', eager = false, sizes = '(min-width: 900px) 60vw, 100vw' } = Astro.props;
+const ART = '/world/art/WALK/v3/';
+const ss = (n: string, e: string) => `${ART}${n}-720.${e} 720w, ${ART}${n}-1200.${e} 1200w`;
+---
+<figure class={`wk-art ${cls}`} data-art data-in={pin} data-out={pout} data-way={way} data-end={end ? '' : undefined} style={`--ar:${w}/${h}`}>
+  <picture class="wk-day"><source type="image/avif" srcset={ss(id, 'avif')} sizes={sizes} /><img src={`${ART}${id}-1200.webp`} srcset={ss(id, 'webp')} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" /></picture>
+  {lit && <picture class="wk-night" aria-hidden="true"><source type="image/avif" srcset={ss(`${id}-lit`, 'avif')} sizes={sizes} /><img src={`${ART}${id}-lit-1200.webp`} srcset={ss(`${id}-lit`, 'webp')} sizes={sizes} width={w} height={h} alt="" loading="lazy" decoding="async" /></picture>}
+  <slot />
+</figure>

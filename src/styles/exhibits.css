@@ -1,0 +1,52 @@
+/* Exhibition Hall with live exhibits. The full hall shows from 900px; below that, each arch is a room module. */
+.eh { padding: 2.5rem 0 3rem; }
+.eh-intro h2 { margin: .2rem 0 1.25rem; }
+.eh-hall, .eh-room { position: relative; }
+.eh-hall { max-width: 1774px; margin: 0 auto; }
+.eh-hall > picture img, .eh-room > picture img { display: block; width: 100%; height: auto; }
+.eh-hall > picture img, .eh-room > picture img { -webkit-user-drag: none; }
+.eh-rooms { display: grid; gap: 0; }
+.eh-hall { display: none; }
+@media (min-width: 900px) { .eh-hall { display: block; } .eh-rooms { display: none; } }
+.eh-room { max-width: 591px; width: 100%; margin: 0 auto; overflow: hidden; }
+
+.hs { position: absolute; inset: 0; pointer-events: none; }
+.hs > * { position: absolute; pointer-events: auto; }
+.hs-sign { margin: 0; display: grid; place-items: center; container-type: size; }
+.hs-sign span { font: 600 max(14px, 44cqh)/1 'Fraunces', Georgia, serif; color: #FBF4E4; letter-spacing: .01em; text-shadow: 0 1px 1px rgba(0,0,0,.3); }
+.hs-display { padding: 0; border: 0; background: #fff; cursor: pointer; overflow: hidden; border-radius: 2px; }
+.hs-display:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+.hs-display > div { transition: filter .3s; }
+.hs-display:hover > div { filter: brightness(1.04); }
+.hs-lamp { pointer-events: none; border-radius: 9px; background: radial-gradient(closest-side, rgba(255,214,120,.75), rgba(255,214,120,0)); opacity: 0; transition: opacity .4s; mix-blend-mode: screen; }
+.hs:has(.hs-display:hover) .hs-lamp, .hs:has(.hs-display:focus-visible) .hs-lamp { opacity: 1; }
+.hs-device { overflow: hidden; background: #1E2433; pointer-events: none; }
+.hs-wall { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 3px; background: #F7F1E6; height: 100%; align-content: center; }
+.hs-wall img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1px; }
+.hs-tablet video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.hs-console { background: #183039; display: grid; place-items: center; container-type: size; }
+.hs-log { margin: 0; font: 700 max(10px, 26cqh)/1.1 ui-monospace, Menlo, monospace; color: #9FE3C1; text-align: center; padding: 0 6%; }
+.hs-plaque { display: grid; align-content: center; gap: 2px; padding: 0 3%; container-type: size; text-align: center; color: #203052; }
+.hs-plaque p { margin: 0; font: 400 max(13px, 22cqh)/1.25 'Source Sans 3', system-ui, sans-serif; }
+.hs-plaque b { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+.hs-plaque span { color: #3B4867; }
+.hs-links { display: flex; justify-content: center; gap: .9em; }
+.hs-links a { color: #203052; font-weight: 700; min-height: 24px; display: inline-flex; align-items: center; text-underline-offset: .18em; }
+/* phone room modules: bigger type relative to the arch */
+.eh-room .hs-plaque { padding: 0 2%; }
+@container (max-width: 1px) {}
+
+.eh-dlg { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 16px; background: #F7F1E6; color: #203052; }
+.eh-dlg::backdrop { background: rgba(20,28,48,.6); }
+.eh-dlg-in { display: grid; gap: 1.25rem; padding: 1rem 1rem 1.5rem; position: relative; }
+.eh-big { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; }
+.eh-close { position: absolute; right: .5rem; top: .5rem; z-index: 9; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F7F1E6; color: #203052; font-size: 1.6rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.eh-dlg-copy h2 { margin: 0 0 .5rem; }
+.eh-dlg dl { margin: 0 0 1rem; display: grid; gap: .6rem; }
+.eh-dlg dt { font: 700 .8rem 'Source Sans 3', sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #4A5675; }
+.eh-dlg dd { margin: 0; }
+.eh-dlg-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.eh-real { margin: 0; display: grid; justify-items: center; gap: .4rem; font-size: .9rem; color: #3B4867; }
+.eh-real img, .eh-real video { max-width: 240px; width: 100%; height: auto; border-radius: 22px; border: 6px solid #1E2433; background: #000; }
+@media (min-width: 900px) { .eh-dlg-in { grid-template-columns: 1fr 260px; padding: 1.25rem; } .eh-big { grid-column: 1 / -1; } }
+.hs-shot { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }

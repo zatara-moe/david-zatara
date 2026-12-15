@@ -9,7 +9,7 @@ const shot = p.media.desktopScreenshots[0];
 ---
 <article class="w-card w-pcard" style={p.brand.accentColor ? `--pc:${p.brand.accentColor}` : undefined} data-types={p.type.join('|')} data-kind={p.kind}>
   <span class="w-pcard-accent" aria-hidden="true"></span>
-  {shot && <div class="w-pcard-shot"><img src={shot.src} alt="" width="1600" height="1000" loading="lazy" decoding="async" /></div>}
+  {shot && <div class="w-pcard-shot"><img src={shot.src.replace('/shots/', '/shots/sm/')} srcset={`${shot.src.replace('/shots/', '/shots/sm/')} 800w, ${shot.src} 1600w`} sizes="(min-width: 1100px) 360px, 82vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></div>}
   <div class="w-pcard-body">
     <div class="w-pcard-id">
       {p.brand.logo && <span class="w-pcard-logo"><img src={p.brand.logo} alt="" width="40" height="40" loading="lazy" /></span>}
@@ -25,9 +25,9 @@ const shot = p.media.desktopScreenshots[0];
       {p.status && <li class="w-chip" data-status={p.status}>{p.status}</li>}
     </ul>
     <div class="w-pcard-acts">
-      <a class="w-btn w-btn-primary" href={href} aria-label={`View the ${p.name} project`}>View project</a>
-      {quick && <button class="w-btn w-btn-secondary" type="button" data-qp={`qp-${p.slug}`} aria-haspopup="dialog" aria-label={`Quick look at ${p.name}`}>Quick look</button>}
-      {p.websiteUrl && <a class="w-btn w-btn-secondary" href={p.websiteUrl} target="_blank" rel="noopener" aria-label={`Visit ${p.name} (opens in a new tab)`}>Visit site</a>}
+      <a class="w-btn w-btn-primary" href={href} aria-label={`View project: ${p.name}`}>View project</a>
+      {quick && <button class="w-btn w-btn-secondary" type="button" data-qp={`qp-${p.slug}`} aria-haspopup="dialog" aria-label={`Quick look: ${p.name}`}>Quick look</button>}
+      {p.websiteUrl && <a class="w-btn w-btn-secondary" href={p.websiteUrl} target="_blank" rel="noopener" aria-label={`Visit site: ${p.name} (opens in a new tab)`}>Visit site</a>}
     </div>
   </div>
 </article>

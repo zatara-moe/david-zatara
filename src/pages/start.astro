@@ -1,82 +1,16 @@
 ---
+/* Start a project. STORYBOOK on (launch): the four-step project brief. Off: the previous planner (components/legacy). */
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import Crumbs from '../components/Crumbs.astro';
-import { SITE, UPWORK, UPWORK_REFER } from '../data/site';
-const referOn = new Date() < new Date(UPWORK_REFER.until); // the offer hides itself after it ends (checked at each build)
-import Planner from '../components/Planner.astro';
+import '../styles/exhibits.css';
+import StartBody from '../components/walk/StartBody.astro';
+import StartPage from '../components/legacy/StartPage.astro';
+import { STORYBOOK } from '../world/theme';
+import { SITE } from '../data/site';
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Start a project', item: `${SITE.url}/start/` }] };
-const body = [
-  'Hi David,',
-  '',
-  'What I am building, or what is broken:',
-  '',
-  'Link to the site or app (if there is one):',
-  '',
-  'When I would like it done:',
-  '',
-  'Budget range:',
-  '',
-].join('\n');
-const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(body)}`;
-const asks = [
-  ['What you are building, or what is broken', 'One or two sentences is plenty.'],
-  ['A link', 'Your current site, a design, or an app you like.'],
-  ['When you would like it done', 'A date, or "no rush."'],
-  ['A budget range', 'It helps him suggest the right size of solution.'],
-];
-import CopyEmail from '../components/CopyEmail.astro';
-import { START_FAQ } from '../data/site';
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: START_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) };
 ---
-<Base title="Start a project · David Zatara" description="Tell David Zatara what you are building or what is broken. He reads every message and replies with how he would approach it." schema={[crumbs, faqSchema]}>
-  <div class="wrap">
-    <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Start a project', href: '/start/' }]} />
-    <section class="page-head">
-      <p class="kick">Start a project</p>
-      <h1>Tell David what you need</h1>
-      <p class="lede">Hire him on Upwork, or send a short brief here. Either way, he replies with how he would approach it and a fixed quote shaped to your budget. He works on Mountain Time (Arizona).</p>
-    </section>
-
-    <section class="start-paths" aria-label="Two ways to start">
-      <div class="card cs-path">
-        <b>Hire on Upwork</b>
-        <p>Good for a specific project. Message him or send an offer on Upwork, with contracts and payments handled there.</p>
-        <a class="btn" href={UPWORK} target="_blank" rel="noopener">See his Upwork profile <Icon name="out" stroke={2} /></a>
-        {referOn && <p class="refer-note"><b>New to hiring on Upwork?</b> Earn a gift card of up to $200 from Upwork after your first project by signing up through <a href={UPWORK_REFER.url} target="_blank" rel="sponsored noopener">his referral link</a>. David earns the same reward.</p>}
-      </div>
-      <div class="card cs-path">
-        <b>Send a project brief</b>
-        <p>Prefer to start here? Answer a few quick questions below, and the brief writes itself.</p>
-        <a class="btn line" href="#plan">Plan it in a minute <Icon name="arrow" stroke={2} /></a>
-      </div>
-    </section>
-
-    <div class="block sec-first"><Planner /></div>
-
-    <h2 class="h3" style="margin-top:48px">Other ways to start</h2>
-    <section class="block sec-first start-grid" style="padding-top:16px" aria-label="Other ways to start">
-      <div class="card start-card">
-        <span class="mi"><Icon name="brief" /></span>
-        <h2>Email David</h2>
-        <p>The email opens with these four questions already in it.</p>
-        <ol class="start-asks">{asks.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
-        <div class="closing-btns"><a class="btn" href={mail}>Write the email <Icon name="arrow" stroke={2} /></a><CopyEmail /></div>
-        <p class="start-alt">Use Gmail or Outlook in your browser? Copy the address and paste it into a new message: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-      </div>
-      <div class="card start-card">
-        <span class="mi"><Icon name="eye" /></span>
-        <h2>A church or congregation?</h2>
-        <p>Free help for churches goes through Sherwood Digital. Tell them what you have, and they'll build it with you at no cost.</p>
-        <a class="go as-btn" href="https://sherwooddigital.org/" target="_blank" rel="noopener">Go to Sherwood Digital <Icon name="out" stroke={2} /></a>
-        <a class="go as-btn" href="/tools/">Free site check <Icon name="arrow" stroke={2} /></a>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="h-sfaq">
-      <div class="sec-title"><div><p class="kick">Questions</p><h2 class="h3" id="h-sfaq">Before you send a brief</h2><p class="sub">What most people ask first.</p></div></div>
-      <div class="faq">{START_FAQ.map(([q, a]) => <details><summary>{q}<span aria-hidden="true"></span></summary><p set:html={a} /></details>)}</div>
-    </section>
-  </div>
-</Base>
+{STORYBOOK ? (
+  <Base title="Start a project · David Zatara" description="Send me a short project brief: your goal, budget and timing. I read every brief myself and reply by email with a proposal, a smaller first phase, or a question." schema={[crumbs]}>
+    <StartBody />
+  </Base>
+) : <StartPage />}

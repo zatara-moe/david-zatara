@@ -1,0 +1,33 @@
+/* Storybook, joined. One walk through one building: the arrival fades into the plaster wall, the interiors are faded
+   into one continuous wall (windows once at the top, floor once at the workshop), the brass conduit runs down the
+   whole wall as the thread, and the light warms from morning cream to the terrace's sunset. Loaded after story.css. */
+.st-flow { --w1: #F8E3C4; --w2: #F6DFBD; --w3: #F4DAB5; --gold: #EDBB86; --dusk: #D9A47F; }
+.st-flow .st-ch { -webkit-mask: none; mask: none; margin-bottom: 0; }
+
+/* every painting melts into the wall instead of ending on an edge */
+.st-flow .st-scene > picture { -webkit-mask: var(--fade); mask: var(--fade); }
+.st-flow .st-arrival { background: var(--w1); --fade: linear-gradient(#000 80%, transparent); }
+.st-flow .st-welcome { background: linear-gradient(var(--w1), var(--w2)); padding-bottom: 3rem; --fade: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.st-flow .st-hall.eh { background: linear-gradient(var(--w2), var(--w3)); }
+.st-flow .st-hall .h2-hall > picture { -webkit-mask: linear-gradient(transparent 25%, #000 32%, #000 86%, transparent); mask: linear-gradient(transparent 25%, #000 32%, #000 86%, transparent); }
+.st-flow .st-workshop { background: linear-gradient(var(--w3) 55%, var(--gold)); --fade: linear-gradient(transparent, #000 16%, #000 90%, transparent); }
+.st-flow .st-how-m { background: none; }
+.st-flow .st-terrace { background: var(--gold); --fade: linear-gradient(transparent, #000 18%); }
+.story:has(.st-flow) .w-foot { background: linear-gradient(#E4B392, var(--dusk, #D9A47F)); }
+
+/* the brass thread: the hall's conduit tile, cut to a narrow strip and run down the whole interior */
+.st-flow { --tw: min(100vw, 560px); }
+@media (min-width: 1000px) { .st-flow { --tw: 900px; } }
+.st-flow :is(.st-welcome, .st-hall, .st-workshop)::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 120px; margin-left: -60px; z-index: -1; pointer-events: none;
+  background: url(/world/art/HALL2/v1/tile-mid-720.webp) calc(60px - var(--tw) * .503) 0 / var(--tw) auto repeat-y;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+.st-flow .st-welcome::before { top: 4%; }
+.st-flow .st-workshop::before { bottom: 30%; }
+.st-flow .st-ch { isolation: isolate; }
+
+/* phone hall: no second window band and no floor; the conduit wall simply continues */
+.st-flow .h2-column { background: var(--tile) top center / 100% auto repeat-y; padding-top: 132px;
+  -webkit-mask: linear-gradient(transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(transparent, #000 40px, #000 calc(100% - 40px), transparent) intersect, linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.st-flow .st-hall-sign-m { top: 56px; }
+.st-flow .st-workshop::before { bottom: auto; height: 14%; }

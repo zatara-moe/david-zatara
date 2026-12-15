@@ -1,0 +1,12 @@
+---
+/* One artwork from the registry as a responsive <picture>. */
+import { ART, srcset, artSrc } from '../../../world/art';
+interface Props { id: string; sizes?: string; eager?: boolean; alt?: string; class?: string }
+const { id, sizes = '100vw', eager = false, alt = '', class: cls } = Astro.props;
+const a = ART[id];
+---
+<picture>
+  <source type="image/avif" srcset={srcset(a, 'avif')} sizes={sizes} />
+  <img class={cls} src={artSrc(a, a.widths[a.widths.length - 1], 'webp')} srcset={srcset(a, 'webp')} sizes={sizes} alt={alt}
+    width={a.w} height={a.h} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+</picture>

@@ -1,0 +1,13 @@
+---
+/* Preview of the services page. At launch (STORYBOOK) it lives at /services/ and this address redirects there. */
+import World from '../../../../layouts/World.astro';
+import '../../../../styles/exhibits.css';
+import '../../../../styles/walk.css';
+import '../../../../styles/realm.css';
+import ServicesBody from '../../../../components/walk/ServicesBody.astro';
+import { STORYBOOK, PRICES_URL } from '../../../../world/theme';
+if (STORYBOOK) return Astro.redirect(PRICES_URL, 301);
+---
+<World title="Services and prices · David Zatara (preview)" description="What David Zatara builds and what it costs." story walk>
+  <ServicesBody />
+</World>
