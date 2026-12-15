@@ -23,8 +23,9 @@ const navV2 = [
 /* The storybook home uses the live site's real URLs, so it can replace the current theme as is. */
 const navStory = [
   { href: '/work/', label: 'Work', id: 'work' },
-  { href: '/services/', label: 'Services', id: 'services' },
+  { href: walk ? '/world/walk/services/' : '/services/', label: walk ? 'Services and prices' : 'Services', id: 'services' },
   { href: '/about/', label: 'About', id: 'about' },
+  ...(walk ? [{ href: '/start/#plan', label: 'Contact', id: 'contact' }] : []),
 ];
 const home = story ? STORY_HOME : v2 ? '/world/v2/' : '/world/';
 const nav = story ? navStory : v2 ? navV2 : [

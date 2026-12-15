@@ -422,3 +422,32 @@ html.world.easy .wk-card:hover, html.world.easy .rm-site:hover { box-shadow: non
 .rh-seg button:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
 .rh-read .rh-quiet { min-height: 44px; justify-self: start; font-size: .9rem; padding: .4rem .9rem; cursor: pointer; }
 @media (max-width: 379.98px) { html.world.t3 { font-size: 112.5%; } }
+
+/* ── Prices and David (2026-12-15 13:50) ─────────────────────────────────────────────────── */
+.wk-price { margin: .2rem 0 1rem !important; padding: .55rem .8rem; border-left: 3px solid #D5A34B; background: #FFF9EC; border-radius: 0 8px 8px 0; font-size: .98rem; color: #3B4867; }
+.wk-price b { color: #203052; }
+.wk-price a { margin-left: .4em; white-space: nowrap; }
+.wk-me { display: flex; gap: 14px; align-items: center; margin: .2rem 0 1.1rem; }
+.wk-me img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #E6D3A8; filter: grayscale(1); }
+.wk-me figcaption { font-size: .98rem; line-height: 1.45; color: #3B4867; }
+.wk-me figcaption b { display: block; color: #203052; font-family: 'Fraunces', Georgia, serif; font-size: 1.08rem; }
+.wk-me-sm img { width: 48px; height: 48px; }
+.rm-svc .sv-head { padding: 28px 0 10px; max-width: 46rem; }
+.rm-svc h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.08; margin: .2rem 0 .7rem; }
+.sv-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.sv-group { padding: 44px 0 10px; border-top: 1px solid #EFE4CC; margin-top: 30px; }
+.sv-group h2, .sv-steps h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 .3rem; }
+.wk-cards.sv-offers { list-style: none; padding: 0; margin: 24px 0 0; display: grid !important; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)) !important; }
+.sv-price { margin: 4px 0 6px; font: 600 1.6rem/1.15 'Fraunces', Georgia, serif; color: #203052; }
+.sv-price span { display: block; margin-top: 4px; font: 600 .95rem/1.3 'Source Sans 3', sans-serif; color: #6A4D16; }
+.sv-proof { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #FFF9EC; font-size: .95rem; line-height: 1.45; color: #3B4867; }
+.sv-proof span { display: block; font-weight: 700; font-size: .85rem; color: #6A4D16; }
+.sv-proof a { color: #203052; text-decoration: none; }
+.sv-proof a:hover b { color: #6A4D16; }
+.sv-note { margin: 26px 0 0; padding: 20px 22px; border-radius: 14px; background: #203052; color: #EFE7D6; max-width: 52rem; }
+.sv-note h3 { color: #FFFDF8 !important; margin: 0 0 .4rem; font-size: 1.3rem; }
+.sv-note p { margin: .4rem 0 0; line-height: 1.55; }
+.sv-note a { color: #FFC861; font-weight: 700; text-decoration: none; }
+.sv-steps { padding: 44px 0 10px; border-top: 1px solid #EFE4CC; margin-top: 40px; }
+.sv-steps .wk-pages { margin-top: 20px; }
+@media (min-width: 900px) { .wk-cards.sv-offers { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-width: 62rem; } }

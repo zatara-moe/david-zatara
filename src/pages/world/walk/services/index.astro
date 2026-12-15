@@ -1,0 +1,54 @@
+---
+/* Services and prices (preview). Plain numbers, what each buyer gets, one real project beside each offer,
+   then how it goes in four steps. Every offer starts the same short form with its service picked. */
+import World from '../../../../layouts/World.astro';
+import '../../../../styles/exhibits.css';
+import '../../../../styles/walk.css';
+import '../../../../styles/realm.css';
+import { PROJECTS } from '../../../../data/site';
+import { OFFERS, PROCESS } from '../../../../world/pricing';
+import { WALK } from '../../../../world/walk';
+const P = (slug: string) => PROJECTS.find((p) => p.slug === slug);
+const groups: [string, string, string][] = [['sites', 'Websites', 'From a quick repair to a site built around how your organization works.'], ['build', 'Apps and automation', 'Software for the work your team does every day.']];
+---
+<World title="Services and prices · David Zatara (preview)" description="What David Zatara builds and what it costs." story walk>
+  <article class="rm rm-svc">
+    <header class="sv-head">
+      <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={WALK}>Home</a></li><li aria-current="page">Services and prices</li></ol></nav>
+      <p class="rm-eyebrow">Services and prices</p>
+      <h1>What I build, and what it costs</h1>
+      <p class="rm-lede">Starting prices in plain numbers. Every project gets a written scope and one fixed quote before any work starts, so the price never changes halfway through.</p>
+      <nav class="sv-jump" aria-label="Jump to"><a class="w-pill" href="#sites">Websites</a> <a class="w-pill" href="#build">Apps and automation</a> <a class="w-pill" href="#steps">How it goes</a></nav>
+    </header>
+
+    {groups.map(([g, h, sub]) => (
+      <section class="sv-group" id={g} aria-labelledby={`${g}-h`}>
+        <h2 id={`${g}-h`}>{h}</h2>
+        <p class="rm-sub">{sub}</p>
+        <ul class="wk-cards sv-offers" role="list">
+          {OFFERS.filter((o) => o.group === g).map((o) => { const pr = o.proof && P(o.proof); return (
+            <li class="wk-card sv-offer" id={o.id}>
+              <h3 class="wk-card-h">{o.title}</h3>
+              <p class="sv-price">{o.price}{o.range && <span>{o.range}</span>}</p>
+              <p class="wk-card-d">{o.scope}</p>
+              {pr && <p class="sv-proof"><span>For example</span> <a href={`/work/${pr.slug}/`}><b>{pr.name}</b></a>: {pr.short}</p>}
+              <p class="wk-card-go"><a href={`/start/?type=${o.type}#plan`}>Plan this project<span class="w-visually-hidden">: {o.title}</span></a>{o.upwork && <a class="wk-out" href={o.upwork[1]} target="_blank" rel="noopener">{o.upwork[0]}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
+            </li>
+          ); })}
+        </ul>
+        {g === 'sites' && <aside class="sv-note" aria-labelledby="need-h"><h3 id="need-h">Start with what you need now.</h3><p>If you're launching a business, running a small nonprofit or working to a fixed budget, tell me what visitors need to do first: give, volunteer, book a call or join a waitlist. I'll suggest a first phase built around that. If a repair or a do-it-yourself page makes more sense for your budget, I'll say so.</p><p>Churches and community groups that can't afford a site can ask <a href="https://sherwooddigital.org/">Sherwood Digital</a>, which builds them for free.</p></aside>}
+      </section>
+    ))}
+
+    <section class="sv-steps" id="steps" aria-labelledby="steps-h">
+      <h2 id="steps-h">How it goes, in four steps</h2>
+      <ol class="wk-pages" role="list">{PROCESS.map(([a, b], i) => <li><p class="wk-dk">Step {i + 1}</p><h3>{a}</h3><p>{b}</p></li>)}</ol>
+    </section>
+
+    <section class="rm-exit" aria-labelledby="exit-h">
+      <h2 id="exit-h">Not sure which one fits?</h2>
+      <p>Send a short brief anyway. Pick "Help me scope it" for the budget, and I'll reply with the first step that makes sense.</p>
+      <p class="rm-actions"><a class="wk-btn" href="/start/#plan">Start a project</a> <a class="rm-go" href={`${WALK}#exhibit`}>Back to the work</a></p>
+    </section>
+  </article>
+</World>

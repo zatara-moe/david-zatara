@@ -21,7 +21,7 @@ export const TYPES = {
 };
 export const STAGES = { new: 'Starting from scratch', improve: 'Improving something that exists', unsure: 'Not sure yet' };
 export const TIMING = { asap: 'As soon as possible', month: 'Within a month', norush: 'No rush' };
-export const BUDGETS = { u1k: 'Under $1,000', '1to5': '$1,000 to $5,000', '5plus': 'Over $5,000', unsure: 'Not sure yet' };
+export const BUDGETS = { u25: 'Under $2,500', '25to5': '$2,500 to $4,999', '5to10': '$5,000 to $9,999', '10plus': '$10,000 or more', unsure: 'Help me scope it', u1k: 'Under $1,000', '1to5': '$1,000 to $5,000', '5plus': 'Over $5,000' };
 export const SOURCES = { upwork: 'Upwork', search: 'Search (Google or other)', referral: 'Someone referred me', other: 'Somewhere else' };
 const MIN_MS = 4000;
 
@@ -39,7 +39,7 @@ export function validate(b) {
     org: clean(b.org, 120), source: clean(b.source, 20),
   };
   if (!TYPES[brief.type]) return { error: 'Please pick what you need.' };
-  if (!BUDGETS[brief.budget]) return { error: 'Please pick a budget range. "Not sure yet" is fine.' };
+  if (!BUDGETS[brief.budget]) return { error: 'Please pick a budget range. "Help me scope it" is fine.' };
   if (brief.stage && !STAGES[brief.stage]) return { error: 'Please pick where you are starting.' };
   if (brief.timing && !TIMING[brief.timing]) return { error: 'Please pick when you need it.' };
   if (brief.what.length < 15) return { error: 'Please describe it in a sentence, so David can reply with a real plan.' };
