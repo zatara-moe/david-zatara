@@ -4,13 +4,13 @@
    strips (glow while the exhibit plays or on hover), a secondary object on the counter, and the plaque
    (the project name, a link to the case study). */
 import { ART, PARTS, GEARS, BAYS, at, type BayId } from '../../../world/hall2';
-import AmalPoster from './AmalPoster.astro';
+import AmalWellPoster from './AmalWellPoster.astro';
 import ChurpiePoster from './ChurpiePoster.astro';
 import AutomationPoster from './AutomationPoster.astro';
 interface Props { id: BayId; uid: string; eager?: boolean }
 const { id, uid, eager = false } = Astro.props;
 const b = BAYS.find((x) => x.id === id)!;
-const Poster = { websites: AmalPoster, applications: ChurpiePoster, automation: AutomationPoster }[id];
+const Poster = { websites: AmalWellPoster, applications: ChurpiePoster, automation: AutomationPoster }[id];
 const g = (k: 'big' | 'small') => GEARS[k];
 ---
 <div class={`bay bay-${id}`} data-bay={id}>
@@ -22,7 +22,7 @@ const g = (k: 'big' | 'small') => GEARS[k];
   <span class="bay-lamp" style={at(PARTS.lampR)} aria-hidden="true"></span>
   <h2 class="bay-sign" style={at(PARTS.sign)}><a href={b.more}>{b.heading}<span class="w-visually-hidden">: all {b.heading.toLowerCase()} work</span></a></h2>
   <button class="bay-screen" type="button" style={at(PARTS.screen)} data-open={`dlg-${uid}`} aria-label={`${b.name}: open the exhibit`}>
-    <Poster />
+    <Poster uid={uid} />
   </button>
   {id === 'applications' && (
     <div class="bay-phone" style={at(PARTS.phone)} aria-hidden="true">

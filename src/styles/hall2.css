@@ -50,3 +50,5 @@
 .bay[data-playing] .gb-small { animation: gb-spin 5s linear infinite reverse; }
 @keyframes gb-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .bay-lamp { transition: none; } .bay[data-playing] .gb-gear { animation: none; } }
+.eh-visit { align-content: start; justify-items: stretch; gap: .5rem; }
+.eh-visit p { margin: 0; font-weight: 700; color: #203052; }

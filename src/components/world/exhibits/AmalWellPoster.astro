@@ -1,0 +1,157 @@
+---
+/* Amal Lana exhibit, built as a working piece of her site instead of a collage.
+   It is The Well's own sign-up hero (Amal's spring photo, the phone standing in the water, the ripples),
+   with the water moving, and The Well's first question working inside it: "How's your water today?"
+   Pick a water and the phone answers with Amal's line, a question and a small practice, the same
+   content The Well shows (copied from the ws-data block in Well-Being-of-Water/well/home.html).
+   In the hall the whole screen is one button, so the waters are a demo that plays by itself;
+   in the dialog (live) they are real buttons. Fonts are The Well's: Playfair Display and Atkinson
+   Hyperlegible Next (both OFL, self-hosted). */
+interface Props { uid?: string; live?: boolean }
+const { uid = 'x', live = false } = Astro.props;
+const P = '/world/exhibits/amal/well/';
+const WATERS = [
+  { id: 'still', label: 'Still', sub: 'Calm, or wanting calm', a: '#b9e1e6', b: '#168aa4', line: 'There is a moment when the water doesn’t ask you to swim. It only asks you to rest.', src: 'Passage Ten, Floating Still', ask: 'When did you last rest without earning it first?', try: 'A Cup of Stillness', mins: '2 minutes · a glass of water' },
+  { id: 'stormy', label: 'Stormy', sub: 'Upset, restless, too much', a: '#5c87a3', b: '#1c3f63', line: 'My breathing became the tide.', src: 'Passage Six, Floating to Safety', ask: 'What stirred up your water today?', try: 'Rinse Your Hands', mins: '2 minutes · a tap' },
+  { id: 'frozen', label: 'Frozen', sub: 'Numb, stuck, shut down', a: '#f1f7f9', b: '#98bfcc', line: 'To remember the softness before the armor. To remember the flow before the freeze.', src: 'Passage Eight, Becoming Water', ask: 'Where in your body are you holding tight right now?', try: 'Warm Hands', mins: '2 minutes · a tap' },
+  { id: 'murky', label: 'Murky', sub: 'Unclear, foggy, unsure', a: '#a3ad9c', b: '#55665f', line: 'Transformation doesn’t always arrive as lightning. Sometimes it comes as mist ~ gentle, quiet, and undeniable.', src: 'Passage Eight, Becoming Water', ask: 'What is one thing you are ready to put down?', try: 'Pour Some Out', mins: '5 minutes · a glass' },
+  { id: 'flowing', label: 'Flowing', sub: 'Open, moving, hopeful', a: '#8ee0d6', b: '#0f8f96', line: 'Real life ~ like real water ~ must flow.', src: 'Passage Five, Conversations with the Wasband', ask: 'What used to make you feel alive?', try: 'Greet the Water', mins: '2 minutes · your next drink of water' },
+  { id: 'low', label: 'Low', sub: 'Tired, empty, running dry', a: '#4f7f96', b: '#0f2b47', line: 'Healing doesn’t arrive in floods. It comes one sacred sip at a time.', src: 'Passage Nine, Sacred Sips', ask: 'What do you need most this week?', try: 'The Sacred Sip', mins: '2 minutes · a glass of water' },
+];
+const f = `alw-flow-${uid}`;
+const Chip = live ? 'button' : 'span';
+---
+<div class={`alw${live ? ' alw-live' : ''}`} data-poster data-s="done" data-w="flowing"
+  {...(live ? {} : { role: 'img', 'aria-label': 'Amal Lana’s The Well: her spring photo with the water moving, a phone standing in the pool, and The Well’s first question, How’s your water today?, answering with a line from her book.' })}>
+  <svg class="alw-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id={f} x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.055" numOctaves="2" seed="4" result="n">
+        <animate attributeName="baseFrequency" dur="9s" values="0.011 0.055;0.014 0.07;0.011 0.055" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+  <div class="alw-photo" aria-hidden="true">
+    <img src={`${P}spring-water.webp`} srcset={`${P}spring-water-m.webp 700w, ${P}spring-water.webp 945w`} sizes="(min-width: 900px) 40vw, 60vw" width="945" height="1147" alt="" loading="lazy" decoding="async" />
+    <img class="alw-moving" style={`filter:url(#${f})`} src={`${P}spring-water.webp`} srcset={`${P}spring-water-m.webp 700w, ${P}spring-water.webp 945w`} sizes="(min-width: 900px) 40vw, 60vw" width="945" height="1147" alt="" loading="lazy" decoding="async" />
+  </div>
+  <div class="alw-copy">
+    <p class="alw-from">The Well · by Amal Lana</p>
+    <p class="alw-h" id={`alw-h-${uid}`}>How’s your water today?</p>
+    <div class="alw-waters" {...(live ? { role: 'group', 'aria-labelledby': `alw-h-${uid}` } : { 'aria-hidden': 'true' })}>
+      {WATERS.map((w) => (
+        <Chip class="alw-w" data-alw={w.id} {...(live ? { type: 'button', 'aria-pressed': w.id === 'flowing' ? 'true' : 'false' } : {})}>
+          <i style={`background:radial-gradient(circle at 42% 35%, #fff, ${w.a} 55%, ${w.b})`}></i><b>{w.label}</b>
+        </Chip>
+      ))}
+    </div>
+    {live && <p class="alw-hint">Choose one. This is the first question The Well asks each visit.</p>}
+  </div>
+  <div class="alw-art" aria-hidden={live ? undefined : 'true'}>
+    <span class="alw-rips" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="alw-ph">
+      <div class="alw-sc">
+        <img src={`${P}map.webp`} width="600" height="1301" alt="" loading="lazy" />
+        <img src={`${P}river.webp`} width="600" height="1301" alt="" loading="lazy" />
+        <img src={`${P}garden.webp`} width="600" height="1301" alt="" loading="lazy" />
+        <div class="alw-cards" {...(live ? { 'aria-live': 'polite' } : {})}>
+          {WATERS.map((w) => (
+            <div class="alw-card" data-card={w.id} style={`--a:${w.a};--b:${w.b}`}>
+              <p class="alw-k"><i></i><span><b>{w.label}</b>{w.sub}</span></p>
+              <p class="alw-carry">Carry this</p>
+              <blockquote>{w.line}</blockquote>
+              <p class="alw-src">Amal Lana · {w.src}</p>
+              <p class="alw-ask"><b>Ask yourself</b>{w.ask}</p>
+              <p class="alw-try"><b>Try this</b>{w.try}<span>{w.mins}</span></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @font-face { font-family: 'WB Playfair'; src: url(/world/exhibits/amal/fonts/playfair-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'WB Playfair'; src: url(/world/exhibits/amal/fonts/playfair-500i.woff2) format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'WB Atkinson'; src: url(/world/exhibits/amal/fonts/atkinson-next.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+  .alw { position: absolute; inset: 0; overflow: hidden; container-type: size; color: #12355b; font-family: 'WB Atkinson', system-ui, sans-serif;
+    background: radial-gradient(55% 70% at 22% 55%, rgba(246,214,196,.55), transparent 70%), linear-gradient(180deg, #f7f2e8 0%, #eef4f2 60%, #e3f1f5 100%); text-align: left; }
+  .alw-defs { position: absolute; }
+  .alw-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 60%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.3) 12%, rgba(0,0,0,.75) 26%, #000 40%); mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.3) 12%, rgba(0,0,0,.75) 26%, #000 40%); }
+  .alw-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 74%; display: block; }
+  /* only the pool and the pouring stream move */
+  .alw-moving { -webkit-mask-image: linear-gradient(to bottom, transparent 58%, #000 72%); mask-image: linear-gradient(to bottom, transparent 58%, #000 72%); }
+  .alw-copy { position: absolute; left: 5%; top: 9%; width: 44%; }
+  .alw-from { margin: 0 0 1.4cqh; font: 700 max(9px, 1.55cqw)/1.2 'WB Atkinson', sans-serif; color: #86651c; letter-spacing: .02em; }
+  .alw-h { margin: 0 0 3.6cqh; font: 600 max(13px, 4.1cqw)/1.06 'WB Playfair', Georgia, serif; color: #12355b; letter-spacing: -.01em; }
+  .alw-waters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2cqh 1.2cqw; }
+  .alw-w { display: grid; justify-items: center; gap: .9cqh; padding: 1.4cqh .4cqw; border: 0; border-radius: 1.4cqw; background: rgba(255,255,255,.55); box-shadow: 0 .2cqw .8cqw rgba(18,53,91,.1); font: inherit; color: inherit; transition: background .35s, box-shadow .35s, transform .35s; }
+  .alw-w i { width: 5.4cqw; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 .18cqw rgba(18,53,91,.25); transition: transform .35s; }
+  .alw-w b { font: 700 max(10px, 1.75cqw)/1 'WB Atkinson', sans-serif; }
+  .alw[data-w="still"] [data-alw="still"], .alw[data-w="stormy"] [data-alw="stormy"], .alw[data-w="frozen"] [data-alw="frozen"],
+  .alw[data-w="murky"] [data-alw="murky"], .alw[data-w="flowing"] [data-alw="flowing"], .alw[data-w="low"] [data-alw="low"] { background: #fff; box-shadow: 0 0 0 .3cqw #c8942d, 0 .6cqw 1.6cqw rgba(18,53,91,.18); transform: translateY(-.4cqh); }
+  .alw-hint { margin: 2.6cqh 0 0; font: 400 max(13px, 1.6cqw)/1.35 'WB Atkinson', sans-serif; color: #34506a; }
+  .alw-live .alw-w { cursor: pointer; }
+  .alw-live .alw-w:hover { background: #fff; }
+  .alw-live .alw-w:focus-visible { outline: 3px solid #12355b; outline-offset: 2px; }
+
+  /* the phone stands in the spring, as on The Well's sign-up page */
+  .alw-art { position: absolute; left: 58%; width: 30%; top: 5%; bottom: 6%; display: flex; justify-content: center; align-items: flex-end; }
+  .alw-ph { position: relative; z-index: 2; height: 100%; aspect-ratio: 250 / 528; border-radius: 9cqh; padding: 1.9cqh; box-sizing: border-box; transform: rotate(-2.5deg);
+    background: linear-gradient(145deg, #3b4756, #141b24 40%, #232d39); box-shadow: inset 0 0 0 1px #4a5666, 0 6cqh 8cqh -2cqh rgba(4,20,36,.55), 0 2cqh 3cqh rgba(4,20,36,.3); }
+  .alw-sc { position: relative; width: 100%; height: 100%; border-radius: 7cqh; overflow: hidden; background: #fbf7ee; }
+  .alw-sc > img { position: absolute; left: 0; top: 6.5%; width: 100%; height: auto; opacity: 0; }
+  .alw-sc > img:first-child { opacity: 1; }
+  .alw-rips { position: absolute; left: 50%; bottom: -2%; width: 150%; height: 14%; transform: translateX(-50%); z-index: 1; }
+  .alw-rips::before { content: ''; position: absolute; left: 50%; top: 40%; width: 70%; height: 50%; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(4,20,36,.4), rgba(4,20,36,0)); }
+  .alw-rips i { position: absolute; left: 50%; top: 50%; width: 60%; height: 40%; border: max(1px, .15cqw) solid rgba(255,255,255,.8); border-radius: 50%; transform: translate(-50%,-50%) scale(.6); opacity: 0; animation: alw-rip 6s ease-out infinite; }
+  .alw-rips i:nth-child(2) { animation-delay: 2s; } .alw-rips i:nth-child(3) { animation-delay: 4s; }
+  @keyframes alw-rip { 0% { opacity: .9; transform: translate(-50%,-50%) scale(.55); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.6); } }
+
+  /* the answer card that slides up inside the phone */
+  .alw-cards { position: absolute; inset: 0; }
+  .alw-card { position: absolute; inset: 0; padding: 18% 9% 8%; display: grid; align-content: start; gap: 1.6cqh; opacity: 0; transform: translateY(4%); transition: opacity .5s, transform .5s;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--a) 40%, #fbf7ee) 0, #fbf7ee 38%); }
+  .alw-card p, .alw-card blockquote { margin: 0; }
+  .alw-k { display: flex; gap: 1.2cqh; align-items: center; font-size: max(6px, 1.05cqw); line-height: 1.2; color: #34506a; }
+  .alw-k i { flex: none; width: 4.6cqh; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 35%, #fff, var(--a) 55%, var(--b)); }
+  .alw-k b { display: block; font: 600 max(7px, 1.5cqw)/1.1 'WB Playfair', serif; color: #12355b; }
+  .alw-carry { font: 700 max(5px, .8cqw)/1 'WB Atkinson', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #86651c; margin-top: 1cqh !important; }
+  .alw-card blockquote { font: italic 500 max(7px, 1.45cqw)/1.28 'WB Playfair', serif; color: #12355b; }
+  .alw-src { font-size: max(5px, .8cqw); color: #5a7085; }
+  .alw-ask, .alw-try { font-size: max(6px, .95cqw); line-height: 1.3; color: #34506a; padding: 1.2cqh 1.4cqh; border-radius: 1.4cqh; background: rgba(255,255,255,.8); }
+  .alw-ask b, .alw-try b { display: block; font-size: .85em; letter-spacing: .08em; text-transform: uppercase; color: #0f6d83; }
+  .alw-try span { display: block; color: #5a7085; font-size: .9em; }
+  .alw[data-w="still"] [data-card="still"], .alw[data-w="stormy"] [data-card="stormy"], .alw[data-w="frozen"] [data-card="frozen"],
+  .alw[data-w="murky"] [data-card="murky"], .alw[data-w="flowing"] [data-card="flowing"], .alw[data-w="low"] [data-card="low"] { opacity: 1; transform: none; }
+  /* before a water is chosen, the phone shows The Well itself, turning through three of its places */
+  .alw[data-w=""] .alw-sc > img { animation: alw-scr 9s ease-in-out infinite; }
+  .alw[data-w=""] .alw-sc > img:nth-child(2) { animation-delay: 3s; } .alw[data-w=""] .alw-sc > img:nth-child(3) { animation-delay: 6s; }
+  @keyframes alw-scr { 0% { opacity: 0; } 6%, 33% { opacity: 1; } 40%, 100% { opacity: 0; } }
+
+  /* in the large dialog the phone has room for real reading sizes */
+  .eh-big .alw-card blockquote { font-size: max(12px, 1.45cqw); }
+  .eh-big .alw-k { font-size: max(11px, 1.05cqw); } .eh-big .alw-k b { font-size: max(14px, 1.5cqw); }
+  .eh-big .alw-carry, .eh-big .alw-src { font-size: max(10px, .8cqw); }
+  .eh-big .alw-ask, .eh-big .alw-try { font-size: max(11px, .95cqw); }
+  @container (max-width: 520px) {
+    .alw-photo { width: 66%; } .alw-copy { left: 4%; width: 52%; top: 7%; } .alw-art { left: 60%; width: 36%; }
+    .alw-from { display: none; } .alw-h { font-size: max(12px, 5.4cqw); margin-bottom: 2.6cqh; }
+    .alw-w { padding: 1cqh .3cqw; } .alw-w b { font-size: max(9px, 2.4cqw); } .alw-w i { width: 7cqw; } .alw-hint { display: none; }
+  }
+  /* phones: the live exhibit in the dialog turns portrait, question on top, phone standing below */
+  @media (max-width: 700px) { .eh-big:has(.alw-live) { aspect-ratio: 2 / 3; } }
+  @container (orientation: portrait) {
+    .alw-photo { width: 100%; top: 30%; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
+    .alw-copy { left: 5%; width: 90%; top: 4%; }
+    .alw-from { display: block; } .alw-h { font-size: max(18px, 7cqw); margin-bottom: 2cqh; }
+    .alw-waters { gap: 1.4cqh 2cqw; } .alw-w { padding: 1cqh .5cqw; border-radius: 2cqw; } .alw-w i { width: 9cqw; } .alw-w b { font-size: max(12px, 3.4cqw); }
+    .alw-hint { display: none; }
+    .alw-art { left: 12%; width: 76%; top: 43%; bottom: 3%; }
+    .alw-ph { border-radius: 5cqh; padding: 1.2cqh; } .alw-sc { border-radius: 4cqh; }
+    .alw-card { padding: 14% 8% 6%; gap: 1cqh; }
+  }
+  @media (prefers-reduced-motion: reduce) { .alw * { transition: none !important; animation: none !important; } .alw-moving { display: none; } }
+</style>

@@ -2,11 +2,11 @@
 /* The exhibit dialogs (large poster, what / who / why, the real thing) and the small script that plays
    posters once in view, opens dialogs and replays. Shared by the modular hall. Each bay renders twice
    (desktop hall and phone column), so every dialog exists for uid and uid-m. */
-import AmalPoster from './AmalPoster.astro';
+import AmalWellPoster from './AmalWellPoster.astro';
 import ChurpiePoster from './ChurpiePoster.astro';
 import AutomationPoster from './AutomationPoster.astro';
 const DLG = [
-  { id: 'websites', name: 'Amal Lana', Poster: AmalPoster, what: 'A calm home on the web for an aquatic healer and author, linked to her book\'s site and The Well, its free daily companion.', who: 'Amal Lana, in Flagstaff, and the people who swim, read and gather with her.', why: 'Her sessions, her community and her dream finally have one place, with forms that go straight to her inbox.', href: '/work/amallana/', real: 'the-well' },
+  { id: 'websites', name: 'Amal Lana', Poster: AmalWellPoster, what: 'A calm home on the web for an aquatic healer and author, linked to her book\'s site and The Well, its free daily companion.', who: 'Amal Lana, in Flagstaff, and the people who swim, read and gather with her.', why: 'Her sessions, her community and her dream finally have one place, with forms that go straight to her inbox.', href: '/work/amallana/', real: 'the-well' },
   { id: 'applications', name: 'Churpie', Poster: ChurpiePoster, what: 'A group video card that edits itself and plays like a reel.', who: 'Anyone gathering friends, family or coworkers for a birthday, a send-off, a get-well wish or a memorial.', why: 'One link collects everyone\'s clips, and a video service edits them into one finished reel.', href: '/work/churpie/', real: 'reel' },
   { id: 'automation', name: 'Back-office automation', Poster: AutomationPoster, what: 'Connected tools and scheduled automations behind payroll, reports and team check-ins for a growing e-commerce company.', who: 'A growing medical e-commerce company and its marketing and technical teams.', why: 'Work that ran by hand now runs on its own, with a person approving anything that matters. (The invoice in this exhibit is sample data.)', href: '/work/integrator/', real: 'sim' },
 ];
@@ -15,7 +15,7 @@ const DLG = [
     <dialog class="eh-dlg" id={`dlg-${uid}`} aria-labelledby={`dlg-h-${uid}`}>
       <div class="eh-dlg-in">
         <button class="eh-close" type="button" data-close aria-label="Close">×</button>
-        <div class="eh-big"><d.Poster /></div>
+        <div class="eh-big"><d.Poster uid={`dlg-${uid}`} live={d.id === 'websites'} /></div>
         <div class="eh-dlg-copy">
           <h2 id={`dlg-h-${uid}`}>{d.name}</h2>
           <dl>
@@ -25,7 +25,7 @@ const DLG = [
           </dl>
           <p class="eh-dlg-actions"><button class="w-btn w-btn-secondary w-btn-sm" type="button" data-replay>Play again</button> <a class="w-btn w-btn-primary w-btn-sm" href={d.href}>See the project</a></p>
         </div>
-        {d.real === 'the-well' && <figure class="eh-real"><img src="/world/exhibits/amal/the-well-phone.webp" width="780" height="1688" alt="The Well on a phone: How's your water today?, with Kaya-Indica's drawing of the well" loading="lazy" /><figcaption>The Well, the book's free companion</figcaption></figure>}
+        {d.real === 'the-well' && <div class="eh-real eh-visit"><p>The real sites</p><a class="w-btn w-btn-secondary w-btn-sm" href="https://amallana.com/" rel="noopener" target="_blank">amallana.com<span class="w-visually-hidden"> (opens in a new tab)</span></a><a class="w-btn w-btn-secondary w-btn-sm" href="https://thewellbeingofwater.com/well/" rel="noopener" target="_blank">The Well<span class="w-visually-hidden"> (opens in a new tab)</span></a></div>}
         {d.real === 'reel' && <figure class="eh-real"><video src="/media/churpie-reel.mp4" poster="/media/churpie-reel-poster.jpg" controls playsinline preload="none"></video><figcaption>A finished Churpie reel</figcaption></figure>}
       </div>
     </dialog>
@@ -42,7 +42,13 @@ const DLG = [
         p.removeAttribute('data-k'); p.querySelectorAll('.is-on').forEach(function (e) { e.classList.remove('is-on'); });
         p.dataset.s = 'start'; void p.offsetWidth;
         var bay = p.closest('[data-bay]');
-        if (bay) { bay.dataset.playing = ''; t.push(setTimeout(function () { delete bay.dataset.playing; }, p.classList.contains('au') ? 5600 : 4400)); }
+        if (bay) { bay.dataset.playing = ''; t.push(setTimeout(function () { delete bay.dataset.playing; }, p.classList.contains('au') ? 5600 : 5200)); }
+        if (p.classList.contains('alw')) {
+          if (p.classList.contains('alw-live')) { p.dataset.w = ''; p.querySelectorAll('[data-alw]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); p.dataset.s = 'done'; return; }
+          p.dataset.w = ''; p.dataset.s = 'play';
+          [['still', 1800], ['stormy', 3300], ['flowing', 4800]].forEach(function (st) { t.push(setTimeout(function () { p.dataset.w = st[0]; }, st[1])); });
+          t.push(setTimeout(function () { p.dataset.s = 'done'; }, 5000)); return;
+        }
         if (p.classList.contains('al')) { requestAnimationFrame(function () { p.dataset.s = 'play'; t.push(setTimeout(function () { p.dataset.s = 'done'; }, 4200)); }); return; }
         if (p.classList.contains('au')) {
           var log = p.closest('[data-bay]') && p.closest('[data-bay]').querySelector('[data-log]');
@@ -72,6 +78,8 @@ const DLG = [
       document.addEventListener('click', function (e) {
         var o = e.target.closest('[data-open]');
         if (o) { var d = document.getElementById(o.dataset.open); d.showModal(); var p = d.querySelector('[data-poster]'); setTimeout(function () { play(p); }, 150); return; }
+        var w = e.target.closest('.alw-live [data-alw]');
+        if (w) { var q = w.closest('.alw'); (timers.get(q) || []).forEach(clearTimeout); q.dataset.w = w.dataset.alw; q.querySelectorAll('[data-alw]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === w)); }); return; }
         if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
         if (e.target.closest('[data-replay]')) { play(e.target.closest('dialog').querySelector('[data-poster]')); return; }
         if (e.target.matches('dialog.eh-dlg')) e.target.close();
