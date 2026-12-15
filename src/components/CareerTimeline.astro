@@ -45,12 +45,12 @@ const firstNow = cardRows.find((r) => active(r, NOW_YEAR))!;
     <span class="ctl-cursor" data-cursor style={`--p:${X(NOW_YEAR + 0.5) / 100}`} aria-hidden="true"><i class="ctl-knob"></i></span>
   </div>
   <ul class="ctl-legend" aria-label="Key">
-    <li class="lane-own"><i aria-hidden="true"></i>His own business and products</li>
+    <li class="lane-own"><i aria-hidden="true"></i>My own business and products</li>
     <li class="lane-work"><i aria-hidden="true"></i>Roles at other organizations</li>
     <li class="lane-learn"><i aria-hidden="true"></i>Credentials and research</li>
     <li class="lane-give"><i aria-hidden="true"></i>Free work</li>
   </ul>
-  <p class="ctl-note">Some roles ran alongside his agency, so a few dates overlap. Tap a bar or a card to see that role's tools.</p>
+  <p class="ctl-note">Some roles ran alongside my agency, so a few dates overlap. Tap a bar or a card to see that role's tools.</p>
   <div class="ctl-panel" aria-live="polite">
     <ul class="ctl-cards">{cardRows.map((r) => (
       <li class={`card lane-${r.lane}${r.i === firstNow.i ? ' sel' : ''}`} data-from={r.from} data-to={r.to} data-row={r.i} hidden={!active(r, NOW_YEAR)}>

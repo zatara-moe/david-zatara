@@ -12,7 +12,7 @@ const by = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/about/`, name: 'About David Zatara', mainEntity: { '@id': `${SITE.url}/#david` } };
 const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE.url}/about/` }] };
-const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'Press kit']];
+const tabs = [['timeline', 'Timeline'], ['method', 'How I work'], ['press', 'Press kit']];
 ---
 <Base title="About David Zatara: timeline, how he works and press kit" description="David Zatara's career from geotechnical engineering to running an agency to building web apps, with the organizations, tools and habits along the way, plus his bio, headshot and logos." schema={[profile, crumbs]}>
   <div class="wrap">
@@ -21,7 +21,7 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
       <img class="about-photo" src="/david-zatara.jpg" alt="David Zatara" width="160" height="200" />
       <div><p class="kick">About</p>
       <h1>From drill sites to web apps</h1>
-      <p class="lede">Fifteen years across engineering, an agency of his own, operations and data, and now product design and development. Drag through the years to see who he worked with and the tools he used.</p></div>
+      <p class="lede">Fifteen years across engineering, an agency of my own, operations and data, and now product design and development. Drag through the years to see who I worked with and the tools I used.</p></div>
     </section>
 
     <div class="ab-tabs" role="tablist" aria-label="About David">{tabs.map(([id, t], n) => <a role="tab" href={`#${id}`} id={`tab-${id}`} aria-controls={id} aria-selected={n === 0 ? 'true' : 'false'}>{t}</a>)}</div>
@@ -30,7 +30,7 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
       <CareerTimeline id="ctl-about" />
       <details class="story-more" id="story">
       <summary><h2 class="h3 ab-sub" style="display:inline;margin:0">Read the full story, year by year</h2></summary>
-      <p class="sub">The same career in four chapters, with what each one taught him. Tap any line to read more.</p>
+      <p class="sub">The same career in four chapters, with what each one taught me. Tap any line to read more.</p>
     <div class="bandbox" style="margin-top:16px"><Band base="/about/" /></div>
     <div class="parts">
       {PARTS.map((p) => (
@@ -77,7 +77,7 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
     <section class="ab-panel" id="press" role="tabpanel" aria-labelledby="tab-press">
     <section class="block" aria-labelledby="h-kit">
       <h2 class="h3" id="h-kit">Resume, headshot and logo</h2>
-      <p class="sub">You are free to use these when you write about David or his work.</p>
+      <p class="sub">You are free to use these when you write about me or my work.</p>
       <div class="kit">
         <a class="card kit-item" href="/david-zatara.jpg" download="david-zatara.jpg"><img src="/david-zatara.jpg" alt="David Zatara headshot" width="300" height="375" /><span><b>Headshot</b><em>JPG · black and white · free to use</em></span><Icon name="arrow" stroke={2} /></a>
         <a class="card kit-item" href="/favicon.svg" download="david-zatara-mark.svg"><span class="kit-mark"><Mark size={96} /></span><span><b>Mark</b><em>SVG · electric blue and ink</em></span><Icon name="arrow" stroke={2} /></a>
@@ -107,7 +107,7 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How he works'], ['press', 'P
       </div>
     </section>
       <section class="block" aria-label="Contact">
-        <div class="contact"><div><h2>Interview, correction or partnership?</h2><p>Use one address for all of it. David reads every message.</p></div><div class="mail"><span>{SITE.email}</span><a class="btn" href={`mailto:${SITE.email}`}>Email David</a></div></div>
+        <div class="contact"><div><h2>Interview, correction or partnership?</h2><p>Use one address for all of it. I read every message.</p></div><div class="mail"><span>{SITE.email}</span><a class="btn" href={`mailto:${SITE.email}`}>Email me</a></div></div>
       </section>
     </section>
   </div>
