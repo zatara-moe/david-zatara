@@ -1,11 +1,9 @@
 ---
-/* The lantern walk (storybook companion to the campus, preview with stand-in art).
-   The visitor carries a lantern down the campus path. The path is the painted footpath leaving the bottom of the
-   hero picture; code carries it on down the white page, into each building's picture and out of the bottom.
-   Reaching a building lights it (stand-in: a code glow; production: a day/lit pair of paintings, batch 8 L0-L9).
-   Stops: arrival, Welcome Pavilion, Design Studio, Exhibition Pavilion, Arcade, Engineering Lab, Gathering Hall,
-   the empty lot at dusk. Every link is a live permalink. */
-import { SITE, PROJECTS, STORY, AUTOMATIONS } from '../../data/site';
+/* The walk (storybook home, preview). A portfolio first: every scene gives its answer in its first lines; the
+   lantern, Rae and the lighting buildings are mood, never a puzzle. Rushed and returning visitors use the hero's
+   doors, the chapter bar or the map instead of scrolling. Order: question, Websites, Apps, Automation, Design,
+   About me (the Study), Community, client reviews, the lot (start). Every link is a live permalink. */
+import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, DOORS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF } from '../../data/site';
 import AmalWellPoster from '../world/exhibits/AmalWellPoster.astro';
 import ChurpiePoster from '../world/exhibits/ChurpiePoster.astro';
 import HallDialogs from '../world/exhibits/HallDialogs.astro';
@@ -14,15 +12,15 @@ import Rae from './Rae.astro';
 
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`).replace('/shots/', '/shots/sm/');
-const ART = '/world/art/WALK/v3/';
 
-// question -> [start type, stop it is answered at]
+// question -> [start type, scene where more of that work lives]
 const QUESTIONS: [string, string, string][] = [
   ['churpie', 'apps', 'arcade'], ['amallana', 'sites', 'exhibit'], ['integrator', 'ai', 'lab'],
   ['mama-lamas-kitchen', 'apps', 'arcade'], ['neighbortable', 'community', 'hall'], ['shepherd-flagstaff', 'community', 'hall'],
 ];
+const SCENE: Record<string, string> = { exhibit: 'websites', arcade: 'apps', lab: 'automation', hall: 'free community work' };
 const DECISIONS: [string, number][] = [['churpie', 1], ['neighbortable', 0], ['mama-lamas-kitchen', 2]];
-const SITES = ['amallana', 'neighbor-radio', 'moex', 'free-constitution', 'shepherd-flagstaff'];
+const SITES = ['moex', 'neighbor-radio', 'free-constitution', 'shepherd-flagstaff', 'amallana'];
 const GAMES = ['churpie', 'numbers-world', 'mama-lamas-kitchen', 'neighbortable'];
 const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'luthers-world', 'digital-lutheran-church', 'mama-shepherd', 'shepherd-flagstaff', 'neighbortable'];
 const CHORE: Record<string, string> = { money: 'Payments into the books', payroll: 'Hours to payroll', reports: 'Team updates', onboarding: 'Onboarding new clients', orders: 'Orders and stock', sync: 'Customer records', docs: 'Paperwork', answers: 'Answers from your documents' };
@@ -39,112 +37,107 @@ const STEPS = [
   ['You get a written plan and one fixed price.', 'Before any work starts.'],
   ['I design and build it, and you own all of it.', 'Code, accounts and content.'],
 ];
-const moments = STORY.integrator?.moments || [];
+// Hero doors and the chapter bar: plain names, one tap each.
+const HERO_DOORS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['hall', 'Free work for churches'], ['study', 'About me']];
+const CHAPTERS: [string, string][] = [['welcome', 'Questions'], ['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['studio', 'Design'], ['study', 'About me'], ['hall', 'Community'], ['voices', 'Reviews'], ['start', 'Start a project']];
+const DOOR_HREF: Record<string, string> = { curious: '#study' };
+const VOICES = [1, 2, 0].map((i) => TESTIMONIALS[i]);
+const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
 ---
 <div class="wk" data-walk>
   <svg class="wk-svg" aria-hidden="true" focusable="false"><defs><filter id="wk-brush" x="-5%" y="-1%" width="110%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="5" /></filter></defs><path class="wk-sand" d="" /><path class="wk-ahead" d="" /><path class="wk-glow" d="" /><path class="wk-lit" d="" /></svg>
   <div class="wk-lantern" aria-hidden="true" data-lantern>
-    <span class="wk-cue">Scroll to walk with Rae</span>
+    <span class="wk-cue">Scroll, and I'll walk you through</span>
     <span class="wk-fox"><img class="wk-fox-a" src="/world/art/RAE/v1/walk-a.webp" width="100" height="64" alt="" /><img class="wk-fox-b" src="/world/art/RAE/v1/walk-b.webp" width="101" height="64" alt="" /></span>
     <span class="wk-lamp-only"><img class="wk-lan-off" src="/world/art/WALK/v3/s-lantern.webp" width="28" height="62" alt="" /><img class="wk-lan-on" src="/world/art/WALK/v3/s-lantern-lit.webp" width="28" height="62" alt="" /></span>
   </div>
 
-  <nav class="wk-rail" aria-label="The walk">
-    <ol role="list">
-      {[['welcome','Your question'],['studio','Design'],['exhibit','Websites'],['arcade','Apps'],['lab','Automation'],['hall','Community'],['start','Your project']].map(([id, name]) => <li><a href={`#${id}`} data-rail><span class="wk-post-dot" aria-hidden="true"><img src="/world/art/WALK/v3/s-post.webp" alt="" width="7" height="36" /><img class="on" src="/world/art/WALK/v3/s-post-lit.webp" alt="" width="7" height="36" /></span><span class="wk-rail-name">{name}</span></a></li>)}
-    </ol>
-    <a class="wk-skip" href="#start">Skip to the end</a>
-  </nav>
-
-  <!-- 0 · arrival -->
+  <!-- hero: who and what first, then the doors -->
   <header class="wk-hero" data-stop="hero">
     <div class="wk-text">
       <p class="wk-eyebrow">{SITE.name} · Flagstaff, Arizona</p>
-      <h1>Every building here started as someone's question.</h1>
-      <p class="wk-lede">I design and build websites, apps and automation for businesses, organizations and neighbors. Take the walk: each building shows one kind of work, and it lights up when you get there.</p>
-      <p class="wk-actions"><a class="wk-btn" href="#welcome">Start the walk</a> <a class="wk-link" href="/work/">See all my work</a></p>
+      <h1>I design and build web apps, AI tools and websites people actually use.</h1>
+      <p class="wk-lede">For practices, nonprofits, churches, small businesses and founders. Every building on this path started as someone's question.</p>
+      <p class="wk-back" data-back hidden>Welcome back. <a href="#welcome" data-back-link>Pick up where you left off</a></p>
+      <nav class="wk-doors" aria-label="Jump to a kind of work">
+        <ul role="list">{HERO_DOORS.map(([id, name]) => <li><a href={`#${id}`} data-jump>{name}</a></li>)}</ul>
+      </nav>
+      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
     </div>
     <WalkArt id="hero" w={1255} h={905} lit={false} pout="0.48,0.93" cls="wk-art-hero" eager alt="The campus in morning light: glass pavilions, a lookout tower and a stone path winding toward you between lanterns" sizes="(min-width: 900px) 58vw, 100vw">
       <span class="wk-lamp" style="--x:32%;--y:64.5%"></span><span class="wk-lamp" style="--x:42.8%;--y:51.5%"></span><span class="wk-lamp" style="--x:55.3%;--y:57%"></span>
     </WalkArt>
   </header>
 
-  <!-- 1 · Welcome Pavilion: problem solving -->
+  <!-- chapters: appears after the hero, marks where you are -->
+  <nav class="wk-chap" aria-label="Chapters" data-chap>
+    <button type="button" class="wk-chap-btn" aria-expanded="false" aria-controls="wk-chap-list" data-chap-btn><span data-chap-now>Jump to</span></button>
+    <ol id="wk-chap-list" role="list">{CHAPTERS.map(([id, name]) => <li><a href={`#${id}`} data-jump data-chap-link={id}>{name}</a></li>)}</ol>
+  </nav>
+
+  <!-- 1 · what brings you here: answers open in place -->
   <section class="wk-stop wk-r" id="welcome" data-stop="welcome" style="--dusk:0" aria-labelledby="wel-h">
     <div class="wk-text">
-      <p class="wk-eyebrow">Stop 1 · Your question</p>
-      <h2 id="wel-h">What's your question?</h2>
-      <p>These are real questions people brought me. Pick the one closest to yours and your lantern lights. I'll show you where along the path the answer is.</p>
+      <p class="wk-eyebrow">Questions</p>
+      <h2 id="wel-h">What brings you here?</h2>
+      <p>These are questions people really brought me. Tap the one closest to yours, and the answer opens right here.</p>
       <ul class="wk-tags" role="list" data-tags>
-        {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false"><q>{P(s).question}</q></button></li>)}
+        {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false" aria-controls="wk-answer"><q>{P(s).question}</q></button></li>)}
         <li class="wk-more-li"><button type="button" class="wk-more" data-more aria-expanded="false">More questions</button></li>
-        <li><button type="button" class="wk-tag wk-tag-look" data-q="look" data-type="" data-at="" aria-pressed="false">I'm just looking around</button></li>
       </ul>
-      <p class="wk-hint" aria-live="polite" data-hint></p>
+      <div class="wk-answer" id="wk-answer" aria-live="polite">
+        {QUESTIONS.map(([s, t, at]) => { const a = ans(s); return (
+          <div class="wk-ans" data-ans={s} hidden>
+            <p class="wk-dk">{P(s).name}</p>
+            <p><b>The problem.</b> {a.problem}</p>
+            <p><b>What I built.</b> {a.built}</p>
+            <p class="wk-ans-go"><a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a> <a href={`#${at}`} data-jump>More {SCENE[at]}</a></p>
+          </div>
+        ); })}
+      </div>
+      <div class="wk-doorsign">
+        <p class="wk-dk">Or start from where you are</p>
+        <ul role="list">{DOORS.map((d) => <li><a href={DOOR_HREF[d.id] || d.href} data-jump={(DOOR_HREF[d.id] || d.href).startsWith('#') ? '' : undefined}><b>{d.title}</b><span>{d.line}</span>{(d as any).out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul>
+      </div>
     </div>
     <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
   </section>
 
-  <!-- 2 · Design Studio: design -->
-  <section class="wk-stop" id="studio" data-stop="studio" style="--dusk:.15" aria-labelledby="stu-h">
-        <div class="wk-text">
-      <p class="wk-eyebrow">Stop 2 · Design</p>
-      <h2 id="stu-h">Design is a set of decisions</h2>
-      <p>Before anything looks good, it has to work for the people using it. Drag the handle on the board from sketch to screen.</p>
-      <ul class="wk-notes" role="list">
-        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p><a href={`/work/${s}/`}>See the case study<span class="w-visually-hidden">: {P(s).name}</span></a></li>; })}
-      </ul>
-    </div>
-    <WalkArt id="studio" w={1223} h={837} pin="0.4865,0.0143" pout="0.4873,0.9677">
-      <div class="wk-in wk-sketch" style="left:28.5%;top:17.6%;width:42.7%;height:64.9%;--s:50%" data-sketch>
-        <img src={shot('churpie')} alt="The churpie home page" loading="lazy" />
-        <div class="wk-wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="wk-split" aria-hidden="true"><em>Drag</em></span>
-        <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
-        <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
-      </div>
-      <Rae id="studio" />
-    </WalkArt>
-  </section>
-
-  <!-- 3 · Exhibition Pavilion: websites -->
-  <section class="wk-stop wk-r" id="exhibit" data-stop="exhibit" data-at="exhibit" style="--dusk:.3" aria-labelledby="ex-h">
-        <div class="wk-text">
-      <p class="wk-eyebrow">Stop 3 · Websites</p>
+  <!-- 2 · websites -->
+  <section class="wk-stop" id="exhibit" data-stop="exhibit" style="--dusk:.12" aria-labelledby="ex-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Websites</p>
       <h2 id="ex-h">Websites people can actually use</h2>
-      <p class="wk-flag" data-flag>Your question is answered here.</p>
-      <p>Fast, easy to read, and easy for the owner to update. Choose a site to put it in the window.</p>
+      <p>Fast, easy to read, and easy for the owner to update. Here are five I've designed and built. Tap one to see it in the window.</p>
       <div class="wk-picker" role="group" aria-label="Choose a website">
         {SITES.map((s, i) => <button type="button" class="wk-pick" data-show={s} aria-pressed={i === 0 ? 'true' : 'false'}>{P(s).name}</button>)}
       </div>
       <div class="wk-about" aria-live="polite">
         {SITES.map((s, i) => <p data-about={s} hidden={i !== 0}>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
       </div>
-      <p class="wk-inside"><a href="/world/walk/websites/">Step inside the Websites realm</a></p>
+      <p class="wk-inside"><a href="/world/walk/websites/">See every website I've built</a></p>
     </div>
     <WalkArt id="exhibit" w={1045} h={789} pin="0.5062,0.0203" pout="0.4967,0.986">
       <div class="wk-in wk-screen" style="left:20.96%;top:29.8%;width:58.85%;height:40.94%" data-hall>
-        <button class="wk-slide bay-screen is-on" type="button" data-slide="amallana" data-open="dlg-websites" aria-label="Amal Lana: open the live demo"><AmalWellPoster uid="wk-web" /></button>
-        {SITES.slice(1).map((s) => <img class="wk-slide" data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
+        {SITES.map((s, i) => s === 'amallana'
+          ? <button class="wk-slide bay-screen" type="button" data-slide="amallana" data-open="dlg-websites" aria-label="Amal Lana: open the live demo"><AmalWellPoster uid="wk-web" /></button>
+          : <img class={`wk-slide${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
       </div>
       <Rae id="exhibit" />
     </WalkArt>
   </section>
 
-  <!-- 4 · The Arcade: apps -->
-  <section class="wk-stop" id="arcade" data-stop="arcade" data-at="arcade" style="--dusk:.45" aria-labelledby="ar-h">
-    <div class="wk-sign" aria-hidden="true"><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="150" height="181" loading="lazy" /><span>Next<b>Apps you can play</b></span></div>
+  <!-- 3 · apps -->
+  <section class="wk-stop wk-r" id="arcade" data-stop="arcade" style="--dusk:.25" aria-labelledby="ar-h">
     <div class="wk-text">
-      <p class="wk-eyebrow">Stop 4 · Apps</p>
-      <h2 id="ar-h">Apps you can play with</h2>
-      <p class="wk-flag" data-flag>Your question is answered here.</p>
-      <p>Every cabinet runs a real product. Press start on each one.</p>
-      <div class="wk-picker" role="group" aria-label="Choose an app">
-        {GAMES.map((s, i) => <button type="button" class="wk-pick wk-start" data-show={s} aria-pressed={i === 0 ? 'true' : 'false'}><img class="wk-tok" src="/world/art/WALK/v3/s-token.webp" alt="" width="20" height="20" /> {P(s).name}</button>)}
+      <p class="wk-eyebrow">Apps</p>
+      <h2 id="ar-h">Apps you can try</h2>
+      <p>Four apps people use today. Tap one to try it on the screen.</p>
+      <div class="wk-cards" role="group" aria-label="Choose an app">
+        {GAMES.map((s, i) => <button type="button" class="wk-card" data-show={s} aria-pressed={i === 0 ? 'true' : 'false'}><img class="wk-tok" src="/world/art/WALK/v3/s-token.webp" alt="" width="20" height="20" /><b>{P(s).name}</b><span>{P(s).short}</span></button>)}
       </div>
-      <p class="wk-tokens" aria-live="polite"><span class="wk-tok-row" aria-hidden="true">{GAMES.map((_, i) => <img class={i === 0 ? 'is-used' : ''} src="/world/art/WALK/v3/s-token.webp" alt="" width="22" height="22" />)}</span><span data-tokens>1</span> of {GAMES.length} tokens used</p>
       <div class="wk-about" aria-live="polite">
-        {GAMES.map((s, i) => <p data-about={s} hidden={i !== 0}>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
+        {GAMES.map((s, i) => <p data-about={s} hidden={i !== 0}><a href={`/work/${s}/`}>See how {P(s).name} was built</a></p>)}
       </div>
     </div>
     <WalkArt id="arcade" w={1342} h={933} pin="0.4985,0.1597" pout="0.5007,0.9796" cls="wk-art-arcade">
@@ -162,13 +155,12 @@ const moments = STORY.integrator?.moments || [];
       <Rae id="arcade" />
     </WalkArt>
   </section>
-
-  <!-- 5 · Engineering Lab: automation -->
-  <section class="wk-stop wk-r" id="lab" data-stop="lab" data-at="lab" style="--dusk:.6" aria-labelledby="lab-h">
+  <!-- 4 · automation -->
+  <section class="wk-stop" id="lab" data-stop="lab" style="--dusk:.38" aria-labelledby="lab-h">
         <div class="wk-text">
-      <p class="wk-eyebrow">Stop 5 · Automation</p>
+      <p class="wk-eyebrow">Automation</p>
       <h2 id="lab-h">Time, money and work, given back</h2>
-      <p class="wk-flag" data-flag>Your question is answered here.</p>
+      <p class="wk-lead">Hours of copying, checking and chasing, given back to your team.</p>
       <p>Tools change every year, and last year's custom automation is often this year's built-in button. So I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
       <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
         {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
@@ -198,20 +190,53 @@ const moments = STORY.integrator?.moments || [];
     </WalkArt>
   </section>
 
-  <!-- 6 · Gathering Hall: community, faith, charity -->
-  <section class="wk-stop" id="hall" data-stop="hall" data-at="hall" style="--dusk:.75" aria-labelledby="hall-h">
+  <!-- 5 · design -->
+  <section class="wk-stop wk-r" id="studio" data-stop="studio" style="--dusk:.5" aria-labelledby="stu-h">
         <div class="wk-text">
-      <p class="wk-eyebrow">Stop 6 · Community</p>
-      <h2 id="hall-h">Community, faith and charity</h2>
-      <p class="wk-flag" data-flag>Your question is answered here.</p>
-      <p>Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Light a lantern to read about one.</p>
-      <ul class="wk-lanterns" role="list">
-        {TABLE.map((s) => <li><button type="button" class="wk-pl" data-show={s} aria-pressed="false"><span class="wk-pl-ball" aria-hidden="true"><img src="/world/art/WALK/v3/s-plantern.webp" alt="" width="22" height="28" /><img class="on" src="/world/art/WALK/v3/s-plantern-lit.webp" alt="" width="22" height="28" /></span>{P(s).name}</button></li>)}
+      <p class="wk-eyebrow">Design</p>
+      <h2 id="stu-h">Design is a set of decisions</h2>
+      <p>Before anything looks good, it has to work for the people using it. Here are three decisions from real projects.</p>
+      <ul class="wk-notes" role="list">
+        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p><a href={`/work/${s}/`}>See the case study<span class="w-visually-hidden">: {P(s).name}</span></a></li>; })}
       </ul>
-      <p class="wk-tokens" aria-live="polite" data-hall-count>0 of {TABLE.length} lanterns lit</p>
-      <div class="wk-about" aria-live="polite">
-        {TABLE.map((s) => <p data-about={s} hidden>{P(s).short} <a href={`/work/${s}/`}>See how it was built<span class="w-visually-hidden">: {P(s).name}</span></a></p>)}
+    </div>
+    <WalkArt id="studio" w={1223} h={837} pin="0.4865,0.0143" pout="0.4873,0.9677">
+      <div class="wk-in wk-sketch" style="left:28.5%;top:17.6%;width:42.7%;height:64.9%;--s:50%" data-sketch>
+        <img src={shot('churpie')} alt="The churpie home page" loading="lazy" />
+        <div class="wk-wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="wk-split" aria-hidden="true"><em>Drag</em></span>
+        <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
+        <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
       </div>
+      <Rae id="studio" />
+    </WalkArt>
+  </section>
+
+  <!-- 6 · about me: the Study -->
+  <section class="wk-stop" id="study" data-stop="study" style="--dusk:.62" aria-labelledby="st-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">About me</p>
+      <h2 id="st-h">From drill sites to web apps</h2>
+      <p>Fifteen years across engineering, an agency of my own, operations and data, and now product design and development. Four habits came with me from each job.</p>
+      <ol class="wk-pages" role="list">{HABITS.map((h) => <li><p class="wk-dk">{h.from}</p><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
+      <p><a href="/about/">Read my story</a></p>
+    </div>
+    <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"><Rae id="study" /></WalkArt>
+  </section>
+
+  <!-- 7 · community -->
+  <section class="wk-stop wk-r" id="hall" data-stop="hall" style="--dusk:.75" aria-labelledby="hall-h">
+        <div class="wk-text">
+      <p class="wk-eyebrow">Community</p>
+      <h2 id="hall-h">Community, faith and charity</h2>
+      <p>Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free. Tap one to see it.</p>
+      <div class="wk-cards wk-cards-hall" role="group" aria-label="Choose a project">
+        {TABLE.map((s) => <button type="button" class="wk-card wk-pl" data-show={s} aria-pressed="false"><span class="wk-pl-ball" aria-hidden="true"><img src="/world/art/WALK/v3/s-plantern.webp" alt="" width="22" height="28" /><img class="on" src="/world/art/WALK/v3/s-plantern-lit.webp" alt="" width="22" height="28" /></span><b>{P(s).name}</b><span>{P(s).short}</span></button>)}
+      </div>
+      <div class="wk-about" aria-live="polite">
+        {TABLE.map((s) => <p data-about={s} hidden><a href={`/work/${s}/`}>See how {P(s).name} was built</a></p>)}
+      </div>
+      <p class="wk-church"><a href="https://sherwooddigital.org/">Our church can't afford a website<span class="w-visually-hidden"> (Sherwood Digital, another website)</span></a> Sherwood Digital builds it with you, free, in your name.</p>
     </div>
     <WalkArt id="hall" w={1328} h={923} pin="0.509,0.0878" pout="0.5226,0.9794" cls="wk-art-hall">
       <div class="wk-frame">
@@ -225,7 +250,15 @@ const moments = STORY.integrator?.moments || [];
     </WalkArt>
   </section>
 
-  <!-- 7 · the lot at dusk: your project -->
+  <!-- 8 · client reviews, word for word -->
+  <section class="wk-voices" id="voices" aria-labelledby="vo-h">
+    <p class="wk-eyebrow">Reviews</p>
+    <h2 id="vo-h">In clients' own words</h2>
+    <ul role="list">{VOICES.map((t) => <li><figure><blockquote><p>{t.quote}</p></blockquote><figcaption>{t.who} · {t.role}</figcaption></figure></li>)}</ul>
+    <p class="wk-voices-note">{TESTIMONIALS_NOTE} <a href={UPWORK}>{UPWORK_PROOF.rating} on Upwork from {UPWORK_PROOF.ratings} ratings<span class="w-visually-hidden"> (another website)</span></a></p>
+  </section>
+
+  <!-- 9 · the lot at dusk: start -->
   <section class="wk-stop wk-r wk-end" id="start" data-stop="lot" style="--dusk:1" aria-labelledby="lot-h">
     <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench2.webp" alt="" width="280" height="189" loading="lazy" /><span>Almost there<b>Your project</b></span></div>
     <div class="wk-text">
@@ -254,7 +287,7 @@ const moments = STORY.integrator?.moments || [];
   (function () {
     var root = document.querySelector('[data-walk]'); if (!root) return;
     var svg = root.querySelector('.wk-svg'), ahead = svg.querySelector('.wk-ahead'), sand = svg.querySelector('.wk-sand'), glow = svg.querySelector('.wk-glow'), lit = svg.querySelector('.wk-lit');
-    var lantern = root.querySelector('[data-lantern]'), rail = Array.prototype.slice.call(root.querySelectorAll('[data-rail]'));
+    var lantern = root.querySelector('[data-lantern]');
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = matchMedia('(max-width: 899px)');
     var stops = [], marks = [], total = 0, table = [], inside = [], played = { churpie: 1 };
 
@@ -277,7 +310,8 @@ const moments = STORY.integrator?.moments || [];
         if (!end) inside.push([ab.top - r.top + ab.height * .12, ab.bottom - r.top - ab.height * .06]);
         if (narrow.matches) {
           var prev = pts[pts.length - 1];
-          pts.push([lane, Math.max(prev[1] + 60, text.top - r.top - 10)]); kinds.push(null);
+          pts.push([lane, prev[1] + 70]); kinds.push(null);
+          pts.push([lane, Math.max(prev[1] + 140, text.top - r.top - 10)]); kinds.push(null);
           pts.push([lane, text.bottom - r.top + 10]); kinds.push(null);
         }
         pts.push(xy(a.dataset.in, .5, .02)); kinds.push(stop);
@@ -285,6 +319,7 @@ const moments = STORY.integrator?.moments || [];
         if (end) { var post = a.querySelector('[data-endpoint]').getBoundingClientRect(); pts.push([post.left - r.left + post.width / 2, post.top - r.top + post.height / 2]); kinds.push('end'); }
         else { pts.push(xy(a.dataset.out, .5, .98)); kinds.push(null); }
       });
+      var vo = root.querySelector('#voices'); if (vo) { var vb = vo.getBoundingClientRect(); inside.push([vb.top - r.top - 40, vb.bottom - r.top + 20]); }
       var d = 'M' + pts[0][0] + ' ' + pts[0][1];
       for (var i = 1; i < pts.length; i++) d += seg(pts[i - 1], pts[i]);
       [sand, ahead, glow, lit].forEach(function (el) { el.setAttribute('d', d); });
@@ -314,8 +349,20 @@ const moments = STORY.integrator?.moments || [];
       stops.forEach(function (s) { if (y >= s[1] - 4 && !s[0].classList.contains('is-lit')) light(s[0]); });
       root.classList.toggle('is-home', t[0] >= total - 2);
       root.classList.toggle('is-walking', t[0] > 40);
-      rail.forEach(function (a) { var st = root.querySelector(a.getAttribute('href')); a.classList.toggle('is-lit', st && st.classList.contains('is-lit')); });
-      lantern.classList.toggle('is-inside', inside.some(function (z) { return t[2] > z[0] && t[2] < z[1]; }));
+      lantern.classList.toggle('is-inside', inside.some(function (z) { return t[2] > z[0] - 30 && t[2] < z[1]; }));
+      // a jump (chapter link, map, door) fades Rae out and back in at the new scene instead of sliding past everything
+      var sy = scrollY; if (Math.abs(sy - lastY) > innerHeight * 1.2) { lantern.classList.add('is-jump'); clearTimeout(jumpT); jumpT = setTimeout(function () { lantern.classList.remove('is-jump'); }, 450); } lastY = sy;
+      here();
+    }
+    // The scene in the middle of the screen: Rae stands at its door, and the chapter bar marks it.
+    var scenes = Array.prototype.slice.call(root.querySelectorAll('[data-stop]:not([data-stop="hero"]), #voices')), lastY = scrollY, jumpT = 0, hero = root.querySelector('.wk-hero');
+    var chap = root.querySelector('[data-chap]'), chapNow = chap.querySelector('[data-chap-now]');
+    function here() {
+      var mid = innerHeight * .5, cur = null;
+      scenes.forEach(function (sc) { var b = sc.getBoundingClientRect(); var on = b.top <= mid && b.bottom > mid; sc.classList.toggle('is-here', on); if (on) cur = sc; });
+      chap.querySelectorAll('[data-chap-link]').forEach(function (a) { var on = cur && a.dataset.chapLink === cur.id; if (on) { a.setAttribute('aria-current', 'location'); chapNow.textContent = 'Jump to · ' + a.textContent; } else a.removeAttribute('aria-current'); });
+      if (!cur) chapNow.textContent = 'Jump to';
+      chap.classList.toggle('is-shown', hero.getBoundingClientRect().bottom < 80);
     }
     function light(stop) {
       stop.classList.add('is-lit'); summary();
@@ -328,17 +375,16 @@ const moments = STORY.integrator?.moments || [];
     addEventListener('load', layout); layout();
     requestAnimationFrame(function () { root.classList.add('is-awake'); });
 
-    // Stop 1: the question you pick lights your lantern, flags the building that answers it and sets /start/.
+    // Questions: the answer opens right under the question (the lantern lighting is only a picture), and /start/ learns the type.
     var KEY = 'dz-walk-question';
     function ask(id) {
       var b = root.querySelector('[data-q="' + id + '"]'); if (!b) return;
       root.querySelectorAll('[data-q]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      root.querySelectorAll('[data-ans]').forEach(function (a) { a.hidden = a.dataset.ans !== id; });
       root.classList.add('has-lantern');
-      root.querySelectorAll('[data-at]').forEach(function (s) { if (s.tagName !== 'BUTTON') s.classList.toggle('is-answer', s.dataset.at === b.dataset.at); });
       var t = b.dataset.type; t = (t === 'sites' || t === 'apps' || t === 'ai') ? t : '';
       root.querySelectorAll('[data-start]').forEach(function (a) { a.href = '/start/' + (t ? '?type=' + t : ''); });
-      var hint = root.querySelector('[data-hint]'), at = b.dataset.at && root.querySelector('#' + b.dataset.at);
-      hint.innerHTML = at ? 'Your lantern is lit. Your answer is in <a href="#' + at.id + '">' + at.querySelector('.wk-eyebrow').textContent.replace(/^Stop \d · /, '') + '</a>, further down the path.' : 'Your lantern is lit. Enjoy the walk.';
+      summary();
     }
 
     // Pickers: put a site or app in the window, or light a lantern in the hall.
@@ -348,24 +394,18 @@ const moments = STORY.integrator?.moments || [];
       else { btn.setAttribute('aria-pressed', 'true'); btn.classList.add('is-on'); }
       st.querySelectorAll('[data-slide]').forEach(function (s) { s.classList.toggle('is-on', s.dataset.slide === id); });
       st.querySelectorAll('[data-about]').forEach(function (p) { p.hidden = p.dataset.about !== id; });
-      var mq = st.querySelector('[data-marquee]'); if (mq) mq.textContent = btn.textContent.replace('▶', '').trim();
-      if (st.id === 'arcade') { played[id] = 1; var n = Object.keys(played).length; st.querySelector('[data-tokens]').textContent = n; st.querySelectorAll('.wk-tok-row img').forEach(function (t, i) { t.classList.toggle('is-used', i < n); }); }
-      if (st.id === 'hall') {
-        var n = st.querySelectorAll('.wk-pl.is-on').length, all = st.querySelectorAll('.wk-pl').length;
-        st.querySelector('[data-hall-count]').textContent = n === all ? 'All ' + all + ' lanterns lit. Every one of these was free.' : n + ' of ' + all + ' lanterns lit';
-        st.classList.toggle('is-full', n === all);
-      }
+      var mq = st.querySelector('[data-marquee]'); if (mq) mq.textContent = (btn.querySelector('b') || btn).textContent.trim();
     }
     root.addEventListener('click', function (e) {
       var q = e.target.closest('[data-q]'); if (q) { ask(q.dataset.q); try { sessionStorage.setItem(KEY, q.dataset.q); } catch (x) {} return; }
-      var s = e.target.closest('[data-show]'); if (s) { show(s); summary(); return; }
+      var s = e.target.closest('[data-show]'); if (s) { show(s); return; }
       var m = e.target.closest('[data-more]'); if (m) { root.querySelector('[data-tags]').classList.add('is-open'); m.setAttribute('aria-expanded', 'true'); var nx = root.querySelectorAll('[data-tags] .wk-tag')[3]; if (nx) nx.focus(); }
     });
     try { var saved = sessionStorage.getItem(KEY); if (saved) ask(saved); } catch (x) {}
 
     // The ending: the sketched building on the lot is finished and lit when you choose to start.
     var end = root.querySelector('.wk-end');
-    root.querySelectorAll('[data-start]').forEach(function (a) {
+    end.querySelectorAll('[data-start]').forEach(function (a) {
       a.addEventListener('mouseenter', function () { end.classList.add('is-built'); });
       a.addEventListener('focus', function () { end.classList.add('is-built'); });
       a.addEventListener('click', function (e) {
@@ -374,17 +414,27 @@ const moments = STORY.integrator?.moments || [];
       });
     });
 
-    // At the lot: what you did on the walk.
+    // At the lot: the visitor's own question, carried to the planner. No scores.
     function summary() {
       var out = root.querySelector('[data-summary]'); if (!out) return;
-      var b = root.querySelectorAll('.wk-stop.is-lit:not(.wk-end)').length, apps = Object.keys(played).length, lan = root.querySelectorAll('.wk-pl.is-on').length;
-      var parts = ['You lit ' + b + ' of 6 buildings'];
-      if (apps > 1) parts.push('played ' + apps + ' apps');
-      if (lan) parts.push('lit ' + lan + (lan === 1 ? ' lantern' : ' lanterns'));
       var q = root.querySelector('[data-q][aria-pressed="true"]');
-      out.textContent = parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' + (q && q.dataset.q !== 'look' ? ' Your question: ' + q.textContent.trim() : '');
-      out.hidden = b < 2;
+      out.hidden = !q; if (q) out.textContent = 'You asked: ' + q.textContent.trim() + ' Bring that question to the planner.';
     }
+
+    // The chapter bar: on phones a "Jump to" button opens the list; any jump closes it.
+    var cb = chap.querySelector('[data-chap-btn]');
+    function chapSet(o) { cb.setAttribute('aria-expanded', String(o)); chap.classList.toggle('is-open', o); }
+    cb.addEventListener('click', function () { chapSet(cb.getAttribute('aria-expanded') !== 'true'); });
+    chap.addEventListener('click', function (e) { if (e.target.closest('a')) chapSet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cb.getAttribute('aria-expanded') === 'true') { chapSet(false); cb.focus(); } });
+    function headH() { var h = document.querySelector('.w-head'); document.documentElement.style.setProperty('--wk-hh', (h ? h.offsetHeight : 64) + 'px'); }
+    headH(); addEventListener('resize', headH);
+
+    // Welcome back: offer the last place this visitor reached (device only).
+    try {
+      var seen = JSON.parse(localStorage.getItem('dz-walk-lit') || '[]'), lastId = seen[seen.length - 1], link = root.querySelector('[data-chap-link="' + lastId + '"]');
+      if (seen.length > 1 && link && lastId !== 'welcome') { var bk = root.querySelector('[data-back]'), bl = bk.querySelector('a'); bl.href = '#' + lastId; bl.textContent = 'Pick up at ' + link.textContent; bk.hidden = false; }
+    } catch (x) {}
 
     // Stop 5: pick a chore, read what changes, and the lab monitor runs it.
     var monT = root.querySelector('[data-mon-title]'), mon = root.querySelector('.wk-mon');

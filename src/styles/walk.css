@@ -411,3 +411,83 @@ img.wk-slide { cursor: default; }
 .wk-lantern.in-lane .wk-fox { opacity: 0; }
 .wk-lantern.in-lane .wk-lamp-only { display: block; }
 @media (max-width: 899.98px) { .wk-lantern .wk-cue { left: -70px; top: -96px; } .wk-fox, .wk-fox img { width: 80px; } .wk-fox { left: -40px; top: -50px; } }
+
+/* 2026-12-15 12:30 · answers first (copy review): doors, chapter bar, answers in place, cards, Study, reviews */
+.wk-hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
+.wk-back { margin: .2rem 0 .6rem; font-weight: 600; color: #4A5570; }
+.wk-doors ul { list-style: none; margin: 1rem 0 1.1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.wk-doors a, .wk-chap ol a { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; padding: .4rem 1rem; border-radius: 999px; border: 1.5px solid #D9C49A; background: #FFFDF8; color: var(--ink) !important; font: 700 .95rem/1.1 'Source Sans 3', sans-serif; text-decoration: none; background-image: none !important; transition: border-color .25s, box-shadow .25s; }
+.wk-doors a::after, .wk-chap ol a::after { content: none !important; }
+.wk-doors a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #E3CFA4; transition: background .25s, box-shadow .25s; }
+.wk-doors a:hover, .wk-doors a:focus-visible, .wk-chap ol a:hover { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(213,163,75,.16); }
+.wk-doors a:hover::before { background: #FFC861; box-shadow: 0 0 6px 2px rgba(255,190,90,.7); }
+
+/* chapter bar: sticky under the header once the hero is gone */
+.wk-chap { position: sticky; top: var(--wk-hh, 64px); z-index: 30; margin: 0 -40px; padding: 8px 40px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #EFE5D2; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.wk-chap.is-shown { opacity: 1; visibility: visible; }
+.wk-chap ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.wk-chap ol a { min-height: 36px; padding: .3rem .8rem; font-size: .88rem; border-color: transparent; background: transparent; }
+.wk-chap ol a[aria-current] { border-color: #D9C49A; background: #FFF7E6; }
+.wk-chap ol a[aria-current]::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 6px 2px rgba(255,190,90,.7); }
+.wk-chap-btn { display: none; }
+.wk-chap a:focus-visible, .wk-chap-btn:focus-visible, .wk-doors a:focus-visible, .wk-card:focus-visible, .wk-doorsign a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 1099.98px) {
+  .wk-chap { margin: 0 -16px; padding: 6px 16px; }
+  .wk-chap-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 .9rem; border: 1.5px solid #D9C49A; border-radius: 999px; background: #FFFDF8; color: var(--ink); font: 700 .95rem/1 'Source Sans 3', sans-serif; cursor: pointer; }
+  .wk-chap-btn::after { content: ''; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate .2s; }
+  .wk-chap.is-open .wk-chap-btn::after { rotate: 225deg; translate: 0 2px; }
+  .wk-chap ol { display: none; padding: 8px 0 4px; justify-content: flex-start; }
+  .wk-chap.is-open ol { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .wk-chap ol a { width: 100%; min-height: 44px; }
+}
+.wk-stop, .wk-voices { scroll-margin-top: calc(var(--wk-hh, 64px) + 70px); }
+
+/* answers open in place */
+.wk-answer { margin-top: .6rem; }
+.wk-ans { padding: 1rem 1.1rem; border-radius: 12px; background: #FFFDF8; border: 1px solid #E6D3A8; box-shadow: 0 6px 18px rgba(32,48,82,.08); animation: wk-ans .45s ease; }
+.wk-ans p { margin: 0 0 .5rem; }
+.wk-ans .wk-ans-go { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .7rem 0 0; }
+@keyframes wk-ans { from { opacity: 0; translate: 0 8px; } }
+.wk-doorsign { margin-top: 1.6rem; }
+.wk-doorsign ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem; }
+.wk .wk-doorsign a { display: grid; gap: 2px; height: 100%; padding: .7rem .9rem; border-radius: 10px; border: 1px solid #E6D3A8; background: #FFFDF8 !important; color: var(--ink) !important; text-decoration: none; font-weight: 400; transition: border-color .25s, box-shadow .25s; }
+.wk .wk-doorsign a::after { content: none !important; }
+.wk-doorsign a b { font: 600 1rem/1.25 'Fraunces', Georgia, serif; }
+.wk-doorsign a span { font-size: .9rem; line-height: 1.35; color: #4A5570; }
+.wk-doorsign a:hover { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(213,163,75,.16); }
+
+/* cards: the name and its one line show without a tap */
+.wk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem; margin: .6rem 0 .9rem; }
+.wk-card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 2px .6rem; align-items: start; padding: .7rem .8rem; border-radius: 10px; border: 1.5px solid #E6D3A8; background: #FFFDF8; color: var(--ink); text-align: left; font: 400 .88rem/1.35 'Source Sans 3', sans-serif; cursor: pointer; transition: border-color .25s, box-shadow .25s, background .25s; }
+.wk-card > img, .wk-card > .wk-pl-ball { grid-row: span 2; margin-top: 2px; }
+.wk-card b { font: 700 .98rem/1.2 'Source Sans 3', sans-serif; }
+.wk-card span:not(.wk-pl-ball) { color: #4A5570; }
+.wk-card:hover { border-color: var(--gold); }
+.wk-card[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); background: #fff; }
+.wk-cards-hall .wk-card.wk-pl { border-radius: 10px; padding: .7rem .8rem; }
+.wk-lead { font: 600 1.15rem/1.4 'Fraunces', Georgia, serif; color: var(--ink); }
+.wk-church { margin-top: 1rem; color: #4A5570; }
+
+/* the Study: four habits as book pages */
+.wk-pages { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.wk-pages li { padding: .9rem 1rem; background: #FFFDF8; border: 1px solid #E6D3A8; border-radius: 4px 10px 10px 4px; box-shadow: inset 6px 0 0 #F1E4C8; }
+.wk-pages h3 { margin: .1rem 0 .35rem; font: 600 1.05rem/1.25 'Fraunces', Georgia, serif; }
+.wk-pages p { margin: 0; font-size: .92rem; line-height: 1.45; }
+@media (max-width: 559.98px) { .wk-pages { grid-template-columns: 1fr; } }
+
+/* client reviews */
+.wk-voices { margin-top: 200px; text-align: center; }
+.wk-voices h2 { margin: 0 0 1.4rem; }
+.wk-voices ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; text-align: left; }
+.wk-voices figure { margin: 0; height: 100%; padding: 1.2rem 1.2rem 1rem; background: #FFFDF8; border: 1px solid #E6D3A8; border-radius: 4px 14px 14px 4px; box-shadow: 0 6px 16px rgba(32,48,82,.07); }
+.wk-voices blockquote { margin: 0; }
+.wk-voices blockquote p { margin: 0; font: 500 1.05rem/1.45 'Fraunces', Georgia, serif; color: var(--ink); }
+.wk-voices figcaption { margin-top: .7rem; font-weight: 700; font-size: .9rem; color: #6A4D16; }
+.wk-voices-note { margin: 1rem auto 0; max-width: 44rem; font-size: .88rem; color: #4A5570; }
+
+/* Rae stands at the door of the scene you're in; walks only between scenes; fades on jumps; never walks on phones */
+.wk-stop.is-lit .wk-rae { opacity: 0; translate: 0 10px; }
+.wk-stop.is-here .wk-rae, .wk-stop.is-lit.is-here .wk-rae { opacity: 1; translate: 0 0; }
+.wk-lantern.is-jump { transition: none !important; opacity: 0 !important; }
+@media (max-width: 899.98px) { .wk-fox { display: none !important; } .wk-lamp-only { display: block; } .wk-lantern .wk-cue { left: 24px; top: -40px; } }
+.wk > .wk-chap { position: sticky !important; z-index: 30 !important; }
