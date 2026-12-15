@@ -225,7 +225,7 @@ const moments = STORY.integrator?.moments || [];
       <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>
       <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true"><img src="/world/art/WALK/v3/s-stake.webp" alt="" width="12" height="60" /><b>{i + 1}</b></span><b>{a}</b> {b}</li>)}</ol>
-      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p><a class="wk-link" href="/how-he-works/">How I work, in detail</a></p>
     </div>
     <WalkArt id="lot" w={1141} h={779} lit={false} pin="0.555,0.03" way="0.6,0.24;0.76,0.38;0.87,0.5;0.84,0.63;0.74,0.72" end cls="wk-lot">

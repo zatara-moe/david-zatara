@@ -316,3 +316,48 @@ img.wk-slide { cursor: default; }
   .is-run .wk-mon-flow span, .is-run .wk-mon-flow i::after { animation: none; }
   .is-run .wk-mon-flow span { opacity: 1; }
 }
+
+/* ── Links without underlines (2026-12-15) ──────────────────────────────────────────────
+   Text links are brass "go" links: bold, brass ink, a small arrow (the non-colour cue), and a honey
+   lantern-glow wash that sweeps in on hover and focus. Buttons are ink pills. No underlines anywhere. */
+.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]) {
+  color: #6A4D16; font-weight: 700; text-decoration: none; border-radius: 3px; padding: 0 .1em;
+  background: linear-gradient(transparent 58%, rgba(255,200,97,.5) 58%) no-repeat 0 0 / 0% 100%;
+  transition: background-size .35s ease, color .2s; }
+.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail])::after {
+  content: '→'; display: inline-block; margin-left: .3em; font-weight: 700; color: #B8862E; transition: translate .25s ease; }
+.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]):hover,
+.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]):focus-visible { color: var(--ink); background-size: 100% 100%; }
+.wk a:not(.wk-btn):not(.wk-mail):not(.wk-skip):not([data-rail]):hover::after { translate: 3px 0; }
+.wk-mail { display: inline-flex; align-items: center; gap: .5em; padding: .75rem 1.3rem; border-radius: 999px; border: 1.5px solid #D9C49A; background: #FFFDF8; color: var(--ink); font-weight: 700; text-decoration: none; transition: border-color .25s, box-shadow .25s; }
+.wk-mail::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 8px 2px rgba(255,190,90,.7); }
+.wk-mail:hover { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(213,163,75,.15); }
+.wk-btn:hover { box-shadow: 0 0 0 4px rgba(213,163,75,.25), 0 10px 24px rgba(32,48,82,.2); }
+.wk-skip { text-decoration: none; }
+.wk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+
+/* Header: white paper like the page, hairline brass edge; nav hover is a small lit lantern dot, not a line */
+.w-head { background: rgba(255,255,255,.92) !important; backdrop-filter: blur(8px); border-bottom: 1px solid #EFE5D2 !important; }
+.w-nav ul a { position: relative; text-decoration: none; }
+.w-nav ul a::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 8px 2px rgba(255,190,90,.75); opacity: 0; transition: opacity .25s; }
+.w-nav ul a:hover, .w-nav ul a:focus-visible { background: transparent; color: var(--w-indigo); }
+.w-nav ul a:hover::after, .w-nav ul a:focus-visible::after, .w-nav ul a[aria-current="page"]::after { opacity: 1; }
+.w-nav ul a[aria-current="page"] { box-shadow: none; }
+.w-nav a.st-brush { display: inline-flex; align-items: center; gap: .5em; min-height: 42px; padding: .5rem 1.1rem; border-radius: 999px; background: var(--w-indigo); color: #FFFDF8; font-weight: 700; font-size: .95rem; text-decoration: none; transition: box-shadow .25s; }
+.w-nav a.st-brush::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 8px 2px rgba(255,190,90,.8); }
+.w-nav a.st-brush:hover, .w-nav a.st-brush:focus-visible { box-shadow: 0 0 0 4px rgba(213,163,75,.3); }
+
+/* Footer: same white paper, brass hairline, links glow instead of underlining */
+.w-foot { background: #FFFFFF; border-top: 1px solid #EFE5D2; }
+.w-foot ul a { position: relative; text-decoration: none !important; }
+.w-foot ul a:hover, .w-foot ul a:focus-visible { color: #6A4D16; }
+.w-foot ul a::before { content: ''; position: absolute; left: -11px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 6px 2px rgba(255,190,90,.7); opacity: 0; transition: opacity .25s; }
+.w-foot ul a:hover::before, .w-foot ul a:focus-visible::before { opacity: 1; }
+.w-head a:focus-visible, .w-foot a:focus-visible { outline: 3px solid #D5A34B; outline-offset: 3px; }
+/* the night painting fades into the white footer instead of stopping on a line */
+.wk-nightband { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+@media (max-width: 1099.98px) {
+  .w-nav { background: #FFFFFF; }
+  .w-nav ul a::after { left: auto; right: 6px; bottom: 50%; margin: 0 0 -3px; }
+  .w-nav a.st-brush { justify-content: center; min-height: 48px; }
+}
