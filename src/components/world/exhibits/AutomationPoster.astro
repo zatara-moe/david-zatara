@@ -1,0 +1,71 @@
+---
+/* Automation exhibit poster. A real case (a client's payment, from the back-office work) moves through
+   three glass stations: read, check, deliver, with a person approving before anything is recorded.
+   The stations, rail and tray are drawn in SVG as stand-ins for the planned AU-01 painted exhibit plate;
+   the moving document and its labels stay live HTML either way. */
+const STEPS = [
+  { k: 'read', label: 'Read', chip: 'Invoice #1042 · $1,250', x: 33 },
+  { k: 'check', label: 'Check', chip: 'Matched to Juniper & Rye', x: 55 },
+  { k: 'ok', label: 'You approve', chip: 'Waiting for your OK', x: 55 },
+  { k: 'deliver', label: 'Deliver', chip: 'Recorded in the books ✓', x: 77 },
+];
+---
+<div class="au" data-poster data-s="done" role="img" aria-label="Automation: an incoming invoice payment is read, matched to its client, approved by a person, and recorded in the books.">
+  <svg class="au-bg" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="au-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20324F" /><stop offset="1" stop-color="#16243C" /></linearGradient>
+      <pattern id="au-grid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#2D4468" stroke-width=".25" /></pattern>
+    </defs>
+    <rect width="160" height="90" fill="url(#au-g)" />
+    <rect width="160" height="90" fill="url(#au-grid)" />
+    <path class="au-rail" d="M14 52 H148" />
+    <path class="au-rail-glow" d="M14 52 H148" pathLength="100" />
+  </svg>
+  <div class="au-head"><span>A client pays an invoice</span></div>
+  <div class="au-tray" aria-hidden="true"><i></i><i></i><i></i></div>
+  {STEPS.filter((s) => s.k !== 'ok').map((s) => (
+    <div class={`au-pod au-${s.k}`} style={`--x:${s.x}%`} aria-hidden="true"><span class="au-dot"></span><b>{s.label}</b></div>
+  ))}
+  <div class="au-hand" aria-hidden="true"><span>You approve</span></div>
+  <div class="au-out" aria-hidden="true"><b>Books</b><span>✓ up to date</span></div>
+  <div class="au-doc" aria-hidden="true">
+    {STEPS.map((s) => <span data-k={s.k}>{s.chip}</span>)}
+  </div>
+</div>
+
+<style is:global>
+  .au { position: absolute; inset: 0; overflow: hidden; container-type: size; color: #F4EFE4; font-family: 'Source Sans 3', system-ui, sans-serif; }
+  .au-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .au-rail { stroke: rgba(167,198,213,.55); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .au-rail-glow { stroke: #D5A34B; stroke-width: .9; fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 4.6s linear .3s; }
+  .au-head { position: absolute; left: 6%; top: 8%; font: 600 3.1cqw/1 'Fraunces', Georgia, serif; color: #F4EFE4; }
+  .au-tray { position: absolute; left: 4%; top: 38%; width: 10%; height: 30%; }
+  .au-tray i { position: absolute; inset: 0; background: #F7F1E6; border-radius: .6cqw; box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.4); }
+  .au-tray i:nth-child(1) { transform: rotate(-8deg) translate(-6%, 4%); background: #E8DCC6; }
+  .au-tray i:nth-child(2) { transform: rotate(5deg); background: #EFE6D4; }
+  .au-tray i:nth-child(3)::before, .au-tray i:nth-child(3)::after { content: ''; position: absolute; left: 14%; right: 14%; height: 6%; top: 22%; background: #B9AE9A; border-radius: 1cqw; box-shadow: 0 2.6cqh 0 #CFC5B2, 0 5.2cqh 0 #CFC5B2, 0 7.8cqh 0 #CFC5B2; }
+  .au-pod { position: absolute; left: var(--x); top: 36%; width: 15%; height: 32%; margin-left: -7.5%; border-radius: 4cqw 4cqw 1.4cqw 1.4cqw; background: rgba(167,198,213,.14); border: .35cqw solid rgba(167,198,213,.6);
+    display: grid; place-items: end center; padding-bottom: 6%; transition: background .3s, border-color .3s, box-shadow .3s; }
+  .au-pod b { font: 700 2.5cqw/1 'Source Sans 3', sans-serif; letter-spacing: .02em; }
+  .au-dot { position: absolute; top: 14%; left: 50%; width: 2.2cqw; height: 2.2cqw; margin-left: -1.1cqw; border-radius: 50%; background: #4F6A8A; transition: background .3s, box-shadow .3s; }
+  .au-hand { position: absolute; left: 66%; top: 74%; transform: translateX(-50%); font: 700 2.3cqw/1 'Source Sans 3', sans-serif; color: #16243C; background: #D5A34B; border-radius: 99px; padding: .9cqw 1.8cqw; opacity: .95; }
+  .au-out { position: absolute; right: 3.5%; top: 38%; width: 11%; height: 30%; border-radius: .8cqw; background: #F7F1E6; color: #203052; display: grid; align-content: center; justify-items: center; gap: .6cqh; box-shadow: 0 .4cqw 1cqw rgba(0,0,0,.4); }
+  .au-out b { font: 700 2.4cqw/1 'Fraunces', serif; } .au-out span { font: 700 1.9cqw/1 'Source Sans 3', sans-serif; color: #2D6A4A; }
+  .au-doc { position: absolute; left: 77%; top: 15%; transform: translateX(-50%); min-width: 34cqw; text-align: center; background: #F7F1E6; color: #203052; border-radius: 1cqw; padding: 1.3cqw 2cqw; font: 700 2.7cqw/1.15 'Source Sans 3', sans-serif;
+    box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.45); transition: left .9s cubic-bezier(.5,0,.3,1); }
+  .au-doc::after { content: ''; position: absolute; left: 50%; bottom: -1.2cqw; margin-left: -1.2cqw; border: 1.2cqw solid transparent; border-bottom: 0; border-top-color: #F7F1E6; }
+  .au-doc span { display: none; } .au-doc span[data-k="deliver"] { display: inline; }
+  .au-pod.is-on, .au[data-s="done"] .au-pod { background: rgba(213,163,75,.2); border-color: #D5A34B; box-shadow: 0 0 2.4cqw rgba(213,163,75,.45); }
+  .au-pod.is-on .au-dot, .au[data-s="done"] .au-dot { background: #F2C566; box-shadow: 0 0 1.4cqw #F2C566; }
+  /* while playing, the script sets data-k on the poster; the doc shows that step's text */
+  .au[data-k] .au-doc span { display: none; }
+  .au[data-k="read"] .au-doc span[data-k="read"], .au[data-k="check"] .au-doc span[data-k="check"], .au[data-k="ok"] .au-doc span[data-k="ok"], .au[data-k="deliver"] .au-doc span[data-k="deliver"] { display: inline; }
+  .au[data-k="read"] .au-doc { left: 33%; } .au[data-k="check"] .au-doc, .au[data-k="ok"] .au-doc { left: 55%; } .au[data-k="deliver"] .au-doc { left: 77%; }
+  .au[data-k="ok"] .au-hand { animation: au-pulse 1s ease-in-out 2; }
+  .au[data-s="start"] .au-rail-glow { stroke-dashoffset: 100; transition: none; }
+  .au[data-s="start"] .au-doc { left: 21%; transition: none; }
+  .au[data-s="start"] .au-doc span { display: none; } .au[data-s="start"] .au-doc span[data-k="read"] { display: inline; }
+  @keyframes au-pulse { 50% { transform: translateX(-50%) scale(1.12); box-shadow: 0 0 2cqw #F2C566; } }
+  @container (max-width: 420px) { .au-head { font-size: 3.6cqw; } .au-doc { font-size: 3.2cqw; min-width: 40cqw; } .au-pod b { font-size: 3cqw; } .au-hand { font-size: 2.8cqw; } }
+  @media (prefers-reduced-motion: reduce) { .au * { transition: none !important; animation: none !important; } }
+</style>

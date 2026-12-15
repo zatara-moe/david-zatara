@@ -1,0 +1,70 @@
+---
+/* Churpie exhibit poster, built from Churpie's own brand system (airmail border, DM Serif Display,
+   the bird mascot, stamp tiles) rather than generated art.
+   Story in three beats: separate phone clips (imagine) fly into one card (construct), then the card
+   plays (bring to life). The finished card is the default state, so no-JS and reduced motion show it.
+   Sizes are in container units, so it reads the same at 370px (three-up hall) and 1280px (dialog). */
+const P = '/world/exhibits/churpie/';
+const PEOPLE = [
+  { n: 'Maria', f: 'maria', sx: 8, sy: 62, sr: -12 },
+  { n: 'Daniel', f: 'daniel', sx: 30, sy: 70, sr: 8 },
+  { n: 'Grace', f: 'grace', sx: 46, sy: 8, sr: -6 },
+  { n: 'Jen', f: 'jen', sx: 60, sy: 66, sr: 10 },
+  { n: 'Sofia', f: 'sofia', sx: 80, sy: 6, sr: 7 },
+  { n: 'Nina', f: 'nina', sx: 86, sy: 58, sr: -9 },
+];
+const bird = await import('node:fs').then((fs) => fs.readFileSync('public' + P + 'bird-card.svg', 'utf8').replace('<svg ', '<svg aria-hidden="true" focusable="false" '));
+---
+<div class="cp" data-poster data-s="done" role="img" aria-label="Churpie: six friends record short clips on their own phones, the clips fly into one video card, and the finished card plays.">
+  <div class="cp-copy">
+    <p class="cp-mark">churpie</p>
+    <p class="cp-h">A video card from <em>everyone</em></p>
+    <p class="cp-sub">One link. 15 seconds each. No sign-in.</p>
+  </div>
+  <div class="cp-card" aria-hidden="true">
+    <span class="cp-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+  </div>
+  {PEOPLE.map((p, i) => (
+    <span class="cp-tile" style={`--i:${i};--sx:${p.sx}%;--sy:${p.sy}%;--sr:${p.sr}deg;--gx:${58 + (i % 3) * 11.2}%;--gy:${22 + Math.floor(i / 3) * 31}%`} aria-hidden="true">
+      <img src={`${P}${p.f}.jpg`} alt="" width="200" height="312" loading="lazy" decoding="async" />
+      <b>{p.n[0]}</b>
+    </span>
+  ))}
+  <span class="cp-bird" aria-hidden="true" set:html={bird} />
+</div>
+
+<style is:global>
+  @font-face { font-family: 'DM Serif Display'; src: url('/world/exhibits/churpie/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'DM Serif Display'; font-style: italic; src: url('/world/exhibits/churpie/fonts/dm-serif-display-latin-400-italic.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'DM Sans'; font-weight: 700; src: url('/world/exhibits/churpie/fonts/dm-sans-latin-700-normal.woff2') format('woff2'); font-display: swap; }
+  .cp { position: absolute; inset: 0; overflow: hidden; background: #FBF6EE; container-type: size; color: #2A1E22;
+    --pink: #D2295B; --teal: #0B9DAA; }
+  .cp::before { content: ''; position: absolute; inset: 0; border: 2.4cqw solid transparent; pointer-events: none; z-index: 3;
+    border-image: repeating-linear-gradient(-45deg, var(--pink) 0 2.2cqw, #FBF6EE 2.2cqw 3.3cqw, var(--teal) 3.3cqw 5.5cqw, #FBF6EE 5.5cqw 6.6cqw) 30; }
+  .cp-copy { position: absolute; left: 7%; top: 14%; width: 46%; z-index: 2; }
+  .cp-mark { margin: 0 0 3cqh; font: 700 3.2cqw/1 'DM Sans', sans-serif; color: var(--pink); letter-spacing: -.02em; }
+  .cp-h { margin: 0; font: 400 7.6cqw/1.02 'DM Serif Display', Georgia, serif; letter-spacing: -.01em; }
+  .cp-h em { color: var(--pink); }
+  .cp-sub { margin: 4cqh 0 0; font: 700 2.5cqw/1.3 'DM Sans', sans-serif; color: #5B4A50; }
+  .cp-card { position: absolute; left: 55%; top: 15%; width: 38%; height: 70%; background: #fff; border-radius: 2cqw; z-index: 1;
+    box-shadow: 0 1.4cqw 3.5cqw -1cqw rgba(60,20,30,.35); transform: rotate(-3deg); }
+  .cp-play { position: absolute; left: 50%; top: 50%; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; border-radius: 50%; background: var(--pink); display: grid; place-items: center; z-index: 4;
+    box-shadow: 0 0 0 1cqw rgba(255,255,255,.85); }
+  .cp-play svg { width: 55%; fill: #fff; margin-left: 8%; }
+  .cp-tile { position: absolute; left: var(--gx); top: var(--gy); width: 10.4cqw; height: 29cqh; border-radius: 1.2cqw; overflow: hidden; z-index: 2; background: #eee;
+    transform: rotate(-3deg); transition: left .9s cubic-bezier(.5,0,.2,1), top .9s cubic-bezier(.5,0,.2,1), transform .9s, border-radius .9s; transition-delay: calc(var(--i) * 90ms); }
+  .cp-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cp-tile b { position: absolute; left: 6%; bottom: 5%; font: 700 2cqw/1 'DM Sans', sans-serif; color: #fff; background: var(--pink); border-radius: .6cqw; padding: .4cqw .7cqw; }
+  .cp-bird { position: absolute; right: 1%; top: 2%; width: 17cqw; z-index: 5; transition: transform 1s cubic-bezier(.3,.7,.3,1) 2.3s, opacity .3s 2.3s; }
+  .cp-bird svg { width: 100%; height: auto; display: block; }
+  .cp-play { transition: transform .5s cubic-bezier(.3,1.6,.5,1) 2s, opacity .3s 2s; }
+  /* start: clips are separate phones, recording, scattered around the frame */
+  .cp[data-s="start"] .cp-tile { left: var(--sx); top: var(--sy); transform: rotate(var(--sr)) scale(.9); border-radius: 1.8cqw; transition: none; outline: .5cqw solid #1E1B1F; }
+  .cp[data-s="start"] .cp-tile::after { content: ''; position: absolute; right: 8%; top: 6%; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: #E5323B; }
+  .cp[data-s="start"] .cp-bird { transform: translate(-90cqw, 30cqh) rotate(-8deg); opacity: 0; transition: none; }
+  .cp[data-s="start"] .cp-play { transform: scale(0); opacity: 0; transition: none; }
+  .cp[data-s="start"] .cp-copy { opacity: .0; }
+  .cp-copy { transition: opacity .6s .2s; }
+  @container (max-width: 420px) { .cp-sub { display: none; } .cp-h { font-size: 8.4cqw; } }
+  @media (prefers-reduced-motion: reduce) { .cp * { transition: none !important; } }
+</style>

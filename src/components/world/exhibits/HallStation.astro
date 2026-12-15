@@ -1,0 +1,39 @@
+---
+/* One exhibition station laid over the painted plate: live sign, main display (poster), secondary device
+   and the navigation plaque. Coordinates come from src/world/hall.ts and are converted to % of the frame,
+   so the same markup serves the full hall (frame = whole plate) and a phone module (frame = one arch). */
+import { STATIONS, pct, bbox } from '../../../world/hall';
+import AmalPoster from './AmalPoster.astro';
+import ChurpiePoster from './ChurpiePoster.astro';
+import AutomationPoster from './AutomationPoster.astro';
+interface Props { id: string; x0?: number; fw?: number; uid: string }
+const { id, x0 = 0, fw = 1774, uid } = Astro.props;
+const s = STATIONS.find((x) => x.id === id)!;
+const dev = bbox(s.device.quad);
+const clip = 'polygon(' + s.device.quad.map(([x, y]) => `${((x - dev[0]) / dev[2]) * 100}% ${((y - dev[1]) / dev[3]) * 100}%`).join(',') + ')';
+const INFO: Record<string, { name: string; line: string; href: string; more: string; poster: any; device: string }> = {
+  websites: { name: 'Amal Lana', line: 'Her site, her book and The Well', href: '/work/amallana/', more: '/services/#sites', poster: AmalPoster, device: 'The Waves of Hope page' },
+  applications: { name: 'Churpie', line: 'Group video cards that edit themselves', href: '/work/churpie/', more: '/services/#apps', poster: ChurpiePoster, device: 'A finished Churpie reel' },
+  automation: { name: 'Back-office automation', line: 'Payments, payroll and reports on their own', href: '/work/integrator/', more: '/services/#ai', poster: AutomationPoster, device: 'The run log' },
+};
+const info = INFO[id];
+const Poster = info.poster;
+const P = '/world/exhibits/amal/';
+---
+<div class="hs" data-station={id} data-uid={uid}>
+  <h2 class="hs-sign" style={pct(s.sign, x0, fw)}><span>{s.heading}</span></h2>
+  {s.lamps.map((l) => <span class="hs-lamp" style={pct(l, x0, fw)} aria-hidden="true"></span>)}
+  <button class="hs-display" type="button" style={pct(s.display, x0, fw) + (s.displayMask ? `;-webkit-mask-image:url(${s.displayMask});mask-image:url(${s.displayMask});-webkit-mask-size:100% 100%;mask-size:100% 100%` : '')}
+    data-open={`dlg-${uid}`} aria-label={`${info.name}: open the exhibit`}>
+    <Poster />
+  </button>
+  <div class={`hs-device hs-${s.device.kind}`} style={pct(dev, x0, fw) + `;clip-path:${clip}`} aria-hidden="true">
+    {s.device.kind === 'laptop' && <img class="hs-shot" src="/shots/sm/amallana-waves.jpg" alt="" width="800" height="500" loading="lazy" />}
+    {s.device.kind === 'tablet' && <video src="/media/churpie-reel.mp4" poster="/media/churpie-reel-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>}
+    {s.device.kind === 'console' && <p class="hs-log" data-log>Recorded in the books ✓</p>}
+  </div>
+  <div class="hs-plaque" style={pct(s.plaque, x0, fw)}>
+    <p><b>{info.name}</b> <span>{info.line}</span></p>
+    <p class="hs-links"><a href={info.href}>See the project<span class="w-visually-hidden">: {info.name}</span></a> <a href={info.more}>All {s.heading.toLowerCase()}</a></p>
+  </div>
+</div>
