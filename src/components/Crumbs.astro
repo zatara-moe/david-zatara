@@ -1,6 +1,8 @@
 ---
 interface Props { items: { name: string; href: string }[] }
-const { items } = Astro.props;
+import { STORYBOOK } from '../world/theme';
+const { items: raw } = Astro.props;
+const items = STORYBOOK ? raw.map((c) => (c.href === '/' ? { ...c, href: '/world/walk/' } : c)) : raw;
 ---
 <nav class="crumbs" aria-label="Breadcrumb">
   {items.map((c, i) => (

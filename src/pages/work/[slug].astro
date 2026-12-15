@@ -7,10 +7,11 @@ import Moments from '../../components/Moments.astro';
 import Dial from '../../components/Dial.astro';
 import Gallery from '../../components/Gallery.astro';
 import Sources from '../../components/Sources.astro';
-import { BRAND, SITE, GROUPS, PROJECTS, STORY, FEATURED, type Project } from '../../data/site';
+import { BRAND, SITE, GROUPS, PROJECTS, STORY, FEATURED, PROJECT_KINDS, type Project } from '../../data/site';
 import { CASE_SEO } from '../../data/seo';
 import { EVIDENCE } from '../../data/evidence';
 import Evidence from '../../components/Evidence.astro';
+import { STORYBOOK } from '../../world/theme';
 const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 export function getStaticPaths() {
   // Featured projects first, then every other project, so every card on the site has a page to open.
@@ -56,7 +57,7 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <h2 id="h-short">In short</h2>
         <dl>
           {short.problem && <div><dt>The problem</dt><dd>{short.problem}</dd></div>}
-          {short.built && <div><dt>What he built</dt><dd>{short.built}</dd></div>}
+          {short.built && <div><dt>{STORYBOOK ? 'What I built' : 'What he built'}</dt><dd>{short.built}</dd></div>}
           {short.result && <div><dt>The result</dt><dd>{short.result}</dd></div>}
         </dl>
         <nav class="cs-toc" aria-label="On this page" hidden><b>On this page</b><ul data-toc></ul></nav>
@@ -111,9 +112,10 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       {!p.client && <div><dt>Cost</dt><dd>Free to use</dd></div>}
     </dl>
     {seo && <section class="cs-sec" aria-labelledby="h-faq"><h2 id="h-faq">Questions about {p.name}</h2><div class="faq">{seo.faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div></section>}
+    {STORYBOOK && <aside class="sb-cta" aria-labelledby="h-cta"><div><h2 id="h-cta">Want something like {p.name}?</h2><p>Tell me what you want people to be able to do. You'll get a written scope and one fixed price before any work starts.</p></div><p class="sb-cta-acts"><a class="wk-btn" href={`/world/walk/start/?type=${(PROJECT_KINDS[p.slug] || ['site'])[0] === 'app' ? 'apps' : (PROJECT_KINDS[p.slug] || ['site'])[0] === 'auto' ? 'ai' : 'sites'}`}>Start a project</a> <a class="sb-cta-link" href="/world/walk/services/">See prices →</a></p></aside>}
     <section class="block" aria-labelledby="h-more">
       <h2 class="h3" id="h-more">More case studies</h2>
-      <p class="sub">These projects show more of how he works.</p>
+      <p class="sub">{STORYBOOK ? 'More of how I work.' : 'These projects show more of how he works.'}</p>
       <div class="related">{others.map((x) => <a href={`/work/${x.slug}/`}><SiteIcon src={x.icon} size={40} /><span>{x.name}</span></a>)}</div>
     </section>
     <nav class="pager" aria-label="More websites">
