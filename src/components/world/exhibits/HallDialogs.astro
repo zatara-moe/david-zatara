@@ -1,0 +1,81 @@
+---
+/* The exhibit dialogs (large poster, what / who / why, the real thing) and the small script that plays
+   posters once in view, opens dialogs and replays. Shared by the modular hall. Each bay renders twice
+   (desktop hall and phone column), so every dialog exists for uid and uid-m. */
+import AmalPoster from './AmalPoster.astro';
+import ChurpiePoster from './ChurpiePoster.astro';
+import AutomationPoster from './AutomationPoster.astro';
+const DLG = [
+  { id: 'websites', name: 'Amal Lana', Poster: AmalPoster, what: 'A calm home on the web for an aquatic healer and author, linked to her book\'s site and The Well, its free daily companion.', who: 'Amal Lana, in Flagstaff, and the people who swim, read and gather with her.', why: 'Her sessions, her community and her dream finally have one place, with forms that go straight to her inbox.', href: '/work/amallana/', real: 'the-well' },
+  { id: 'applications', name: 'Churpie', Poster: ChurpiePoster, what: 'A group video card that edits itself and plays like a reel.', who: 'Anyone gathering friends, family or coworkers for a birthday, a send-off, a get-well wish or a memorial.', why: 'One link collects everyone\'s clips, and a video service edits them into one finished reel.', href: '/work/churpie/', real: 'reel' },
+  { id: 'automation', name: 'Back-office automation', Poster: AutomationPoster, what: 'Connected tools and scheduled automations behind payroll, reports and team check-ins for a growing e-commerce company.', who: 'A growing medical e-commerce company and its marketing and technical teams.', why: 'Work that ran by hand now runs on its own, with a person approving anything that matters. (The invoice in this exhibit is sample data.)', href: '/work/integrator/', real: 'sim' },
+];
+---
+  {DLG.map((d) => [d.id, d.id + '-m'].map((uid) => (
+    <dialog class="eh-dlg" id={`dlg-${uid}`} aria-labelledby={`dlg-h-${uid}`}>
+      <div class="eh-dlg-in">
+        <button class="eh-close" type="button" data-close aria-label="Close">×</button>
+        <div class="eh-big"><d.Poster /></div>
+        <div class="eh-dlg-copy">
+          <h2 id={`dlg-h-${uid}`}>{d.name}</h2>
+          <dl>
+            <div><dt>What it is</dt><dd>{d.what}</dd></div>
+            <div><dt>Who it helps</dt><dd>{d.who}</dd></div>
+            <div><dt>Why it matters</dt><dd>{d.why}</dd></div>
+          </dl>
+          <p class="eh-dlg-actions"><button class="w-btn w-btn-secondary w-btn-sm" type="button" data-replay>Play again</button> <a class="w-btn w-btn-primary w-btn-sm" href={d.href}>See the project</a></p>
+        </div>
+        {d.real === 'the-well' && <figure class="eh-real"><img src="/world/exhibits/amal/the-well-phone.webp" width="780" height="1688" alt="The Well on a phone: How's your water today?, with Kaya-Indica's drawing of the well" loading="lazy" /><figcaption>The Well, the book's free companion</figcaption></figure>}
+        {d.real === 'reel' && <figure class="eh-real"><video src="/media/churpie-reel.mp4" poster="/media/churpie-reel-poster.jpg" controls playsinline preload="none"></video><figcaption>A finished Churpie reel</figcaption></figure>}
+      </div>
+    </dialog>
+  )))}
+
+  <script is:inline>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timers = new WeakMap();
+      function play(p) {
+        if (reduce) return;
+        (timers.get(p) || []).forEach(clearTimeout);
+        var t = []; timers.set(p, t);
+        p.removeAttribute('data-k'); p.querySelectorAll('.is-on').forEach(function (e) { e.classList.remove('is-on'); });
+        p.dataset.s = 'start'; void p.offsetWidth;
+        var bay = p.closest('[data-bay]');
+        if (bay) { bay.dataset.playing = ''; t.push(setTimeout(function () { delete bay.dataset.playing; }, p.classList.contains('au') ? 5600 : 4400)); }
+        if (p.classList.contains('al')) { requestAnimationFrame(function () { p.dataset.s = 'play'; t.push(setTimeout(function () { p.dataset.s = 'done'; }, 4200)); }); return; }
+        if (p.classList.contains('au')) {
+          var log = p.closest('[data-bay]') && p.closest('[data-bay]').querySelector('[data-log]');
+          var seq = [['read', 300, 'Reading invoice #1042'], ['check', 1500, 'Matched to its client'], ['ok', 2700, 'Waiting for your OK'], ['deliver', 4300, 'Recorded in the books ✓']];
+          p.dataset.k = 'read'; requestAnimationFrame(function () { p.dataset.s = 'play'; });
+          seq.forEach(function (st, i) {
+            t.push(setTimeout(function () {
+              p.dataset.k = st[0];
+              var pod = p.querySelector('.au-' + (st[0] === 'ok' ? 'check' : st[0])); if (pod) pod.classList.add('is-on');
+              if (log) log.textContent = st[2];
+            }, st[1]));
+          });
+          t.push(setTimeout(function () { p.dataset.s = 'done'; }, 5400));
+          return;
+        }
+        requestAnimationFrame(function () { requestAnimationFrame(function () { p.dataset.s = 'done'; }); });
+      }
+      // Play each exhibit once when its hall or room scrolls into view.
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return; io.unobserve(e.target);
+          e.target.querySelectorAll('.bay-screen [data-poster]').forEach(function (p, i) { setTimeout(function () { play(p); }, i * 500); });
+          e.target.querySelectorAll('video[data-autoplay]').forEach(function (v) { if (!reduce) { v.preload = 'auto'; v.play().catch(function () {}); } });
+        });
+      }, { threshold: .35 });
+      document.querySelectorAll('[data-hall]').forEach(function (h) { io.observe(h); });
+      document.addEventListener('click', function (e) {
+        var o = e.target.closest('[data-open]');
+        if (o) { var d = document.getElementById(o.dataset.open); d.showModal(); var p = d.querySelector('[data-poster]'); setTimeout(function () { play(p); }, 150); return; }
+        if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
+        if (e.target.closest('[data-replay]')) { play(e.target.closest('dialog').querySelector('[data-poster]')); return; }
+        if (e.target.matches('dialog.eh-dlg')) e.target.close();
+      });
+      document.querySelectorAll('dialog.eh-dlg').forEach(function (d) { d.addEventListener('close', function () { var v = d.querySelector('video'); if (v) v.pause(); }); });
+    })();
+  </script>

@@ -1,0 +1,47 @@
+---
+/* One freestanding exhibition bay (transparent painting) with its live parts laid into the measured
+   openings: the category sign (a link to that service), the main display (opens the exhibit), the lamp
+   strips (glow while the exhibit plays or on hover), a secondary object on the counter, and the plaque
+   (the project name, a link to the case study). */
+import { ART, PARTS, GEARS, BAYS, at, type BayId } from '../../../world/hall2';
+import AmalPoster from './AmalPoster.astro';
+import ChurpiePoster from './ChurpiePoster.astro';
+import AutomationPoster from './AutomationPoster.astro';
+interface Props { id: BayId; uid: string; eager?: boolean }
+const { id, uid, eager = false } = Astro.props;
+const b = BAYS.find((x) => x.id === id)!;
+const Poster = { websites: AmalPoster, applications: ChurpiePoster, automation: AutomationPoster }[id];
+const g = (k: 'big' | 'small') => GEARS[k];
+---
+<div class={`bay bay-${id}`} data-bay={id}>
+  <picture>
+    <source type="image/avif" srcset={`${ART}${b.art}-480.avif 480w, ${ART}${b.art}-960.avif 960w`} sizes="(min-width: 1000px) 31vw, 92vw" />
+    <img class="bay-art" src={`${ART}${b.art}-960.webp`} srcset={`${ART}${b.art}-480.webp 480w, ${ART}${b.art}-960.webp 960w`} sizes="(min-width: 1000px) 31vw, 92vw" width="1024" height="1474" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </picture>
+  <span class="bay-lamp" style={at(PARTS.lampL)} aria-hidden="true"></span>
+  <span class="bay-lamp" style={at(PARTS.lampR)} aria-hidden="true"></span>
+  <h2 class="bay-sign" style={at(PARTS.sign)}><a href={b.more}>{b.heading}<span class="w-visually-hidden">: all {b.heading.toLowerCase()} work</span></a></h2>
+  <button class="bay-screen" type="button" style={at(PARTS.screen)} data-open={`dlg-${uid}`} aria-label={`${b.name}: open the exhibit`}>
+    <Poster />
+  </button>
+  {id === 'applications' && (
+    <div class="bay-phone" style={at(PARTS.phone)} aria-hidden="true">
+      <video src="/media/churpie-reel.mp4" poster="/media/churpie-reel-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+    </div>
+  )}
+  {id === 'automation' && (
+    <div class="bay-gears" style={at(PARTS.gearbox)} aria-hidden="true">
+      {(['big', 'small'] as const).map((k) => (
+        <>
+          <span class="gb-hole" style={`left:${g(k).cx}%;top:${g(k).cy}%;width:${g(k).hole}%`}></span>
+          <img class={`gb-gear gb-${k}`} src={`${ART}gear-${k === 'big' ? 'l-160' : 's-120'}.webp`} alt="" style={`left:${g(k).cx}%;top:${g(k).cy}%;width:${g(k).d}%`} loading="lazy" />
+        </>
+      ))}
+      <picture>
+        <source type="image/avif" srcset={`${ART}gearbox-300.avif`} />
+        <img class="gb-box" src={`${ART}gearbox-300.webp`} alt="" width="300" height="245" loading="lazy" />
+      </picture>
+    </div>
+  )}
+  <p class="bay-plaque" style={at(PARTS.plaque)}><a href={b.href}>{b.name}<span class="w-visually-hidden">: {b.line}. See the project</span></a></p>
+</div>

@@ -1,0 +1,32 @@
+---
+/* Exhibition Hall, modular (preview, noindex). Built from David's batch 1 art: the H01 backdrop, three
+   transparent bays and a gearbox on desktop; on phones the bays stack down one continuous glass conduit
+   (three stacking tiles), the way The Well's world is built. The plate version stays at /world/hall/. */
+import World from '../../../layouts/World.astro';
+import '../../../styles/world-v2.css';
+import '../../../styles/exhibits.css';
+import '../../../styles/hall2.css';
+import Bay from '../../../components/world/exhibits/Bay.astro';
+import HallDialogs from '../../../components/world/exhibits/HallDialogs.astro';
+import { ART, BAYS } from '../../../world/hall2';
+---
+<World title="Exhibition Hall (preview) | David Zatara" description="Preview of the Digital Exhibition Hall." v2>
+  <section class="eh" aria-labelledby="eh-h">
+    <div class="w-wrap eh-intro">
+      <p class="v2-eyebrow">The Digital Exhibition Hall</p>
+      <h1 id="eh-h">What I build, on display</h1>
+      <p class="h2-lede">Three things I have built, each running on its own screen. Select a screen to look closer.</p>
+    </div>
+    <div class="h2-hall" data-hall>
+      <picture>
+        <source type="image/avif" srcset={`${ART}hall-900.avif 900w, ${ART}hall-1536.avif 1536w`} sizes="100vw" />
+        <img class="h2-back" src={`${ART}hall-1536.webp`} srcset={`${ART}hall-900.webp 900w, ${ART}hall-1536.webp 1536w`} sizes="100vw" width="1536" height="824" alt="" />
+      </picture>
+      {BAYS.map((b) => <div class="h2-slot"><Bay id={b.id} uid={b.id} eager /></div>)}
+    </div>
+    <div class="h2-column">
+      {BAYS.map((b) => <div class="h2-room" data-hall><Bay id={b.id} uid={b.id + '-m'} /></div>)}
+    </div>
+  </section>
+  <HallDialogs />
+</World>
