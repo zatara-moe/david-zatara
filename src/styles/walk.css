@@ -275,3 +275,7 @@ img.wk-slide { cursor: default; }
 
 /* Review 2026-12-15: warm the painted dusk haze toward apricot so it reads as evening, not a lavender smudge */
 .wk-art > .wk-night img { filter: sepia(.14) saturate(.9) hue-rotate(-6deg); }
+.wk-skip { display: block; margin-top: 14px; text-align: right; font: 600 .78rem/1.2 'Source Sans 3', sans-serif; color: #6A4D16; }
+.wk-skip:hover, .wk-skip:focus-visible { color: var(--ink); }
+/* Hall frame sits below the painting instead of covering it */
+.wk-frame { margin-top: 1.5%; }

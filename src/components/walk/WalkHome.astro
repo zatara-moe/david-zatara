@@ -42,6 +42,7 @@ const moments = STORY.integrator?.moments || [];
     <ol role="list">
       {[['welcome','Welcome Pavilion'],['studio','Design Studio'],['exhibit','Exhibition Pavilion'],['arcade','The Arcade'],['lab','Engineering Lab'],['hall','Gathering Hall'],['start','Your project']].map(([id, name]) => <li><a href={`#${id}`} data-rail><span class="wk-post-dot" aria-hidden="true"><img src="/world/art/WALK/v3/s-post.webp" alt="" width="7" height="36" /><img class="on" src="/world/art/WALK/v3/s-post-lit.webp" alt="" width="7" height="36" /></span><span class="wk-rail-name">{name}</span></a></li>)}
     </ol>
+    <a class="wk-skip" href="#start">Skip to the end</a>
   </nav>
 
   <!-- 0 · arrival -->
@@ -75,8 +76,7 @@ const moments = STORY.integrator?.moments || [];
 
   <!-- 2 · Design Studio: design -->
   <section class="wk-stop" id="studio" data-stop="studio" style="--dusk:.15" aria-labelledby="stu-h">
-    <div class="wk-sign" aria-hidden="true"><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="150" height="181" loading="lazy" /><span>Next<b>The Design Studio</b></span></div>
-    <div class="wk-text">
+        <div class="wk-text">
       <p class="wk-eyebrow">Stop 2 · The Design Studio</p>
       <h2 id="stu-h">Design is a set of decisions</h2>
       <p>Before anything looks good, it has to work for the people using it. Drag the handle on the board from sketch to screen.</p>
@@ -97,8 +97,7 @@ const moments = STORY.integrator?.moments || [];
 
   <!-- 3 · Exhibition Pavilion: websites -->
   <section class="wk-stop wk-r" id="exhibit" data-stop="exhibit" data-at="exhibit" style="--dusk:.3" aria-labelledby="ex-h">
-    <div class="wk-sign" aria-hidden="true"><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="150" height="181" loading="lazy" /><span>Next<b>The Exhibition Pavilion</b></span></div>
-    <div class="wk-text">
+        <div class="wk-text">
       <p class="wk-eyebrow">Stop 3 · The Exhibition Pavilion</p>
       <h2 id="ex-h">Websites people can actually use</h2>
       <p class="wk-flag" data-flag>Your question is answered here.</p>
@@ -151,8 +150,7 @@ const moments = STORY.integrator?.moments || [];
 
   <!-- 5 · Engineering Lab: automation -->
   <section class="wk-stop wk-r" id="lab" data-stop="lab" data-at="lab" style="--dusk:.6" aria-labelledby="lab-h">
-    <div class="wk-sign" aria-hidden="true"><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="150" height="181" loading="lazy" /><span>Next<b>The Engineering Lab</b></span></div>
-    <div class="wk-text">
+        <div class="wk-text">
       <p class="wk-eyebrow">Stop 5 · The Engineering Lab</p>
       <h2 id="lab-h">Automation and better processes</h2>
       <p class="wk-flag" data-flag>Your question is answered here.</p>
@@ -171,8 +169,7 @@ const moments = STORY.integrator?.moments || [];
 
   <!-- 6 · Gathering Hall: community, faith, charity -->
   <section class="wk-stop" id="hall" data-stop="hall" data-at="hall" style="--dusk:.75" aria-labelledby="hall-h">
-    <div class="wk-sign" aria-hidden="true"><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="150" height="181" loading="lazy" /><span>Next<b>The Gathering Hall</b></span></div>
-    <div class="wk-text">
+        <div class="wk-text">
       <p class="wk-eyebrow">Stop 6 · The Gathering Hall</p>
       <h2 id="hall-h">Community, faith and charity</h2>
       <p class="wk-flag" data-flag>Your question is answered here.</p>
