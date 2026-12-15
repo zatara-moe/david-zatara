@@ -5,10 +5,9 @@
    Reaching a building lights it (stand-in: a code glow; production: a day/lit pair of paintings, batch 8 L0-L9).
    Stops: arrival, Welcome Pavilion, Design Studio, Exhibition Pavilion, Arcade, Engineering Lab, Gathering Hall,
    the empty lot at dusk. Every link is a live permalink. */
-import { SITE, PROJECTS, STORY } from '../../data/site';
+import { SITE, PROJECTS, STORY, AUTOMATIONS } from '../../data/site';
 import AmalWellPoster from '../world/exhibits/AmalWellPoster.astro';
 import ChurpiePoster from '../world/exhibits/ChurpiePoster.astro';
-import AutomationPoster from '../world/exhibits/AutomationPoster.astro';
 import HallDialogs from '../world/exhibits/HallDialogs.astro';
 import WalkArt from './WalkArt.astro';
 
@@ -25,6 +24,15 @@ const DECISIONS: [string, number][] = [['churpie', 1], ['neighbortable', 0], ['m
 const SITES = ['amallana', 'neighbor-radio', 'moex', 'free-constitution', 'shepherd-flagstaff'];
 const GAMES = ['churpie', 'numbers-world', 'mama-lamas-kitchen', 'neighbortable'];
 const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'luthers-world', 'digital-lutheran-church', 'mama-shepherd', 'shepherd-flagstaff', 'neighbortable'];
+const CHORE: Record<string, string> = { money: 'Payments into the books', payroll: 'Hours to payroll', reports: 'Team updates', onboarding: 'Onboarding new clients', orders: 'Orders and stock', sync: 'Customer records', docs: 'Paperwork', answers: 'Answers from your documents' };
+// The live site's automation rules (site.ts AUTOMATION_RULES), in David's own voice.
+const RULES: [string, string][] = [
+  ['Process first.', 'I map how the work actually happens before choosing any tool.'],
+  ['The simplest tool that works.', "Zapier, Make or n8n when that's enough, and custom code when it isn't. Your tools stay, unless a switch removes real work."],
+  ['A person checks what matters.', 'Anything involving money, customers or AI gets a review step. AI never sends anything on its own.'],
+  ['It tells you when it breaks.', 'Failed steps send an alert right away, and fixes are included for 30 days after launch.'],
+  ['Your data, your accounts.', 'I use the least access needed, nothing is kept on my side, and running costs are known before you start.'],
+];
 const STEPS = [
   ['Tell me what you want to make or fix.', 'A few sentences is enough.'],
   ['You get a written plan and one fixed price.', 'Before any work starts.'],
@@ -40,7 +48,7 @@ const moments = STORY.integrator?.moments || [];
 
   <nav class="wk-rail" aria-label="The walk">
     <ol role="list">
-      {[['welcome','Welcome Pavilion'],['studio','Design Studio'],['exhibit','Exhibition Pavilion'],['arcade','The Arcade'],['lab','Engineering Lab'],['hall','Gathering Hall'],['start','Your project']].map(([id, name]) => <li><a href={`#${id}`} data-rail><span class="wk-post-dot" aria-hidden="true"><img src="/world/art/WALK/v3/s-post.webp" alt="" width="7" height="36" /><img class="on" src="/world/art/WALK/v3/s-post-lit.webp" alt="" width="7" height="36" /></span><span class="wk-rail-name">{name}</span></a></li>)}
+      {[['welcome','Your question'],['studio','Design'],['exhibit','Websites'],['arcade','Apps'],['lab','Automation'],['hall','Community'],['start','Your project']].map(([id, name]) => <li><a href={`#${id}`} data-rail><span class="wk-post-dot" aria-hidden="true"><img src="/world/art/WALK/v3/s-post.webp" alt="" width="7" height="36" /><img class="on" src="/world/art/WALK/v3/s-post-lit.webp" alt="" width="7" height="36" /></span><span class="wk-rail-name">{name}</span></a></li>)}
     </ol>
     <a class="wk-skip" href="#start">Skip to the end</a>
   </nav>
@@ -61,9 +69,9 @@ const moments = STORY.integrator?.moments || [];
   <!-- 1 · Welcome Pavilion: problem solving -->
   <section class="wk-stop wk-r" id="welcome" data-stop="welcome" style="--dusk:0" aria-labelledby="wel-h">
     <div class="wk-text">
-      <p class="wk-eyebrow">Stop 1 · The Welcome Pavilion</p>
+      <p class="wk-eyebrow">Stop 1 · Your question</p>
       <h2 id="wel-h">What's your question?</h2>
-      <p>These are real questions people brought me. Pick the one closest to yours and your lantern lights. I'll flag the building that answers it.</p>
+      <p>These are real questions people brought me. Pick the one closest to yours and your lantern lights. I'll show you where along the path the answer is.</p>
       <ul class="wk-tags" role="list" data-tags>
         {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false"><q>{P(s).question}</q></button></li>)}
         <li class="wk-more-li"><button type="button" class="wk-more" data-more aria-expanded="false">More questions</button></li>
@@ -77,7 +85,7 @@ const moments = STORY.integrator?.moments || [];
   <!-- 2 · Design Studio: design -->
   <section class="wk-stop" id="studio" data-stop="studio" style="--dusk:.15" aria-labelledby="stu-h">
         <div class="wk-text">
-      <p class="wk-eyebrow">Stop 2 · The Design Studio</p>
+      <p class="wk-eyebrow">Stop 2 · Design</p>
       <h2 id="stu-h">Design is a set of decisions</h2>
       <p>Before anything looks good, it has to work for the people using it. Drag the handle on the board from sketch to screen.</p>
       <ul class="wk-notes" role="list">
@@ -98,7 +106,7 @@ const moments = STORY.integrator?.moments || [];
   <!-- 3 · Exhibition Pavilion: websites -->
   <section class="wk-stop wk-r" id="exhibit" data-stop="exhibit" data-at="exhibit" style="--dusk:.3" aria-labelledby="ex-h">
         <div class="wk-text">
-      <p class="wk-eyebrow">Stop 3 · The Exhibition Pavilion</p>
+      <p class="wk-eyebrow">Stop 3 · Websites</p>
       <h2 id="ex-h">Websites people can actually use</h2>
       <p class="wk-flag" data-flag>Your question is answered here.</p>
       <p>Fast, easy to read, and easy for the owner to update. Choose a site to put it in the window.</p>
@@ -119,9 +127,9 @@ const moments = STORY.integrator?.moments || [];
 
   <!-- 4 · The Arcade: apps -->
   <section class="wk-stop" id="arcade" data-stop="arcade" data-at="arcade" style="--dusk:.45" aria-labelledby="ar-h">
-    <div class="wk-sign" aria-hidden="true"><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="150" height="181" loading="lazy" /><span>Next<b>The Arcade</b></span></div>
+    <div class="wk-sign" aria-hidden="true"><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="150" height="181" loading="lazy" /><span>Next<b>Apps you can play</b></span></div>
     <div class="wk-text">
-      <p class="wk-eyebrow">Stop 4 · The Arcade</p>
+      <p class="wk-eyebrow">Stop 4 · Apps</p>
       <h2 id="ar-h">Apps you can play with</h2>
       <p class="wk-flag" data-flag>Your question is answered here.</p>
       <p>Every cabinet runs a real product. Press start on each one.</p>
@@ -151,18 +159,33 @@ const moments = STORY.integrator?.moments || [];
   <!-- 5 · Engineering Lab: automation -->
   <section class="wk-stop wk-r" id="lab" data-stop="lab" data-at="lab" style="--dusk:.6" aria-labelledby="lab-h">
         <div class="wk-text">
-      <p class="wk-eyebrow">Stop 5 · The Engineering Lab</p>
-      <h2 id="lab-h">Automation and better processes</h2>
+      <p class="wk-eyebrow">Stop 5 · Automation</p>
+      <h2 id="lab-h">Time, money and work, given back</h2>
       <p class="wk-flag" data-flag>Your question is answered here.</p>
-      <p>The routine work runs on its own, and a person approves anything that matters. {P('integrator').short}</p>
-      <ol class="wk-relay" role="list">
-        {moments.map(([, m, g], i) => <li style={`--i:${i}`}><b>{m}</b> {g}</li>)}
-      </ol>
-      <p><a href="/work/integrator/">See how it was built</a></p>
+      <p>Tools change every year, and last year's custom automation is often this year's built-in button. So I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
+      <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
+        {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
+      </div>
+      <div class="wk-chore-out" aria-live="polite">
+        {AUTOMATIONS.map((a, i) => <div class="wk-chore" data-chore-out={a.id} hidden={i !== 0}><dl>
+          <div><dt>By hand today</dt><dd>{a.pain}</dd></div>
+          <div><dt>After</dt><dd>{a.changes}</dd></div>
+          <div><dt>A person still checks</dt><dd>{a.check}</dd></div>
+        </dl>
+          <p class="wk-chore-note">{a.done ? <>I built this for a growing e-commerce company. <a href={a.done}>See how it went</a></> : <>Usually {a.time}. <a href="/services/#automations">How it usually goes</a></>}</p>
+        </div>)}
+      </div>
+      <details class="wk-rules">
+        <summary>How I build every automation, whatever the tools</summary>
+        <ol role="list">{RULES.map(([t, d]) => <li><b>{t}</b> {d}</li>)}</ol>
+      </details>
+      <p><a href="/services/#automations">See every kind of automation I build</a></p>
     </div>
     <WalkArt id="lab" w={1142} h={853} pin="0.5079,0.0856" pout="0.5053,0.9789">
-      <div class="wk-in wk-screen wk-screen-dark" style="left:27.85%;top:38.34%;width:43.52%;height:22.51%" data-hall>
-        <button class="wk-slide bay-screen is-on" type="button" data-open="dlg-automation" aria-label="Back-office automation: open the demo"><AutomationPoster uid="wk-auto" /></button>
+      <div class="wk-in wk-screen wk-screen-dark wk-mon" style="left:27.85%;top:38.34%;width:43.52%;height:22.51%" aria-hidden="true">
+        <p class="wk-mon-t" data-mon-title>{CHORE[AUTOMATIONS[0].id]}</p>
+        <div class="wk-mon-flow"><span>By hand</span><i></i><span>Connected</span><i></i><span>Checked</span><i></i><span>Done</span></div>
+        <p class="wk-mon-s">Saves time · money · work</p>
       </div>
     </WalkArt>
   </section>
@@ -170,7 +193,7 @@ const moments = STORY.integrator?.moments || [];
   <!-- 6 · Gathering Hall: community, faith, charity -->
   <section class="wk-stop" id="hall" data-stop="hall" data-at="hall" style="--dusk:.75" aria-labelledby="hall-h">
         <div class="wk-text">
-      <p class="wk-eyebrow">Stop 6 · The Gathering Hall</p>
+      <p class="wk-eyebrow">Stop 6 · Community</p>
       <h2 id="hall-h">Community, faith and charity</h2>
       <p class="wk-flag" data-flag>Your question is answered here.</p>
       <p>Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Light a lantern to read about one.</p>
@@ -300,7 +323,7 @@ const moments = STORY.integrator?.moments || [];
       var t = b.dataset.type; t = (t === 'sites' || t === 'apps' || t === 'ai') ? t : '';
       root.querySelectorAll('[data-start]').forEach(function (a) { a.href = '/start/' + (t ? '?type=' + t : ''); });
       var hint = root.querySelector('[data-hint]'), at = b.dataset.at && root.querySelector('#' + b.dataset.at);
-      hint.innerHTML = at ? 'Your lantern is lit. The answer is at <a href="#' + at.id + '">' + at.querySelector('.wk-eyebrow').textContent.replace(/^Stop \d · /, '') + '</a>.' : 'Your lantern is lit. Enjoy the walk.';
+      hint.innerHTML = at ? 'Your lantern is lit. Your answer is in <a href="#' + at.id + '">' + at.querySelector('.wk-eyebrow').textContent.replace(/^Stop \d · /, '') + '</a>, further down the path.' : 'Your lantern is lit. Enjoy the walk.';
     }
 
     // Pickers: put a site or app in the window, or light a lantern in the hall.
@@ -336,6 +359,17 @@ const moments = STORY.integrator?.moments || [];
       out.textContent = parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' + (q && q.dataset.q !== 'look' ? ' Your question: ' + q.textContent.trim() : '');
       out.hidden = b < 2;
     }
+
+    // Stop 5: pick a chore, read what changes, and the lab monitor runs it.
+    var monT = root.querySelector('[data-mon-title]'), mon = root.querySelector('.wk-mon');
+    root.querySelectorAll('[data-chore]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.querySelectorAll('[data-chore]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        root.querySelectorAll('[data-chore-out]').forEach(function (d) { d.hidden = d.dataset.choreOut !== b.dataset.chore; });
+        if (monT) monT.textContent = b.textContent;
+        if (mon) { mon.classList.remove('is-go'); void mon.offsetWidth; mon.classList.add('is-go'); }
+      });
+    });
 
     // Stop 2: sketch to screen.
     var sk = root.querySelector('[data-sketch]'), range = sk && sk.querySelector('input');

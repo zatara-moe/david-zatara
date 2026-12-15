@@ -279,3 +279,40 @@ img.wk-slide { cursor: default; }
 .wk-skip:hover, .wk-skip:focus-visible { color: var(--ink); }
 /* Hall frame sits below the painting instead of covering it */
 .wk-frame { margin-top: 1.5%; }
+
+/* Stop 5 · Automation: chores, what changes, and the process (2026-12-15 rewrite) */
+.wk-chores .wk-pick { font-size: .88rem; padding: .45rem .85rem; }
+.wk-chore { margin: .4rem 0 1rem; padding: .9rem 1rem; border: 1px solid #E6D3A8; border-radius: 12px; background: #FFFDF8; display: grid; gap: .55rem; }
+.wk-chore dl { margin: 0; display: grid; gap: .55rem; }
+.wk-chore dl > div { display: grid; gap: .1rem; }
+.wk-chore dt { font: 700 .74rem/1.2 'Source Sans 3', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #6A4D16; }
+.wk-chore dd { margin: 0; color: var(--ink); }
+.wk-chore dl > div:nth-child(2) dd { font-weight: 700; }
+.wk-chore-note { margin: .2rem 0 0; font-size: .92rem; color: #4A5570; }
+.wk-rules { margin: 0 0 1rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+.wk-rules summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.wk-rules ol { margin: .6rem 0 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.wk-rules li::marker { color: #9A7A35; font-weight: 700; }
+
+/* The lab monitor: a chore travels from "by hand" to "done" */
+.wk-in.wk-mon { display: grid; align-content: center; justify-items: center; gap: 7%; padding: 4% 3%; color: #FFFDF8; background: #1A2950; text-align: center; container-type: inline-size; }
+.wk-mon-t { margin: 0; font: 600 clamp(.62rem, 6cqi, 1.05rem)/1.15 'Fraunces', Georgia, serif; }
+.wk-mon-flow { display: grid; grid-template-columns: auto minmax(3px,1fr) auto minmax(3px,1fr) auto minmax(3px,1fr) auto; align-items: center; width: 100%; gap: 2px; }
+.wk-mon-flow span { font: 700 clamp(.34rem, 3.6cqi, .74rem)/1.1 'Source Sans 3', sans-serif; padding: 1px 3px; white-space: nowrap; border-radius: 5px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,214,140,.35); opacity: .8; transition: opacity .3s, background .3s; }
+.wk-mon-flow i { position: relative; height: 2px; background: rgba(255,214,140,.35); }
+.wk-mon-flow i::after { content: ''; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #FFC861; box-shadow: 0 0 8px 2px rgba(255,190,90,.8); opacity: 0; }
+.wk-mon-s { margin: 0; font: 600 clamp(.42rem, 3.2cqi, .68rem)/1 'Source Sans 3', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #FFD98A; opacity: 0; transition: opacity .6s; }
+.is-run .wk-mon-flow span { animation: wk-node 4.8s ease infinite; }
+.is-run .wk-mon-flow span:nth-of-type(2) { animation-delay: 1.2s; }
+.is-run .wk-mon-flow span:nth-of-type(3) { animation-delay: 2.4s; }
+.is-run .wk-mon-flow span:nth-of-type(4) { animation-delay: 3.6s; }
+.is-run .wk-mon-flow i::after { animation: wk-run 4.8s linear infinite; }
+.is-run .wk-mon-flow i:nth-of-type(2)::after { animation-delay: 1.2s; }
+.is-run .wk-mon-flow i:nth-of-type(3)::after { animation-delay: 2.4s; }
+.is-run .wk-mon-s { opacity: 1; }
+@keyframes wk-node { 0%, 30% { opacity: 1; background: rgba(255,200,97,.3); } 40%, 100% { opacity: .8; background: rgba(255,255,255,.1); } }
+@keyframes wk-run { 0% { left: 0; opacity: 1; } 25% { left: calc(100% - 8px); opacity: 1; } 26%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .is-run .wk-mon-flow span, .is-run .wk-mon-flow i::after { animation: none; }
+  .is-run .wk-mon-flow span { opacity: 1; }
+}
