@@ -183,3 +183,92 @@ img.wk-slide { cursor: default; }
 }
 .wk-rail a { position: relative; justify-content: center; }
 .wk-rail-name { position: absolute; right: 22px; white-space: nowrap; }
+
+/* ---- painted set (batch 8 and 9 art) ---- */
+.story:has(.wk), .story:has(.wk) body { background: #FFFFFF; }
+.wk-art > picture { position: relative; }
+.wk-art > picture img { filter: none !important; }
+.wk-art > .wk-night { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity 1.6s ease .15s; pointer-events: none; }
+.wk-stop.is-lit .wk-art > .wk-night { opacity: 1; }
+.wk-glowbox { display: none; }
+.wk-in { position: absolute; overflow: hidden; border-radius: 2px; }
+.wk-in.wk-screen { width: auto; margin: 0; aspect-ratio: auto; border: 0; box-shadow: inset 0 0 0 1px rgba(120,100,60,.15); background: #F6F2EA; }
+.wk-in.wk-sketch { background: #fff; }
+.wk-mini .wk-slide { object-fit: cover; object-position: top; }
+.wk-stop:not(.is-lit) .wk-in > * { filter: saturate(.25) brightness(1.04); }
+
+/* the arcade cabinet, rolled out in front of the pavilion */
+.wk-art-arcade { --cab: 24%; }
+.wk-cab { position: absolute; right: 1%; bottom: -4%; width: var(--cab); margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 14px 18px rgba(32,48,82,.22)); }
+.wk-cab-art { display: block; width: 100%; height: auto; }
+.wk-cab .wk-marquee { position: absolute; left: 8%; top: 3.5%; width: 84%; height: 8%; max-width: none; margin: 0; padding: 0; display: grid; place-items: center; background: transparent; box-shadow: none; font-size: clamp(.6rem, 1vw, .9rem); color: #3A2A08; }
+.is-lit .wk-cab .wk-marquee { background: rgba(255,214,120,.35); box-shadow: 0 0 18px 4px rgba(255,205,110,.45); }
+.wk-cab-screen { position: absolute; left: 11.04%; top: 21.06%; width: 78.06%; height: 23.64%; overflow: hidden; background: #1A2950; }
+.wk-tok { width: 20px; height: 20px; vertical-align: -4px; }
+.wk-tok-row { display: inline-flex; gap: 4px; margin-right: .5rem; vertical-align: -6px; }
+.wk-tok-row img { width: 22px; height: 22px; opacity: .35; filter: grayscale(.8); transition: opacity .4s, filter .4s; }
+.wk-tok-row img.is-used { opacity: 1; filter: none; }
+
+/* the hall's gallery frame */
+.wk-frame { position: relative; width: 58%; margin: -16% 0 0 auto; filter: drop-shadow(0 14px 18px rgba(32,48,82,.18)); }
+.wk-frame-art { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none; }
+.wk-frame-in { position: absolute; left: 7.89%; top: 12.49%; width: 84.22%; height: 74.92%; overflow: hidden; background: #F6F2EA; }
+.wk-frame-in .wk-slide { object-fit: cover; object-position: top; }
+
+/* your lantern */
+.wk-lantern img { display: block; width: 28px; height: 62px; }
+.wk-lan-on { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .8s; }
+.wk.has-lantern .wk-lan-on { opacity: 1; }
+.wk.has-lantern .wk-lantern .wk-lan-on { filter: drop-shadow(0 0 10px rgba(255,190,90,.9)); }
+.wk-lantern svg { display: none; }
+.wk-cue { left: 36px; top: 20px; }
+
+/* rail posts */
+.wk-post-dot { position: relative; width: 7px; height: 36px; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; }
+.wk-post-dot img { position: absolute; inset: 0; width: 7px; height: 36px; }
+.wk-post-dot img.on { opacity: 0; transition: opacity .5s; }
+.wk-rail a.is-lit .wk-post-dot img.on { opacity: 1; filter: drop-shadow(0 0 5px rgba(255,190,90,.9)); }
+.wk-rail ol { gap: 6px; }
+
+/* paper tags */
+.wk-tag { border-style: solid; border-width: 12px 14px 12px 40px; border-color: transparent; border-image: url(/world/art/WALK/v3/s-tag.webp) 62 62 62 231 fill stretch; background: none; border-radius: 0; padding: .35rem .6rem .35rem .4rem; box-shadow: none !important; transition: transform .35s ease, filter .35s ease; transform-origin: 0 50%; }
+.wk-tag::before { left: -27px; width: 10px; height: 10px; margin-top: -5px; border: 0; background: transparent; }
+.wk-tag:hover { transform: rotate(-1deg); }
+.wk-tag[aria-pressed="true"] { background: none; transform: rotate(-1.5deg); filter: drop-shadow(0 0 8px rgba(255,190,90,.55)); }
+.wk-tag[aria-pressed="true"]::before { background: #FFC861; box-shadow: 0 0 8px 3px rgba(255,190,90,.8); }
+.wk-tag-look { border-image: none; border: 1.5px dashed #D9C49A; border-radius: 999px; padding: .55rem 1rem; }
+.wk-tag-look::before { display: none; }
+
+/* hall paper lanterns */
+.wk-pl-ball { position: relative; width: 22px; height: 28px; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; }
+.wk-pl-ball img { position: absolute; inset: 0; width: 22px; height: 28px; }
+.wk-pl-ball img.on { opacity: 0; transition: opacity .5s; }
+.wk-pl.is-on .wk-pl-ball img.on { opacity: 1; filter: drop-shadow(0 0 6px rgba(255,190,90,.9)); }
+.wk-lanterns { background: linear-gradient(#C9B48A, #C9B48A) 0 4px / 100% 1px no-repeat; }
+
+/* survey stakes */
+.wk-stake { width: 2rem; height: auto; display: flex; align-items: flex-start; gap: 4px; background: none; color: #5E4511; border-radius: 0; }
+.wk-stake img { width: 12px; height: 60px; }
+.wk-stake b { font: 700 1.05rem/1.2 'Fraunces', Georgia, serif !important; color: #5E4511; }
+
+/* signposts in the white bands */
+.wk-stop { position: relative; }
+.wk-sign { position: absolute; top: -200px; left: 0; display: flex; align-items: flex-end; gap: .6rem; pointer-events: none; }
+.wk-r .wk-sign { left: auto; right: 0; flex-direction: row-reverse; text-align: right; }
+.wk-sign img { width: 96px; height: auto; }
+.wk-bench img { width: 170px; }
+.wk-sign span { font: 600 .78rem/1.2 'Source Sans 3', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #7A5A1E; padding-bottom: 8px; }
+.wk-sign b { display: block; font: 600 1.05rem/1.2 'Fraunces', Georgia, serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+/* the lot and the night */
+.wk-lot .wk-post-light { position: absolute; width: 4.5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,130,.95), rgba(255,190,90,.35) 45%, transparent 70%); opacity: 0; transition: opacity 1.2s; }
+.wk.is-home .wk-lot .wk-post-light { opacity: 1; filter: none; }
+.wk-nightband { position: relative; margin: 40px -40px -120px; }
+.wk-nightband img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 899px) {
+  .wk-sign { display: none; }
+  .wk-art-arcade { --cab: 30%; }
+  .wk-frame { width: 78%; margin-top: -10%; }
+  .wk-nightband { margin: 30px -16px -80px; }
+}
