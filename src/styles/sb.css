@@ -67,3 +67,7 @@ html.sb .sb-cta .sb-cta-link { color: #FFC861; font-weight: 700; text-decoration
 .sb-404 { display: grid; gap: 20px 40px; align-items: center; }
 @media (min-width: 860px) { .sb-404 { grid-template-columns: minmax(0, 1fr) 260px; } }
 .sb-404 img { width: min(240px, 60vw); height: auto; }
+
+/* Home: the night band runs straight into the footer (no white strip), and the reading buttons centre their A. */
+html.sb main:has(> .wk) { padding-bottom: 0; }
+.rh-seg button { display: inline-grid; place-items: center; padding: 0; }

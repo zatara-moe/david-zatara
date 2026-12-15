@@ -17,8 +17,12 @@ const SHOWN = FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!);
 export function getStaticPaths() {
   // Featured projects first, then every other project that has no page elsewhere. The free projects in ALSO have their
   // pages on hopeforamericans.net (public/_redirects sends /work/<slug>/ there), so cards link to their live sites.
-  const SHOWN = [...FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!), ...PROJECTS.filter((p) => !FEATURED.includes(p.slug) && !hasPageElsewhere(p.slug))];
-  return SHOWN.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: SHOWN[(i - 1 + SHOWN.length) % SHOWN.length], next: SHOWN[(i + 1) % SHOWN.length] } }));
+  const ALL = [...FEATURED.map((f) => PROJECTS.find((p) => p.slug === f)!), ...PROJECTS.filter((p) => !FEATURED.includes(p.slug) && !hasPageElsewhere(p.slug))];
+  // Previous / next skip Hope for Americans (never featured); its own page still exists.
+  const RING = ALL.filter((p) => p.slug !== 'hope-for-americans');
+  const ring = (p: Project) => { const i = RING.indexOf(p); return i < 0 ? [RING[RING.length - 1], RING[0]] : [RING[(i - 1 + RING.length) % RING.length], RING[(i + 1) % RING.length]]; };
+  const SHOWN = ALL;
+  return SHOWN.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: ring(p)[0], next: ring(p)[1] } }));
 }
 interface Props { p: Project; prev: Project; next: Project }
 const { p, prev, next } = Astro.props;
@@ -115,12 +119,12 @@ const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </dl>
     {seo && <section class="cs-sec" aria-labelledby="h-faq"><h2 id="h-faq">Questions about {p.name}</h2><div class="faq">{seo.faq.map((f) => <details><summary>{f.q}<span aria-hidden="true"></span></summary><p>{f.a}</p></details>)}</div></section>}
     {STORYBOOK && <aside class="sb-cta" aria-labelledby="h-cta"><div><h2 id="h-cta">Want something like {p.name}?</h2><p>Tell me what you want people to be able to do. You'll get a written scope and one fixed price before any work starts.</p></div><p class="sb-cta-acts"><a class="wk-btn" href={`${START_URL}?type=${(PROJECT_KINDS[p.slug] || ['site'])[0] === 'app' ? 'apps' : (PROJECT_KINDS[p.slug] || ['site'])[0] === 'auto' ? 'ai' : 'sites'}`}>Start a project</a> <a class="sb-cta-link" href={PRICES_URL}>See prices →</a></p></aside>}
-    <section class="block" aria-labelledby="h-more">
+    {!STORYBOOK && <section class="block" aria-labelledby="h-more">
       <h2 class="h3" id="h-more">More case studies</h2>
       <p class="sub">{STORYBOOK ? 'More of how I work.' : 'These projects show more of how he works.'}</p>
       <div class="related">{others.map((x) => <a href={`/work/${x.slug}/`}><SiteIcon src={x.icon} size={40} /><span>{x.name}</span></a>)}</div>
-    </section>
-    <nav class="pager" aria-label="More websites">
+    </section>}
+    <nav class="pager" aria-label="More case studies">
       <a href={`/work/${prev.slug}/`}><small>Previous</small><b>{prev.name}</b></a>
       <a class="next" href={`/work/${next.slug}/`}><small>Next</small><b>{next.name}</b></a>
     </nav>

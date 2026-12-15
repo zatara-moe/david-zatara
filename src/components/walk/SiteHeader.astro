@@ -1,7 +1,7 @@
 ---
 import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 /* The storybook header, shared by the walk pages (World.astro walk) and every Base.astro page in storybook mode:
-   brand + availability, Work · Services and prices · About · Contact, the map, Start a project, the progress thread. */
+   brand + availability, Work · Services and prices · About, Start a project, the progress thread. (Map lives in the footer.) */
 import Mark from '../world/WorldMark.astro';
 import CampusMap from './CampusMap.astro';
 import { SITE, AVAILABILITY } from '../../data/site';
@@ -13,7 +13,6 @@ const nav = [
   { href: '/work/', label: 'Work', id: 'work' },
   { href: PRICES_URL, label: 'Services and prices', id: 'services' },
   { href: '/about/', label: 'About', id: 'about' },
-  { href: START_URL, label: 'Contact', id: 'contact' },
 ];
 const on = (n: { href: string; id: string }) => current === n.id || (n.href !== '/' && path.startsWith(n.href));
 ---
@@ -26,7 +25,6 @@ const on = (n: { href: string; id: string }) => current === n.id || (n.href !== 
     </button>
     <nav class="w-nav" id="w-nav" aria-label="Main">
       <ul>{nav.map((n) => <li><a href={n.href} aria-current={on(n) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
-      <button class="w-map-btn w-pill" type="button" data-map-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Map</button>
       <a class="wk-btn wk-btn-sm" href={START_URL}>Start a project</a>
     </nav>
   </div>
