@@ -1,0 +1,87 @@
+---
+/* Automation: everything a business owner needs to decide before pressing Start a project. What it costs them now
+   (their own numbers), the processes I automate (site.ts AUTOMATIONS), how I build them (AUTOMATION_RULES),
+   a real client example and the price. */
+import Base from '../layouts/Base.astro';
+import '../styles/exhibits.css';
+import { SITE, AUTOMATIONS, AUTOMATION_RULES } from '../data/site';
+import { OFFER_CARD, START_PAGE, PRICES_PAGE } from '../world/pricing';
+import { HOME } from '../world/theme';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Automation', item: `${SITE.url}/automation/` }] };
+const service = { '@context': 'https://schema.org', '@type': 'Service', name: 'Workflow automation', provider: { '@id': `${SITE.url}/#david` }, areaServed: 'US',
+  description: 'Connecting the tools a business already uses so repeated work runs on its own, with a person reviewing what matters.' };
+const MORE = ['Website inquiries sent to the right person, with a reply drafted', 'Appointment reminders and follow-ups', 'Review requests after a finished job', 'Donation receipts and thank-you emails', 'A weekly numbers summary for the owner'];
+const price = OFFER_CARD.automate.amount;
+---
+<Base title="Automation for small businesses and nonprofits · David Zatara" description={`I connect the tools you already use so the work your team repeats every week runs on its own, with a person checking what matters. Custom builds ${price.toLowerCase()}.`} schema={[crumbs, service]}>
+  <article class="rm au">
+    <header class="sv-head">
+      <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={HOME}>Home</a></li><li aria-current="page">Automation</li></ol></nav>
+      <p class="rm-eyebrow">Automation</p>
+      <h1>Give your team its hours back</h1>
+      <p class="rm-lede">I connect the tools you already use, so the work your team repeats every week runs on its own. A person still checks anything that involves money, customers or AI.</p>
+      <p class="au-price"><b>Custom builds {price.toLowerCase()}</b> · one workflow at a time, tested on your real examples</p>
+      <p class="rm-actions"><a class="wk-btn" href={`${START_PAGE}?offer=automate`}>Plan an automation</a></p>
+    </header>
+
+    <section class="au-calc" aria-labelledby="calc-h">
+      <h2 id="calc-h">What the work costs you now</h2>
+      <p>Pick one task your team repeats. Put in your own numbers.</p>
+      <form class="au-form" data-calc onsubmit="return false">
+        <label>Hours a week on this task<input type="number" name="h" min="0" max="80" step="0.5" value="3" inputmode="decimal" /></label>
+        <label>Cost of an hour of that person's time ($)<input type="number" name="r" min="0" max="500" step="1" value="35" inputmode="decimal" /></label>
+      </form>
+      <p class="au-out" aria-live="polite" data-out></p>
+      <p class="au-small">This is your own estimate, not a promise. Your proposal shows the real price and what the automation will and won't do before you decide.</p>
+    </section>
+
+    <section class="au-list" id="processes" aria-labelledby="list-h">
+      <h2 id="list-h">Processes I automate</h2>
+      <p class="rm-sub">Each one starts with how the work happens today and keeps a person where it matters.</p>
+      <ul class="au-cards" role="list">
+        {AUTOMATIONS.map((a) => (
+          <li class="sv-card au-card">
+            <h3>{a.title}</h3>
+            <dl>
+              <div><dt>By hand today</dt><dd>{a.pain}</dd></div>
+              <div><dt>After</dt><dd>{a.changes}</dd></div>
+              <div><dt>A person still checks</dt><dd>{a.check}</dd></div>
+              <div><dt>Works with</dt><dd>{a.connect}</dd></div>
+            </dl>
+            <p class="au-time">Typical build: {a.time}</p>
+            {a.done && <p class="sv-eg">Built for a real client: <a href={a.done}>Back-office automation</a></p>}
+          </li>
+        ))}
+      </ul>
+      <h3 class="au-more-h">More ideas</h3>
+      <ul class="au-more" role="list">{MORE.map((m) => <li>{m}</li>)}</ul>
+    </section>
+
+    <section class="au-how" id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How I build every automation</h2>
+      <ol class="sv-steps4" role="list">{AUTOMATION_RULES.map(([a, b], i) => <li><span class="sv-n" aria-hidden="true">{i + 1}</span><h3>{a}</h3><p>{b}</p></li>)}</ol>
+    </section>
+
+    <section class="rm-exit" aria-labelledby="exit-h">
+      <h2 id="exit-h">Tell me about the task</h2>
+      <p>A few sentences is enough: what your team does by hand, how often, and which tools it touches. I'll reply with a plan and one fixed price, or say so if a simpler fix will do.</p>
+      <p class="rm-actions"><a class="wk-btn" href={`${START_PAGE}?offer=automate`}>Plan an automation</a> <a class="rm-go" href={`${PRICES_PAGE}#automate`}>See all prices</a></p>
+    </section>
+  </article>
+  <script is:inline>
+    (function () {
+      var f = document.querySelector('[data-calc]'), out = document.querySelector('[data-out]'); if (!f || !out) return;
+      var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+      function calc() {
+        var h = parseFloat(f.h.value) || 0, r = parseFloat(f.r.value) || 0, yh = h * 52, yc = yh * r;
+        if (!yh) { out.textContent = 'Enter the hours to see the yearly total.'; return; }
+        var msg = 'That is about ' + Math.round(yh).toLocaleString('en-US') + ' hours a year';
+        if (yc) { msg += ', or ' + money(yc) + ' of paid time.'; var m = 1500 / (yc / 12); msg += m <= 24 ? ' At that rate, a ' + money(1500) + ' automation that takes over most of this task would pay for itself in about ' + Math.max(1, Math.round(m)) + (Math.round(m) === 1 ? ' month.' : ' months.') : ''; }
+        else msg += '.';
+        out.textContent = msg;
+      }
+      f.addEventListener('input', calc); calc();
+    })();
+  </script>
+</Base>

@@ -35,6 +35,7 @@ const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and a
               <ul class="sv-gets" role="list">{c.gets.map((x) => <li>{x}</li>)}</ul>
               {pr && <p class="sv-eg">Example: <a href={`/work/${pr.slug}/`}>{pr.name}</a></p>}
               {o.id === 'fix' && <p class="sv-eg">Start here: <a href="/tools/">the free site check</a></p>}
+              {o.id === 'automate' && <p class="sv-eg">See <a href="/automation/">every process I automate</a></p>}
               <p class="sv-act"><a class="w-pill" href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {c.name}</span></a></p>
             </li>
           ); })}

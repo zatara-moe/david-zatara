@@ -10,6 +10,8 @@ import WalkArt from './WalkArt.astro';
 import Rae from './Rae.astro';
 import { WEBSITES, hasCase } from '../../world/walk';
 import ValueCard from './ValueCard.astro';
+import { QUESTION_GROUPS } from '../../world/questions';
+import { AUTOMATION_URL } from '../../world/theme';
 
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const shot = (slug: string) => (P(slug).shots?.[0]?.src || `/shots/${slug}.jpg`).replace('/shots/', '/shots/sm/');
@@ -77,22 +79,14 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
   <section class="wk-stop wk-r" id="welcome" data-stop="welcome" style="--dusk:0" aria-labelledby="wel-h">
     <div class="wk-text">
       <p class="wk-eyebrow">Questions</p>
-      <h2 id="wel-h">What brings you here?</h2>
-      <p class="wk-lede2">These are questions people really brought me. Tap the one closest to yours, and the answer opens right here.</p>
-      <ul class="wk-tags" role="list" data-tags>
-        {QUESTIONS.map(([s, t, at]) => <li><button type="button" class="wk-tag" data-q={s} data-type={t} data-at={at} aria-pressed="false" aria-controls="wk-answer"><q>{P(s).question}</q></button></li>)}
-        <li class="wk-more-li"><button type="button" class="wk-more" data-more aria-expanded="false">More questions</button></li>
-      </ul>
-      <div class="wk-answer" id="wk-answer" aria-live="polite">
-        {QUESTIONS.map(([s, t, at]) => { const a = ans(s); return (
-          <div class="wk-ans" data-ans={s} hidden>
-            <p class="wk-dk">{P(s).name}</p>
-            <p><b>The problem.</b> {a.problem}</p>
-            <p><b>What I built.</b> {a.built}</p>
-            <p class="wk-ans-go">{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>} <a href={`#${at}`} data-jump>More {SCENE[at].toLowerCase()} on this page</a></p>
-          </div>
-        ); })}
-      </div>
+      <h2 id="wel-h">Questions clients ask me</h2>
+      <p class="wk-lede2">The things people most often want to know before they start. Open any question for a straight answer.</p>
+      {QUESTION_GROUPS.map(([g, qs]) => (
+        <div class="wk-qgroup">
+          <h3 class="wk-qg-h">{g}</h3>
+          {qs.map((x) => <details class="wk-faq"><summary>{x.q}</summary><div class="wk-faq-a"><p>{x.a}</p><p><a class="wk-link" href={x.go[1]}>{x.go[0]}</a></p></div></details>)}
+        </div>
+      ))}
     </div>
     <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
   </section>
@@ -151,6 +145,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h2 id="lab-h">Time, money and work, given back</h2>
       <p class="wk-lede2">Hours of copying, checking and chasing, given back to your team.</p>
       <p class="wk-price"><b>Automations from $1,500</b> · one workflow at a time, tested on real examples <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
+      <p class="wk-close wk-close-top"><a href={AUTOMATION_URL}>See every process I automate, and what it could save you</a></p>
       <p>Tools change every year, and last year's custom automation is often this year's built-in button. So I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
       <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
         {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
