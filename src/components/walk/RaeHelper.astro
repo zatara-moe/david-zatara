@@ -13,7 +13,7 @@ import { RAE, RAE_QUIET } from '../../world/rae';
       <li><button type="button" class="rh-go" data-rh-map>Open the map</button></li>
       {DOORS.filter((d) => d.id !== 'curious').map((d) => <li><a class="rh-go" href={d.href}>{d.title}</a></li>)}
       <li><a class="rh-go" href={WALK}>Take the walk from the start</a></li>
-      <li><a class="rh-go rh-start" href="/start/">Start a project</a></li>
+      <li><a class="rh-go rh-start" href="/world/walk/start/">Start a project</a></li>
     </ul>
     <div class="rh-read">
       <p class="rh-read-h" id="rh-size-h">Text size</p>

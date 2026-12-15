@@ -63,7 +63,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <p class="wk-doors-h" id="wk-doors-h">Go straight to</p>
         <ul role="list">{HERO_DOORS.map(([id, name]) => <li><a class="w-pill" href={`#${id}`} data-jump>{name}</a></li>)}</ul>
       </nav>
-      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
+      <p class="wk-actions"><a class="wk-btn" href="/world/walk/start/" data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
     </div>
     <WalkArt id="hero" w={1255} h={905} lit={false} pout="0.48,0.93" cls="wk-art-hero" eager alt="The campus in morning light: glass pavilions, a lookout tower and a stone path winding toward you between lanterns" sizes="(min-width: 900px) 58vw, 100vw">
       <span class="wk-lamp" style="--x:32%;--y:64.5%"></span><span class="wk-lamp" style="--x:42.8%;--y:51.5%"></span><span class="wk-lamp" style="--x:55.3%;--y:57%"></span>
@@ -276,7 +276,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>
       <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true"><img src="/world/art/WALK/v3/s-stake.webp" alt="" width="12" height="60" /><b>{i + 1}</b></span><b>{a}</b> {b}</li>)}</ol>
-      <p class="wk-actions"><a class="wk-btn" href="/start/" data-start>Start a project</a> <a class="wk-link" href={PRICES_PAGE}>See prices</a></p>
+      <p class="wk-actions"><a class="wk-btn" href="/world/walk/start/" data-start>Start a project</a> <a class="wk-link" href={PRICES_PAGE}>See prices</a></p>
       <figure class="wk-me wk-me-sm"><img src="/david-zatara.jpg" alt="" width="64" height="64" loading="lazy" /><figcaption>I read every brief myself and reply by email.</figcaption></figure>
       <p><a class="wk-link" href="/about/#method">How I work, in detail</a></p>
     </div>
@@ -394,7 +394,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       root.querySelectorAll('[data-ans]').forEach(function (a) { a.hidden = a.dataset.ans !== id; });
       root.classList.add('has-lantern');
       var t = b.dataset.type; t = (t === 'sites' || t === 'apps' || t === 'ai') ? t : '';
-      root.querySelectorAll('[data-start]').forEach(function (a) { a.href = '/start/' + (t ? '?type=' + t : ''); });
+      root.querySelectorAll('[data-start]').forEach(function (a) { a.href = '/world/walk/start/' + (t ? '?type=' + t : ''); });
       summary();
     }
 

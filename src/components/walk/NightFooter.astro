@@ -24,7 +24,7 @@ const COLS: [string, [string, string, boolean?][]][] = [
     <div class="nf-cols">
       {COLS.map(([h, links]) => <nav aria-label={h}><h2>{h}</h2><ul role="list">{links.map(([t, u, out]) => <li><a href={u}>{t}{out && <span class="w-visually-hidden"> (another website)</span>}</a></li>)}</ul></nav>)}
       <nav aria-label="Start"><h2>Start</h2><ul role="list">
-        <li><a href="/start/">Start a project</a></li>
+        <li><a href="/world/walk/start/">Start a project</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         {AVAILABILITY.open && <li class="nf-avail"><span aria-hidden="true"></span>{AVAILABILITY.text}</li>}
       </ul></nav>
