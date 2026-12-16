@@ -8,9 +8,16 @@ import IndexPage from '../components/legacy/IndexPage.astro';
 import { STORYBOOK } from '../world/theme';
 import { SITE } from '../data/site';
 const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`, mainEntity: { '@id': `${SITE.url}/#david` } };
+// The studio as a local service, so searches like "web designer Flagstaff" can match it. Only facts already on the site.
+const studio = { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${SITE.url}/#studio`, name: 'David Zatara', url: `${SITE.url}/`,
+  image: `${SITE.url}/og/home.png`, logo: `${SITE.url}/apple-touch-icon.png`, email: SITE.email, priceRange: 'From $1,500', founder: { '@id': `${SITE.url}/#david` },
+  description: 'Web design and development, web apps and workflow automation for small businesses, nonprofits, churches and founders.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' },
+  areaServed: [{ '@type': 'City', name: 'Flagstaff, Arizona' }, { '@type': 'State', name: 'Arizona' }, { '@type': 'Country', name: 'United States' }],
+  knowsAbout: ['Web design', 'Web development', 'Web applications', 'Workflow automation', 'Web accessibility'] };
 ---
 {STORYBOOK ? (
-  <Base title="David Zatara · Web designer and developer in Flagstaff, Arizona" description="I'm David Zatara, a product designer and developer in Flagstaff, Arizona. I design and build websites, web apps and automations, with one fixed price before any work starts." schema={[profile]}>
+  <Base title="David Zatara · Web designer and developer in Flagstaff, Arizona" description="Web designer and developer in Flagstaff, Arizona. I design and build websites, web apps and automations for small businesses and nonprofits, at one fixed price." schema={[profile, studio]}>
     <WalkHome />
   </Base>
 ) : <IndexPage />}

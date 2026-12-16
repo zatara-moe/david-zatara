@@ -13,7 +13,7 @@ const offers = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'S
   '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: o.title, description: `${o.msg} ${o.price}.`, provider: { '@id': `${SITE.url}/#david` }, areaServed: 'US' } })) };
 ---
 {STORYBOOK ? (
-  <Base title="Services and prices · David Zatara" description="Websites from $2,500, custom sites from $5,000, web apps from $8,000 and automations from $1,500. A written scope and one fixed price before any work starts." schema={[crumbs, offers]}>
+  <Base title="Web design and development prices · David Zatara" description="Websites from $2,500, custom sites from $5,000, web apps from $8,000 and automations from $1,500. A written scope and one fixed price before any work starts." schema={[crumbs, offers]} image="/og/services.png">
     <ServicesBody />
   </Base>
 ) : <ServicesPage />}
