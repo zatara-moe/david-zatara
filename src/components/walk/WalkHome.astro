@@ -7,7 +7,6 @@ import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 import { PRICES_PAGE } from '../../world/pricing';
 import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF, GITHUB } from '../../data/site';
 import WalkArt from './WalkArt.astro';
-import Rae from './Rae.astro';
 import { WEBSITES, hasCase } from '../../world/walk';
 import ValueCard from './ValueCard.astro';
 import { QUESTION_GROUPS } from '../../world/questions';
@@ -35,7 +34,7 @@ const STEPS = [
 ];
 // Hero doors and the chapter bar: plain names, one tap each.
 const CHAPTERS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['study', 'About me'], ['hall', 'Community'], ['voices', 'Reviews']];
-// The Follow Rae row under the hero: [link, painted object, label].
+// The chapter row under the hero ("What can I help you with?"): [link, painted object, label].
 const FOLLOW: [string, string, string][] = [['#exhibit', 'sites', 'Websites'], ['#arcade', 'apps', 'Apps'], ['#lab', 'auto', 'Automation'], ['#study', 'about', 'About me'], ['#hall', 'community', 'Community'], ['#voices', 'reviews', 'Reviews'], [START_URL, 'start', 'Start a project']];
 const VOICES = [1, 2, 0].map((i) => TESTIMONIALS[i]);
 const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
@@ -61,17 +60,17 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <p><a href="#voices" data-jump><span class="wk-stars" aria-hidden="true">★★★★★</span> {UPWORK_PROOF.rating} from {UPWORK_PROOF.ratings} Upwork reviews</a><span>100+ clients in 11 years running a web agency</span><q>{TESTIMONIALS[0].quote}</q> <cite>{TESTIMONIALS[0].who}, {TESTIMONIALS[0].role.toLowerCase()}</cite></p>
       </div>
     </div>
-    <WalkArt id="hero2" w={1150} h={894} lit={false} pout="0.49,0.995" cls="wk-art-hero" eager alt="Rae the fox, in brass goggles and a blue scarf, stands at the start of a sandstone path holding a lantern, with the glass pavilions of the campus among the pines behind" sizes="(min-width: 900px) 58vw, 100vw">
-      <span class="wk-lamp" style="--x:46.6%;--y:51%"></span>
+    <WalkArt id="r-studio" w={1200} h={782} lit={false} pout="0.5,0.985" cls="wk-art-hero wk-art-desk" eager alt="My drafting table by the studio window, with a brass lamp, pencils and swatches, and the Neighbor Radio website I built pinned to the board" sizes="(min-width: 900px) 58vw, 100vw">
+      <a class="wk-desk-shot" href="/work/neighbor-radio/" tabindex="-1" aria-hidden="true"><img src="/shots/neighbor-radio.jpg" width="1280" height="800" alt="" fetchpriority="high" /></a>
+      <span class="wk-lamp" style="--x:26%;--y:13%"></span>
     </WalkArt>
   </header>
 
-  <!-- Follow Rae: one painted object per chapter. Rae trots along the path to whichever one you point at. -->
+  <!-- What can I help you with: one painted object per chapter, a quick index for rushed and returning visitors. -->
   <nav class="wk-follow" aria-labelledby="follow-h" data-follow>
-    <h2 id="follow-h" class="wk-follow-h">Follow Rae</h2>
+    <h2 id="follow-h" class="wk-follow-h">What can I help you with?</h2>
     <div class="wk-follow-row">
       <span class="wk-follow-path" aria-hidden="true"></span>
-      <span class="wk-follow-rae" aria-hidden="true" data-follow-rae><img class="fr-sit" src="/world/art/RAE/v1/sit.webp" width="103" height="100" alt="" /><img class="fr-a" src="/world/art/RAE/v1/walk-a.webp" width="100" height="64" alt="" /><img class="fr-b" src="/world/art/RAE/v1/walk-b.webp" width="101" height="64" alt="" /></span>
       <ol role="list">
         {FOLLOW.map(([href, img, name]) => <li><a href={href}><img src={`/world/art/WALK/v3/o-${img}.webp`} width="120" height="120" alt="" loading="eager" /><span>{name}</span></a></li>)}
       </ol>
@@ -110,7 +109,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         </div>
       ))}
     </div>
-    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
+    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"></WalkArt>
   </section>
 
   <!-- 2 · websites -->
@@ -130,7 +129,6 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         {SITES.map((s, i) =>
           <img class={`wk-slide${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
       </div>
-      <Rae id="exhibit" />
     </WalkArt>
   </section>
 
@@ -156,7 +154,6 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
           {GAMES.map((s, i) => <img class={`wk-slide wk-scroll${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt="" loading="lazy" />)}
         </div>
       </div>
-      <Rae id="arcade" />
     </WalkArt>
   </section>
 
@@ -188,7 +185,6 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-mon-flow"><span>By hand</span><i></i><span>Connected</span><i></i><span>Checked</span><i></i><span>Done</span></div>
         <p class="wk-mon-s">Saves time · money · work</p>
       </div>
-      <Rae id="lab" />
     </WalkArt>
   </section>
 
@@ -210,7 +206,6 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
         <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
       </div>
-      <Rae id="studio" />
     </WalkArt>
   </section>
 
@@ -224,7 +219,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <ol class="wk-pages" role="list">{HABITS.map((h) => <li><p class="wk-dk">{h.from}</p><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
       <p class="wk-close"><a href="/about/">Read my story</a></p>
     </div>
-    <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"><Rae id="study" /></WalkArt>
+    <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"></WalkArt>
   </section>
 
   <!-- 7 · community -->
@@ -239,7 +234,6 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-close"><a href="/work/">See all my free work</a></p>
     </div>
     <WalkArt id="hall" w={1328} h={923} pin="0.509,0.0878" pout="0.5226,0.9794" cls="wk-art-hall">
-      <Rae id="hall" />
     </WalkArt>
   </section>
 
@@ -272,7 +266,6 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     </div>
     <WalkArt id="lot2" w={1149} h={778} pin="0.555,0.12" way="0.6,0.24;0.76,0.38;0.87,0.5;0.84,0.63;0.74,0.72" end cls="wk-lot" alt="An empty lot at dusk with a pencil sketch of a new pavilion inside its stakes; it becomes a finished, lit building when you start a project">
       <span class="wk-post-light" style="left:66.6%;top:80.5%" data-endpoint></span>
-      <Rae id="start" />
     </WalkArt>
   </section>
 
@@ -475,21 +468,11 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
 </script>
 
 <script>
-  // Follow Rae: Rae sits at the start of the row and trots to the object you point at or tab to.
-  // Calm mode and reduced motion keep Rae seated. The walking lantern stays hidden while this row and the hero are on screen.
+  // The chapter row: the walking lantern stays hidden while this row and the hero are on screen,
+  // and the sticky chapter bar stays quiet while the row (which lists the same chapters) is visible.
   (function () {
     var nav = document.querySelector('[data-follow]'); if (!nav) return; var chapBar = document.querySelector('[data-chap]');
-    var row = nav.querySelector('.wk-follow-row'), rae = nav.querySelector('[data-follow-rae]'), lantern = document.querySelector('[data-lantern]');
-    var still = function () { return document.documentElement.classList.contains('easy') || matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 900; };
-    var x = 0, t = 0;
-    function go(a) {
-      if (still()) return;
-      var r = row.getBoundingClientRect(), b = a.getBoundingClientRect(), nx = b.left + b.width / 2 - r.left - rae.offsetWidth / 2;
-      if (Math.abs(nx - x) < 4) return;
-      rae.classList.toggle('is-left', nx < x); rae.classList.add('is-walking', 'was-walked'); rae.style.transform = 'translateX(' + nx + 'px)'; x = nx;
-      clearTimeout(t); t = setTimeout(function () { rae.classList.remove('is-walking'); }, 700);
-    }
-    nav.querySelectorAll('li a').forEach(function (a) { a.addEventListener('mouseenter', function () { go(a); }); a.addEventListener('focus', function () { go(a); }); });
+    var lantern = document.querySelector('[data-lantern]');
     if (lantern && 'IntersectionObserver' in window) {
       var seen = new Set();
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); lantern.classList.toggle('is-parked', seen.size > 0); if (chapBar) chapBar.classList.toggle('is-quiet', seen.has(nav)); }, { threshold: 0.15 });
