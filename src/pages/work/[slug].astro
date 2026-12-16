@@ -46,7 +46,9 @@ const page = { '@context': 'https://schema.org', '@type': 'Article', '@id': `${u
   mainEntityOfPage: url, inLanguage: 'en-US', author: { '@id': `${SITE.url}/#david` }, publisher: { '@id': `${SITE.url}/#david` },
   ...(p.domain ? { about: { '@id': `https://${p.domain}/#site` } } : {}), dateModified: built, ...(shot ? { image: `${SITE.url}${shot}` } : {}) };
 const first = (t?: string) => { if (!t) return ''; const m = t.match(/^.*?[.!?](\s|$)/); return (m ? m[0] : t).trim(); };
-const short = st ? { problem: first(st.problem ?? p.challenge), built: BRAND[p.slug]?.hard ?? first(st.promise), result: first(ev?.walkaway ?? st.result ?? p.result) } : null;
+// In short never repeats a section word for word: a one-sentence problem gets the project's short version here.
+const probFull = st?.problem ?? p.challenge;
+const short = st ? { problem: (first(probFull) === probFull && (p as any).problem) ? (p as any).problem : first(probFull), built: BRAND[p.slug]?.hard ?? first(st.promise), result: first(ev?.walkaway ?? st.result ?? p.result) } : null;
 const faq = seo?.faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
 ---
 <Base title={title} description={description} schema={[page, ...(work ? [work] : []), crumbs, ...(faq ? [faq] : [])]} image={`/og/${p.slug}.png`} imageAlt={`${p.name} case study by David Zatara`} ogType="article">
@@ -108,7 +110,7 @@ const faq = seo?.faq.length ? { '@context': 'https://schema.org', '@type': 'FAQP
         {st?.note && <section class="cs-sec"><h2>{STORYBOOK ? 'In my words' : 'In his words'}</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>{STORYBOOK ? `From my page about ${p.name} on hopeforamericans.net` : `David, from the page about ${p.name} on hopeforamericans.net`}</cite></blockquote></section>}
         {st?.hood && <section class="cs-sec"><h2>Under the hood</h2><ul class="hood">{st.hood.map((h) => <li><Icon name="layers" /><span>{h}</span></li>)}</ul></section>}
         {st?.reviews && <section class="cs-sec" aria-labelledby="h-rev"><h2 id="h-rev">What the client said</h2><ul class="cs-reviews">{st.reviews.map((r) => <li class="card"><span class="upw-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{r.quote}”</blockquote><cite>{r.who}</cite></li>)}</ul></section>}
-        <section class="cs-sec"><h2>{p.domain ? 'What a visitor walks away with' : 'What the team walks away with'}</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{ev?.walkaway ?? st?.result ?? p.result}</span></div></section>
+        {(!short?.result || (ev?.walkaway ?? st?.result ?? p.result) !== short.result) && <section class="cs-sec"><h2>{p.domain ? 'What a visitor walks away with' : 'What the team walks away with'}</h2><div class="bubble result"><Icon name="bulb" /><span><b>The result</b>{ev?.walkaway ?? st?.result ?? p.result}</span></div></section>}
       </>
     ) : (
       <div class="pf2"><div><b>The need</b><p>{p.problem}</p></div><div><b>The answer</b><p>{p.fix}</p></div></div>

@@ -50,10 +50,14 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
   <header class="wk-hero" data-stop="hero">
     <div class="wk-text">
       <p class="wk-eyebrow">Web designer and developer · Flagstaff, Arizona</p>
-      <h1>I design and build web apps, AI tools and websites people actually use.</h1>
-      <p class="wk-lede">For practices, nonprofits, churches, small businesses and founders. I also automate the work your team repeats by hand. You work with me directly and get one fixed price before any work starts.</p>
+      <h1>I build websites and apps that make it easier to book, give, or get in touch.</h1>
+      <p class="wk-lede">I’m David, a web designer and developer in Flagstaff. I can fix a site you already have, build something new, or help your team spend less time copying information between tools. You work with me directly and get a written price before work starts.</p>
       <p class="wk-back" data-back hidden>Welcome back. <a href="#welcome" data-back-link>Pick up where you left off</a></p>
-      <p class="wk-actions"><a class="wk-btn" href={START_URL} data-base={START_URL} data-start>Start a project</a> <a class="wk-link" href="/work/">See all my work</a></p>
+      <p class="wk-actions wk-hero-go"><a class="wk-btn" href="/work/">See examples</a> <a class="wk-link" href={PRICES_URL}>See prices</a> <a class="wk-link" href={`${START_URL}?offer=help`}>Help me choose</a></p>
+      <a class="wk-ex" href="/work/churpie/">
+        <img src={shot('churpie')} width="160" height="100" alt="" loading="eager" />
+        <span class="wk-ex-t"><span class="wk-ex-k">An example</span><span>Churpie turns video messages from friends and family into one group video card. I gave guests one link to record a message without creating an account, and the app handles the editing.</span><span class="wk-ex-go">Read the churpie story</span></span>
+      </a>
       <p class="wk-proof"><a href="#voices" data-jump><span aria-hidden="true">★</span> {UPWORK_PROOF.rating} on Upwork, {UPWORK_PROOF.ratings} ratings</a><span>11 years running a web agency</span><a href={GITHUB}>Code on GitHub<span class="w-visually-hidden"> (another website)</span></a></p>
     </div>
     <WalkArt id="hero" w={1255} h={905} lit={false} pout="0.48,0.93" cls="wk-art-hero" eager alt="The campus in morning light: glass pavilions, a lookout tower and a stone path winding toward you between lanterns" sizes="(min-width: 900px) 58vw, 100vw">

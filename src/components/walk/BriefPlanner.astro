@@ -14,7 +14,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
 ---
 <section class="bp" aria-labelledby="bp-h" data-bp>
   <h1 id="bp-h">Tell me about your project</h1>
-  <p class="bp-lede">Four short steps. I'll read it myself and reply with a proposal, a smaller first phase, or a question. Sending a brief doesn't commit you to anything.</p>
+  <p class="bp-lede">Four short steps. I'll read it myself and reply with a proposal, a smaller first phase, or a question. You can send me your idea without committing to a project.</p>
 
   <ol class="bp-steps" role="list" aria-label="Steps">
     {['What you want to do', 'What you need', 'Budget and timing', 'Review and send'].map((t, i) => <li><button type="button" data-goto={i} aria-current={i === 0 ? 'step' : undefined}><b>{i + 1}</b> {t}</button></li>)}
@@ -36,8 +36,9 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
         <div class="bp-chips">{OUTCOMES.map(([v, t]) => <label class="bp-chip"><input type="radio" name="outcome" value={v} /><span>{t}</span></label>)}</div>
       </div>
       <div class="bp-q">
-        <label class="bp-qh" for="bpWhat">In a sentence, what is it?</label>
-        <input id="bpWhat" name="what" type="text" maxlength="240" placeholder="For example: a site for our food pantry where families can find hours and volunteers can sign up" />
+        <label class="bp-qh" for="bpWhat">What would you like people to be able to do?</label>
+        <input id="bpWhat" name="what" type="text" maxlength="240" aria-describedby="bpWhatEx" />
+        <p class="bp-hint" id="bpWhatEx">For example: “I’d like people to register for our fundraiser from their phones.”</p>
       </div>
       <p class="bp-nav"><button type="button" class="wk-btn" data-next>Next: what you need</button></p>
     </fieldset>
@@ -190,7 +191,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
   function say(msg, kind) { status.hidden = !msg; status.textContent = msg || ''; status.className = 'bp-status' + (kind ? ' is-' + kind : ''); }
   // Only the answers a step really needs are checked, with the field focused and a plain message.
   function check(i) {
-    if (i === 0) { if (!val('offer')) return ['Please pick where you\'d like to start. "Help me choose" is fine.', 'input[name="offer"]']; if (!val('outcome')) return ['Please pick what it should help you do most.', 'input[name="outcome"]']; if (form.elements.what.value.trim().length < 15) return ['Please describe it in a sentence (15 characters or more).', '#bpWhat']; }
+    if (i === 0) { if (!val('offer')) return ['Please pick where you\'d like to start. "Help me choose" is fine.', 'input[name="offer"]']; if (!val('outcome')) return ['Please pick what it should help you do most.', 'input[name="outcome"]']; if (form.elements.what.value.trim().length < 15) return ['Please tell me in a sentence what people should be able to do (15 characters or more).', '#bpWhat']; }
     if (i === 1 && form.elements.link.value.trim() && !/^https?:\/\/\S+\.\S+/.test(form.elements.link.value.trim())) return ['Please check the website address. It should start with https://', '#bpLink'];
     if (i === 2 && !val('budget')) return ['Please pick a budget range. "Help me scope it" is fine.', 'input[name="budget"]'];
     return null;

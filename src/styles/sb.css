@@ -204,3 +204,20 @@ html.sb .wk .vp-go::after { content: '\00a0→'; }
 html.sb .contact .btn, html.sb .contact .mail .btn, html.sb .banner .btn, html.sb .slide .btn { background: #FFC861 !important; color: #203052 !important; }
 html.sb .contact .btn:hover, html.sb .banner .btn:hover, html.sb .slide .btn:hover { background: #FFD98A !important; }
 html.sb .pin { background: #FFC861; color: #203052; }
+
+/* Hero: one main button, two plain links, then one real example */
+html.sb .wk-hero-go { gap: .8rem 1.4rem; }
+html.sb .wk-hero-go .wk-link { font-weight: 700; color: #4B4A8A; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+html.sb .wk-hero-go .wk-link:hover { color: #203052; }
+html.sb .wk-ex { display: flex; gap: 14px; align-items: flex-start; margin: 22px 0 0; padding: 12px; max-width: 34rem; background: #fff; border: 1px solid #DCD8E8; border-radius: 12px; color: inherit; text-decoration: none !important; }
+html.sb .wk-ex:hover { border-color: #8A84BE; }
+html.sb .wk-ex:focus-visible { outline: 3px solid #B07A16; outline-offset: 3px; }
+html.sb .wk-ex img { flex: 0 0 auto; width: 112px; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid #E6E3EE; }
+html.sb .wk-ex-t { display: flex; flex-direction: column; gap: 4px; font: 400 .98rem/1.45 'Source Sans 3', sans-serif; color: #3A4560; }
+html.sb .wk-ex-k { font: 700 .82rem/1.2 'Source Sans 3', sans-serif; letter-spacing: .02em; color: #4B4A8A; }
+html.sb .wk-ex-go { margin-top: 2px; font-weight: 700; color: #4B4A8A; }
+html.sb .wk-ex-go::after { content: '\00a0→'; color: #B07A16; }
+html.sb .wk-ex:hover .wk-ex-go { color: #203052; }
+@media (max-width: 559.98px) { html.sb .wk-ex img { width: 84px; } html.sb .wk-ex { gap: 12px; } }
+html.sb .wk-hero h1 { font-size: clamp(2rem, 3.3vw, 2.9rem); }
+html.sb .about-more { margin: 10px 0 0; color: #4A5570; font-size: 1rem; }
