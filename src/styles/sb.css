@@ -196,3 +196,5 @@ html.sb .wk .vp-go::after { content: '\00a0→'; }
 .sv-me figcaption { max-width: 34rem; }
 .sv-or { margin-top: 10px !important; }
 @media (max-width: 559.98px) { .sv-fit a { flex-direction: column; align-items: flex-start; } }
+/* Rae never walks under the solid chapter bar: she fades out while crossing it. */
+.wk-lantern.is-under { opacity: 0 !important; transition: transform .18s linear, opacity .2s ease; }
