@@ -204,18 +204,11 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h2 id="hall-h">Community, faith and charity</h2>
       <p class="wk-lede2">Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free.</p>
       <ul class="wk-cards wk-cards-hall" role="list">
-        {TABLE.map((s) => <ValueCard slug={s} cls="wk-pl" hov />)}
+        {TABLE.map((s) => <ValueCard slug={s} cls="wk-pl" />)}
       </ul>
       <p class="wk-close"><a href="/work/">See all my free work</a></p>
     </div>
     <WalkArt id="hall" w={1328} h={923} pin="0.509,0.0878" pout="0.5226,0.9794" cls="wk-art-hall">
-      <div class="wk-frame">
-        <img class="wk-frame-art" src="/world/art/WALK/v3/s-frame.webp" width="1432" height="929" alt="" loading="lazy" />
-        <div class="wk-frame-in">
-          <img class="wk-slide is-on" data-slide="none" src={shot('sherwood-digital')} alt="The Sherwood Digital home page" loading="lazy" />
-          {TABLE.map((s) => <img class="wk-slide" data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
-        </div>
-      </div>
       <Rae id="hall" />
     </WalkArt>
   </section>

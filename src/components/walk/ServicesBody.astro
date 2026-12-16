@@ -12,6 +12,7 @@ const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and a
       <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={WALK}>Home</a></li><li aria-current="page">Services and prices</li></ol></nav>
       <h1>What I build, and what it costs</h1>
       <p class="rm-lede">Starting prices in plain numbers. Before any work starts, you get a written scope and one fixed price.</p>
+      <figure class="wk-me sv-me"><img src="/david-zatara.jpg" alt="" width="72" height="72" /><figcaption><b>David Zatara</b> Web designer and developer in Flagstaff, Arizona. You work with me directly, from the first message to launch.</figcaption></figure>
     </header>
 
     <nav class="sv-fit" aria-labelledby="fit-h">
@@ -33,9 +34,11 @@ const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and a
               <p class="sv-fitline">{o.msg}</p>
               <ul class="sv-gets" role="list">{c.gets.map((x) => <li>{x}</li>)}</ul>
               {pr && <p class="sv-eg">Example: <a href={`/work/${pr.slug}/`}>{pr.name}</a></p>}
-              {o.id === 'fix' && <p class="sv-eg">Start here: <a href="/tools/">the free site check</a></p>}
               {o.id === 'automate' && <p class="sv-eg">See <a href="/automation/">every process I automate</a></p>}
-              <p class="sv-act"><a class="w-pill" href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {c.name}</span></a></p>
+              <p class="sv-act">{o.id === 'fix'
+                ? <a class="w-pill" href="/tools/">Run the free site check</a>
+                : <a class="w-pill" href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {c.name}</span></a>}</p>
+              {o.id === 'fix' && <p class="sv-eg sv-or">Or <a href={`${START_PAGE}?offer=fix`}>tell me what's broken</a></p>}
             </li>
           ); })}
         </ul>
@@ -52,7 +55,7 @@ const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and a
       <ol class="sv-steps4" role="list">{PROCESS.map(([a, b], i) => <li><span class="sv-n" aria-hidden="true">{i + 1}</span><h3>{a}</h3><p>{b}</p></li>)}</ol>
       <h3 class="sv-bill-h">When you pay</h3>
       <dl class="sv-bill">
-        <div><dt>Repairs</dt><dd>In full once you approve the scope.</dd></div>
+        <div><dt>Fixes to your site</dt><dd>In full once you approve the scope.</dd></div>
         <div><dt>One-page site</dt><dd>Half to book, half before launch.</dd></div>
         <div><dt>Custom website</dt><dd>40% to book, 30% at design approval, 30% before launch.</dd></div>
         <div><dt>Apps and automations</dt><dd>Payments tied to milestones you can review.</dd></div>
@@ -62,7 +65,7 @@ const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and a
 
     <section class="rm-exit" aria-labelledby="exit-h">
       <h2 id="exit-h">Ready when you are</h2>
-      <p>A short brief takes a few minutes. If you're not sure about budget, pick "Help me scope it".</p>
+      <p>A short brief takes a few minutes. Not sure what it should cost? Say so, and I'll scope it with you.</p>
       <p class="rm-actions"><a class="wk-btn" href={START_PAGE}>Start a project</a></p>
     </section>
   </article>

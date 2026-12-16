@@ -191,3 +191,8 @@ html.sb main:not(:has(> .wk)) { padding-bottom: 88px; }
 .wk-voices .wk-eyebrow { margin-left: auto !important; margin-right: auto !important; }
 html.sb .wk .vp-go::after { content: '\00a0→'; }
 @media (max-width: 559.98px) { .wk-cue { display: none; } }
+.sv-me { margin: 20px 0 0 !important; }
+.sv-me img { width: 56px !important; height: 56px !important; }
+.sv-me figcaption { max-width: 34rem; }
+.sv-or { margin-top: 10px !important; }
+@media (max-width: 559.98px) { .sv-fit a { flex-direction: column; align-items: flex-start; } }
