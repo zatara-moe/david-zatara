@@ -344,11 +344,10 @@ body:has(.rm-start) .nf-rae { display: none; }
 html.sb .bp-lot picture { -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); }
 html.sb .rm-start .rm-crumbs { max-width: 56rem; margin-inline: auto; }
 
-/* Phones (Dec 16, David): no thin lantern sliding down a lane at the left edge, and one even rhythm between sections.
-   The paintings still light up and Rae still appears in each chapter as you reach it. */
+/* Phones (Dec 16, David): the path line stays in its lane at the left edge, but no lantern sliding down it,
+   and one even rhythm between sections. The paintings still light up and Rae still appears in each chapter. */
 @media (max-width: 899px) {
-  html.sb .wk .wk-svg, html.sb .wk .wk-lantern { display: none !important; }
-  html.sb .wk .wk-text { padding-left: 0; }
+  html.sb .wk .wk-lantern { display: none !important; }
   html.sb .wk .wk-stop, html.sb .wk .wk-voices { margin-top: 64px; }
   html.sb .wk .wk-follow { margin-top: 12px; padding-bottom: 0; }
   html.sb .wk #featured { margin-top: 24px; }
