@@ -8,7 +8,7 @@ const items = STORYBOOK ? raw.map((c) => (c.href === '/' ? { ...c, href: HOME } 
 <nav class="crumbs" aria-label="Breadcrumb">
   {items.map((c, i) => (
     <>
-      {i > 0 && <span aria-hidden="true">/</span>}
+      {i > 0 && <span aria-hidden="true">{STORYBOOK ? '›' : '/'}</span>}
       {i < items.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
     </>
   ))}

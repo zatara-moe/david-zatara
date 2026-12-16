@@ -9,3 +9,4 @@ export const HOME = STORYBOOK ? '/' : '/world/walk/';
 export const PRICES_URL = STORYBOOK ? '/services/' : '/world/walk/services/';
 export const START_URL = STORYBOOK ? '/start/' : '/world/walk/start/';
 export const WEBSITES_URL = STORYBOOK ? '/work/' : '/world/walk/websites/';
+export const AUTOMATION_URL = '/automation/';

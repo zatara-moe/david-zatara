@@ -1,9 +1,14 @@
 import { HOME, WEBSITES_URL } from './theme';
-import { ALSO } from '../data/site';
+import { ALSO, PROJECTS, STORY } from '../data/site';
 /* Free projects whose page lives on hopeforamericans.net: no case study here, the card links to the live site. */
 const ELSEWHERE = new Set(ALSO.map((a) => a[1]));
 export const hasPageElsewhere = (slug: string) => ELSEWHERE.has(slug);
 export const hasCase = (slug: string) => !ELSEWHERE.has(slug);
+/* A card's one line: what the project gives the people who use it (the first sentence of its result), not a description. */
+export const valueLine = (slug: string) => {
+  const p = PROJECTS.find((x) => x.slug === slug); const t = STORY[slug]?.result ?? p?.result ?? p?.short ?? '';
+  const m = t.match(/^.*?[.!?](\s|$)/); return (m ? m[0] : t).trim();
+};
 /* The lantern walk's places, shared by the walk, the campus map and the realms.
    `realm` is the realm page once it is built (preview paths now; live permalinks at launch). */
 export const WALK = HOME;
