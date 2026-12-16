@@ -70,6 +70,19 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <ol id="wk-chap-list" role="list">{CHAPTERS.map(([id, name]) => <li><a href={`#${id}`} data-jump data-chap-link={id}>{name}</a></li>)}</ol>
   </nav>
 
+  <!-- featured: one project told as a painting, not a screenshot -->
+  <section class="wk-stop wk-feat" id="featured" data-stop="featured" style="--dusk:0" aria-labelledby="feat-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Featured project</p>
+      <h2 id="feat-h">churpie: one group video card from everyone</h2>
+      <p class="wk-lede2">Churpie turns video messages from friends and family into one group video card. I gave guests one link to record a message without creating an account, and the app handles the editing.</p>
+      <p class="wk-actions"><a class="wk-btn" href="/work/churpie/">Read the churpie story</a> <a class="wk-link" href="https://churpie.me/" target="_blank" rel="noopener">Visit churpie.me<span class="w-visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <WalkArt id="post" w={1250} h={1024} pin="0.502,0.004" pout="0.488,0.996" alt="Rae the fox stands on the steps of a little sandstone post office, holding open a big airmail card while envelopes with hearts, stars, candles and balloons fly in from every direction">
+      {[0, 1, 2].map((i) => <img class={`wk-env wk-env-${i}`} src="/world/art/WALK/v3/s-envelope.webp" width="60" height="37" alt="" aria-hidden="true" />)}
+    </WalkArt>
+  </section>
+
   <!-- 1 · what brings you here: answers open in place -->
   <section class="wk-stop wk-r" id="welcome" data-stop="welcome" style="--dusk:0" aria-labelledby="wel-h">
     <div class="wk-text">

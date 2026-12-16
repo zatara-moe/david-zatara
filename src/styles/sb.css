@@ -222,3 +222,20 @@ html.sb .wk-stars { color: #B07A16; letter-spacing: 1px; margin-right: 4px; }
 html.sb .wk-trust q { font-style: italic; color: #3A4560; }
 html.sb .wk-trust cite { font-style: normal; font-size: .88rem; }
 
+
+/* Featured stop: churpie at the little post office. Three envelopes fly into Rae's card when the stop lights. */
+.wk-feat .wk-art { position: relative; }
+.wk-env { position: absolute; width: 7%; height: auto; left: var(--x0); top: var(--y0); opacity: 0; pointer-events: none; z-index: 2; }
+.wk-env-0 { --x0: 8%; --y0: 20%; --r: -14deg; }
+.wk-env-1 { --x0: 86%; --y0: 30%; --r: 12deg; }
+.wk-env-2 { --x0: 70%; --y0: 78%; --r: -8deg; }
+.wk-feat.is-lit .wk-env { animation: wk-env-fly 2.4s cubic-bezier(.35,.1,.3,1) forwards; }
+.wk-feat.is-lit .wk-env-1 { animation-delay: .5s; } .wk-feat.is-lit .wk-env-2 { animation-delay: 1s; }
+@keyframes wk-env-fly {
+  0% { opacity: 0; transform: rotate(var(--r)) scale(1); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; left: 44%; top: 50%; transform: rotate(0deg) scale(.55); }
+}
+html.easy .wk-env { display: none; }
+@media (prefers-reduced-motion: reduce) { .wk-env { display: none; } }
