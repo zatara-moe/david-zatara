@@ -7,6 +7,7 @@ import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 import { PRICES_PAGE } from '../../world/pricing';
 import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF, GITHUB } from '../../data/site';
 import WalkArt from './WalkArt.astro';
+import Rae from './Rae.astro';
 import { WEBSITES, hasCase } from '../../world/walk';
 import ValueCard from './ValueCard.astro';
 import { QUESTION_GROUPS } from '../../world/questions';
@@ -109,7 +110,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         </div>
       ))}
     </div>
-    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"></WalkArt>
+    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
   </section>
 
   <!-- 2 · websites -->
@@ -129,6 +130,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         {SITES.map((s, i) =>
           <img class={`wk-slide${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt={`The ${P(s).name} home page`} loading="lazy" />)}
       </div>
+      <Rae id="exhibit" />
     </WalkArt>
   </section>
 
@@ -154,6 +156,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
           {GAMES.map((s, i) => <img class={`wk-slide wk-scroll${i === 0 ? ' is-on' : ''}`} data-slide={s} src={shot(s)} alt="" loading="lazy" />)}
         </div>
       </div>
+      <Rae id="arcade" />
     </WalkArt>
   </section>
 
@@ -185,6 +188,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-mon-flow"><span>By hand</span><i></i><span>Connected</span><i></i><span>Checked</span><i></i><span>Done</span></div>
         <p class="wk-mon-s">Saves time · money · work</p>
       </div>
+      <Rae id="lab" />
     </WalkArt>
   </section>
 
@@ -206,6 +210,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
         <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
       </div>
+      <Rae id="studio" />
     </WalkArt>
   </section>
 
@@ -219,7 +224,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <ol class="wk-pages" role="list">{HABITS.map((h) => <li><p class="wk-dk">{h.from}</p><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
       <p class="wk-close"><a href="/about/">Read my story</a></p>
     </div>
-    <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"></WalkArt>
+    <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"><Rae id="study" /></WalkArt>
   </section>
 
   <!-- 7 · community -->
@@ -234,6 +239,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-close"><a href="/work/">See all my free work</a></p>
     </div>
     <WalkArt id="hall" w={1328} h={923} pin="0.509,0.0878" pout="0.5226,0.9794" cls="wk-art-hall">
+      <Rae id="hall" />
     </WalkArt>
   </section>
 
@@ -266,6 +272,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     </div>
     <WalkArt id="lot2" w={1149} h={778} pin="0.555,0.12" way="0.6,0.24;0.76,0.38;0.87,0.5;0.84,0.63;0.74,0.72" end cls="wk-lot" alt="An empty lot at dusk with a pencil sketch of a new pavilion inside its stakes; it becomes a finished, lit building when you start a project">
       <span class="wk-post-light" style="left:66.6%;top:80.5%" data-endpoint></span>
+      <Rae id="start" />
     </WalkArt>
   </section>
 
