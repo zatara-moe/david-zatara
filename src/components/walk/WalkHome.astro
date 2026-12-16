@@ -320,6 +320,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       root.classList.toggle('is-home', t[0] >= total - 2);
       root.classList.toggle('is-walking', t[0] > 40);
       lantern.classList.toggle('is-inside', inside.some(function (z) { return t[2] > z[0] - 30 && t[2] < z[1]; }));
+      // The chapter bar is solid: while Rae would be under it, she steps out of sight and comes back on the far side.
+      var cb = chap && chap.getBoundingClientRect(), fy = t[2] + r.top;
+      lantern.classList.toggle('is-under', !!cb && fy + 14 > cb.top && fy - 76 < cb.bottom);
       // a jump (chapter link, map, door) fades Rae out and back in at the new scene instead of sliding past everything
       var sy = scrollY; if (Math.abs(sy - lastY) > innerHeight * 1.2) { lantern.classList.add('is-jump'); clearTimeout(jumpT); jumpT = setTimeout(function () { lantern.classList.remove('is-jump'); }, 450); } lastY = sy;
       here();
