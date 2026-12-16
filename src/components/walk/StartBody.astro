@@ -1,20 +1,10 @@
 ---
-/* Start a project (preview of the new /start/): the four-step project brief. */
+/* Start a project: the four-step project brief, in the same painted world as the end of the home page
+   (the sketched building on the lot, which is built and lit when the brief is sent). */
 import BriefPlanner from './BriefPlanner.astro';
 import { WALK } from '../../world/walk';
 ---
   <article class="rm rm-start">
     <nav class="rm-crumbs" aria-label="Where you are"><ol role="list"><li><a href={WALK}>Home</a></li><li aria-current="page">Start a project</li></ol></nav>
-    <div class="bp-wrap">
-      <BriefPlanner />
-      <aside class="bp-side" aria-label="Who reads it">
-        <figure class="wk-me"><img src="/david-zatara.jpg" alt="" width="72" height="72" /><figcaption><b>David Zatara</b> You work with me directly, from this brief to launch.</figcaption></figure>
-        <ol class="bp-side-steps" role="list">
-          <li><b>You send a brief.</b> A few minutes, no commitment.</li>
-          <li><b>I reply with a proposal.</b> Scope, one fixed price, payment schedule. Or a smaller first phase, or a question.</li>
-          <li><b>You approve, then pay to book.</b> Invoices come by email and are paid through Stripe.</li>
-        </ol>
-        <p class="bp-side-ref"><b>Did someone send you?</b> Choose "Someone referred me" at the last step and mention them in your brief. I'll know where you came from.</p>
-      </aside>
-    </div>
+    <BriefPlanner />
   </article>

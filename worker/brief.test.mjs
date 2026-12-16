@@ -1,7 +1,7 @@
 // Tests for POST /api/brief. Run: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { handleBrief, validate, message } from './index.js';
+import worker, { handleBrief, validate, message, messageV2 } from './index.js';
 
 const good = { type: 'sites', stage: 'new', timing: 'month', budget: '1to5', what: 'A booking page for my practice', goal: 'Patients book without calling', org: 'Lee Physical Therapy', source: 'search', link: 'https://example.com', name: 'Pat Lee', email: 'pat@example.com', dz_extra: '', elapsed: 9000, turnstile: 'tok' };
 const req = (body, init = {}) => new Request('https://davidzatara.com/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), ...init });
@@ -98,3 +98,9 @@ test('v2: unknown offer, outcome, feature or date is rejected', () => {
   assert.match(validate({ ...v2, date: 'tomorrow' }).error, /date/);
 });
 test('v2: help me choose maps to unsure', () => { assert.equal(validate({ ...v2, offer: 'help' }).brief.type, 'unsure'); });
+test('v2: timing chips and a "for later" note reach the email; unknown timing is rejected', () => {
+  const r = validate({ ...v2, when: 'soon', laterNote: 'A member login one day', date: '' }); assert.ok(r.brief, r.error);
+  const m = messageV2(r.brief);
+  assert.match(m.text, /Timing: In 1 to 3 months/); assert.match(m.text, /Ideas for later: Searchable directory\. A member login one day/);
+  assert.match(validate({ ...v2, when: 'never' }).error, /timing/);
+});

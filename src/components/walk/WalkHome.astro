@@ -30,11 +30,13 @@ const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'shepherd-f
 const CHORE: Record<string, string> = { money: 'Payments into the books', payroll: 'Hours to payroll', reports: 'Team updates', onboarding: 'Onboarding new clients', orders: 'Orders and stock', sync: 'Customer records', docs: 'Paperwork', answers: 'Answers from your documents' };
 const STEPS = [
   ['Tell me what you want to make or fix.', 'A few sentences is enough.'],
-  ['You get a written plan and one fixed price.', 'Before any work starts.'],
+  ['I reply within 24 hours with a plan and one fixed price.', 'Before any work starts.'],
   ['I design and build it, and you own all of it.', 'Code, accounts and content.'],
 ];
 // Hero doors and the chapter bar: plain names, one tap each.
 const CHAPTERS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['study', 'About me'], ['hall', 'Community'], ['voices', 'Reviews']];
+// The chapter row under the hero ("What can I help you with?"): [link, painted object, label].
+const FOLLOW: [string, string, string][] = [['#exhibit', 'sites', 'Websites'], ['#arcade', 'apps', 'Apps'], ['#lab', 'auto', 'Automation'], ['#study', 'about', 'About me'], ['#hall', 'community', 'Community'], ['#voices', 'reviews', 'Reviews'], [START_URL, 'start', 'Start a project']];
 const VOICES = [1, 2, 0].map((i) => TESTIMONIALS[i]);
 const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
 ---
@@ -59,10 +61,22 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <p><a href="#voices" data-jump><span class="wk-stars" aria-hidden="true">★★★★★</span> {UPWORK_PROOF.rating} from {UPWORK_PROOF.ratings} Upwork reviews</a><span>100+ clients in 11 years running a web agency</span><q>{TESTIMONIALS[0].quote}</q> <cite>{TESTIMONIALS[0].who}, {TESTIMONIALS[0].role.toLowerCase()}</cite></p>
       </div>
     </div>
-    <WalkArt id="hero" w={1255} h={905} lit={false} pout="0.48,0.93" cls="wk-art-hero" eager alt="The campus in morning light: glass pavilions, a lookout tower and a stone path winding toward you between lanterns" sizes="(min-width: 900px) 58vw, 100vw">
-      <span class="wk-lamp" style="--x:32%;--y:64.5%"></span><span class="wk-lamp" style="--x:42.8%;--y:51.5%"></span><span class="wk-lamp" style="--x:55.3%;--y:57%"></span>
+    <WalkArt id="r-studio" w={1200} h={782} lit={false} pout="0.5,0.985" cls="wk-art-hero wk-art-desk" eager alt="My drafting table by the studio window, with a brass lamp, pencils and swatches, and the Neighbor Radio website I built pinned to the board" sizes="(min-width: 900px) 58vw, 100vw">
+      <a class="wk-desk-shot" href="/work/neighbor-radio/" tabindex="-1" aria-hidden="true"><img src="/shots/neighbor-radio.jpg" width="1280" height="800" alt="" fetchpriority="high" /></a>
+      <span class="wk-lamp" style="--x:26%;--y:13%"></span>
     </WalkArt>
   </header>
+
+  <!-- What can I help you with: one painted object per chapter, a quick index for rushed and returning visitors. -->
+  <nav class="wk-follow" aria-labelledby="follow-h" data-follow>
+    <h2 id="follow-h" class="wk-follow-h">What can I help you with?</h2>
+    <div class="wk-follow-row">
+      <span class="wk-follow-path" aria-hidden="true"></span>
+      <ol role="list">
+        {FOLLOW.map(([href, img, name]) => <li><a href={href}><img src={`/world/art/WALK/v3/o-${img}.webp`} width="120" height="120" alt="" loading="eager" /><span>{name}</span></a></li>)}
+      </ol>
+    </div>
+  </nav>
 
   <!-- chapters: appears after the hero, marks where you are -->
   <nav class="wk-chap" aria-label="Chapters" data-chap>
@@ -459,3 +473,18 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     if (range) range.addEventListener('input', function () { sk.style.setProperty('--s', range.value + '%'); sk.classList.add('is-used'); });
   })();
 </script>
+
+<script>
+  // The chapter row: the walking lantern stays hidden while this row and the hero are on screen,
+  // and the sticky chapter bar stays quiet while the row (which lists the same chapters) is visible.
+  (function () {
+    var nav = document.querySelector('[data-follow]'); if (!nav) return; var chapBar = document.querySelector('[data-chap]');
+    var lantern = document.querySelector('[data-lantern]');
+    if (lantern && 'IntersectionObserver' in window) {
+      var seen = new Set();
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); lantern.classList.toggle('is-parked', seen.size > 0); if (chapBar) chapBar.classList.toggle('is-quiet', seen.has(nav)); }, { threshold: 0.15 });
+      io.observe(nav); var hero = document.querySelector('.wk-hero'); if (hero) io.observe(hero);
+    }
+  })();
+</script>
+

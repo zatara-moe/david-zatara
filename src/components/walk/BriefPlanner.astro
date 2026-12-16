@@ -8,72 +8,93 @@ import { SITE, UPWORK } from '../../data/site';
 import { OFFER_CARD, OFFERS, FEATURES, OUTCOMES, BUDGETS, PRICES_PAGE } from '../../world/pricing';
 const offers = OFFERS.map((o) => ({ ...o, title: OFFER_CARD[o.id].name, price: OFFER_CARD[o.id].amount }));
 const data = { offers: OFFERS.map((o) => ({ id: o.id, title: OFFER_CARD[o.id].name, price: OFFER_CARD[o.id].amount, range: OFFER_CARD[o.id].note || '', feats: o.feats, includes: o.includes || [], expands: o.expands || [], })), feats: FEATURES, email: SITE.email };
-const ready: [string, string][] = [['copy', 'Words for the pages'], ['brand', 'Logo and colors'], ['photos', 'Photos']];
-const readyOpts: [string, string][] = [['yes', 'Ready'], ['some', 'Partly'], ['no', 'Not yet']];
-const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Community project or church'], ['prerevenue', 'Pre-revenue business'], ['business', 'Business']];
+const ready: [string, string][] = [['copy', 'Words for the pages'], ['brand', 'A logo and colors'], ['photos', 'Photos']];
+const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Community project or church'], ['prerevenue', 'Just starting out'], ['business', 'Business']];
+const when: [string, string][] = [['asap', 'As soon as possible'], ['soon', 'In 1 to 3 months'], ['later', 'Later this year'], ['nodate', 'No date yet']];
 ---
 <section class="bp" aria-labelledby="bp-h" data-bp>
-  <h1 id="bp-h">Tell me about your project</h1>
-  <p class="bp-lede">Four short steps. I'll read it myself and reply with a proposal, a smaller first phase, or a question. You can send me your idea without committing to a project.</p>
+  <header class="bp-head">
+    <div class="bp-head-t">
+      <h1 id="bp-h">Tell me about your project</h1>
+      <p class="bp-lede">Four short steps, about five minutes. Send me your idea without committing to anything. I read every brief myself and reply within 24 hours.</p>
+      <div class="bp-me">
+        <img src="/david-zatara.jpg" alt="" width="64" height="80" />
+        <ol role="list">
+          <li><b>You tell me your idea.</b> A few sentences is enough.</li>
+          <li><b>I reply within 24 hours</b> with a plan and one fixed price, a smaller first step, or a question.</li>
+          <li><b>You approve, then I build it.</b> You own all of it.</li>
+        </ol>
+      </div>
+    </div>
+    <figure class="bp-lot" data-lot aria-hidden="true">
+      <picture class="bp-lot-day"><source type="image/avif" srcset="/world/art/WALK/v3/lot2-720.avif 720w, /world/art/WALK/v3/lot2-1200.avif 1200w" sizes="(min-width: 900px) 26rem, 90vw" /><img src="/world/art/WALK/v3/lot2-720.webp" srcset="/world/art/WALK/v3/lot2-720.webp 720w, /world/art/WALK/v3/lot2-1200.webp 1200w" sizes="(min-width: 900px) 26rem, 90vw" width="1149" height="778" alt="" fetchpriority="high" /></picture>
+      <picture class="bp-lot-lit"><source type="image/avif" srcset="/world/art/WALK/v3/lot2-lit-720.avif 720w, /world/art/WALK/v3/lot2-lit-1200.avif 1200w" sizes="(min-width: 900px) 26rem, 90vw" /><img src="/world/art/WALK/v3/lot2-lit-720.webp" srcset="/world/art/WALK/v3/lot2-lit-720.webp 720w, /world/art/WALK/v3/lot2-lit-1200.webp 1200w" sizes="(min-width: 900px) 26rem, 90vw" width="1149" height="778" alt="" loading="lazy" /></picture>
+      <span class="bp-rae"><img src="/world/art/RAE/v1/journal.webp" width="107" height="128" alt="" /><span class="bp-says" data-says>Ready when you are.</span></span>
+    </figure>
+  </header>
 
+  <p class="bp-progress" data-progress aria-hidden="true"><span>Step <b data-pn>1</b> of 4 · <span data-pt>Your idea</span></span><i><i data-pbar></i></i></p>
   <ol class="bp-steps" role="list" aria-label="Steps">
-    {['What you want to do', 'What you need', 'Budget and timing', 'Review and send'].map((t, i) => <li><button type="button" data-goto={i} aria-current={i === 0 ? 'step' : undefined}><b>{i + 1}</b> {t}</button></li>)}
+    {['Your idea', 'What it should do', 'Budget and timing', 'Send'].map((t, i) => <li><button type="button" data-goto={i} aria-current={i === 0 ? 'step' : undefined}><b>{i + 1}</b> {t}</button></li>)}
   </ol>
 
   <form class="bp-form" id="bpForm" novalidate>
     <!-- 1 -->
     <fieldset class="bp-step" data-step="0">
-      <legend class="bp-sh">1. What are you trying to do?</legend>
-      <div class="bp-q" role="radiogroup" aria-labelledby="bp-offer-h">
-        <p class="bp-qh" id="bp-offer-h">Where would you like to start?</p>
-        <div class="bp-offers">
-          {offers.map((o) => <label class="bp-offer"><input type="radio" name="offer" value={o.id} /><span><b>{o.title}</b><em>{o.price}</em></span></label>)}
-          <label class="bp-offer"><input type="radio" name="offer" value="help" /><span><b>Help me choose</b><em>I know my goal, not the service</em></span></label>
-        </div>
+      <legend class="bp-sh">What would you like people to be able to do?</legend>
+      <div class="bp-q">
+        <label class="w-visually-hidden" for="bpWhat">What would you like people to be able to do?</label>
+        <textarea id="bpWhat" name="what" rows="3" maxlength="240" aria-describedby="bpWhatEx"></textarea>
+        <p class="bp-hint" id="bpWhatEx">For example: “I’d like people to register for our fundraiser from their phones.”</p>
       </div>
       <div class="bp-q" role="radiogroup" aria-labelledby="bp-out-h">
         <p class="bp-qh" id="bp-out-h">What should it help you do most?</p>
         <div class="bp-chips">{OUTCOMES.map(([v, t]) => <label class="bp-chip"><input type="radio" name="outcome" value={v} /><span>{t}</span></label>)}</div>
       </div>
-      <div class="bp-q">
-        <label class="bp-qh" for="bpWhat">What would you like people to be able to do?</label>
-        <input id="bpWhat" name="what" type="text" maxlength="240" aria-describedby="bpWhatEx" />
-        <p class="bp-hint" id="bpWhatEx">For example: “I’d like people to register for our fundraiser from their phones.”</p>
+      <div class="bp-q" role="radiogroup" aria-labelledby="bp-offer-h">
+        <p class="bp-qh" id="bp-offer-h">Do you know what you need?</p>
+        <label class="bp-offer bp-offer-help"><input type="radio" name="offer" value="help" checked /><span><b>Not sure yet. Help me choose.</b><em>I'll recommend a starting point and price it in my reply.</em></span></label>
+        <details class="bp-more" data-more>
+          <summary>I know which one</summary>
+          <div class="bp-offers">
+            {offers.map((o) => <label class="bp-offer"><input type="radio" name="offer" value={o.id} /><span><b>{o.title}</b><em>{o.price}</em></span></label>)}
+          </div>
+        </details>
       </div>
-      <p class="bp-nav"><button type="button" class="wk-btn" data-next>Next: what you need</button></p>
+      <p class="bp-nav"><button type="button" class="wk-btn" data-next>Next: what it should do</button></p>
     </fieldset>
 
     <!-- 2 -->
     <fieldset class="bp-step" data-step="1" hidden>
-      <legend class="bp-sh">2. What do you need at launch?</legend>
-      <p class="bp-sub">Pick only what matters. Anything you mark "Later" goes in the brief as a future idea, not part of the first price.</p>
+      <legend class="bp-sh">What should it do at launch?</legend>
+      <p class="bp-sub">Tick what you'd like. Everything here is optional, so skip anything you're unsure of and I'll ask.</p>
       <p class="bp-price" data-price hidden></p>
       <ul class="bp-feats" role="list">
         {FEATURES.map(([id, t, d]) => (
           <li class="bp-feat" data-feat={id}>
-            <div class="bp-feat-t"><b id={`f-${id}`}>{t}</b><span>{d}</span><em class="bp-inc" hidden>Included in this offer</em><em class="bp-exp" hidden>This expands the scope. You can include it in the quote or save it for a later phase.</em></div>
-            <div class="bp-seg" role="radiogroup" aria-labelledby={`f-${id}`}>
-              <label><input type="radio" name={`f_${id}`} value="" checked /><span>Not needed</span></label>
-              <label><input type="radio" name={`f_${id}`} value="now" /><span>At launch</span></label>
-              <label><input type="radio" name={`f_${id}`} value="later" /><span>Later</span></label>
-            </div>
+            <label class="bp-tick"><input type="checkbox" name={`f_${id}`} value="now" /><span class="bp-box" aria-hidden="true"></span><span class="bp-feat-t"><b>{t}</b><span>{d}</span></span></label>
+            <em class="bp-inc" hidden>Included in this offer</em><em class="bp-exp" hidden>This adds to the scope. I'll price it separately in my reply, so you can include it now or save it for later.</em>
           </li>
         ))}
       </ul>
+      <div class="bp-q">
+        <label class="bp-qh" for="bpLater">Anything for later? <small>(optional)</small></label>
+        <input id="bpLater" name="laterNote" type="text" maxlength="240" placeholder="For example: a members’ area next year" />
+      </div>
       <div class="bp-q">
         <label class="bp-qh" for="bpLink">Your current website, if you have one <small>(optional)</small></label>
         <input id="bpLink" name="link" type="url" inputmode="url" placeholder="https://" />
       </div>
       <div class="bp-q">
-        <p class="bp-qh">What's ready already? <small>(optional)</small></p>
-        <div class="bp-ready">{ready.map(([k, t]) => <div class="bp-ready-row" role="radiogroup" aria-labelledby={`r-${k}`}><b id={`r-${k}`}>{t}</b><div class="bp-seg">{readyOpts.map(([v, l]) => <label><input type="radio" name={`r_${k}`} value={v} /><span>{l}</span></label>)}</div></div>)}</div>
+        <p class="bp-qh" id="bp-ready-h">What do you already have? <small>(optional)</small></p>
+        <div class="bp-chips" role="group" aria-labelledby="bp-ready-h">{ready.map(([k, t]) => <label class="bp-chip"><input type="checkbox" name={`r_${k}`} value="yes" /><span>{t}</span></label>)}</div>
       </div>
       <p class="bp-nav"><button type="button" class="w-pill" data-back>Back</button> <button type="button" class="wk-btn" data-next>Next: budget and timing</button></p>
     </fieldset>
 
     <!-- 3 -->
     <fieldset class="bp-step" data-step="2" hidden>
-      <legend class="bp-sh">3. What budget and timing work for you?</legend>
+      <legend class="bp-sh">What budget and timing work for you?</legend>
       <div class="bp-q" role="radiogroup" aria-labelledby="bp-bud-h">
         <p class="bp-qh" id="bp-bud-h">Budget range <small>(so I can suggest the right first step)</small></p>
         <div class="bp-chips">{BUDGETS.map(([v, t]) => <label class="bp-chip"><input type="radio" name="budget" value={v} /><span>{t}</span></label>)}</div>
@@ -84,21 +105,25 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
         <input id="bpFirst" name="first" type="text" maxlength="200" placeholder="For example: find our hours and sign up to volunteer" />
         <p class="bp-hint" data-hassite hidden>You already have a site, so the <a href="/tools/">free site check</a> and a focused repair may be the quickest start.</p>
       </div>
-      <div class="bp-q bp-two">
-        <div><label class="bp-qh" for="bpDate">Target date <small>(optional)</small></label><input id="bpDate" name="date" type="date" /></div>
-        <div role="radiogroup" aria-labelledby="bp-dl-h"><p class="bp-qh" id="bp-dl-h">Is it tied to a real deadline? <small>(optional)</small></p>
-          <div class="bp-chips"><label class="bp-chip"><input type="radio" name="deadline" value="fixed" /><span>Yes, a launch, fundraiser or event</span></label><label class="bp-chip"><input type="radio" name="deadline" value="flex" /><span>No, it's flexible</span></label></div></div>
+      <div class="bp-q" role="radiogroup" aria-labelledby="bp-when-h">
+        <p class="bp-qh" id="bp-when-h">When would you like it? <small>(optional)</small></p>
+        <div class="bp-chips">{when.map(([v, t]) => <label class="bp-chip"><input type="radio" name="when" value={v} /><span>{t}</span></label>)}</div>
+      </div>
+      <div class="bp-q" role="radiogroup" aria-labelledby="bp-dl-h">
+        <p class="bp-qh" id="bp-dl-h">Is it tied to a real date? <small>(optional)</small></p>
+        <div class="bp-chips"><label class="bp-chip"><input type="radio" name="deadline" value="fixed" /><span>Yes, a launch, fundraiser or event</span></label><label class="bp-chip"><input type="radio" name="deadline" value="flex" /><span>No, it's flexible</span></label></div>
+        <div class="bp-date" data-date hidden><label class="bp-qh" for="bpDate">The date <small>(optional)</small></label><input id="bpDate" name="date" type="date" /></div>
       </div>
       <div class="bp-q" role="radiogroup" aria-labelledby="bp-kind-h">
-        <p class="bp-qh" id="bp-kind-h">Are you a… <small>(optional)</small></p>
+        <p class="bp-qh" id="bp-kind-h">Who is it for? <small>(optional)</small></p>
         <div class="bp-chips">{kinds.map(([v, t]) => <label class="bp-chip"><input type="radio" name="kind" value={v} /><span>{t}</span></label>)}</div>
       </div>
-      <p class="bp-nav"><button type="button" class="w-pill" data-back>Back</button> <button type="button" class="wk-btn" data-next>Next: review</button></p>
+      <p class="bp-nav"><button type="button" class="w-pill" data-back>Back</button> <button type="button" class="wk-btn" data-next>Next: send</button></p>
     </fieldset>
 
     <!-- 4 -->
     <fieldset class="bp-step" data-step="3" hidden>
-      <legend class="bp-sh">4. Review and send</legend>
+      <legend class="bp-sh">Check it over and send</legend>
       <div class="bp-review" data-review aria-live="polite"></div>
       <div class="bp-q bp-who">
         <label class="bp-qh" for="bpName">Your name</label>
@@ -109,6 +134,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
         <input id="bpOrg" name="org" type="text" maxlength="120" autocomplete="organization" />
         <div class="plan-hp" aria-hidden="true"><label for="bpSite">Leave this empty</label><input id="bpSite" name="dz_extra" type="text" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore /></div>
         <div role="radiogroup" aria-labelledby="bp-src-h"><p class="bp-qh" id="bp-src-h">How did you find me? <small>(optional)</small></p>
+          <p class="bp-hint">If someone sent you, pick "Someone referred me" and mention them in your idea. I like to thank them.</p>
           <div class="bp-chips">{[['search', 'Search'], ['referral', 'Someone referred me'], ['upwork', 'Upwork'], ['other', 'Somewhere else']].map(([v, t]) => <label class="bp-chip"><input type="radio" name="source" value={v} /><span>{t}</span></label>)}</div></div>
         {SITE.turnstileSiteKey && <div class="plan-ts" id="bpTs" data-sitekey={SITE.turnstileSiteKey}></div>}
       </div>
@@ -121,9 +147,9 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
   </form>
 
   <div class="bp-done" data-done tabindex="-1" hidden>
-    <h2>Your project brief is with David.</h2>
-    <p>I'll review it and follow up by email with a proposal, a smaller first phase, or a question if I need more information. Nothing is charged until you approve a proposal.</p>
-    <p><a class="rm-go" href={PRICES_PAGE}>Look at the prices again</a></p>
+    <h2>Thanks<span data-done-name></span>. I've got it.</h2>
+    <p>I'll read your brief myself and reply by email within 24 hours, with a plan and one fixed price, a smaller first step, or a question. Nothing is charged until you approve a proposal.</p>
+    <p class="bp-done-go"><a class="wk-btn" href="/work/">See more of my work</a> <a class="wk-link" href={PRICES_PAGE}>See prices</a></p>
   </div>
   <script type="application/json" id="bpData" set:html={JSON.stringify(data)}></script>
 </section>
@@ -141,25 +167,26 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
   var featName = function (id) { var f = D.feats.find(function (x) { return x[0] === id; }); return f ? f[1] : id; };
 
   // Save and restore every answer (not the honeypot).
-  function save() { var o = {}; [].forEach.call(form.elements, function (el) { if (!el.name || el.name === 'dz_extra') return; if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; } else o[el.name] = el.value; }); o._step = cur; try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function save() { var o = {}; [].forEach.call(form.elements, function (el) { if (!el.name || el.name === 'dz_extra') return; if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) o[el.name] = el.value; } else o[el.name] = el.value; }); o._step = cur; try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   function restore() { var o; try { o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {} if (!o) return 0;
-    Object.keys(o).forEach(function (k) { if (k === '_step') return; var els = form.querySelectorAll('[name="' + k + '"]'); els.forEach(function (el) { if (el.type === 'radio') el.checked = el.value === o[k]; else el.value = o[k]; }); }); return o._step || 0; }
+    Object.keys(o).forEach(function (k) { if (k === '_step') return; var els = form.querySelectorAll('[name="' + k + '"]'); els.forEach(function (el) { if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === o[k]; else el.value = o[k]; }); }); return o._step || 0; }
 
   // Step 2 shows the features that fit the offer, with what's included and what expands the scope.
   function features() {
     var o = offer(), p = root.querySelector('[data-price]');
     root.querySelectorAll('[data-feat]').forEach(function (li) {
       var id = li.dataset.feat, show = !o || o.feats.indexOf(id) > -1, inc = !!o && o.includes.indexOf(id) > -1, exp = !!o && o.expands.indexOf(id) > -1;
-      li.hidden = !show; li.querySelector('.bp-inc').hidden = !inc; li.querySelector('.bp-seg').hidden = inc;
-      var chosen = val('f_' + id); li.querySelector('.bp-exp').hidden = !(exp && chosen); li.classList.toggle('is-on', !!chosen);
-      if (!show || inc) { var nn = li.querySelector('input[value=""]'); if (nn) nn.checked = true; }
+      var box = li.querySelector('input'); li.hidden = !show; li.querySelector('.bp-inc').hidden = !inc; li.classList.toggle('is-inc', inc); box.disabled = inc;
+      if (!show || inc) box.checked = false;
+      var chosen = box.checked; li.querySelector('.bp-exp').hidden = !(exp && chosen); li.classList.toggle('is-on', chosen);
     });
     if (o) { p.hidden = false; p.innerHTML = '<b>' + esc(o.title) + ':</b> ' + esc(o.price) + (o.range ? ' · ' + esc(o.range) : '') + '. Anything beyond the offer, I\'ll price in your proposal.'; }
-    else { p.hidden = false; p.textContent = "Not sure which offer fits? Pick what you need, and I'll recommend a starting point and price it in your proposal."; }
+    else { p.hidden = false; p.hidden = true; }
   }
   function tight() {
     var b = val('budget'), t = root.querySelector('[data-tight]'); t.hidden = b !== 'u25';
     root.querySelector('[data-hassite]').hidden = !form.elements.link.value.trim();
+    root.querySelector('[data-date]').hidden = val('deadline') !== 'fixed';
   }
   function picks(kind) { return D.feats.map(function (f) { return f[0]; }).filter(function (id) { var li = root.querySelector('[data-feat="' + id + '"]'); return !li.hidden && val('f_' + id) === kind; }); }
   function included() { var o = offer(); return o ? o.includes : []; }
@@ -167,19 +194,19 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
   function rows() {
     var v = form.elements, o = offer(), r = [];
     r.push([0, 'Starting point', o ? o.title + ' (' + o.price + ')' : (val('offer') === 'help' ? 'Help me choose' : '')]);
-    r.push([0, 'Main goal', lab('outcome')]); r.push([0, 'What it is', v.what.value.trim()]);
+    r.push([0, 'What people should be able to do', v.what.value.trim()]); r.push([0, 'Main goal', lab('outcome')]);
     r.push([1, 'Needed at launch', picks('now').map(featName).join(', ')]);
     r.push([1, 'Already included', included().map(featName).join(', ')]);
-    r.push([1, 'Ideas for later', picks('later').map(featName).join(', ')]);
+    r.push([1, 'Ideas for later', v.laterNote.value.trim()]);
     r.push([1, 'Current site', v.link.value.trim()]);
-    r.push([1, 'Ready already', ['copy', 'brand', 'photos'].map(function (k) { var l = lab('r_' + k); return l ? { copy: 'Words', brand: 'Logo and colors', photos: 'Photos' }[k] + ': ' + l : ''; }).filter(Boolean).join(' · ')]);
+    r.push([1, 'Already have', ['copy', 'brand', 'photos'].filter(function (k) { return val('r_' + k); }).map(function (k) { return { copy: 'Words for the pages', brand: 'A logo and colors', photos: 'Photos' }[k]; }).join(', ')]);
     r.push([2, 'Budget', lab('budget')]); r.push([2, 'First thing visitors need', v.first.value.trim()]);
-    r.push([2, 'Target date', v.date.value]); r.push([2, 'Deadline', lab('deadline')]); r.push([2, 'Organization', lab('kind')]);
+    r.push([2, 'Timing', lab('when')]); r.push([2, 'Tied to a date', lab('deadline')]); r.push([2, 'Date', val('deadline') === 'fixed' ? v.date.value : '']); r.push([2, 'Who it is for', lab('kind')]);
     return r.filter(function (x) { return x[2]; });
   }
   function text() { var v = form.elements; return ['Project brief', ''].concat(rows().map(function (x) { return x[1] + ': ' + x[2]; }), v.name.value.trim() ? ['From: ' + v.name.value.trim() + (v.email.value.trim() ? ' <' + v.email.value.trim() + '>' : '')] : [], v.org.value.trim() ? ['Organization name: ' + v.org.value.trim()] : []).join('\n'); }
   function review() {
-    var names = ['What you want to do', 'What you need', 'Budget and timing'], r = rows(), h = '';
+    var names = ['Your idea', 'What it should do', 'Budget and timing'], r = rows(), h = '';
     names.forEach(function (n, i) { var g = r.filter(function (x) { return x[0] === i; });
       h += '<section class="bp-rv"><div class="bp-rv-h"><h3>' + n + '</h3><button type="button" class="bp-linkbtn" data-goto="' + i + '">Edit<span class="w-visually-hidden"> ' + n.toLowerCase() + '</span></button></div>' +
         (g.length ? '<dl>' + g.map(function (x) { return '<div><dt>' + esc(x[1]) + '</dt><dd>' + esc(x[2]) + '</dd></div>'; }).join('') + '</dl>' : '<p class="bp-empty">Nothing yet.</p>') + '</section>'; });
@@ -191,7 +218,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
   function say(msg, kind) { status.hidden = !msg; status.textContent = msg || ''; status.className = 'bp-status' + (kind ? ' is-' + kind : ''); }
   // Only the answers a step really needs are checked, with the field focused and a plain message.
   function check(i) {
-    if (i === 0) { if (!val('offer')) return ['Please pick where you\'d like to start. "Help me choose" is fine.', 'input[name="offer"]']; if (!val('outcome')) return ['Please pick what it should help you do most.', 'input[name="outcome"]']; if (form.elements.what.value.trim().length < 15) return ['Please tell me in a sentence what people should be able to do (15 characters or more).', '#bpWhat']; }
+    if (i === 0) { if (form.elements.what.value.trim().length < 15) return ['Please tell me in a sentence what people should be able to do (15 characters or more).', '#bpWhat']; if (!val('outcome')) return ['Please pick what it should help you do most. "Something else" is fine.', 'input[name="outcome"]']; if (!val('offer')) return ['Please pick a starting point. "Help me choose" is fine.', 'input[name="offer"]']; }
     if (i === 1 && form.elements.link.value.trim() && !/^https?:\/\/\S+\.\S+/.test(form.elements.link.value.trim())) return ['Please check the website address. It should start with https://', '#bpLink'];
     if (i === 2 && !val('budget')) return ['Please pick a budget range. "Help me scope it" is fine.', 'input[name="budget"]'];
     return null;
@@ -200,6 +227,8 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
     cur = Math.max(0, Math.min(3, i)); steps.forEach(function (s, k) { s.hidden = k !== cur; });
     tabs.forEach(function (t, k) { if (k === cur) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); t.classList.toggle('is-done', k < cur); });
     if (cur === 1) features(); if (cur === 2) tight(); if (cur === 3) { review(); loadTs(); syncUp(); }
+    var T = ['Your idea', 'What it should do', 'Budget and timing', 'Send'], S = ['Ready when you are.', 'Tick what matters. Skip the rest.', 'No commitment here.', 'One last look.'];
+    root.querySelector('[data-pn]').textContent = cur + 1; root.querySelector('[data-pt]').textContent = T[cur]; root.querySelector('[data-pbar]').style.width = ((cur + 1) * 25) + '%'; root.querySelector('[data-says]').textContent = S[cur];
     say(''); save();
     if (focus !== false) { var lg = steps[cur].querySelector('legend'); steps[cur].setAttribute('tabindex', '-1'); steps[cur].focus({ preventScroll: true }); root.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   }
@@ -232,13 +261,13 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
     if (tsBox && !token) { loadTs(); say('Please finish the quick robot check above, then send again.', 'error'); return; }
     var feats = {}; picks('now').forEach(function (id) { feats[id] = 'now'; }); picks('later').forEach(function (id) { feats[id] = 'later'; });
     var o = offer(), body = { v: 2, offer: val('offer'), type: o ? ({ fix: 'speed', launch: 'sites', custom: 'sites', complex: 'sites', automate: 'ai', app: 'apps' })[o.id] : 'unsure', outcome: val('outcome'), what: v.what.value, feats: feats,
-      link: v.link.value, ready: { copy: val('r_copy'), brand: val('r_brand'), photos: val('r_photos') }, budget: val('budget'), first: v.first.value, date: v.date.value, deadline: val('deadline'), kind: val('kind'),
+      link: v.link.value, ready: { copy: val('r_copy'), brand: val('r_brand'), photos: val('r_photos') }, budget: val('budget'), first: v.first.value, date: val('deadline') === 'fixed' ? v.date.value : '', deadline: val('deadline'), kind: val('kind'), when: val('when'), laterNote: v.laterNote.value,
       name: v.name.value, email: v.email.value, org: v.org.value, source: val('source'), dz_extra: v.dz_extra.value, elapsed: Date.now() - started, turnstile: token };
     send.disabled = true; say('Sending your brief…'); alt.hidden = true;
     fetch('/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false, fallback: true }; }); })
       .then(function (j) {
-        if (j.ok) { try { sessionStorage.removeItem(KEY); } catch (x) {} form.hidden = true; root.querySelector('.bp-steps').hidden = true; var d = root.querySelector('[data-done]'); d.hidden = false; d.focus(); return; }
+        if (j.ok) { try { sessionStorage.removeItem(KEY); } catch (x) {} form.hidden = true; root.querySelector('.bp-steps').hidden = true; root.querySelector('[data-progress]').hidden = true; var nm = v.name.value.trim().split(/\s+/)[0]; root.querySelector('[data-done-name]').textContent = nm ? ', ' + nm : ''; root.querySelector('[data-lot]').classList.add('is-built'); root.querySelector('[data-says]').textContent = "It's on its way."; var d = root.querySelector('[data-done]'); d.hidden = false; d.focus(); root.scrollIntoView({ block: 'start' }); return; }
         say(j.error || 'The brief could not be sent just now.', 'error'); alt.hidden = false; if (tsBox && window.turnstile) window.turnstile.reset(tsId);
       })
       .catch(function () { say('The brief could not be sent just now.', 'error'); alt.hidden = false; })
@@ -247,6 +276,7 @@ const kinds: [string, string][] = [['nonprofit', 'Nonprofit'], ['community', 'Co
 
   var start = restore(), qs = new URLSearchParams(location.search), pre = qs.get('offer') || ({ sites: 'custom', apps: 'app', ai: 'automate', speed: 'fix', access: 'fix', design: 'help' })[qs.get('type')];
   if (pre) { var r = form.querySelector('input[name="offer"][value="' + pre + '"]'); if (r) r.checked = true; }
+  if (val('offer') && val('offer') !== 'help') root.querySelector('[data-more]').open = true;
   features(); tight(); go(start, false);
 })();
 </script>
