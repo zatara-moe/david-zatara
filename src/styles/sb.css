@@ -209,15 +209,38 @@ html.sb .pin { background: #FFC861; color: #203052; }
 html.sb .wk-hero-go { gap: .8rem 1.4rem; }
 html.sb .wk-hero-go .wk-link { font-weight: 700; color: #4B4A8A; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 html.sb .wk-hero-go .wk-link:hover { color: #203052; }
-html.sb .wk-ex { display: flex; gap: 14px; align-items: flex-start; margin: 22px 0 0; padding: 12px; max-width: 34rem; background: #fff; border: 1px solid #DCD8E8; border-radius: 12px; color: inherit; text-decoration: none !important; }
-html.sb .wk-ex:hover { border-color: #8A84BE; }
-html.sb .wk-ex:focus-visible { outline: 3px solid #B07A16; outline-offset: 3px; }
-html.sb .wk-ex img { flex: 0 0 auto; width: 112px; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid #E6E3EE; }
-html.sb .wk-ex-t { display: flex; flex-direction: column; gap: 4px; font: 400 .98rem/1.45 'Source Sans 3', sans-serif; color: #3A4560; }
-html.sb .wk-ex-k { font: 700 .82rem/1.2 'Source Sans 3', sans-serif; letter-spacing: .02em; color: #4B4A8A; }
-html.sb .wk-ex-go { margin-top: 2px; font-weight: 700; color: #4B4A8A; }
-html.sb .wk-ex-go::after { content: '\00a0→'; color: #B07A16; }
-html.sb .wk-ex:hover .wk-ex-go { color: #203052; }
-@media (max-width: 559.98px) { html.sb .wk-ex img { width: 84px; } html.sb .wk-ex { gap: 12px; } }
 html.sb .wk-hero h1 { font-size: clamp(2rem, 3.3vw, 2.9rem); }
 html.sb .about-more { margin: 10px 0 0; color: #4A5570; font-size: 1rem; }
+
+/* Hero trust row: a face, the rating, the track record, one client's words */
+html.sb .wk-trust { display: flex; gap: 14px; align-items: center; margin: 22px 0 0; max-width: 34rem; }
+html.sb .wk-trust img { flex: 0 0 auto; width: 56px; height: 70px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #DCD8E8; }
+html.sb .wk-trust p { display: flex; flex-direction: column; gap: 2px; margin: 0; font: 400 .95rem/1.4 'Source Sans 3', sans-serif; color: #4A5570; }
+html.sb main .wk-trust a { font-weight: 700; color: #203052; text-decoration: none !important; }
+html.sb main .wk-trust a::after { content: none !important; }
+html.sb .wk-stars { color: #B07A16; letter-spacing: 1px; margin-right: 4px; }
+html.sb .wk-trust q { font-style: italic; color: #3A4560; }
+html.sb .wk-trust cite { font-style: normal; font-size: .88rem; }
+
+/* churpie as a postcard from my work: churpie's own airmail edge, a taped photo, its bird as the stamp */
+html.sb .wk-post { position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: start; margin: 26px 0 0; max-width: 34rem; padding: 20px 20px 18px 18px; color: inherit; text-decoration: none !important;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(255,200,97,.16), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(75,74,138,.08), transparent 60%), #FFFDF9;
+  border: 6px solid transparent; border-radius: 6px;
+  border-image: repeating-linear-gradient(135deg, #D2295B 0 9px, #FFFDF9 9px 16px, #4B4A8A 16px 25px, #FFFDF9 25px 32px) 6;
+  box-shadow: 0 10px 24px -14px rgba(32,48,82,.45); transform: rotate(-.6deg); transition: transform .3s ease, box-shadow .3s ease; }
+html.sb .wk-post:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 16px 30px -16px rgba(32,48,82,.5); }
+html.sb .wk-post:focus-visible { outline: 3px solid #B07A16; outline-offset: 5px; }
+html.sb .wk-post-photo { position: relative; display: block; padding: 6px 6px 18px; background: #fff; box-shadow: 0 4px 10px -4px rgba(32,48,82,.35); transform: rotate(-3deg); margin-top: 6px; }
+html.sb .wk-post-photo::before { content: ''; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; translate: -50% 0; rotate: 4deg; background: rgba(255,200,97,.75); box-shadow: 0 1px 2px rgba(32,48,82,.15); }
+html.sb .wk-post-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 72% top; }
+html.sb .wk-post-t { display: flex; flex-direction: column; gap: 4px; padding-right: 36px; }
+html.sb .wk-post-k { font: 700 .8rem/1.2 'Source Sans 3', sans-serif; letter-spacing: .03em; color: #4B4A8A; }
+html.sb .wk-post-h { font: 600 1.35rem/1.15 'Fraunces', Georgia, serif; color: #203052; }
+html.sb .wk-post-p { font: 400 .98rem/1.45 'Source Sans 3', sans-serif; color: #3A4560; }
+html.sb .wk-post-go { margin-top: 4px; font: 700 .98rem/1.2 'Source Sans 3', sans-serif; color: #4B4A8A; }
+html.sb .wk-post-go::after { content: '\00a0→'; color: #B07A16; }
+html.sb .wk-post:hover .wk-post-go { color: #203052; }
+html.sb .wk-post-stamp { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 3px; background: #fff; outline: 2px dashed #D2295B; outline-offset: -1px; rotate: 6deg; }
+@media (max-width: 559.98px) { html.sb .wk-post { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 16px 14px 14px; } html.sb .wk-post-t { padding-right: 0; } html.sb .wk-post-h { padding-right: 40px; } }
+@media (prefers-reduced-motion: reduce) { html.sb .wk-post, html.sb .wk-post:hover { transform: none; transition: none; } }
+html.easy .wk-post, html.easy .wk-post:hover { transform: none; transition: none; }
