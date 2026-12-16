@@ -28,14 +28,6 @@ const SITES = ['moex', 'neighbor-radio', 'amallana'];
 const GAMES = ['churpie', 'numbers-world', 'neighbortable'];
 const TABLE = ['sherwood-digital', 'free-scripture', 'fable-pixels', 'shepherd-flagstaff'];
 const CHORE: Record<string, string> = { money: 'Payments into the books', payroll: 'Hours to payroll', reports: 'Team updates', onboarding: 'Onboarding new clients', orders: 'Orders and stock', sync: 'Customer records', docs: 'Paperwork', answers: 'Answers from your documents' };
-// The live site's automation rules (site.ts AUTOMATION_RULES), in David's own voice.
-const RULES: [string, string][] = [
-  ['Process first.', 'I map how the work actually happens before choosing any tool.'],
-  ['The simplest tool that works.', "Zapier, Make or n8n when that's enough, and custom code when it isn't. Your tools stay, unless a switch removes real work."],
-  ['A person checks what matters.', 'Anything involving money, customers or AI gets a review step. AI never sends anything on its own.'],
-  ['It tells you when it breaks.', 'Failed steps send an alert right away, and fixes are included for 30 days after launch.'],
-  ['Your data, your accounts.', 'I use the least access needed, nothing is kept on my side, and running costs are known before you start.'],
-];
 const STEPS = [
   ['Tell me what you want to make or fix.', 'A few sentences is enough.'],
   ['You get a written plan and one fixed price.', 'Before any work starts.'],
@@ -145,8 +137,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h2 id="lab-h">Time, money and work, given back</h2>
       <p class="wk-lede2">Hours of copying, checking and chasing, given back to your team.</p>
       <p class="wk-price"><b>Automations from $1,500</b> · one workflow at a time, tested on real examples <a href={`${PRICES_PAGE}#build`}>See prices</a></p>
-      <p class="wk-close wk-close-top"><a href={AUTOMATION_URL}>See every process I automate, and what it could save you</a></p>
-      <p>Tools change every year, and last year's custom automation is often this year's built-in button. So I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
+      <p>I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
       <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
         {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
       </div>
@@ -159,10 +150,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
           <p class="wk-chore-note">{a.done ? <>I built this for a growing e-commerce company. <a href={a.done}>Case study</a></> : <>Usually {a.time}. <a href={PRICES_PAGE + '#build'}>Automation prices</a></>}</p>
         </div>)}
       </div>
-      <details class="wk-rules">
-        <summary>How I build every automation, whatever the tools</summary>
-        <ol role="list">{RULES.map(([t, d]) => <li><b>{t}</b> {d}</li>)}</ol>
-      </details>
+      <p class="wk-close"><a href={AUTOMATION_URL}>See all eight processes and estimate what yours costs</a></p>
     </div>
     <WalkArt id="lab" w={1142} h={853} pin="0.5079,0.0856" pout="0.5053,0.9789">
       <div class="wk-in wk-screen wk-screen-dark wk-mon" style="left:27.85%;top:38.34%;width:43.52%;height:22.51%" aria-hidden="true">
@@ -249,7 +237,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
 
   <!-- 9 · the lot at dusk: start -->
   <section class="wk-stop wk-r wk-end" id="start" data-stop="lot" style="--dusk:1" aria-labelledby="lot-h">
-    <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench2.webp" alt="" width="280" height="189" loading="lazy" /><span>Almost there<b>Your project</b></span></div>
+    <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench2.webp" alt="" width="280" height="189" loading="lazy" /></div>
     <div class="wk-text">
       <p class="wk-eyebrow">The end of the path</p>
       <h2 id="lot-h">Your building goes here.</h2>

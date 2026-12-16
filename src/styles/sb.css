@@ -180,3 +180,14 @@ html.sb .wk-faq-a { padding: 0 2px 14px; }
 html.sb .wk-faq-a p { margin: 0 0 8px; line-height: 1.55; color: #3A4560; }
 .au .au-more-h { margin-top: 44px; }
 .au .rm-exit { margin-top: 56px; }
+
+/* Journey review (2026-12-16): one width, one button shape, one breadcrumb, room above the footer. */
+html.sb .btn, html.sb a.btn, html.sb button.btn { border-radius: 999px !important; }
+html.sb .ev-src::after, html.sb .wk-callout em::after { content: none !important; }
+.sv-offers2, .sv-steps4, .au-cards { max-width: none; }
+html.sb .crumbs { font-size: .9rem; color: #4A5570; gap: .5rem; }
+html.sb .crumbs span[aria-hidden] { color: #B8862E; }
+html.sb main:not(:has(> .wk)) { padding-bottom: 88px; }
+.wk-voices .wk-eyebrow { margin-left: auto !important; margin-right: auto !important; }
+html.sb .wk .vp-go::after { content: '\00a0→'; }
+@media (max-width: 559.98px) { .wk-cue { display: none; } }
