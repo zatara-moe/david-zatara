@@ -352,3 +352,28 @@ html.sb .rm-start .rm-crumbs { max-width: 56rem; margin-inline: auto; }
   html.sb .wk .wk-follow { margin-top: 12px; padding-bottom: 0; }
   html.sb .wk #featured { margin-top: 24px; }
 }
+
+/* Links that follow a line of text (Dec 16, David): never glued to the end of a sentence.
+   "go-chip" = a next step on its own, a white pill with a honey arrow button. "in-link" = a link that has to stay
+   inside a sentence, set as a soft tag so it reads as tappable without an underline. */
+html.sb .go-chip { display: inline-flex; align-items: center; gap: .55em; min-height: 40px; padding: .25rem .3rem .25rem .95rem; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px #DCD8E8; color: #203052 !important; font: 700 .95rem/1.2 'Source Sans 3', sans-serif; text-decoration: none !important; white-space: nowrap; transition: box-shadow .2s, background .2s; }
+html.sb .go-chip::before { content: none !important; }
+html.sb .go-chip::after { content: '→' !important; display: inline-grid; place-items: center; width: 28px; height: 28px; margin: 0; border-radius: 50%; background: #FFC861; color: #203052; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box; transition: translate .25s ease; }
+html.sb .go-chip:hover { box-shadow: inset 0 0 0 1.5px #4B4A8A; background: #FFFDF7; }
+html.sb .go-chip:hover::after { translate: 3px 0; }
+html.sb .go-chip:focus-visible { outline: 3px solid #B07A16; outline-offset: 3px; }
+html.easy .go-chip::after { transition: none; }
+html.sb .in-link, html.sb main .in-link, html.sb .bp-alt .bp-linkbtn { color: #203052 !important; font-weight: 700; text-decoration: none !important; padding: .02em .35em; border-radius: 6px; background: #ECE9F6; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .2s; }
+html.sb .in-link::after, html.sb .in-link::before { content: none !important; }
+html.sb .in-link:hover, html.sb .bp-alt .bp-linkbtn:hover { background: #FFE3A6; }
+html.sb .in-link:focus-visible { outline: 3px solid #B07A16; outline-offset: 2px; }
+/* price notes: the facts on one side, the next step on the other (stacked on phones) */
+html.sb .wk-price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+html.sb .wk-price > span { flex: 1 1 16rem; }
+html.sb .wk-price a.go-chip { margin-left: 0; }
+html.sb .wk-chore-note { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: .6rem; }
+html.sb .sv-eg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+html.sb .sv-eg > span { font-size: .92rem; color: #4A5570; }
+html.sb .ev-more { margin-top: 16px; font-size: .95rem; }
+html.sb .ev-more p { margin: 0 0 6px; font-weight: 700; color: #4A5570; }
+html.sb .ev-more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }

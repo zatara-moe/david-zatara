@@ -49,7 +49,7 @@ const price = OFFER_CARD.automate.amount;
               <div><dt>Works with</dt><dd>{a.connect}</dd></div>
             </dl>
             <p class="au-time">Typical build: {a.time}</p>
-            {a.done && <p class="sv-eg">Built for a real client: <a href={a.done}>Back-office automation</a></p>}
+            {a.done && <p class="sv-eg"><span>Built for a real client</span><a class="go-chip" href={a.done}>Back-office automation</a></p>}
           </li>
         ))}
       </ul>
