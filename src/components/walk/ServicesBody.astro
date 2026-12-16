@@ -33,12 +33,12 @@ const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and a
               <p class="sv-amt"><b>{c.amount}</b>{c.note && <span>{c.note}</span>}</p>
               <p class="sv-fitline">{o.msg}</p>
               <ul class="sv-gets" role="list">{c.gets.map((x) => <li>{x}</li>)}</ul>
-              {pr && <p class="sv-eg">Example: <a href={`/work/${pr.slug}/`}>{pr.name}</a></p>}
-              {o.id === 'automate' && <p class="sv-eg">See <a href="/automation/">every process I automate</a></p>}
+              {pr && <p class="sv-eg"><span>Example</span><a class="go-chip" href={`/work/${pr.slug}/`}>{pr.name}</a></p>}
+              {o.id === 'automate' && <p class="sv-eg"><a class="go-chip" href="/automation/">Every process I automate</a></p>}
               <p class="sv-act">{o.id === 'fix'
                 ? <a class="w-pill" href="/tools/">Run the free site check</a>
                 : <a class="w-pill" href={`${START_PAGE}?offer=${o.id}`}>Plan this project<span class="w-visually-hidden">: {c.name}</span></a>}</p>
-              {o.id === 'fix' && <p class="sv-eg sv-or">Or <a href={`${START_PAGE}?offer=fix`}>tell me what's broken</a></p>}
+              {o.id === 'fix' && <p class="sv-eg sv-or"><span>Or</span><a class="go-chip" href={`${START_PAGE}?offer=fix`}>Tell me what's broken</a></p>}
             </li>
           ); })}
         </ul>
@@ -47,7 +47,7 @@ const groups: [string, string][] = [['sites', 'Websites'], ['build', 'Apps and a
 
     <aside class="sv-tight" aria-labelledby="tight-h">
       <h2 id="tight-h">On a tight budget?</h2>
-      <p>Tell me the one thing visitors need to do first, like give, volunteer or book a call. I'll suggest a smaller first phase, or say so if a repair or a do-it-yourself page makes more sense. Churches and community groups can ask <a href="https://sherwooddigital.org/">Sherwood Digital</a>, which builds sites for free.</p>
+      <p>Tell me the one thing visitors need to do first, like give, volunteer or book a call. I'll suggest a smaller first phase, or say so if a repair or a do-it-yourself page makes more sense. Churches and community groups can ask <a class="in-link" href="https://sherwooddigital.org/">Sherwood Digital</a>, which builds sites for free.</p>
     </aside>
 
     <section class="sv-steps" id="steps" aria-labelledby="steps-h">

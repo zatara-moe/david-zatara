@@ -103,7 +103,7 @@ const when: [string, string][] = [['asap', 'As soon as possible'], ['soon', 'In 
         <p><b>Working with a tight budget?</b> Tell me the one thing visitors need to be able to do when you launch. I'll look at what can fit now and what could wait.</p>
         <label class="bp-qh" for="bpFirst">The one thing visitors need to do at launch <small>(optional)</small></label>
         <input id="bpFirst" name="first" type="text" maxlength="200" placeholder="For example: find our hours and sign up to volunteer" />
-        <p class="bp-hint" data-hassite hidden>You already have a site, so the <a href="/tools/">free site check</a> and a focused repair may be the quickest start.</p>
+        <p class="bp-hint" data-hassite hidden>You already have a site, so the <a class="in-link" href="/tools/">free site check</a> and a focused repair may be the quickest start.</p>
       </div>
       <div class="bp-q" role="radiogroup" aria-labelledby="bp-when-h">
         <p class="bp-qh" id="bp-when-h">When would you like it? <small>(optional)</small></p>
@@ -141,8 +141,8 @@ const when: [string, string][] = [['asap', 'As soon as possible'], ['soon', 'In 
       <p class="bp-upwork" data-upwork hidden><b>Since you found me on Upwork, message me there.</b> Upwork keeps your contract and payments protected. <button type="button" class="w-pill" data-copy>Copy the brief</button> <a class="wk-out" href={UPWORK} target="_blank" rel="noopener">My Upwork profile<span class="w-visually-hidden"> (opens in a new tab)</span></a></p>
       <p class="bp-nav"><button type="button" class="w-pill" data-back>Back</button> <button type="submit" class="wk-btn" data-send>Send my project brief</button></p>
       <p class="bp-status" data-status role="status" aria-live="polite" hidden></p>
-      <p class="bp-alt" data-alt hidden>Your answers are still here. You can try again, <button type="button" class="bp-linkbtn" data-copy>copy the brief</button>, or <a data-mail href={`mailto:${SITE.email}`}>email it to me</a>.</p>
-      <p class="bp-small">Your brief goes only to me, by email, and isn't stored on this site. It doesn't accept a quote or start a payment. Prices are on the <a href={PRICES_PAGE}>services page</a>.</p>
+      <p class="bp-alt" data-alt hidden>Your answers are still here. You can try again, <button type="button" class="bp-linkbtn" data-copy>copy the brief</button>, or <a class="in-link" data-mail href={`mailto:${SITE.email}`}>email it to me</a>.</p>
+      <p class="bp-small">Your brief goes only to me, by email, and isn't stored on this site. It doesn't accept a quote or start a payment. Prices are on the <a class="in-link" href={PRICES_PAGE}>services page</a>.</p>
     </fieldset>
   </form>
 

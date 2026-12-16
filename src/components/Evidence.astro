@@ -30,7 +30,7 @@ const cols = e.stats.length;
       </figure>
     )}
   </div>
-  {e.more && <p class="ev-more">Also: {e.more.map((m, i) => <>{i > 0 && ' · '}<a href={m.url} target="_blank" rel="noopener">{m.source}</a></>)}</p>}
+  {e.more && <div class="ev-more"><p>More sources</p><ul role="list">{e.more.map((m) => <li><a class="in-link" href={m.url} target="_blank" rel="noopener">{m.source}</a></li>)}</ul></div>}
   {insight && <div class="bubble insight"><Icon name="bulb" /><span><b>The insight</b>{insight}</span></div>}
 </section>
 <section class="cs-sec ev" aria-labelledby="h-fix">
