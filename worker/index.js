@@ -38,7 +38,8 @@ export const OUTCOMES = { inquiries: 'Get more inquiries', bookings: 'Take booki
 export const FEATURES = { content: 'Content and copy support', booking: 'Online booking', donate: 'Donations or volunteer signup', news: 'News, events or resources', directory: 'Searchable directory', migrate: 'Move an existing site', intake: 'Intake and follow-up automation', support: 'Ongoing support' };
 export const READY = { yes: 'Ready', some: 'Partly', no: 'Not yet' };
 export const DEADLINES = { fixed: 'Tied to a launch, fundraiser or event', flex: 'Flexible' };
-export const KINDS = { nonprofit: 'Nonprofit', community: 'Community project or church', prerevenue: 'Pre-revenue business', business: 'Business' };
+export const KINDS = { nonprofit: 'Nonprofit', community: 'Community project or church', prerevenue: 'Just starting out', business: 'Business' };
+export const WHEN = { asap: 'As soon as possible', soon: 'In 1 to 3 months', later: 'Later this year', nodate: 'No date yet' };
 const MIN_MS = 4000;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -56,7 +57,7 @@ export function validate(b) {
   };
   if (b.v === 2) {
     brief.v = 2; brief.offer = clean(b.offer, 20); brief.outcome = clean(b.outcome, 20); brief.first = clean(b.first, 200);
-    brief.date = clean(b.date, 10); brief.deadline = clean(b.deadline, 10); brief.kind = clean(b.kind, 20);
+    brief.date = clean(b.date, 10); brief.deadline = clean(b.deadline, 10); brief.kind = clean(b.kind, 20); brief.when = clean(b.when, 10); brief.laterNote = clean(b.laterNote, 240);
     if (!OFFERS[brief.offer]) return { error: 'Please pick where you\'d like to start.' };
     brief.type = { fix: 'speed', launch: 'sites', custom: 'sites', complex: 'sites', automate: 'ai', app: 'apps', help: 'unsure' }[brief.offer];
     if (!OUTCOMES[brief.outcome]) return { error: 'Please pick what it should help you do most.' };
@@ -68,6 +69,7 @@ export function validate(b) {
     if (brief.date && !/^\d{4}-\d{2}-\d{2}$/.test(brief.date)) return { error: 'Please check the target date.' };
     if (brief.deadline && !DEADLINES[brief.deadline]) return { error: 'Please check the deadline answer.' };
     if (brief.kind && !KINDS[brief.kind]) return { error: 'Please check the organization type.' };
+    if (brief.when && !WHEN[brief.when]) return { error: 'Please check the timing answer.' };
     if (/https?:\/\/|www\./i.test(brief.first)) return { error: 'Please keep it to one link, in the link box.' };
   }
   if (!TYPES[brief.type]) return { error: 'Please pick what you need.' };
@@ -90,11 +92,12 @@ export function validate(b) {
 // The draft keeps what the client asked for apart from what David quotes: every price, scope and date is left for him.
 export function messageV2(b) {
   const o = OFFERS[b.offer], list = (ids) => ids.map((k) => FEATURES[k]).join(', ');
+  const later = [list(b.later || []), b.laterNote].filter(Boolean).join('. ');
   const ready = Object.entries(b.ready).map(([k, v]) => `${{ copy: 'Words', brand: 'Logo and colors', photos: 'Photos' }[k]}: ${READY[v]}`).join(' · ');
   const req = [
     ['Starting point', `${o[0]} (${o[1]})`], ['Main goal', OUTCOMES[b.outcome]], ['What it is', b.what],
-    ['Needed at launch', list(b.now)], ['Ideas for later', list(b.later)], ['Current site', b.link], ['Ready already', ready],
-    ['Budget', BUDGETS[b.budget]], ['First thing visitors need', b.first], ['Target date', b.date], ['Deadline', DEADLINES[b.deadline]], ['Organization', KINDS[b.kind]],
+    ['Needed at launch', list(b.now)], ['Ideas for later', later], ['Current site', b.link], ['Ready already', ready],
+    ['Budget', BUDGETS[b.budget]], ['First thing visitors need', b.first], ['Timing', WHEN[b.when]], ['Target date', b.date], ['Deadline', DEADLINES[b.deadline]], ['Organization', KINDS[b.kind]],
     ['From', `${b.name} <${b.email}>`], ['Organization name', b.org], ['Found David through', SOURCES[b.source]],
   ].filter(([, v]) => v);
   const tight = b.budget === 'u25' || (b.budget === '25to5' && ['custom', 'complex', 'app'].includes(b.offer));
@@ -109,9 +112,9 @@ export function messageV2(b) {
     '3. Fixed price and milestones',
     `   Price: [David]   (published starting price: ${o[1]}; client budget: ${BUDGETS[b.budget]})`, `   Milestones: [David] (default: ${o[2]})`, '   Separate costs (hosting, software, support): [David]', '',
     '4. Timeline, launch and handoff',
-    `   Target date: ${b.date || 'not given'}${b.deadline ? ` (${DEADLINES[b.deadline]})` : ''}`, '   Needed before work starts: [David]', '   Progress reviews: [David]', '   Handoff: accounts, recorded walkthrough, 30 days of fixes for the agreed work.', '',
+    `   Timing: ${WHEN[b.when] || 'not given'}${b.date ? `, target date ${b.date}` : ''}${b.deadline ? ` (${DEADLINES[b.deadline]})` : ''}`, '   Needed before work starts: [David]', '   Progress reviews: [David]', '   Handoff: accounts, recorded walkthrough, 30 days of fixes for the agreed work.', '',
     '5. Optional later work',
-    `   Client ideas for later: ${list(b.later) || 'none'}`, '   Separate price once scoped: [David]',
+    `   Client ideas for later: ${later || 'none'}`, '   Separate price once scoped: [David]',
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
   const subject = `Project brief: ${o[0]} · ${BUDGETS[b.budget]} · ${b.org || b.name}`;
   const text = 'CLIENT REQUEST\n' + req.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\n' + draft + '\n\nReply to this email to answer them directly. Sending a brief accepts no quote and triggers no payment.';
