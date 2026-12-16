@@ -239,3 +239,44 @@ html.sb .wk-trust cite { font-style: normal; font-size: .88rem; }
 }
 html.easy .wk-env { display: none; }
 @media (prefers-reduced-motion: reduce) { .wk-env { display: none; } }
+
+/* Follow Rae: seven painted objects under the hero, Rae on the path behind them */
+.wk-lantern.is-parked { opacity: 0 !important; visibility: hidden; }
+.wk-follow { position: relative; z-index: 1; margin: 36px auto 0; padding: 8px 0 18px; background: #fff; }
+.wk-follow-h { margin: 0 0 6px; text-align: center; font: italic 500 1.35rem/1.2 'Fraunces', Georgia, serif; color: #4B4A8A; }
+.wk-follow-row { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: end; }
+.wk-follow-path { position: absolute; left: 20px; right: 0; bottom: 40px; height: 16px; border-radius: 999px; background: linear-gradient(90deg, rgba(234,217,191,0), #EAD9BF 6%, #EAD9BF 94%, rgba(234,217,191,0)); filter: blur(1.5px); }
+.wk-follow-rae { position: absolute; left: 0; bottom: 44px; width: 104px; height: 100px; transition: transform .7s cubic-bezier(.4,.1,.3,1); pointer-events: none; z-index: 2; }
+.wk-follow-rae img { position: absolute; left: 0; bottom: 0; width: 104px; height: auto; }
+.wk-follow-rae .fr-a, .wk-follow-rae .fr-b { width: 100px; opacity: 0; }
+.wk-follow-rae.is-walking .fr-sit { opacity: 0; }
+.wk-follow-rae.is-walking .fr-a { animation: fr-step .32s steps(1) infinite; }
+.wk-follow-rae.is-walking .fr-b { animation: fr-step .32s steps(1) .16s infinite; }
+.wk-follow-rae.is-left .fr-a, .wk-follow-rae.is-left .fr-b { transform: scaleX(-1); }
+@keyframes fr-step { 0% { opacity: 1; } 50% { opacity: 0; } }
+.wk-follow ol { grid-column: 2; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.wk-follow li a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 8px; border-radius: 14px; color: #203052; text-decoration: none !important; font: 700 1rem/1.25 'Source Sans 3', sans-serif; text-align: center; }
+.wk-follow li a::after { content: none !important; }
+.wk-follow li img { width: 100%; max-width: 120px; height: auto; aspect-ratio: 1; transition: filter .35s ease; }
+.wk-follow li a span { position: relative; z-index: 1; }
+.wk-follow li a:hover img, .wk-follow li a:focus-visible img { filter: drop-shadow(0 0 14px rgba(255,200,97,.85)); }
+.wk-follow li a:hover span, .wk-follow li a:focus-visible span { color: #4B4A8A; }
+.wk-follow li a:focus-visible { outline: 3px solid #B07A16; outline-offset: 2px; }
+@media (max-width: 899.98px) {
+  .wk-follow { margin-top: 28px; }
+  .wk-follow-row { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 4px; }
+  .wk-follow-path { display: none; }
+  .wk-follow-rae { position: static; width: auto; height: auto; padding-top: 6px; }
+  .wk-follow-rae img { position: static; width: 100%; max-width: 120px; display: block; margin: 0 auto; }
+  .wk-follow-rae .fr-a, .wk-follow-rae .fr-b { display: none; }
+  .wk-follow ol { display: contents; }
+  .wk-follow li a { font-size: .95rem; }
+}
+html.sb .wk .wk-follow-h { font: italic 500 1.5rem/1.2 'Fraunces', Georgia, serif !important; color: #4B4A8A; letter-spacing: 0; }
+html.sb .wk .wk-follow li a, html.sb .wk .wk-follow li a:hover { background: none !important; box-shadow: none !important; }
+html.sb .wk .wk-follow li a span { color: #203052; }
+html.sb .wk .wk-follow li a:hover span, html.sb .wk .wk-follow li a:focus-visible span { color: #4B4A8A; }
+.wk-follow-rae.is-walking, .wk-follow-rae.was-walked { bottom: 26px; }
+.wk-follow-rae.was-walked:not(.is-walking) .fr-sit { opacity: 0; }
+.wk-follow-rae.was-walked:not(.is-walking) .fr-a { opacity: 1; }
+html.sb .wk-chap.is-quiet, html.sb .wk-chap.is-quiet * { visibility: hidden !important; transition: none !important; }
