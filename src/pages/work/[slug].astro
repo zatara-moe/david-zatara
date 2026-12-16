@@ -47,9 +47,9 @@ const page = { '@context': 'https://schema.org', '@type': 'Article', '@id': `${u
   ...(p.domain ? { about: { '@id': `https://${p.domain}/#site` } } : {}), dateModified: built, ...(shot ? { image: `${SITE.url}${shot}` } : {}) };
 const first = (t?: string) => { if (!t) return ''; const m = t.match(/^.*?[.!?](\s|$)/); return (m ? m[0] : t).trim(); };
 const short = st ? { problem: first(st.problem ?? p.challenge), built: BRAND[p.slug]?.hard ?? first(st.promise), result: first(ev?.walkaway ?? st.result ?? p.result) } : null;
-const faq = seo ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
+const faq = seo?.faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
 ---
-<Base title={title} description={description} schema={[page, ...(work ? [work] : []), crumbs, ...(faq ? [faq] : [])]} image={shot}>
+<Base title={title} description={description} schema={[page, ...(work ? [work] : []), crumbs, ...(faq ? [faq] : [])]} image={`/og/${p.slug}.png`} imageAlt={`${p.name} case study by David Zatara`} ogType="article">
   <div class="wrap">
     <Crumbs items={[{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }, { name: p.name, href: `/work/${p.slug}/` }]} />
     <section class="phero">

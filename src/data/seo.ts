@@ -1,9 +1,24 @@
 /* Search and AI-answer text for each case study. Titles stay under 60 characters with " · David Zatara" added; descriptions under 155. */
 
 export const CASE_SEO: Record<string, { title: string; description: string; faq: { q: string; a: string }[] }> = {
+  churpie: {
+    title: 'churpie: a group video card app that edits itself',
+    description: 'Case study: a group video card web app. Guests record 15 seconds on any phone with no sign-in, and churpie stitches every clip into one reel.',
+    faq: [],
+  },
+  neighbortable: {
+    title: 'NeighborTable: a giving board that never holds the money',
+    description: 'Case study: a giving board where neighbors and local charities post needs, and gifts go straight to their PayPal or Ko-fi. The app never holds the money.',
+    faq: [],
+  },
+  integrator: {
+    title: 'Back-office automation: payroll and reports, connected',
+    description: 'Case study: 18 months connecting tools and automating payroll, reports and team check-ins for a growing medical e-commerce company.',
+    faq: [],
+  },
   'mama-lamas-kitchen': {
     title: "Mama Lama's Kitchen: a custom fudge ordering site",
-    description: "How David Zatara designed and built Mama Lama's Kitchen, a custom-order page for homemade fudge with a pan designer, cart, gift boxes and food labels before payment.",
+    description: "How I designed and built Mama Lama's Kitchen, a custom-order page for homemade fudge with a pan designer, cart, gift boxes and food labels.",
     faq: [
       { q: "What is Mama Lama's Kitchen?", a: "Mama Lama's Kitchen is a custom-order page for homemade fudge made in a Flagstaff, Arizona home kitchen. Customers design a pan or pick a favorite from the menu, pay to reserve it and pick it up fresh." },
       { q: "Who built Mama Lama's Kitchen?", a: "David Zatara designed and built it: the brand, the pan designer, the menu with an allergen filter, the cart, gift options, shareable recipe cards and the food-safety details." },
