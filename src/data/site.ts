@@ -255,7 +255,7 @@ export const FEATURED = ["churpie", "neighbortable", "integrator", "neighbor-rad
 export const ROLE_ALL = ['Strategy', 'UX', 'UI', 'Build', 'Launch'];
 export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[]; role?: string[]; hard: string; private?: boolean }> = {
   "integrator": { c: "#0F6E56", t: "#ffffff", tag: "Back-office automation", did: ["Slack check-ins", "Payroll", "Reports", "SOPs"], role: ["Process design", "Tool selection", "Automation", "Documentation"], hard: "Payroll, profit and loss reports and team check-ins that ran by hand, connected so they run on schedule.", private: true },
-  "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"], hard: "Turns everyone's phone clips into one edited reel, with no editing by the host." },
+  "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"], hard: "Turns everyone's phone clips into one group video card that plays as an edited reel, with no editing by the host." },
   "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"], hard: "Tracks every gift through PayPal and Ko-fi, without the site ever holding the money." },
   "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"], hard: "Editors change any page through a simple form, with checks so a slip can't break the site." },
   "hope-for-americans": { c: "#1D3A5F", t: "#ffffff", tag: "Help finder", did: ["A network of free sites", "One first step", "No trackers"], hard: "One front door to ten free websites that starts from the visitor's situation, not a list of names." },
@@ -1340,7 +1340,7 @@ export const STORY: Record<string, Story> = {
  },
  "churpie": {
   video: { src: "/media/churpie-reel.mp4", poster: "/media/churpie-reel-poster.jpg", title: "A finished reel", text: "This is what the recipient gets: every clip framed, leveled and labeled with a name, stitched into one reel. The host didn't edit a thing. (Demo clips, shown without sound.)" },
-  hook: "One link. Everyone records. The reel edits itself.",
+  hook: "One link. Everyone records. The group video card edits itself.",
   promise: "churpie is a group video card: friends open one link on any phone, record 15 seconds, and get back one finished reel to send.",
   momentsTitle: "Made for these moments",
   moments: [
@@ -1350,8 +1350,8 @@ export const STORY: Record<string, Story> = {
    ["home", "Someone moved away", "Friends from every city in one video."]
   ],
   problem: "Group video gifts sound simple, but someone ends up chasing people for clips, collecting files in five formats and editing them late at night.",
-  insight: "Guests will give 15 seconds if there is nothing to sign up for or download. The editing should happen without the host.",
-  decisions: [["Guests record 15 seconds, not two minutes.", "A short clip feels easy to say yes to, so more people actually record.", "Longer messages don't fit, so guests who want to say more can add a written note."], ["No sign-in for guests.", "Every sign-up screen loses guests. One link that opens straight to the camera keeps the reel full.", "Guests don't get accounts or reminders, so the host shares the link again if needed."], ["The reel edits itself.", "The host should never open a video editor. Framing, sound levels, names and titles are done automatically.", "Less creative control, so the host can still preview every clip and hide any of them before sending."], ["A gentler design for get-well and memorial cards.", "A birthday look feels wrong when someone is sick or grieving, so the colors, music and words soften.", "One more design to keep up, which is worth it for the moments that matter most."]],
+  insight: "I bet that guests would give 15 seconds if there was nothing to sign up for or download, and that the host should never have to do the editing.",
+  decisions: [["Guests record 15 seconds, not two minutes.", "A short clip feels easy to say yes to, even for someone who doesn't like being on camera.", "Longer messages don't fit, so guests who want to say more can add a written note."], ["No sign-in for guests.", "I wanted guests to be able to record as soon as they opened the link, so nobody has to make a password to say happy birthday.", "Guests don't get accounts or reminders, so the host shares the link again if needed."], ["The video card edits itself.", "The host should never open a video editor. Framing, sound levels, names and titles are done automatically.", "Less creative control, so the host can still preview every clip and hide any of them before sending."], ["A gentler design for get-well and memorial cards.", "A birthday look feels wrong when someone is sick or grieving, so the colors, music and words soften.", "One more design to keep up, which is worth it for the moments that matter most."]],
   built: [
    "The host answers two questions and gets one link to share. Guests open it on any phone, record or upload, or just write, with no sign-in.",
    "The host previews every clip, hides anything, and taps send.",

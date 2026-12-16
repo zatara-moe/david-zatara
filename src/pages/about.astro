@@ -21,7 +21,8 @@ const tabs = [['timeline', 'Timeline'], ['method', 'How I work'], ['press', 'Pre
       <img class="about-photo" src="/david-zatara.jpg" alt="David Zatara" width="160" height="200" />
       <div><p class="kick">About</p>
       <h1>From drill sites to web apps</h1>
-      <p class="lede">Fifteen years across engineering, an agency of my own, operations and data, and now product design and development. Drag through the years to see who I worked with and the tools I used.</p></div>
+      <p class="lede">I started as an engineer on drill sites. Then, for eleven years, I ran a marketing agency that built websites for physicians across Southern California, more than 100 clients in all. I did the branding, ads and data reports myself first, and reading those reports taught me to ask two questions of every page: what does a visitor need to understand, and what do they need to be able to do next? I still start every project there.</p>
+      <p class="about-more">Drag through the years to see who I worked with and the tools I used.</p></div>
     </section>
 
     <div class="ab-tabs" role="tablist" aria-label="About David">{tabs.map(([id, t], n) => <a role="tab" href={`#${id}`} id={`tab-${id}`} aria-controls={id} aria-selected={n === 0 ? 'true' : 'false'}>{t}</a>)}</div>

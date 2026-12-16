@@ -204,3 +204,38 @@ html.sb .wk .vp-go::after { content: '\00a0→'; }
 html.sb .contact .btn, html.sb .contact .mail .btn, html.sb .banner .btn, html.sb .slide .btn { background: #FFC861 !important; color: #203052 !important; }
 html.sb .contact .btn:hover, html.sb .banner .btn:hover, html.sb .slide .btn:hover { background: #FFD98A !important; }
 html.sb .pin { background: #FFC861; color: #203052; }
+
+/* Hero: one main button, two plain links, then one real example */
+html.sb .wk-hero-go { gap: .8rem 1.4rem; }
+html.sb .wk-hero-go .wk-link { font-weight: 700; color: #4B4A8A; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+html.sb .wk-hero-go .wk-link:hover { color: #203052; }
+html.sb .wk-hero h1 { font-size: clamp(2rem, 3.3vw, 2.9rem); }
+html.sb .about-more { margin: 10px 0 0; color: #4A5570; font-size: 1rem; }
+
+/* Hero trust row: a face, the rating, the track record, one client's words */
+html.sb .wk-trust { display: flex; gap: 14px; align-items: center; margin: 22px 0 0; max-width: 34rem; }
+html.sb .wk-trust img { flex: 0 0 auto; width: 56px; height: 70px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #DCD8E8; }
+html.sb .wk-trust p { display: flex; flex-direction: column; gap: 2px; margin: 0; font: 400 .95rem/1.4 'Source Sans 3', sans-serif; color: #4A5570; }
+html.sb main .wk-trust a { font-weight: 700; color: #203052; text-decoration: none !important; }
+html.sb main .wk-trust a::after { content: none !important; }
+html.sb .wk-stars { color: #B07A16; letter-spacing: 1px; margin-right: 4px; }
+html.sb .wk-trust q { font-style: italic; color: #3A4560; }
+html.sb .wk-trust cite { font-style: normal; font-size: .88rem; }
+
+
+/* Featured stop: churpie at the little post office. Three envelopes fly into Rae's card when the stop lights. */
+.wk-feat .wk-art { position: relative; }
+.wk-env { position: absolute; width: 7%; height: auto; left: var(--x0); top: var(--y0); opacity: 0; pointer-events: none; z-index: 2; }
+.wk-env-0 { --x0: 8%; --y0: 20%; --r: -14deg; }
+.wk-env-1 { --x0: 86%; --y0: 30%; --r: 12deg; }
+.wk-env-2 { --x0: 70%; --y0: 78%; --r: -8deg; }
+.wk-feat.is-lit .wk-env { animation: wk-env-fly 2.4s cubic-bezier(.35,.1,.3,1) forwards; }
+.wk-feat.is-lit .wk-env-1 { animation-delay: .5s; } .wk-feat.is-lit .wk-env-2 { animation-delay: 1s; }
+@keyframes wk-env-fly {
+  0% { opacity: 0; transform: rotate(var(--r)) scale(1); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; left: 44%; top: 50%; transform: rotate(0deg) scale(.55); }
+}
+html.easy .wk-env { display: none; }
+@media (prefers-reduced-motion: reduce) { .wk-env { display: none; } }
