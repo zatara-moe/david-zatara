@@ -81,7 +81,7 @@ const faq = seo?.faq.length ? { '@context': 'https://schema.org', '@type': 'FAQP
     )}
     {st?.dial && <Dial stations={st.dial} />}
     {st?.moments.length ? (
-      <section class={`cs-sec${st.art?.moments ? ' cs-art-sec' : ''}`}>{st.art?.moments && <img class="cs-art" src={`/world/art/WALK/v3/${st.art.moments}.webp`} alt="" width="900" height="704" loading="lazy" />}<h2>{st.momentsTitle}</h2><Moments items={st.moments} size="lg" /></section>
+      <section class={`cs-sec${st.art?.moments ? ' cs-art-sec' : ''}`}>{st.art?.moments && <img class="cs-art" src={`/world/art/WALK/v3/${st.art.moments}.webp`} alt="" width={st.art.size?.[0] ?? 900} height={st.art.size?.[1] ?? 704} loading="lazy" />}<h2>{st.momentsTitle}</h2><Moments items={st.moments} size="lg" /></section>
     ) : p.featured && p.stats ? (
       <div class="stats four" style="margin-top:20px">{p.stats.map((x) => <div class="card stat"><b>{x[0]}</b><span>{x[1]}</span></div>)}</div>
     ) : null}

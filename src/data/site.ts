@@ -1288,13 +1288,14 @@ export type Story = {
   decisions?: [choice: string, why: string, tradeoff: string][]; // design decisions shown on the case study
   reviews?: { quote: string; who: string }[]; // client reviews shown on the case study, word for word
   video?: { src: string; poster: string; title: string; text: string }; // a short muted loop of the product working
-  art?: { moments?: string; built?: string }; // painted objects (WALK/v3 sprite ids) shown beside these sections
+  art?: { moments?: string; built?: string; size?: [number, number] }; // painted objects (WALK/v3 sprite ids) shown beside these sections
   dial?: [string, string][];
   answer?: { q: string; steps: [string, string, string][]; checked: string };
   proof?: { title: string; rows: [string, number][]; note: string; source: string; url: string };
 };
 export const STORY: Record<string, Story> = {
  "integrator": {
+  art: { moments: "p-clock", size: [640, 395] },
   hook: "Run the back office on schedules, not memory.",
   promise: "For 18 months I was the Integrator for a growing medical e-commerce company. Budgeting, payroll, accounting and team communication were all done by hand, so I connected the tools, automated the routine work and wrote down how each team gets things done.",
   momentsTitle: "What runs on its own now",
@@ -1307,6 +1308,7 @@ export const STORY: Record<string, Story> = {
   result: "Routine back-office work runs on a schedule instead of by hand, and each team has written steps to follow.",
  },
  "mama-lamas-kitchen": {
+  art: { moments: "p-fudge", size: [640, 555] },
   hook: "Your fudge, made your way.",
   promise: "Mama Lama's Kitchen lets neighbors design a pan of homemade fudge or order a favorite, pay to reserve it, and pick it up fresh in Flagstaff.",
   momentsTitle: "Made for these moments",
@@ -1319,6 +1321,7 @@ export const STORY: Record<string, Story> = {
   result: "Neighbors design exactly the pan they want, check the label, reserve it in one go and know when to pick it up, without a string of texts.",
  },
  "amallana": {
+  art: { moments: "p-pitcher", size: [606, 640] },
   hook: "One home for the healer, the author and the dreamer.",
   promise: "amallana.com tells Amal Lana's story and gives everyone who finds her a clear next step: book a session, read the book, share a photo or invite her.",
   momentsTitle: "Made for the people who find her",
@@ -1340,6 +1343,7 @@ export const STORY: Record<string, Story> = {
   result: "Amal Lana has one home on the web that looks and sounds like her."
  },
  "churpie": {
+  art: { moments: "p-churpie", size: [640, 616] },
   video: { src: "/media/churpie-reel.mp4", poster: "/media/churpie-reel-poster.jpg", title: "A finished reel", text: "This is what the recipient gets: every clip framed, leveled and labeled with a name, stitched into one reel. The host didn't edit a thing. (Demo clips, shown without sound.)" },
   hook: "One link. Everyone records. The group video card edits itself.",
   promise: "churpie is a group video card: friends open one link on any phone, record 15 seconds, and get back one finished reel to send.",
@@ -1363,6 +1367,7 @@ export const STORY: Record<string, Story> = {
   result: "The host sends one heartfelt reel from everyone who loves them, without editing a single clip."
  },
  "neighbortable": {
+  art: { moments: "p-table", size: [640, 626] },
   hook: "Real needs. No pleas. Gifts go straight to the neighbor.",
   promise: "NeighborTable is a board where neighbors and local charities post specific needs, and givers send money directly to them. The board never holds the money.",
   momentsTitle: "Made for these needs",
@@ -1385,6 +1390,7 @@ export const STORY: Record<string, Story> = {
   result: "Givers know their whole gift reaches the neighbor, and everyone can see the moment a need is covered."
  },
  "neighbor-radio": {
+  art: { moments: "p-radio", size: [640, 425] },
   hood: ["Every answer, holiday, word and timeline lives in a plain text file. Each build checks every file against one schema, a single set of rules for what a page must contain.", "Editors can change any word through a simple form that saves to GitHub. The same schema check runs before anything saves, so a slip in the form can't break the site.", "Audio of any length uploads straight from the browser to Vercel Blob. Recordings play only when a listener presses play, and every voice belongs to a real person.", "The library holds 150 answered questions, 27 holidays, 70 words and 106 audio clips across 10 communities."],
   hook: "Know what to say to the people next door.",
   promise: "Neighbor Radio gives plain answers about the faiths, cultures and holidays of the people next door, so you know what to say, what to bring and how to show up.",
@@ -1423,6 +1429,7 @@ export const STORY: Record<string, Story> = {
   }
  },
  "moex": {
+  art: { moments: "p-moex", size: [640, 516] },
   note: "Your child may think more deeply than most, ask one more question than most, and notice the thing everyone else scrolled past. In the wrong room, those traits get called problems. In the right room, they become the very things people admire. Change the room, and the same mind shines.",
   hood: ["It runs on plain HTML, CSS and a little JavaScript. That keeps it fast, simple to maintain and hard to break.", "Visitors never sign up, and everything they do stays on their own device. Sources and corrections are published on the site.", "A full Spanish edition (101 of the 202 pages) stays in step with the English one. The home page is 13 KB of HTML.", "Five key pages were audited against WCAG 2.2 AA. The audit found 105 text elements below the contrast minimum and gave each one a passing color that keeps the brand."],
   hook: "Start here on the day you begin to wonder.",
@@ -1486,6 +1493,7 @@ export const STORY: Record<string, Story> = {
   result: "Anyone can walk with Jesus between Sundays, one short step at a time."
  },
  "free-constitution": {
+  art: { moments: "p-quill", size: [640, 615] },
   hood: ["A short Python script turns Markdown files into the site. The result is a plain folder of pages that can be hosted anywhere.", "Every jump link on the home page is checked against the real section headings. If someone renames a heading, the build stops and says so.", "Every article and amendment has plain-English text beside it, and the original stays in view.", "The site has 91 pages, and the home page is 25 KB of HTML."],
   hook: "Know your rights by reading them yourself.",
   promise: "Read every word of the Constitution, with a plain-English version beside it, and decide for yourself what it means.",
@@ -1560,6 +1568,7 @@ export const STORY: Record<string, Story> = {
   result: "Someone opens the Bible and reads, with nothing pulling at them."
  },
  "numbers-world": {
+  art: { moments: "p-abacus", size: [640, 627] },
   note: "Numerology goes back to ancient Greece. Most sites that teach it keep the method hidden so you keep coming back. This one hands you the whole system, step by step, so you can read any chart yourself.",
   hook: "Look up the number you keep seeing on the clock.",
   promise: "Numbers World is free numerology, done honestly. Type in a number you saw, and the site shows what the tradition says it reflects, with every step of the math. It explains the number and leaves the future to you.",
