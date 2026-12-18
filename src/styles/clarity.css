@@ -1,0 +1,140 @@
+/* ── Clarity layer (Dec 18, David: "the underlined text in all the different places isn't easy to understand,
+   even the dot we use to switch between nav items is confusing… professional but engaging").
+   Loaded last, so it settles every link and nav state into ONE small system a visitor learns once:
+
+   1 ACTION   = a pill with an arrow button at its end. Dark pill for the main action on a screen,
+                white pill for the others. If it has an arrow circle, you can tap it.
+   2 IN A CARD = the card is the button; its last line names where it goes ("Read the story →").
+   3 IN A SENTENCE = the one place a link is underlined: a plain, solid underline, like every website.
+   4 WHERE YOU ARE = a filled pill in the header and chapter bar (no glowing dots).
+
+   Calm mode keeps working: nothing here moves except a 3px arrow nudge, which html.easy switches off. */
+
+/* ── 1 Actions ──────────────────────────────────────────────────────────────────────────────────── */
+/* Main action: ink pill, white words, honey arrow button. Replaces the small lantern/flame dot. */
+html.sb .wk-btn, html.sb .btn:not(.line):not(.ghost) { gap: .6em; padding-right: .5rem !important; padding-left: 1.3rem !important; }
+html.sb .wk-btn::before, html.sb .btn:not(.line):not(.ghost)::before { content: none !important; }
+html.sb .wk-btn::after, html.sb .btn:not(.line):not(.ghost):not(.sm)::after {
+  content: '→' !important; position: static !important; display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; margin: 0 !important; opacity: 1 !important; border-radius: 50%;
+  background: #FFC861 !important; color: #203052; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box;
+  transition: translate .2s ease; }
+html.sb .wk-btn:hover::after, html.sb .wk-btn:focus-visible::after, html.sb .btn:not(.line):not(.ghost):hover::after { translate: 3px 0; }
+/* on the dark footer the main button is honey, so its arrow button turns ink */
+html.sb .sb-cta .wk-btn::after { background: #203052 !important; color: #FFC861; }
+/* buttons that are not links (Next, Send) keep their own words; the arrow still says "go on" */
+html.sb button.wk-btn[type="submit"]::after { content: '→' !important; }
+
+/* Other actions on their own line: the white pill with the same arrow button (the existing go-chip). */
+html.sb .wk-hero-go .wk-link, html.sb .wk .wk-actions .wk-link, html.sb .sb-cta-link, html.sb .rm-go, html.sb .wk .wk-close a {
+  display: inline-flex !important; align-items: center; gap: .55em; min-height: 44px; box-sizing: border-box;
+  padding: .25rem .35rem .25rem 1.05rem !important; border: 0 !important; border-image: none !important; border-radius: 999px !important;
+  background: #FFFFFF !important; box-shadow: inset 0 0 0 1.5px #CFCADF !important; filter: none !important;
+  color: #203052 !important; font: 700 1rem/1.2 'Source Sans 3', sans-serif !important; text-decoration: none !important; white-space: nowrap;
+  transition: box-shadow .2s, background .2s; }
+html.sb .wk-hero-go .wk-link::after, html.sb .wk .wk-actions .wk-link::after, html.sb .sb-cta-link::after, html.sb .rm-go::after, html.sb .wk .wk-close a::after {
+  content: '→' !important; display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; margin: 0 !important;
+  border-radius: 50%; background: #FFC861; color: #203052 !important; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box;
+  transition: translate .2s ease; }
+html.sb .wk-hero-go .wk-link::before, html.sb .wk .wk-actions .wk-link::before, html.sb .sb-cta-link::before, html.sb .rm-go::before, html.sb .wk .wk-close a::before { content: none !important; }
+html.sb .wk-hero-go .wk-link:hover, html.sb .wk .wk-actions .wk-link:hover, html.sb .sb-cta-link:hover, html.sb .rm-go:hover, html.sb .wk .wk-close a:hover,
+html.sb .wk-hero-go .wk-link:focus-visible, html.sb .wk .wk-actions .wk-link:focus-visible, html.sb .wk .wk-close a:focus-visible {
+  background: #FFFDF7 !important; box-shadow: inset 0 0 0 1.5px #4B4A8A !important; }
+html.sb .wk-hero-go .wk-link:hover::after, html.sb .wk .wk-actions .wk-link:hover::after, html.sb .sb-cta-link:hover::after, html.sb .rm-go:hover::after, html.sb .wk .wk-close a:hover::after,
+html.sb .go-chip:hover::after { translate: 3px 0; }
+html.sb .sb-cta-link { background: transparent !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45) !important; color: #FFFFFF !important; }
+html.sb .sb-cta-link:hover { background: rgba(255,255,255,.08) !important; box-shadow: inset 0 0 0 1.5px #FFFFFF !important; }
+/* the end-of-chapter link sits on its own line, left-aligned with the cards above it */
+html.sb .wk .wk-close { padding-left: 0; }
+/* hero: the three choices read as one main button and two smaller ones, on one row where they fit */
+html.sb .wk-hero-go { gap: .7rem .55rem !important; }
+@media (min-width: 900px) {
+  html.sb .wk-hero-go .wk-btn, html.sb .wk-hero-go .wk-link { font-size: .95rem !important; padding-left: 1rem !important; }
+  html.sb .wk-hero-go .wk-btn::after, html.sb .wk-hero-go .wk-link::after { width: 26px; height: 26px; }
+}
+/* one shared size for every white pill */
+html.sb .go-chip { min-height: 44px; font-size: 1rem; box-shadow: inset 0 0 0 1.5px #CFCADF; }
+html.sb .go-chip::after { width: 30px; height: 30px; }
+
+/* ── 2 Links inside cards: no underline and no highlighter; the card already shows it is one thing to tap ── */
+html.sb .wk a:where(:not([class])), html.sb main a:where(:not([class])), html.sb .wk-card-go a, html.sb .wk .vp-go {
+  background: none !important; }
+html.sb .wk-card-go a:not(.wk-out)::after { content: '\00a0→'; color: #B07A16; }
+html.sb .wk-card-go a:hover, html.sb .wk-card-go a:focus-visible { color: #203052; }
+
+/* ── 3 Links in a sentence: a plain solid underline, the one style everybody already knows ─────── */
+html.sb main p a:where(:not([class])), html.sb main li p a:where(:not([class])), html.sb main dd a:where(:not([class])),
+html.sb .in-link, html.sb main .in-link {
+  color: #3E3D80 !important; font-weight: 700; background: none !important; padding: 0 !important; border-radius: 0;
+  text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 3px; text-decoration-color: currentColor; }
+html.sb main p a:where(:not([class])):hover, html.sb .in-link:hover { color: #203052 !important; text-decoration-color: #B07A16; text-decoration-thickness: 2.5px !important; background: none !important; }
+
+/* The Upwork rating in the hero jumps to the reviews: underline the words, not the stars */
+html.sb main .wk-trust a { text-decoration: none !important; }
+html.sb main .wk-trust a:hover { text-decoration: none !important; }
+html.sb main .wk-trust a .wk-stars + * , html.sb main .wk-trust a { background: none !important; }
+html.sb main .wk-trust a, html.sb main .wk-trust a:hover { text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 3px; }
+html.sb main .wk-trust a:hover { text-decoration-color: #B07A16 !important; }
+
+/* ── 4 Where you are ────────────────────────────────────────────────────────────────────────────── */
+/* Header: the page you're on is a soft filled pill (was a tiny glowing dot under the word). */
+html.sb .w-nav ul a { border-radius: 999px; padding: .45rem .9rem; transition: background .2s, color .2s; }
+html.sb .w-nav ul a::after { content: none !important; }
+html.sb .w-nav ul a:hover, html.sb .w-nav ul a:focus-visible { background: #F3F1F8 !important; color: #203052; }
+html.sb .w-nav ul a[aria-current="page"] { background: #E9E6F4 !important; color: #203052 !important; font-weight: 700; box-shadow: none !important; }
+@media (max-width: 899.98px) {
+  html.sb .w-nav ul a { border-radius: 10px; }
+  html.sb .w-nav ul a[aria-current="page"]::before { content: 'You are here · '; font-weight: 600; color: #4B4A8A; }
+}
+/* Chapter bar (home): the chapter on screen is a filled ink pill, like a selected tab. */
+html.sb .wk-chap ol a[aria-current]::before { content: none !important; }
+html.sb .wk-chap ol a { color: #3A4560 !important; border: 0 !important; }
+html.sb .wk-chap ol a:hover { background: #F3F1F8 !important; color: #203052 !important; }
+html.sb .wk-chap ol a[aria-current] { background: #203052 !important; color: #FFFFFF !important; font-weight: 700; }
+html.sb .wk-chap ol a[aria-current]:hover { background: #2A3D66 !important; }
+/* Breadcrumbs: plain words; "Home" is a link because it is a different colour and underlines on hover. */
+html.sb .rm-crumbs a::before { content: none !important; }
+html.sb .rm-crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 5 Text size and calm mode live in the header, not on top of the page ──────────────────────── */
+/* The floating fox button covered links and form controls on phones. The header now has an "Aa" button
+   (SiteHeader.astro) that opens the same card; the card drops down under the header. */
+html.sb .rh-btn { display: none !important; }
+html.sb .rh { top: calc(var(--wk-hh, 64px) + 8px); bottom: auto; right: 12px; }
+html.sb .w-read-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-height: 44px; min-width: 44px; padding: 0 .8rem;
+  border: 1.5px solid #DCD8E8; border-radius: 999px; background: #FFFFFF; color: #203052; font: 700 .95rem/1 'Source Sans 3', sans-serif; cursor: pointer; }
+html.sb .w-read-btn b { font: 600 1.15rem/1 'Fraunces', Georgia, serif; letter-spacing: -.02em; }
+html.sb .w-read-btn:hover, html.sb .w-read-btn[aria-expanded="true"] { border-color: #8A84BE; background: #F6F4FA; }
+html.sb .w-read-btn:focus-visible { outline: 3px solid #B07A16; outline-offset: 3px; }
+@media (max-width: 899.98px) {
+  html.sb .w-read-btn { margin-left: auto; margin-right: 8px; }
+  html.sb .w-read-btn span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 900px) { html.sb .w-read-btn { margin-left: auto; } html.sb .w-head-in > .w-nav { margin-left: 0 !important; } }
+
+/* ── 6 Reading sizes: nothing a visitor needs to read is under 15px ─────────────────────────────── */
+html.sb .rm-tag, html.sb .wk-card-go a, html.sb .wk-out, html.sb .wk-pick, html.sb .rm-filter .w-pill,
+html.sb .crumbs, html.sb .rm-crumbs, html.sb .wk-voices-foot p, html.sb figcaption span, html.sb figcaption b { font-size: max(15px, 1em) !important; }
+html.sb .ctl-label, html.sb .ctl-ticks span, html.sb .ctl-legend li, html.sb .ctl-note, html.sb .ctl-pick small, html.sb .ctl-tools-h,
+html.sb .ctl-role, html.sb .ctl-line, html.sb .phead small, html.sb summary .d, html.sb .scale span { font-size: 14.5px !important; }
+html.sb .card small, html.sb main p span:where(:not([class])) { font-size: max(14.5px, 1em); }
+
+/* ── 7 Easier on dyslexic readers: no italic display lines ───────────────────────────────────────── */
+html.sb .wk .wk-follow-h, html.sb main .wk .wk-follow-h, html.sb .wk-trust q { font-style: normal !important; }
+html.sb .wk .wk-follow-h { font-weight: 600 !important; color: #203052 !important; }
+
+html.easy .wk-btn::after, html.easy .go-chip::after, html.easy .wk-link::after, html.easy .wk-close a::after { transition: none !important; translate: none !important; }
+html.sb .rh-sub { margin: -4px 0 0; font: 400 .95rem/1.4 'Source Sans 3', sans-serif; color: #4A5570; }
+
+/* Chapter bar pills need room around the words to read as tabs */
+html.sb .wk-chap ol { gap: 4px !important; }
+html.sb .wk-chap ol a { padding: .4rem .9rem !important; min-height: 38px; border-radius: 999px !important; }
+
+/* About timeline on phones: the panel was held at the height of its tallest year, which left two big blank
+   gaps between the role and its tools. On one column, let it be as tall as what it shows. */
+@media (max-width: 900px) { html.sb .ctl-panel { min-height: 0 !important; align-content: start; } }
+
+/* Footer: the map button follows the same rule (white outline pill on the dark band, arrow button, no glowing dot) */
+html.sb .nf-pill { gap: .55em; padding-right: .35rem !important; }
+html.sb .nf-pill::before { content: none !important; }
+html.sb .nf-pill::after { content: '→'; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #FFC861; color: #203052; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box; }

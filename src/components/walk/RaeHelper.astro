@@ -10,6 +10,7 @@ import { RAE, RAE_QUIET } from '../../world/rae';
 <div class="rh" data-rh>
   <div class="rh-card" id="rh-card" hidden>
     <p class="rh-h">Make the page easier to read.</p>
+    <p class="rh-sub">Saved on this device for every page.</p>
     <div class="rh-read">
       <p class="rh-read-h" id="rh-size-h">Text size</p>
       <div class="rh-seg" role="group" aria-labelledby="rh-size-h">
@@ -17,7 +18,7 @@ import { RAE, RAE_QUIET } from '../../world/rae';
         <button type="button" data-size="t2" aria-pressed="false" style="font-size:1.1em">A<span class="w-visually-hidden"> larger</span></button>
         <button type="button" data-size="t3" aria-pressed="false" style="font-size:1.25em">A<span class="w-visually-hidden"> largest</span></button>
       </div>
-      <button type="button" class="rh-quiet" data-rh-easy aria-pressed="false">Calm mode: nothing moves</button>
+      <button type="button" class="rh-quiet" data-rh-easy aria-pressed="false">Calm mode: stop all motion</button>
       <button type="button" class="rh-quiet" data-rh-quiet aria-pressed="false">Quiet Rae</button>
     </div>
   </div>
@@ -29,10 +30,14 @@ import { RAE, RAE_QUIET } from '../../world/rae';
   (function () {
     var w = document.querySelector('[data-rh]'); if (!w) return;
     var b = w.querySelector('[data-rh-btn]'), c = w.querySelector('#rh-card'), q = w.querySelector('[data-rh-quiet]');
-    function set(open) { b.setAttribute('aria-expanded', String(open)); c.hidden = !open; if (open) { var f = c.querySelector('button'); if (f) f.focus(); } }
+    // Dec 18: the card opens from the "Aa Text size" button in the header (SiteHeader.astro); the floating fox button is hidden by CSS.
+    var hb = document.querySelector('[data-rh-open]');
+    function opener() { return hb && hb.offsetParent ? hb : b; }
+    function set(open) { b.setAttribute('aria-expanded', String(open)); if (hb) hb.setAttribute('aria-expanded', String(open)); c.hidden = !open; if (open) { var f = c.querySelector('button'); if (f) f.focus(); } }
     b.addEventListener('click', function () { set(c.hidden); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !c.hidden) { set(false); b.focus(); } });
-    document.addEventListener('click', function (e) { if (!c.hidden && !w.contains(e.target)) set(false); });
+    if (hb) hb.addEventListener('click', function () { set(c.hidden); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !c.hidden) { set(false); opener().focus(); } });
+    document.addEventListener('click', function (e) { if (!c.hidden && !w.contains(e.target) && !(hb && hb.contains(e.target))) set(false); });
     function quiet(on) { document.documentElement.classList.toggle('rae-quiet', on); q.setAttribute('aria-pressed', String(on)); q.textContent = on ? 'Bring Rae back' : 'Quiet Rae'; }
     try { quiet(localStorage.getItem(RAE_QUIET) === '1'); } catch (e) {}
     q.addEventListener('click', function () { var on = q.getAttribute('aria-pressed') !== 'true'; quiet(on); try { localStorage.setItem(RAE_QUIET, on ? '1' : '0'); } catch (e) {} });
