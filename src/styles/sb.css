@@ -477,3 +477,9 @@ html.sb .cs-art { float: right; width: min(300px, 34%); height: auto; margin: -8
 html.sb .cs-art-sm { width: min(170px, 26%); }
 html.sb .cs-art-sec::after { content: ''; display: block; clear: both; }
 @media (max-width: 640px) { html.sb .cs-art { float: none; display: block; width: 180px; margin: 0 0 8px; } html.sb .cs-art-sm { width: 110px; } }
+
+/* Inner pages pick up the painted object the visitor clicked on the home row (Dec 17 journey review):
+   Work = the easel. Same object, same size family as the row, so the page feels like the next step of the walk. */
+html.sb .wk-work-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+html.sb .pg-obj { flex: none; width: 120px; height: auto; }
+@media (max-width: 640px) { html.sb .wk-work-head { position: relative; display: block; } html.sb .pg-obj { position: absolute; top: -6px; right: 0; width: 56px; } }
