@@ -441,3 +441,31 @@ html.sb .wk .wk-close a::after { content: '→'; margin-left: .45em; color: #B07
 html.sb .wk .wk-close a:hover, html.sb .wk .wk-close a:focus-visible { filter: drop-shadow(0 4px 10px rgba(255,190,90,.55)); color: #203052; }
 
 html.easy .wk-btn::before, html.easy .wk-btn::after, html.easy .wk a, html.easy .wk .vp-link, html.easy .wk .wk-close a { transition: none !important; }
+
+/* ── One card, everywhere on the walk (Dec 17, David: congruence for OCD readers, more professional) ──────
+   Every boxed item on the home page uses the same card: white, 1px lavender-grey line, 12px corners,
+   16px 18px inside, 12px between cards, serif title 1.2rem. One "lit" state for hover, focus and the
+   card the painting is showing: honey line + warm light from the bottom edge. Notes (prices) stay the mist
+   strip with the ink rule; they are notes, not cards. */
+html.sb .wk { --card-line: #DCD8E8; --card-lit: #F2C46B; }
+html.sb .wk .wk-cards, html.sb .wk .wk-cards-hall, html.sb .wk .wk-pages, html.sb .wk .wk-notes { gap: 12px; }
+html.sb .wk .wk-card.vp, html.sb .wk .wk-cards-hall .wk-card.wk-pl, html.sb .wk .wk-pages li, html.sb .wk .wk-notes li, html.sb .wk .wk-chore {
+  border: 1px solid var(--card-line); border-radius: 12px; background: #FFFFFF; box-shadow: none; }
+html.sb .wk .wk-pages li, html.sb .wk .wk-notes li, html.sb .wk .wk-chore { padding: 16px 18px; }
+html.sb .wk .wk-notes li { opacity: 1; transform: none; }
+html.sb .wk .wk-pages h3, html.sb .wk .wk-notes h3 { margin: .15rem 0 .35rem; font: 600 1.2rem/1.25 'Fraunces', Georgia, serif !important; color: #203052; letter-spacing: 0; }
+html.sb .wk .wk-pages p:not(.wk-dk), html.sb .wk .wk-notes p:not(.wk-dk) { font: 400 1.02rem/1.5 'Source Sans 3', sans-serif; color: #3A4560; }
+html.sb .wk .wk-notes li > a { display: inline-block; margin-top: 10px; }
+/* the lit state: one look for hover, keyboard focus and the card shown in the painting */
+html.sb .wk .wk-card.is-on, html.sb .wk .wk-card.is-cur, html.sb .wk .wk-app.is-on,
+html.sb .wk .wk-card.vp:hover, html.sb .wk .wk-card.vp:focus-within { border-color: var(--card-lit); background: #FFFFFF; box-shadow: inset 0 -56px 48px -40px rgba(255,200,97,.5); }
+html.sb .wk .vp-link:hover, html.sb .wk .vp-link:focus-visible { box-shadow: none; }
+/* A card's own link always looks the same: a hairline, then the words and a brass arrow (as on the project cards). */
+html.sb .wk .wk-notes li > a, html.sb .wk .wk-chore-note a.go-chip {
+  display: block; align-self: stretch; width: auto; min-height: 0; margin-top: 10px; padding: 10px 0 0 !important; border-top: 1px solid #E6E3EE; border-radius: 0;
+  background: none !important; box-shadow: none !important; color: #4B4A8A !important; font: 700 .98rem/1.2 'Source Sans 3', sans-serif; white-space: normal; }
+html.sb .wk .wk-notes li > a::after, html.sb .wk .wk-chore-note a.go-chip::after { content: '\00a0→' !important; display: inline; width: auto; height: auto; background: none; color: #B07A16; font: inherit; padding: 0; border-radius: 0; translate: none !important; }
+html.sb .wk .wk-notes li > a:hover, html.sb .wk .wk-notes li > a:focus-visible, html.sb .wk .wk-chore-note a.go-chip:hover, html.sb .wk .wk-chore-note a.go-chip:focus-visible { color: #203052 !important; }
+html.sb .wk .wk-chore-note { gap: 0; align-items: stretch; }
+html.sb .wk .wk-notes li > a::after { content: '→' !important; margin-left: .3em; }
+html.sb .wk .wk-notes li > a .w-visually-hidden { position: absolute !important; }
