@@ -177,10 +177,10 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
           <div><dt>After</dt><dd>{a.changes}</dd></div>
           <div><dt>A person still checks</dt><dd>{a.check}</dd></div>
         </dl>
-          <p class="wk-chore-note">{a.done ? <><span>I built this for a growing e-commerce company.</span><a class="go-chip" href={a.done}>Read the case study</a></> : <><span>Usually {a.time}.</span><a class="go-chip" href={PRICES_PAGE + '#build'}>Automation prices</a></>}</p>
+          <p class="wk-chore-note">{a.done ? <><span>I built this for a growing e-commerce company.</span><a class="go-chip" href={a.done}>Read the story</a></> : <><span>Usually {a.time}.</span><a class="go-chip" href={PRICES_PAGE + '#build'}>Automation prices</a></>}</p>
         </div>)}
       </div>
-      <p class="wk-close"><a href={AUTOMATION_URL}>See all eight processes and estimate what yours costs</a></p>
+      <p class="wk-close"><a href={AUTOMATION_URL}>See all eight processes</a></p>
     </div>
     <WalkArt id="lab" w={1142} h={853} pin="0.5079,0.0856" pout="0.5053,0.9789">
       <div class="wk-in wk-screen wk-screen-dark wk-mon" style="left:27.85%;top:38.34%;width:43.52%;height:22.51%" aria-hidden="true">
@@ -199,7 +199,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h2 id="stu-h">Design is a set of decisions</h2>
       <p class="wk-lede2">Before anything looks good, it has to work for the people using it. Here are three decisions from real projects.</p>
       <ul class="wk-notes" role="list">
-        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p>{hasCase(s) && <a href={`/work/${s}/`}>Case study<span class="w-visually-hidden">: {P(s).name}</span></a>}</li>; })}
+        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p>{hasCase(s) && <a href={`/work/${s}/`}>Read the story<span class="w-visually-hidden">: {P(s).name}</span></a>}</li>; })}
       </ul>
     </div>
     <WalkArt id="studio" w={1223} h={837} pin="0.4865,0.0143" pout="0.4873,0.9677">
@@ -232,9 +232,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-text">
       <p class="wk-eyebrow">Community</p>
       <h2 id="hall-h">Community, faith and charity</h2>
-      <p class="wk-lede2">Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free.</p>
+      <p class="wk-lede2">Websites I built for congregations, families and neighbors, and gave away.</p>
       <ul class="wk-cards wk-cards-hall" role="list">
-        {TABLE.map((s) => <ValueCard slug={s} cls="wk-pl" />)}
+        {TABLE.map((s) => <ValueCard slug={s} cls={s === 'sherwood-digital' ? 'wk-pl vp-lead' : 'wk-pl'} art={s === 'sherwood-digital' ? 's-board' : undefined} />)}
       </ul>
       <p class="wk-close"><a href="/work/">See all my free work</a></p>
     </div>
@@ -262,7 +262,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
   <section class="wk-stop wk-r wk-end" id="start" data-stop="lot" style="--dusk:1" aria-labelledby="lot-h">
     <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench2.webp" alt="" width="280" height="189" loading="lazy" /></div>
     <div class="wk-text">
-      <p class="wk-eyebrow">The end of the path</p>
+      <p class="wk-eyebrow">Start a project</p>
       <h2 id="lot-h">Your building goes here.</h2>
       <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>

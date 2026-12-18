@@ -377,3 +377,95 @@ html.sb .sv-eg > span { font-size: .92rem; color: #4A5570; }
 html.sb .ev-more { margin-top: 16px; font-size: .95rem; }
 html.sb .ev-more p { margin: 0 0 6px; font-weight: 700; color: #4A5570; }
 html.sb .ev-more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+
+/* Quieter jump links (Dec 17, David: "not too large and intrusive"). The painted chapter objects are wayfinding, not
+   the hero, so they sit smaller under the fold line; on phones the 4-up grid shrinks to about one thumb row per line.
+   The honey arrow in next-step pills drops to a smaller dot so the words lead. */
+html.sb .wk .wk-follow li img { max-width: 84px; }
+html.sb .wk .wk-follow-path { bottom: 34px; height: 12px; }
+html.sb .wk .wk-follow li a { font-size: .95rem; gap: 2px; }
+@media (max-width: 899.98px) {
+  html.sb .wk .wk-follow ol { gap: 2px 4px; }
+  html.sb .wk .wk-follow li img { max-width: 52px; }
+  html.sb .wk .wk-follow li a { font-size: .875rem; padding: 4px 2px 6px; min-height: 44px; }
+  html.sb .wk .wk-follow-h { font-size: 1.25rem !important; }
+}
+html.sb .go-chip { gap: .45em; padding: .25rem .4rem .25rem .95rem; }
+html.sb .go-chip::after { width: 22px; height: 22px; font-size: .8rem; padding-bottom: 1px; }
+
+/* Sherwood Digital leads the Community chapter (Dec 17): one card spans the row with the painted notice board beside
+   the words. The other free projects stay as plain cards. */
+html.sb .wk .vp-lead { grid-column: 1 / -1; }
+html.sb .wk .vp-lead .vp-link { display: grid; grid-template-columns: 96px 1fr; grid-template-rows: auto 1fr auto; column-gap: 18px; align-items: start; }
+html.sb .wk .vp-lead .vp-art { grid-row: 1 / 4; width: 96px; height: auto; align-self: center; }
+html.sb .wk .vp-lead .vp-name, html.sb .wk .vp-lead .vp-line, html.sb .wk .vp-lead .vp-go { grid-column: 2; }
+@media (max-width: 559.98px) {
+  html.sb .wk .vp-lead .vp-link { grid-template-columns: 64px 1fr; column-gap: 14px; }
+  html.sb .wk .vp-lead .vp-art { width: 64px; }
+}
+html.sb .wk .wk-cards-hall:has(.vp-lead) > li:last-child:nth-child(even) { grid-column: 1 / -1; }
+/* Mid widths (900-1179px): two narrow cards wrapped their links onto two lines, so the free work stacks in one column. */
+@media (min-width: 900px) and (max-width: 1179.98px) { html.sb .wk .wk-cards-hall { grid-template-columns: 1fr; } }
+
+/* ── Links that belong to the painting (Dec 17, David) ─────────────────────────────────────────────
+   1 Ink pills carry a small paper lantern that lights on hover/focus (s-plantern -> s-plantern-lit).
+   2 Text links sit on a honey watercolor brush stroke (brush.svg): a pale stroke at rest, a full stroke paints in.
+   3 Cards "switch on": warm light rises from the bottom edge, like the paintings when you reach them.
+   4 A chapter's last link is the painted paper tag (s-tag) hanging from the path line.
+   Calm mode (html.easy): no motion, end states only. Inline .in-link tags stay as they are. */
+html.sb .wk-btn::before { content: ''; width: 15px; height: 19px; flex: none; border-radius: 0; box-shadow: none; margin: -2px 0 0 -4px;
+  background: url(/world/art/WALK/v3/s-plantern.webp) center / contain no-repeat; filter: drop-shadow(0 0 0 rgba(255,190,90,0)); transition: filter .3s ease; }
+html.sb .wk-btn::after { content: ''; position: absolute; width: 15px; height: 19px; margin: -2px 0 0 -4px; background: url(/world/art/WALK/v3/s-plantern-lit.webp) center / contain no-repeat; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+html.sb .wk-btn { position: relative; }
+html.sb .wk-btn:hover::after, html.sb .wk-btn:focus-visible::after { opacity: 1; }
+html.sb .wk-btn:hover::before, html.sb .wk-btn:focus-visible::before { filter: drop-shadow(0 0 6px rgba(255,190,90,.9)); }
+html.sb .sb-cta .wk-btn::before { background: url(/world/art/WALK/v3/s-plantern-lit.webp) center / contain no-repeat; }
+
+html.sb .wk a:where(:not([class]), .wk-link), html.sb .wk-hero-go .wk-link { padding: 0 .15em .2em; border-radius: 0; transition: background-size .45s ease, color .2s; }
+html.sb .wk a:where(:not([class]), .wk-link)::after { content: none; }
+/* the pale resting stroke: same shape, lighter, drawn by a second layer under the text */
+html.sb .wk a:where(:not([class]), .wk-link), html.sb .wk-hero-go .wk-link { background-image: url(/world/art/WALK/v3/brush.svg), linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.55)), url(/world/art/WALK/v3/brush.svg); background-size: 0% .55em, 100% .55em, 100% .55em; background-position: 0 100%, 0 100%, 0 100%; }
+html.sb .wk-hero-go .wk-link, html.sb .wk .wk-actions .wk-link { padding-bottom: 0; background-position: 0 calc(50% + .55em), 0 calc(50% + .55em), 0 calc(50% + .55em); }
+html.sb .wk a:where(:not([class]), .wk-link):hover, html.sb .wk a:where(:not([class]), .wk-link):focus-visible,
+html.sb .wk-hero-go .wk-link:hover, html.sb .wk-hero-go .wk-link:focus-visible { color: #203052; background-size: 100% .55em, 0% .55em, 100% .55em; }
+
+html.sb .wk .vp-link { transition: box-shadow .4s ease; }
+html.sb .wk .wk-card.vp:hover, html.sb .wk .wk-card.vp:focus-within { border-color: #F2C46B; }
+html.sb .wk .vp-link:hover, html.sb .wk .vp-link:focus-visible { box-shadow: inset 0 -56px 48px -40px rgba(255,200,97,.55), inset 0 0 0 1px rgba(242,196,107,.6); }
+
+html.sb .wk .wk-close { border-top: 0; padding-top: 0; }
+html.sb .wk .wk-close a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; color: #203052; font-weight: 700;
+  background: none !important; border-style: solid; border-width: 10px 14px 10px 40px; border-color: transparent; border-image: url(/world/art/WALK/v3/s-tag.webp) 62 62 62 231 fill stretch;
+  padding: 0 4px 0 12px; transition: filter .35s ease; }
+html.sb .wk .wk-close a::after { content: '→'; margin-left: .45em; color: #B07A16; }
+html.sb .wk .wk-close a:hover, html.sb .wk .wk-close a:focus-visible { filter: drop-shadow(0 4px 10px rgba(255,190,90,.55)); color: #203052; }
+
+html.easy .wk-btn::before, html.easy .wk-btn::after, html.easy .wk a, html.easy .wk .vp-link, html.easy .wk .wk-close a { transition: none !important; }
+
+/* ── One card, everywhere on the walk (Dec 17, David: congruence for OCD readers, more professional) ──────
+   Every boxed item on the home page uses the same card: white, 1px lavender-grey line, 12px corners,
+   16px 18px inside, 12px between cards, serif title 1.2rem. One "lit" state for hover, focus and the
+   card the painting is showing: honey line + warm light from the bottom edge. Notes (prices) stay the mist
+   strip with the ink rule; they are notes, not cards. */
+html.sb .wk { --card-line: #DCD8E8; --card-lit: #F2C46B; }
+html.sb .wk .wk-cards, html.sb .wk .wk-cards-hall, html.sb .wk .wk-pages, html.sb .wk .wk-notes { gap: 12px; }
+html.sb .wk .wk-card.vp, html.sb .wk .wk-cards-hall .wk-card.wk-pl, html.sb .wk .wk-pages li, html.sb .wk .wk-notes li, html.sb .wk .wk-chore {
+  border: 1px solid var(--card-line); border-radius: 12px; background: #FFFFFF; box-shadow: none; }
+html.sb .wk .wk-pages li, html.sb .wk .wk-notes li, html.sb .wk .wk-chore { padding: 16px 18px; }
+html.sb .wk .wk-notes li { opacity: 1; transform: none; }
+html.sb .wk .wk-pages h3, html.sb .wk .wk-notes h3 { margin: .15rem 0 .35rem; font: 600 1.2rem/1.25 'Fraunces', Georgia, serif !important; color: #203052; letter-spacing: 0; }
+html.sb .wk .wk-pages p:not(.wk-dk), html.sb .wk .wk-notes p:not(.wk-dk) { font: 400 1.02rem/1.5 'Source Sans 3', sans-serif; color: #3A4560; }
+html.sb .wk .wk-notes li > a { display: inline-block; margin-top: 10px; }
+/* the lit state: one look for hover, keyboard focus and the card shown in the painting */
+html.sb .wk .wk-card.is-on, html.sb .wk .wk-card.is-cur, html.sb .wk .wk-app.is-on,
+html.sb .wk .wk-card.vp:hover, html.sb .wk .wk-card.vp:focus-within { border-color: var(--card-lit); background: #FFFFFF; box-shadow: inset 0 -56px 48px -40px rgba(255,200,97,.5); }
+html.sb .wk .vp-link:hover, html.sb .wk .vp-link:focus-visible { box-shadow: none; }
+/* A card's own link always looks the same: a hairline, then the words and a brass arrow (as on the project cards). */
+html.sb .wk .wk-notes li > a, html.sb .wk .wk-chore-note a.go-chip {
+  display: block; align-self: stretch; width: auto; min-height: 0; margin-top: 10px; padding: 10px 0 0 !important; border-top: 1px solid #E6E3EE; border-radius: 0;
+  background: none !important; box-shadow: none !important; color: #4B4A8A !important; font: 700 .98rem/1.2 'Source Sans 3', sans-serif; white-space: normal; }
+html.sb .wk .wk-notes li > a::after, html.sb .wk .wk-chore-note a.go-chip::after { content: '\00a0→' !important; display: inline; width: auto; height: auto; background: none; color: #B07A16; font: inherit; padding: 0; border-radius: 0; translate: none !important; }
+html.sb .wk .wk-notes li > a:hover, html.sb .wk .wk-notes li > a:focus-visible, html.sb .wk .wk-chore-note a.go-chip:hover, html.sb .wk .wk-chore-note a.go-chip:focus-visible { color: #203052 !important; }
+html.sb .wk .wk-chore-note { gap: 0; align-items: stretch; }
+html.sb .wk .wk-notes li > a::after { content: '→' !important; margin-left: .3em; }
+html.sb .wk .wk-notes li > a .w-visually-hidden { position: absolute !important; }

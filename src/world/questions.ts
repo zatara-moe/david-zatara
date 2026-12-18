@@ -20,6 +20,6 @@ export const QUESTION_GROUPS: [string, Q[]][] = [
   ]],
   ['Apps and budgets', [
     { q: 'I have an idea for an app. Where do I start?', a: `With the one task people need it for most. I build a working first version around that task, starting at $8,000. When the idea needs it, a short paid plan comes first.`, go: ['Plan an app', `${START_PAGE}?offer=app`] },
-    { q: 'My budget is tight. Can you still help?', a: 'Tell me the one thing visitors need to do first. I\'ll suggest a smaller first phase, or say so if a repair or a do-it-yourself page makes more sense. Churches and community groups can ask Sherwood Digital, which builds sites for free.', go: ['Help me choose', `${START_PAGE}?offer=help`] },
+    { q: 'My budget is tight. Can you still help?', a: 'Tell me the one thing visitors need to do first. I\'ll suggest a smaller first phase, or say so if a repair or a do-it-yourself page makes more sense.', go: ['Help me choose', `${START_PAGE}?offer=help`] },
   ]],
 ];
