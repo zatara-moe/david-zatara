@@ -206,3 +206,29 @@ html.sb .wk #study .wk-close { --close-obj: url(/world/art/WALK/v3/o-about.webp)
 html.sb .wk #hall .wk-close { --close-obj: url(/world/art/WALK/v3/o-community.webp); }
 html.sb .wk .wk-close { margin-top: 12px !important; }
 html.sb .wk .wk-close a::after { margin-left: auto !important; }
+
+/* ── Components that work together (Dec 18) ─────────────────────────────────────────────────────
+   Dark ink fill = an ACTION only (the one dark pill per screen). Anything SELECTED (a chosen chip, the current
+   chapter, a pressed reading option, a filter, a tab) is lavender with an ink outline, so it never reads as "press me". */
+html.sb .wk-pick[aria-pressed="true"], html.sb .w-pill[aria-pressed="true"], html.sb .rh-seg button[aria-pressed="true"], html.sb .rh-quiet[aria-pressed="true"],
+html.sb [role="tab"][aria-selected="true"], html.sb .ab-tabs a[aria-selected="true"], html.sb .wk-chap ol a[aria-current] {
+  background: #E9E6F4 !important; color: #203052 !important; border-color: #203052 !important; box-shadow: inset 0 0 0 1.5px #203052 !important; font-weight: 700; }
+html.sb .w-pill[aria-pressed="true"] span, html.sb .w-pill[aria-pressed="true"] b { color: #3E3D80 !important; }
+html.sb .wk-chap ol a[aria-current]:hover { background: #E2DEF1 !important; }
+
+/* Painted objects come in two sizes only: 44px inside small cards, 76px in the "What can I help you with?" row */
+html.sb .hx-a img, html.sb .hx-one .hx-a img { width: 44px !important; height: 44px !important; }
+html.sb .hx-one .hx-a { grid-template-columns: 44px 1fr; }
+html.sb .wk .wk-follow li img { max-width: 76px !important; width: 76px; }
+
+/* Hero choices on phones: one per row with the object on the left, so both titles sit on one line and the cards match */
+@media (max-width: 559.98px) {
+  html.sb .wk-hero .hx-more { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  html.sb .wk-hero .hx-a { grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; }
+  html.sb .wk-hero .hx-a img { grid-row: 1 / 3; margin: 0; }
+}
+
+/* Header buttons share one outline: the lavender line (no tan or gold borders) */
+html.sb .w-menu-btn { border-color: #DCD8E8 !important; background: #FFFFFF; }
+html.sb .w-menu-btn:hover, html.sb .w-menu-btn[aria-expanded="true"] { border-color: #8A84BE !important; background: #F6F4FA; }
+html.sb .wk-pick[aria-pressed="true"], html.sb .w-pill[aria-pressed="true"], html.sb .rh-seg button[aria-pressed="true"], html.sb .rh-quiet[aria-pressed="true"] { box-shadow: none !important; border: 1.5px solid #203052 !important; }
