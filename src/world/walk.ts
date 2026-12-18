@@ -1,7 +1,9 @@
 import { HOME, WEBSITES_URL } from './theme';
 import { ALSO, PROJECTS, STORY } from '../data/site';
-/* Free projects whose page lives on hopeforamericans.net: no case study here, the card links to the live site. */
-const ELSEWHERE = new Set(ALSO.map((a) => a[1]));
+/* Free projects whose page lives on hopeforamericans.net: no case study here, the card links to the live site.
+   Sherwood Digital has its own story on this site since Dec 17. */
+const HERE = new Set(['sherwood-digital']);
+const ELSEWHERE = new Set(ALSO.map((a) => a[1]).filter((s) => !HERE.has(s)));
 export const hasPageElsewhere = (slug: string) => ELSEWHERE.has(slug);
 export const hasCase = (slug: string) => !ELSEWHERE.has(slug);
 /* A card's one line: what the project gives the people who use it (the first sentence of its result), not a description. */

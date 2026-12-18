@@ -469,3 +469,17 @@ html.sb .wk .wk-notes li > a:hover, html.sb .wk .wk-notes li > a:focus-visible, 
 html.sb .wk .wk-chore-note { gap: 0; align-items: stretch; }
 html.sb .wk .wk-notes li > a::after { content: '→' !important; margin-left: .3em; }
 html.sb .wk .wk-notes li > a .w-visually-hidden { position: absolute !important; }
+
+/* Case studies with painted objects (Sherwood Digital, Dec 17): one object floats beside the section heading,
+   same watercolor as the walk. Phones: the object sits small above the heading. */
+html.sb .cs-art-sec { position: relative; }
+html.sb .cs-art { float: right; width: min(300px, 34%); height: auto; margin: -8px 0 12px 24px; shape-outside: margin-box; }
+html.sb .cs-art-sm { width: min(170px, 26%); }
+html.sb .cs-art-sec::after { content: ''; display: block; clear: both; }
+@media (max-width: 640px) { html.sb .cs-art { float: none; display: block; width: 180px; margin: 0 0 8px; } html.sb .cs-art-sm { width: 110px; } }
+
+/* Inner pages pick up the painted object the visitor clicked on the home row (Dec 17 journey review):
+   Work = the easel. Same object, same size family as the row, so the page feels like the next step of the walk. */
+html.sb .wk-work-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+html.sb .pg-obj { flex: none; width: 120px; height: auto; }
+@media (max-width: 640px) { html.sb .wk-work-head { position: relative; display: block; } html.sb .pg-obj { position: absolute; top: -6px; right: 0; width: 56px; } }

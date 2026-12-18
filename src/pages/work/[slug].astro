@@ -81,7 +81,7 @@ const faq = seo?.faq.length ? { '@context': 'https://schema.org', '@type': 'FAQP
     )}
     {st?.dial && <Dial stations={st.dial} />}
     {st?.moments.length ? (
-      <section class="cs-sec"><h2>{st.momentsTitle}</h2><Moments items={st.moments} size="lg" /></section>
+      <section class={`cs-sec${st.art?.moments ? ' cs-art-sec' : ''}`}>{st.art?.moments && <img class="cs-art" src={`/world/art/WALK/v3/${st.art.moments}.webp`} alt="" width={st.art.size?.[0] ?? 900} height={st.art.size?.[1] ?? 704} loading="lazy" />}<h2>{st.momentsTitle}</h2><Moments items={st.moments} size="lg" /></section>
     ) : p.featured && p.stats ? (
       <div class="stats four" style="margin-top:20px">{p.stats.map((x) => <div class="card stat"><b>{x[0]}</b><span>{x[1]}</span></div>)}</div>
     ) : null}
@@ -104,7 +104,7 @@ const faq = seo?.faq.length ? { '@context': 'https://schema.org', '@type': 'FAQP
             <div style="margin-top:16px"><Sources /></div>
           </section>
         )}
-        {(st?.built ?? p.did ?? []).length > 0 && <section class="cs-sec"><h2>What's inside</h2><ol class="steps">{(st?.built ?? p.did ?? []).map((d) => <li class="card"><span>{d}</span></li>)}</ol></section>}
+        {(st?.built ?? p.did ?? []).length > 0 && <section class={`cs-sec${st?.art?.built ? ' cs-art-sec' : ''}`}>{st?.art?.built && <img class="cs-art cs-art-sm" src={`/world/art/WALK/v3/${st.art.built}.webp`} alt="" width="472" height="480" loading="lazy" />}<h2>What's inside</h2><ol class="steps">{(st?.built ?? p.did ?? []).map((d) => <li class="card"><span>{d}</span></li>)}</ol></section>}
         {st?.decisions && <section class="cs-sec" aria-labelledby="h-dec"><h2 id="h-dec">Design decisions</h2><p>The choices that shaped {p.name}, why each one was made, and what it cost.</p>
           <ol class="decisions">{st.decisions.map(([c, w, t], i) => <li class="card"><small>Decision {i + 1}</small><b>{c}</b><p><span>Why</span>{w}</p><p><span>The trade-off</span>{t}</p></li>)}</ol></section>}
         {st?.note && <section class="cs-sec"><h2>{STORYBOOK ? 'In my words' : 'In his words'}</h2><blockquote class="fieldnote"><p>{st.note}</p><cite>{STORYBOOK ? `From my page about ${p.name} on hopeforamericans.net` : `David, from the page about ${p.name} on hopeforamericans.net`}</cite></blockquote></section>}

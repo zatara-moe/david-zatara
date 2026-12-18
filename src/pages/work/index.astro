@@ -32,6 +32,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
           <h1>Everything I've designed and built</h1>
           <p class="rm-lede">Web apps, websites and automation. Each case study starts with the problem, then shows what was built and how it went.</p>
         </div>
+        <img class="pg-obj" src="/world/art/WALK/v3/o-sites.webp" width="120" height="120" alt="" />
       </div>
       <div class="rm-filter" role="group" aria-label="Show" data-filter hidden>
         <button type="button" class="w-pill" aria-pressed="true" data-shelf="all">All <span>{ALL.length}</span></button>
@@ -45,7 +46,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
             <span class="rm-tag">{tag(p.slug)}{p.client ? ' · Client work' : ''}</span>
             <h2 class="wk-card-h">{p.name}</h2>
             <p class="wk-card-d">{p.short}</p>
-            <p class="wk-card-go">{hasCase(p.slug) && <a href={`/work/${p.slug}/`}>Case study<span class="w-visually-hidden">: {p.name}</span></a>}{p.domain && <a class="wk-out" href={`https://${p.domain}/`} target="_blank" rel="noopener">Visit {p.domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
+            <p class="wk-card-go">{hasCase(p.slug) && <a href={`/work/${p.slug}/`}>Read the story<span class="w-visually-hidden">: {p.name}</span></a>}{p.domain && <a class="wk-out" href={`https://${p.domain}/`} target="_blank" rel="noopener">Visit {p.domain}<span class="w-visually-hidden"> (opens in a new tab)</span></a>}</p>
           </li>
         ))}
       </ul>
