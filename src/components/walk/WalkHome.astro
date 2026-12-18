@@ -55,7 +55,8 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h1>I build websites and apps that make it easier to book, give, or get in touch.</h1>
       <p class="wk-lede">I’m David, a web designer and developer in Flagstaff. I can fix a site you already have, build something new, or help your team spend less time copying information between tools. You work with me directly and get a written price before work starts.</p>
       <p class="wk-back" data-back hidden>Welcome back. <a href="#welcome" data-back-link>Pick up where you left off</a></p>
-      <p class="wk-actions wk-hero-go"><a class="wk-btn" href="/work/">See examples</a> <a class="wk-link" href={PRICES_URL}>See prices</a> <a class="wk-link" href={`${START_URL}?offer=help`}>Help me choose</a></p>
+      <p class="wk-actions wk-hero-go"><a class="wk-btn" href="/work/">See examples</a> <a class="wk-link" href={PRICES_URL}>See prices</a></p>
+      <p class="wk-hero-help">Not sure what you need? <a href={`${START_URL}?offer=help`}>Help me choose</a></p>
       <div class="wk-trust">
         <img src="/david-zatara.jpg" width="56" height="70" alt="David Zatara" />
         <p><a href="#voices" data-jump><span class="wk-stars" aria-hidden="true">★★★★★</span> {UPWORK_PROOF.rating} from {UPWORK_PROOF.ratings} Upwork reviews</a><span>100+ clients in 11 years running a web agency</span><q>{TESTIMONIALS[0].quote}</q> <cite>{TESTIMONIALS[0].who}, {TESTIMONIALS[0].role.toLowerCase()}</cite></p>

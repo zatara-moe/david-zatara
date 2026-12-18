@@ -25,36 +25,31 @@ html.sb .sb-cta .wk-btn::after { background: #203052 !important; color: #FFC861;
 /* buttons that are not links (Next, Send) keep their own words; the arrow still says "go on" */
 html.sb button.wk-btn[type="submit"]::after { content: '→' !important; }
 
-/* Other actions on their own line: the white pill with the same arrow button (the existing go-chip). */
-html.sb .wk-hero-go .wk-link, html.sb .wk .wk-actions .wk-link, html.sb .sb-cta-link, html.sb .rm-go, html.sb .wk .wk-close a {
-  display: inline-flex !important; align-items: center; gap: .55em; min-height: 44px; box-sizing: border-box;
-  padding: .25rem .35rem .25rem 1.05rem !important; border: 0 !important; border-image: none !important; border-radius: 999px !important;
-  background: #FFFFFF !important; box-shadow: inset 0 0 0 1.5px #CFCADF !important; filter: none !important;
-  color: #203052 !important; font: 700 1rem/1.2 'Source Sans 3', sans-serif !important; text-decoration: none !important; white-space: nowrap;
-  transition: box-shadow .2s, background .2s; }
-html.sb .wk-hero-go .wk-link::after, html.sb .wk .wk-actions .wk-link::after, html.sb .sb-cta-link::after, html.sb .rm-go::after, html.sb .wk .wk-close a::after {
-  content: '→' !important; display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; margin: 0 !important;
-  border-radius: 50%; background: #FFC861; color: #203052 !important; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box;
-  transition: translate .2s ease; }
+/* Every other next step is a quiet ARROW LINK: bold words + an arrow, no box and no underline at rest
+   (it underlines on hover). One dark pill per screen; everything else steps back so the page doesn't fill with buttons. */
+html.sb .wk-hero-go .wk-link, html.sb .wk .wk-actions .wk-link, html.sb .sb-cta-link, html.sb .rm-go, html.sb .wk .wk-close a, html.sb .go-chip {
+  display: inline-flex !important; align-items: center; gap: .4em; min-height: 44px; box-sizing: border-box;
+  padding: 0 .15rem !important; border: 0 !important; border-image: none !important; border-radius: 4px !important;
+  background: none !important; box-shadow: none !important; filter: none !important;
+  color: #3E3D80 !important; font: 700 1.02rem/1.2 'Source Sans 3', sans-serif !important; text-decoration: none !important; white-space: nowrap; }
+html.sb .wk-hero-go .wk-link::after, html.sb .wk .wk-actions .wk-link::after, html.sb .sb-cta-link::after, html.sb .rm-go::after, html.sb .wk .wk-close a::after, html.sb .go-chip::after {
+  content: '→' !important; display: inline !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+  border-radius: 0; background: none !important; color: #B07A16 !important; font: 800 1.05em/1 system-ui, sans-serif; transition: translate .2s ease; }
 html.sb .wk-hero-go .wk-link::before, html.sb .wk .wk-actions .wk-link::before, html.sb .sb-cta-link::before, html.sb .rm-go::before, html.sb .wk .wk-close a::before { content: none !important; }
-html.sb .wk-hero-go .wk-link:hover, html.sb .wk .wk-actions .wk-link:hover, html.sb .sb-cta-link:hover, html.sb .rm-go:hover, html.sb .wk .wk-close a:hover,
+html.sb .wk-hero-go .wk-link:hover, html.sb .wk .wk-actions .wk-link:hover, html.sb .sb-cta-link:hover, html.sb .rm-go:hover, html.sb .wk .wk-close a:hover, html.sb .go-chip:hover,
 html.sb .wk-hero-go .wk-link:focus-visible, html.sb .wk .wk-actions .wk-link:focus-visible, html.sb .wk .wk-close a:focus-visible {
-  background: #FFFDF7 !important; box-shadow: inset 0 0 0 1.5px #4B4A8A !important; }
+  color: #203052 !important; background: none !important; text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px; text-decoration-color: #FFC861 !important; }
 html.sb .wk-hero-go .wk-link:hover::after, html.sb .wk .wk-actions .wk-link:hover::after, html.sb .sb-cta-link:hover::after, html.sb .rm-go:hover::after, html.sb .wk .wk-close a:hover::after,
 html.sb .go-chip:hover::after { translate: 3px 0; }
-html.sb .sb-cta-link { background: transparent !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45) !important; color: #FFFFFF !important; }
-html.sb .sb-cta-link:hover { background: rgba(255,255,255,.08) !important; box-shadow: inset 0 0 0 1.5px #FFFFFF !important; }
+html.sb .sb-cta-link { color: #FFFFFF !important; }
+html.sb .sb-cta-link::after { color: #FFC861 !important; }
 /* the end-of-chapter link sits on its own line, left-aligned with the cards above it */
 html.sb .wk .wk-close { padding-left: 0; }
-/* hero: the three choices read as one main button and two smaller ones, on one row where they fit */
-html.sb .wk-hero-go { gap: .7rem .55rem !important; }
-@media (min-width: 900px) {
-  html.sb .wk-hero-go .wk-btn, html.sb .wk-hero-go .wk-link { font-size: .95rem !important; padding-left: 1rem !important; }
-  html.sb .wk-hero-go .wk-btn::after, html.sb .wk-hero-go .wk-link::after { width: 26px; height: 26px; }
-}
-/* one shared size for every white pill */
-html.sb .go-chip { min-height: 44px; font-size: 1rem; box-shadow: inset 0 0 0 1.5px #CFCADF; }
-html.sb .go-chip::after { width: 30px; height: 30px; }
+/* hero: one button, one arrow link beside it, and a quiet "not sure?" line under them */
+html.sb .wk-hero-go { gap: .6rem 1.4rem !important; align-items: center; }
+html.sb .wk-hero-help { margin: .7rem 0 0; font: 400 1rem/1.5 'Source Sans 3', sans-serif; color: #4A5570; }
+/* price strips: the arrow link sits at the end of the strip, no white chip */
+html.sb .wk-price .go-chip { padding-left: .5rem !important; }
 
 /* ── 2 Links inside cards: no underline and no highlighter; the card already shows it is one thing to tap ── */
 html.sb .wk a:where(:not([class])), html.sb main a:where(:not([class])), html.sb .wk-card-go a, html.sb .wk .vp-go {
