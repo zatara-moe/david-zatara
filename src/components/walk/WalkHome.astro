@@ -252,7 +252,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         {VOICES.map((t, i) => <figure class={i === 0 ? 'wk-q wk-q-lead' : 'wk-q'}><blockquote><p>{t.quote}</p></blockquote><figcaption><b>{t.who}</b><span>{t.role}</span></figcaption></figure>)}
       </div>
       <!-- Sherwood Reviews: a "Leave a review" button until there are three reviews, then the reviews themselves. -->
-      <div class="wk-sherwood" data-sherwood-reviews="david-zatara" data-min="3" data-heading="off" data-accent="#203052" data-radius="14">
+      <div class="wk-sherwood" data-sherwood-reviews="david-zatara" data-min="3" data-heading="off" data-accent="#203052" data-radius="14" data-align="center" data-ask="Worked with me? Tell the next client how it went.">
         <a href={`${SHERWOOD_REVIEWS}/write`}>Worked with me? Leave a review</a>
       </div>
       <script is:inline src="https://sherwooddigital.org/reviews/embed.js" async></script>
