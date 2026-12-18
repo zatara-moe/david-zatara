@@ -1512,7 +1512,7 @@ export const STORY: Record<string, Story> = {
   problem: "Big directories sell attention to whoever pays, so small local makers get buried under ads and sponsored spots.",
   insight: "If paying can't change what neighbors see, the directory stays about the neighbors.",
   built: ["A directory and search for what neighbors make, grow and offer.","The Board, where posts come down when the event ends.","Sherwood Reviews: one shareable link or QR code, one-tap stars, and reviews that show on your own site and listing.","A free website check that scores access, speed and search, plus reading settings for every visitor."],
-  result: "Neighbors find what Flagstaff locals make, grow and offer, and makers list and collect reviews for free."
+  result: "Neighbors find what Flagstaff locals make, grow and offer, with no ads deciding what they see."
  },
  "mama-shepherd": {
   hook: "Get plain answers in the hard hours, from pregnancy through the school years.",

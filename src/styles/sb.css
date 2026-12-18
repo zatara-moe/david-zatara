@@ -404,3 +404,5 @@ html.sb .wk .vp-lead .vp-name, html.sb .wk .vp-lead .vp-line, html.sb .wk .vp-le
   html.sb .wk .vp-lead .vp-art { width: 64px; }
 }
 html.sb .wk .wk-cards-hall:has(.vp-lead) > li:last-child:nth-child(even) { grid-column: 1 / -1; }
+/* Mid widths (900-1179px): two narrow cards wrapped their links onto two lines, so the free work stacks in one column. */
+@media (min-width: 900px) and (max-width: 1179.98px) { html.sb .wk .wk-cards-hall { grid-template-columns: 1fr; } }
