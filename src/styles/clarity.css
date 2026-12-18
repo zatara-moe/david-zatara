@@ -1,0 +1,294 @@
+/* ── Clarity layer (Dec 18, David: "the underlined text in all the different places isn't easy to understand,
+   even the dot we use to switch between nav items is confusing… professional but engaging").
+   Loaded last, so it settles every link and nav state into ONE small system a visitor learns once:
+
+   1 ACTION   = a pill with an arrow button at its end. Dark pill for the main action on a screen,
+                white pill for the others. If it has an arrow circle, you can tap it.
+   2 IN A CARD = the card is the button; its last line names where it goes ("Read the story →").
+   3 IN A SENTENCE = the one place a link is underlined: a plain, solid underline, like every website.
+   4 WHERE YOU ARE = a filled pill in the header and chapter bar (no glowing dots).
+
+   Calm mode keeps working: nothing here moves except a 3px arrow nudge, which html.easy switches off. */
+
+/* ── 1 Actions ──────────────────────────────────────────────────────────────────────────────────── */
+/* Main action: ink pill, white words, honey arrow button. Replaces the small lantern/flame dot. */
+html.sb .wk-btn, html.sb .btn:not(.line):not(.ghost) { gap: .6em; padding-right: .5rem !important; padding-left: 1.3rem !important; }
+html.sb .wk-btn::before, html.sb .btn:not(.line):not(.ghost)::before { content: none !important; }
+html.sb .wk-btn::after, html.sb .btn:not(.line):not(.ghost):not(.sm)::after {
+  content: '→' !important; position: static !important; display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; margin: 0 !important; opacity: 1 !important; border-radius: 50%;
+  background: #FFC861 !important; color: #203052; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box;
+  transition: translate .2s ease; }
+html.sb .wk-btn:hover::after, html.sb .wk-btn:focus-visible::after, html.sb .btn:not(.line):not(.ghost):hover::after { translate: none; }
+/* on the dark footer the main button is honey, so its arrow button turns ink */
+html.sb .sb-cta .wk-btn::after { background: #203052 !important; color: #FFC861; }
+/* buttons that are not links (Next, Send) keep their own words; the arrow still says "go on" */
+html.sb button.wk-btn[type="submit"]::after { content: '→' !important; }
+
+/* Every other next step is a quiet ARROW LINK: bold words + an arrow, no box and no underline at rest
+   (it underlines on hover). One dark pill per screen; everything else steps back so the page doesn't fill with buttons. */
+html.sb .wk-hero-go .wk-link, html.sb .wk .wk-actions .wk-link, html.sb .sb-cta-link, html.sb .rm-go, html.sb .wk .wk-close a, html.sb .go-chip {
+  display: inline-flex !important; align-items: center; gap: .4em; min-height: 44px; box-sizing: border-box;
+  padding: 0 .15rem !important; border: 0 !important; border-image: none !important; border-radius: 4px !important;
+  background: none !important; box-shadow: none !important; filter: none !important;
+  color: #3E3D80 !important; font: 700 1.02rem/1.2 'Source Sans 3', sans-serif !important; text-decoration: none !important; white-space: nowrap; }
+html.sb .wk-hero-go .wk-link::after, html.sb .wk .wk-actions .wk-link::after, html.sb .sb-cta-link::after, html.sb .rm-go::after, html.sb .wk .wk-close a::after, html.sb .go-chip::after {
+  content: '→' !important; display: inline !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+  border-radius: 0; background: none !important; color: #B07A16 !important; font: 800 1.05em/1 system-ui, sans-serif; transition: translate .2s ease; }
+html.sb .wk-hero-go .wk-link::before, html.sb .wk .wk-actions .wk-link::before, html.sb .sb-cta-link::before, html.sb .rm-go::before, html.sb .wk .wk-close a::before { content: none !important; }
+html.sb .wk-hero-go .wk-link:hover, html.sb .wk .wk-actions .wk-link:hover, html.sb .sb-cta-link:hover, html.sb .rm-go:hover, html.sb .wk .wk-close a:hover, html.sb .go-chip:hover,
+html.sb .wk-hero-go .wk-link:focus-visible, html.sb .wk .wk-actions .wk-link:focus-visible, html.sb .wk .wk-close a:focus-visible {
+  color: #203052 !important; background: none !important; text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px; text-decoration-color: #FFC861 !important; }
+html.sb .wk-hero-go .wk-link:hover::after, html.sb .wk .wk-actions .wk-link:hover::after, html.sb .sb-cta-link:hover::after, html.sb .rm-go:hover::after, html.sb .wk .wk-close a:hover::after,
+html.sb .go-chip:hover::after { translate: none; }
+html.sb .sb-cta-link { color: #FFFFFF !important; }
+html.sb .sb-cta-link::after { color: #FFC861 !important; }
+/* the end-of-chapter link sits on its own line, left-aligned with the cards above it */
+html.sb .wk .wk-close { padding-left: 0; }
+/* hero: one button, one arrow link beside it, and a quiet "not sure?" line under them */
+html.sb .wk-hero-go { gap: .6rem 1.4rem !important; align-items: center; }
+html.sb .wk-hero-help { margin: .7rem 0 0; font: 400 1rem/1.5 'Source Sans 3', sans-serif; color: #4A5570; }
+/* price strips: the arrow link sits at the end of the strip, no white chip */
+html.sb .wk-price .go-chip { padding-left: .5rem !important; }
+
+/* ── 2 Links inside cards: no underline and no highlighter; the card already shows it is one thing to tap ── */
+html.sb .wk a:where(:not([class])), html.sb main a:where(:not([class])), html.sb .wk-card-go a, html.sb .wk .vp-go {
+  background: none !important; }
+html.sb .wk-card-go a:not(.wk-out)::after { content: '\00a0→'; color: #B07A16; }
+html.sb .wk-card-go a:hover, html.sb .wk-card-go a:focus-visible { color: #203052; }
+
+/* ── 3 Links in a sentence: a plain solid underline, the one style everybody already knows ─────── */
+html.sb main p a:where(:not([class])), html.sb main li p a:where(:not([class])), html.sb main dd a:where(:not([class])),
+html.sb .in-link, html.sb main .in-link {
+  color: #3E3D80 !important; font-weight: 700; background: none !important; padding: 0 !important; border-radius: 0;
+  text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 3px; text-decoration-color: currentColor; }
+html.sb main p a:where(:not([class])):hover, html.sb .in-link:hover { color: #203052 !important; text-decoration-color: #B07A16; text-decoration-thickness: 2.5px !important; background: none !important; }
+
+/* The Upwork rating in the hero jumps to the reviews: underline the words, not the stars */
+html.sb main .wk-trust a { text-decoration: none !important; }
+html.sb main .wk-trust a:hover { text-decoration: none !important; }
+html.sb main .wk-trust a .wk-stars + * , html.sb main .wk-trust a { background: none !important; }
+html.sb main .wk-trust a, html.sb main .wk-trust a:hover { text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 3px; }
+html.sb main .wk-trust a:hover { text-decoration-color: #B07A16 !important; }
+
+/* ── 4 Where you are ────────────────────────────────────────────────────────────────────────────── */
+/* Header: the page you're on is a soft filled pill (was a tiny glowing dot under the word). */
+html.sb .w-nav ul a { border-radius: 999px; padding: .45rem .9rem; transition: background .2s, color .2s; }
+html.sb .w-nav ul a::after { content: none !important; }
+html.sb .w-nav ul a:hover, html.sb .w-nav ul a:focus-visible { background: #F3F1F8 !important; color: #203052; }
+html.sb .w-nav ul a[aria-current="page"] { background: #E9E6F4 !important; color: #203052 !important; font-weight: 700; box-shadow: none !important; }
+@media (max-width: 899.98px) {
+  html.sb .w-nav ul a { border-radius: 10px; }
+  html.sb .w-nav ul a[aria-current="page"]::before { content: 'You are here · '; font-weight: 600; color: #4B4A8A; }
+}
+/* Chapter bar (home): the chapter on screen is a filled ink pill, like a selected tab. */
+html.sb .wk-chap ol a[aria-current]::before { content: none !important; }
+html.sb .wk-chap ol a { color: #3A4560 !important; border: 0 !important; }
+html.sb .wk-chap ol a:hover { background: #F3F1F8 !important; color: #203052 !important; }
+html.sb .wk-chap ol a[aria-current] { background: #203052 !important; color: #FFFFFF !important; font-weight: 700; }
+html.sb .wk-chap ol a[aria-current]:hover { background: #2A3D66 !important; }
+/* Breadcrumbs: plain words; "Home" is a link because it is a different colour and underlines on hover. */
+html.sb .rm-crumbs a::before { content: none !important; }
+html.sb .rm-crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 5 Text size and calm mode live in the header, not on top of the page ──────────────────────── */
+/* The floating fox button covered links and form controls on phones. The header now has an "Aa" button
+   (SiteHeader.astro) that opens the same card; the card drops down under the header. */
+html.sb .rh-btn { display: none !important; }
+html.sb .rh { top: calc(var(--wk-hh, 64px) + 8px); bottom: auto; right: 12px; }
+html.sb .w-read-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-height: 44px; min-width: 44px; padding: 0 .8rem;
+  border: 1.5px solid #DCD8E8; border-radius: 999px; background: #FFFFFF; color: #203052; font: 700 .95rem/1 'Source Sans 3', sans-serif; cursor: pointer; }
+html.sb .w-read-btn b { font: 600 1.15rem/1 'Fraunces', Georgia, serif; letter-spacing: -.02em; }
+html.sb .w-read-btn:hover, html.sb .w-read-btn[aria-expanded="true"] { border-color: #8A84BE; background: #F6F4FA; }
+html.sb .w-read-btn:focus-visible { outline: 3px solid #B07A16; outline-offset: 3px; }
+@media (max-width: 899.98px) {
+  html.sb .w-read-btn { margin-left: auto; margin-right: 8px; }
+  html.sb .w-read-btn span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 900px) { html.sb .w-read-btn { margin-left: auto; } html.sb .w-head-in > .w-nav { margin-left: 0 !important; } }
+
+/* ── 6 Reading sizes: nothing a visitor needs to read is under 15px ─────────────────────────────── */
+html.sb .rm-tag, html.sb .wk-card-go a, html.sb .wk-out, html.sb .wk-pick, html.sb .rm-filter .w-pill,
+html.sb .crumbs, html.sb .rm-crumbs, html.sb .wk-voices-foot p, html.sb figcaption span, html.sb figcaption b { font-size: max(15px, 1em) !important; }
+html.sb .ctl-label, html.sb .ctl-ticks span, html.sb .ctl-legend li, html.sb .ctl-note, html.sb .ctl-pick small, html.sb .ctl-tools-h,
+html.sb .ctl-role, html.sb .ctl-line, html.sb .phead small, html.sb summary .d, html.sb .scale span { font-size: 14.5px !important; }
+html.sb .card small, html.sb main p span:where(:not([class])) { font-size: max(14.5px, 1em); }
+
+/* ── 7 Easier on dyslexic readers: no italic display lines ───────────────────────────────────────── */
+html.sb .wk .wk-follow-h, html.sb main .wk .wk-follow-h, html.sb .wk-trust q { font-style: normal !important; }
+html.sb .wk .wk-follow-h { font-weight: 600 !important; color: #203052 !important; }
+
+html.easy .wk-btn::after, html.easy .go-chip::after, html.easy .wk-link::after, html.easy .wk-close a::after { transition: none !important; translate: none !important; }
+html.sb .rh-sub { margin: -4px 0 0; font: 400 .95rem/1.4 'Source Sans 3', sans-serif; color: #4A5570; }
+
+/* Chapter bar pills need room around the words to read as tabs */
+html.sb .wk-chap ol { gap: 4px !important; }
+html.sb .wk-chap ol a { padding: .4rem .9rem !important; min-height: 38px; border-radius: 999px !important; }
+
+/* About timeline on phones: the panel was held at the height of its tallest year, which left two big blank
+   gaps between the role and its tools. On one column, let it be as tall as what it shows. */
+@media (max-width: 900px) { html.sb .ctl-panel { min-height: 0 !important; align-content: start; } }
+
+/* Footer: the map button follows the same rule (white outline pill on the dark band, arrow button, no glowing dot) */
+html.sb .nf-pill { gap: .55em; padding-right: .35rem !important; }
+html.sb .nf-pill::before { content: none !important; }
+html.sb .nf-pill::after { content: '→'; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #FFC861; color: #203052; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box; }
+
+/* ── Hero next steps: one main button + two choices that say what you get (Dec 18) ─────────────────────
+   David picked the choice cards: painted object, serif title, one line of value, the site's one card style. */
+html.sb .hx-cta { margin-top: 1.6rem; display: grid; gap: 1rem; justify-items: start; max-width: 34rem; }
+html.sb .hx-more { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+html.sb .hx-a { position: relative; display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+  text-decoration: none !important; background: none !important; color: #203052 !important; }
+html.sb .hx-a img { grid-row: 1 / 3; width: 48px; height: 48px; object-fit: contain; transition: transform .25s ease, filter .25s ease; }
+html.sb .hx-t { align-self: end; font: 600 1.12rem/1.2 'Fraunces', Georgia, serif; color: #203052; }
+html.sb .hx-s { align-self: start; font: 400 .98rem/1.35 'Source Sans 3', sans-serif; color: #4A5570; }
+html.sb .hx-t::after { content: '\00a0→'; color: #B07A16; font-family: system-ui, sans-serif; font-weight: 800; display: inline-block; transition: translate .2s ease; }
+html.sb .hx-a:hover .hx-t::after, html.sb .hx-a:focus-visible .hx-t::after { translate: none; }
+html.sb .hx-a:hover img, html.sb .hx-a:focus-visible img { filter: drop-shadow(0 0 10px rgba(255,190,90,.75)); }
+html.sb .hx-a:focus-visible { outline: 3px solid #B07A16; outline-offset: 3px; }
+
+/* A · Choice cards: two small white cards, the site's one card style, lit from the bottom on hover */
+html.sb .hx-a { padding: 12px 14px; border: 1px solid #DCD8E8; border-radius: 12px; background: #FFFFFF !important; transition: border-color .25s, box-shadow .25s; }
+html.sb .hx-a:hover, html.sb .hx-a:focus-visible { border-color: #F2C46B; box-shadow: inset 0 -40px 36px -30px rgba(255,200,97,.55); }
+
+/* the hero text column is narrow at every width, so the object sits on top of the words */
+html.sb .hx-a { grid-template-columns: 1fr; align-content: start; }
+html.sb .hx-a img { grid-row: auto; width: 40px; height: 40px; margin-bottom: 6px; }
+html.easy .hx-a img, html.easy .hx-t::after, html.easy .hx-a::after { transition: none !important; transform: none !important; translate: none !important; }
+
+/* ── "What can I help you with?" (Dec 18): four service buttons in the same card style as the hero choices.
+   Phones: 2 x 2. Desktop: one row of four. The painted object sits on top; the path strip behind is gone. */
+html.sb .wk .wk-follow { max-width: 1040px; margin-left: auto; margin-right: auto; padding-bottom: 8px; }
+html.sb .wk .wk-follow-h { margin-bottom: 14px; }
+html.sb .wk .wk-follow-path { display: none !important; }
+html.sb .wk .wk-follow ol { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; }
+html.sb .wk .wk-follow li a { display: grid !important; justify-items: center; align-content: start; gap: 2px !important; height: 100%; box-sizing: border-box;
+  padding: 14px 12px 16px !important; border: 1px solid #DCD8E8 !important; border-radius: 14px !important; background: #FFFFFF !important;
+  transition: border-color .25s, box-shadow .25s; }
+html.sb .wk .wk-follow li img { max-width: 76px !important; margin-bottom: 4px; }
+html.sb .wk .wk-follow .fw-t { font: 600 1.15rem/1.2 'Fraunces', Georgia, serif; color: #203052 !important; }
+html.sb .wk .wk-follow .fw-t::after { content: '\00a0→'; color: #B07A16; font-family: system-ui, sans-serif; font-weight: 800; }
+html.sb .wk .wk-follow .fw-s { font: 400 .98rem/1.35 'Source Sans 3', sans-serif; color: #4A5570 !important; }
+html.sb .wk .wk-follow li a:hover, html.sb .wk .wk-follow li a:focus-visible { border-color: #F2C46B !important; box-shadow: inset 0 -48px 40px -34px rgba(255,200,97,.55) !important; }
+@media (max-width: 699.98px) {
+  html.sb .wk .wk-follow ol { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  html.sb .wk .wk-follow li img { max-width: 56px !important; }
+  html.sb .wk .wk-follow li a { padding: 12px 10px 14px !important; }
+}
+
+/* ── Brand pass (Dec 18) ─────────────────────────────────────────────────────────────────────────
+   Rules from earlier rounds: one card (white, 1px #DCD8E8, 12px corners, Fraunces 1.2rem titles), one lit state
+   (honey line + warm bottom glow), no hover movement, honey only for light and action dots. */
+html.sb .hx-t, html.sb .wk .wk-follow .fw-t { font-size: 1.2rem !important; }
+html.sb .wk .wk-follow li a { border-radius: 12px !important; }
+/* one arrow everywhere: the same honey-brass glyph, same weight, in cards, choices and "more" links */
+html.sb .wk-card-go a:not(.wk-out)::after, html.sb .wk .vp-go::after, html.sb .wk .wk-notes li > a::after { content: '\00a0→' !important; color: #B07A16 !important; font: 800 1em/1 system-ui, sans-serif !important; }
+/* the Upwork rating reads as a link without an underline: dusk words, brass arrow */
+html.sb main .wk-trust a, html.sb main .wk-trust a:hover { text-decoration: none !important; color: #3E3D80 !important; }
+html.sb main .wk-trust a::after { content: '\00a0→' !important; color: #B07A16; font: 800 1em/1 system-ui, sans-serif; }
+html.sb main .wk-trust a:hover { color: #203052 !important; }
+/* featured project: the button plus one choice card, the same pattern as the hero */
+html.sb .hx-one { max-width: 34rem; }
+html.sb .hx-one .hx-more { grid-template-columns: minmax(0, 1fr); max-width: 17rem; }
+html.sb .hx-one .hx-a { grid-template-columns: 40px 1fr; column-gap: 12px; }
+html.sb .hx-one .hx-a img { grid-row: 1 / 3; margin: 0; }
+/* chapter ends: a full-width "more" card with the chapter's painted object, not a loose arrow link */
+html.sb .wk .wk-close a { display: flex !important; width: 100%; max-width: none; min-height: 64px; gap: 14px !important; padding: 10px 18px !important;
+  border: 1px solid #DCD8E8 !important; border-radius: 12px !important; background: #FFFFFF !important; white-space: normal;
+  color: #203052 !important; font: 600 1.2rem/1.2 'Fraunces', Georgia, serif !important; text-decoration: none !important; transition: border-color .25s, box-shadow .25s; }
+html.sb .wk .wk-close a::before { content: '' !important; flex: none; width: 44px; height: 44px; background: center / contain no-repeat var(--close-obj, url(/world/art/WALK/v3/o-sites.webp)); }
+html.sb .wk .wk-close a::after { font-family: system-ui, sans-serif !important; }
+html.sb .wk .wk-close a:hover, html.sb .wk .wk-close a:focus-visible { border-color: #F2C46B !important; box-shadow: inset 0 -40px 36px -30px rgba(255,200,97,.55) !important; text-decoration: none !important; }
+html.sb .wk #exhibit .wk-close { --close-obj: url(/world/art/WALK/v3/o-sites.webp); }
+html.sb .wk #lab .wk-close { --close-obj: url(/world/art/WALK/v3/o-auto.webp); }
+html.sb .wk #study .wk-close { --close-obj: url(/world/art/WALK/v3/o-about.webp); }
+html.sb .wk #hall .wk-close { --close-obj: url(/world/art/WALK/v3/o-community.webp); }
+html.sb .wk .wk-close { margin-top: 12px !important; }
+html.sb .wk .wk-close a::after { margin-left: auto !important; }
+
+/* ── Components that work together (Dec 18) ─────────────────────────────────────────────────────
+   Dark ink fill = an ACTION only (the one dark pill per screen). Anything SELECTED (a chosen chip, the current
+   chapter, a pressed reading option, a filter, a tab) is lavender with an ink outline, so it never reads as "press me". */
+html.sb .wk-pick[aria-pressed="true"], html.sb .w-pill[aria-pressed="true"], html.sb .rh-seg button[aria-pressed="true"], html.sb .rh-quiet[aria-pressed="true"],
+html.sb [role="tab"][aria-selected="true"], html.sb .ab-tabs a[aria-selected="true"], html.sb .wk-chap ol a[aria-current] {
+  background: #E9E6F4 !important; color: #203052 !important; border-color: #203052 !important; box-shadow: inset 0 0 0 1.5px #203052 !important; font-weight: 700; }
+html.sb .w-pill[aria-pressed="true"] span, html.sb .w-pill[aria-pressed="true"] b { color: #3E3D80 !important; }
+html.sb .wk-chap ol a[aria-current]:hover { background: #E2DEF1 !important; }
+
+/* Painted objects come in two sizes only: 44px inside small cards, 76px in the "What can I help you with?" row */
+html.sb .hx-a img, html.sb .hx-one .hx-a img { width: 44px !important; height: 44px !important; }
+html.sb .hx-one .hx-a { grid-template-columns: 44px 1fr; }
+html.sb .wk .wk-follow li img { max-width: 76px !important; width: 76px; }
+
+/* Hero choices on phones: one per row with the object on the left, so both titles sit on one line and the cards match */
+@media (max-width: 559.98px) {
+  html.sb .wk-hero .hx-more { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  html.sb .wk-hero .hx-a { grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; }
+  html.sb .wk-hero .hx-a img { grid-row: 1 / 3; margin: 0; }
+}
+
+/* Header buttons share one outline: the lavender line (no tan or gold borders) */
+html.sb .w-menu-btn { border-color: #DCD8E8 !important; background: #FFFFFF; }
+html.sb .w-menu-btn:hover, html.sb .w-menu-btn[aria-expanded="true"] { border-color: #8A84BE !important; background: #F6F4FA; }
+html.sb .wk-pick[aria-pressed="true"], html.sb .w-pill[aria-pressed="true"], html.sb .rh-seg button[aria-pressed="true"], html.sb .rh-quiet[aria-pressed="true"] { box-shadow: none !important; border: 1.5px solid #203052 !important; }
+
+/* First-visit pass (Dec 18): every text arrow is the same bold brass glyph, wherever it comes from */
+html.sb main a::after { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+html.sb main a:where(:not([class]), .wk-link, .rm-go, .vp-go)::after, html.sb .wk .vp-go::after { font-weight: 800 !important; color: #B07A16 !important; }
+/* price notes: the link lines up with the words above it */
+html.sb .wk-price .go-chip { padding-left: 0 !important; }
+html.sb .sv-fit a b::after, html.sb main a b::after, html.sb main a span::after { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; }
+/* Story pages use the same one card: hairline, no drop shadow (the "moments" and "What's inside" steps) */
+html.sb main .moments li, html.sb main .steps li.card { box-shadow: none !important; border: 1px solid #DCD8E8 !important; border-radius: 12px !important; background: #FFFFFF !important; }
+html.sb main .steps li.card { padding: 16px 18px !important; }
+html.sb main .moments, html.sb main .steps { gap: 12px !important; row-gap: 12px !important; }
+html.sb main .moments li, html.sb main .steps li { margin: 0 !important; }
+
+/* ---- Dec 18 (David "go"): shorter home ---- */
+/* Phones: the first project in each chapter is a full card; the others are one-line rows (name + arrow). */
+@media (max-width: 699.98px) {
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-link { flex-direction: row !important; align-items: center; justify-content: space-between; gap: 12px; }
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) { padding: 12px 16px !important; display: block !important; }
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-line,
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-art { display: none !important; }
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-link { display: flex !important; padding: 0 !important; min-height: 28px; }
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-name { font-size: 1.1rem; }
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-go { margin: 0; padding: 0; border: 0; font-size: 0; flex: none; }
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-go::after { font-size: 1.15rem !important; content: '→' !important; }
+  html.sb .wk .wk-cards > li.wk-card:not(:first-child) .vp-go .w-visually-hidden { font-size: 1rem; }
+}
+/* About me: "How I work" subheading */
+html.sb .wk .wk-sub { margin: 1.6rem 0 .3rem; font: 600 1.35rem/1.25 'Fraunces', Georgia, serif; color: #203052; }
+/* Questions: the rest of the questions fold under one quiet row */
+html.sb .wk-more-q { margin-top: 14px; }
+html.sb .wk-more-q > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border: 1px solid #DCD8E8; border-radius: 12px; background: #FFFFFF; cursor: pointer; list-style: none; font: 700 1rem/1.2 'Source Sans 3', sans-serif; color: #4B4A8A; }
+html.sb .wk-more-q > summary::-webkit-details-marker { display: none; }
+html.sb .wk-more-q > summary::after { content: '+'; font-weight: 800; color: #B07A16; }
+html.sb .wk-more-q[open] > summary::after { content: '−'; }
+html.sb .wk-more-q[open] > summary { background: #E9E6F4; border-color: #203052; }
+html.sb .wk-more-q > summary:hover { border-color: #4B4A8A; }
+html.sb .wk-more-q > summary:focus-visible { outline: 3px solid #B07A16; outline-offset: 2px; }
+/* Reviews: the one card style; the lead is the same card with bigger words */
+html.sb .wk-q { border-radius: 12px !important; box-shadow: none !important; padding: 22px 22px 18px !important; }
+html.sb .wk-q::before { color: #C9C4E0 !important; left: 18px !important; font-size: 3.2rem !important; }
+html.sb .wk-q-lead::before { font-size: 3.2rem !important; }
+html.sb .wk-q-lead blockquote { margin-top: 18px !important; }
+/* Desktop: the short lead quote spans the top, the other two sit side by side below (no tall empty card). */
+@media (min-width: 800px) { html.sb .wk-quotes { grid-template-columns: 1fr 1fr !important; } html.sb .wk-q-lead { grid-column: 1 / -1; grid-row: auto !important; } }
+/* Hero trust row is two short lines now: a smaller photo, centred beside them. */
+html.sb .wk-trust { align-items: center !important; }
+html.sb .wk-trust img { width: 64px !important; height: 64px !important; border-radius: 50% !important; }
+/* Sherwood Reviews (Dec 18): the floating Reviews button only where there is room for it; on phones it would cover
+   links (the same reason the floating Reading button was removed). Reviews stay in the hero line and the Reviews section. */
+@media (max-width: 899.98px) { [data-sherwood-float-host] { display: none !important; } }
+html.sb .wk-sr { margin-top: 1.4rem; text-align: left; }
+html.sb .wk-sr-line { font-weight: 700; color: #4B4A8A; }
+/* Merge review fixes (Dec 18) */
+/* About: the sticky tab bar had no backing, so text scrolled visibly behind it; it also stuck too low under the header. */
+html.sb .ab-tabs { top: calc(var(--wk-hh, 64px) + 8px) !important; background: #FFFFFF !important; border: 1px solid #DCD8E8; box-shadow: 0 6px 16px rgba(32,48,82,.08); }
+/* Work cards: "Read the story" is a quiet arrow link like everywhere else (underline only on hover). */
+html.sb .wk-card-go a { text-decoration: none !important; }
+html.sb .wk-card-go a:hover, html.sb .wk-card-go a:focus-visible { text-decoration: underline !important; text-underline-offset: 4px; }
+/* Automation chore note: same bold brass arrow as every other link. */
+html.sb .wk .wk-chore-note a.go-chip::after { font: 800 1em/1 system-ui, sans-serif !important; color: #B07A16 !important; margin-left: .3em; content: '→' !important; }

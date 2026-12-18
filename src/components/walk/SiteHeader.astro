@@ -20,6 +20,7 @@ const on = (n: { href: string; id: string }) => current === n.id || (n.href !== 
 <header class="w-head">
   <div class="w-head-in">
     <a class="w-brand" href={HOME}><Mark size={34} /><span class="w-brand-name">{SITE.name}{AVAILABILITY.open && <small class="w-avail"><span class="w-avail-lamp" aria-hidden="true"></span>{AVAILABILITY.text}</small>}</span></a>
+    <button class="w-read-btn" type="button" aria-expanded="false" aria-controls="rh-card" data-rh-open><b aria-hidden="true">Aa</b><span>Text size</span><span class="w-visually-hidden"> and calm mode</span></button>
     <button class="w-menu-btn" type="button" aria-expanded="false" aria-controls="w-nav" data-menu>
       <span class="w-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu
     </button>

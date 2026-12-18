@@ -6,6 +6,7 @@ import '../styles/world.css';
 import '../styles/walk.css';
 import '../styles/realm.css';
 import '../styles/sb.css';
+import '../styles/clarity.css';
 import { STORYBOOK } from '../world/theme';
 import SiteHeader from '../components/walk/SiteHeader.astro';
 import NightFooter from '../components/walk/NightFooter.astro';
@@ -118,7 +119,7 @@ const graph = [person, website, ...schema];
       <nav class="fcol" aria-label="About David"><b>About David</b><a href="/about/#timeline">Timeline</a><a href="/about/#method">How he works</a><a href="/about/#press">Press kit</a><a href="/how-numbers-are-checked/">Sources</a></nav>
       <nav class="fcol" aria-label="Get in touch"><b>Get in touch</b><a href={`mailto:${SITE.email}`}>Email David</a><a href={`mailto:${SITE.email}?subject=Correction`}>Report a mistake</a><a href="/start/">Start a project</a><a href={UPWORK} target="_blank" rel="noopener">Hire on Upwork</a><a href={GITHUB} target="_blank" rel="noopener">Code on GitHub</a><a href="https://sherwooddigital.org/" target="_blank" rel="noopener">Free help for churches</a></nav>
     </div>
-    <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara<span class="fplace"> · Flagstaff, Arizona</span></span><span class="fmailtext">{SITE.email}</span><a href="#main" id="toTop">Back to top ↑</a></div>
+    <div class="wrap fbase"><span>© {new Date().getFullYear()} David Zatara<span class="fplace"> · Working worldwide</span></span><span class="fmailtext">{SITE.email}</span><a href="#main" id="toTop">Back to top ↑</a></div>
     <div class="wrap fproof"><span class="fp-dot" aria-hidden="true"></span><span>This site practices what he sells: checked with axe-core against WCAG 2.2 AA, built to load fast, and free of trackers and cookies.</span><a href="/tools/#live-audit">Watch the check run</a></div>
   </footer>
   <script is:inline>
@@ -149,5 +150,7 @@ const graph = [person, website, ...schema];
     })();
   </script>
   </Fragment>}
+  <!-- Sherwood Reviews: loads the reviews on the home page and adds the floating Reviews button (hidden on phones in clarity.css). -->
+  <script is:inline src="https://sherwooddigital.org/reviews/embed.js" data-float="david-zatara" async></script>
 </body>
 </html>

@@ -13,11 +13,11 @@ const studio = { '@context': 'https://schema.org', '@type': 'ProfessionalService
   image: `${SITE.url}/og/home.png`, logo: `${SITE.url}/apple-touch-icon.png`, email: SITE.email, priceRange: 'From $1,500', founder: { '@id': `${SITE.url}/#david` },
   description: 'Web design and development, web apps and workflow automation for small businesses, nonprofits, churches and founders.',
   address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' },
-  areaServed: [{ '@type': 'City', name: 'Flagstaff, Arizona' }, { '@type': 'State', name: 'Arizona' }, { '@type': 'Country', name: 'United States' }],
+  areaServed: 'Worldwide',
   knowsAbout: ['Web design', 'Web development', 'Web applications', 'Workflow automation', 'Web accessibility'] };
 ---
 {STORYBOOK ? (
-  <Base title="David Zatara · Web designer and developer in Flagstaff, Arizona" description="Web designer and developer in Flagstaff, Arizona. I design and build websites, web apps and automations for small businesses and nonprofits, at one fixed price." schema={[profile, studio]}>
+  <Base title="David Zatara · Web designer and developer for businesses and nonprofits" description="Web designer and developer working with clients anywhere. I design and build websites, web apps and automations for small businesses and nonprofits, at one fixed price." schema={[profile, studio]}>
     <WalkHome />
   </Base>
 ) : <IndexPage />}
