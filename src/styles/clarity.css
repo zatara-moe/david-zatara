@@ -232,3 +232,15 @@ html.sb .wk .wk-follow li img { max-width: 76px !important; width: 76px; }
 html.sb .w-menu-btn { border-color: #DCD8E8 !important; background: #FFFFFF; }
 html.sb .w-menu-btn:hover, html.sb .w-menu-btn[aria-expanded="true"] { border-color: #8A84BE !important; background: #F6F4FA; }
 html.sb .wk-pick[aria-pressed="true"], html.sb .w-pill[aria-pressed="true"], html.sb .rh-seg button[aria-pressed="true"], html.sb .rh-quiet[aria-pressed="true"] { box-shadow: none !important; border: 1.5px solid #203052 !important; }
+
+/* First-visit pass (Dec 18): every text arrow is the same bold brass glyph, wherever it comes from */
+html.sb main a::after { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+html.sb main a:where(:not([class]), .wk-link, .rm-go, .vp-go)::after, html.sb .wk .vp-go::after { font-weight: 800 !important; color: #B07A16 !important; }
+/* price notes: the link lines up with the words above it */
+html.sb .wk-price .go-chip { padding-left: 0 !important; }
+html.sb .sv-fit a b::after, html.sb main a b::after, html.sb main a span::after { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; }
+/* Story pages use the same one card: hairline, no drop shadow (the "moments" and "What's inside" steps) */
+html.sb main .moments li, html.sb main .steps li.card { box-shadow: none !important; border: 1px solid #DCD8E8 !important; border-radius: 12px !important; background: #FFFFFF !important; }
+html.sb main .steps li.card { padding: 16px 18px !important; }
+html.sb main .moments, html.sb main .steps { gap: 12px !important; row-gap: 12px !important; }
+html.sb main .moments li, html.sb main .steps li { margin: 0 !important; }
