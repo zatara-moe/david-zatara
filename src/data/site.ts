@@ -17,6 +17,10 @@ export const SITE = {
 
 /* Where clients can hire David on Upwork. Change this one line if the profile address changes. */
 export const UPWORK = 'https://www.upwork.com/freelancers/~0103ca0efca173def8';
+/* David's review page on Sherwood Reviews (Dec 18, 2026). Clients leave reviews there; once there are three,
+   they show in the Reviews section on the home page by themselves. Until then it shows a "Leave a review" button. */
+export const SHERWOOD_REVIEWS = 'https://sherwooddigital.org/reviews/david-zatara';
+export const REVIEW_PROJECT: Record<string, string> = { site: 'Website', app: 'App', auto: 'Automation' };
 export const GITHUB = 'https://github.com/zatara-moe';
 /* Upwork's referral offer for clients who are new to Upwork (offer page says it expires Nov 30, 2027).
    It is a gift card earned after payments on the first contract, tiered up to $200, and David earns the same reward.

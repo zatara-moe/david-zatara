@@ -483,3 +483,4 @@ html.sb .cs-art-sec::after { content: ''; display: block; clear: both; }
 html.sb .wk-work-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 html.sb .pg-obj { flex: none; width: 120px; height: auto; }
 @media (max-width: 640px) { html.sb .wk-work-head { position: relative; display: block; } html.sb .pg-obj { position: absolute; top: -6px; right: 0; width: 56px; } }
+.cs-review { margin: 40px 0 0; font-size: 1.05rem; color: #3D4866; } .cs-review a { color: #203052; font-weight: 600; }

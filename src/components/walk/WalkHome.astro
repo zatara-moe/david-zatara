@@ -5,7 +5,7 @@ import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
    doors, the chapter bar or the map instead of scrolling. Order: question, Websites, Apps, Automation, Design,
    About me (the Study), Community, client reviews, the lot (start). Every link is a live permalink. */
 import { PRICES_PAGE } from '../../world/pricing';
-import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF, GITHUB } from '../../data/site';
+import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF, GITHUB, SHERWOOD_REVIEWS } from '../../data/site';
 import WalkArt from './WalkArt.astro';
 import Rae from './Rae.astro';
 import { WEBSITES, hasCase } from '../../world/walk';
@@ -251,6 +251,11 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <div class="wk-quotes">
         {VOICES.map((t, i) => <figure class={i === 0 ? 'wk-q wk-q-lead' : 'wk-q'}><blockquote><p>{t.quote}</p></blockquote><figcaption><b>{t.who}</b><span>{t.role}</span></figcaption></figure>)}
       </div>
+      <!-- Sherwood Reviews: a "Leave a review" button until there are three reviews, then the reviews themselves. -->
+      <div class="wk-sherwood" data-sherwood-reviews="david-zatara" data-min="3" data-heading="off" data-accent="#203052" data-radius="14">
+        <a href={`${SHERWOOD_REVIEWS}/write`}>Worked with me? Leave a review</a>
+      </div>
+      <script is:inline src="https://sherwooddigital.org/reviews/embed.js" async></script>
       <div class="wk-voices-foot">
         <a class="w-pill wk-rating" href={UPWORK}><span class="wk-star" aria-hidden="true">★</span>{UPWORK_PROOF.rating} on Upwork · {UPWORK_PROOF.ratings} ratings<span class="w-visually-hidden"> (another website)</span></a>
         <p>{TESTIMONIALS_NOTE}</p>

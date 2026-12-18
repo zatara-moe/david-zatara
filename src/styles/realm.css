@@ -325,6 +325,8 @@ main { overflow-x: clip; }
 .wk-q figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-top: 12px; border-top: 1px solid #E6E3EE; }
 .wk-q figcaption b { font: 700 .95rem/1.2 'Source Sans 3', sans-serif; color: #203052; }
 .wk-q figcaption span { font-size: .88rem; color: #4B4A8A; }
+.wk-sherwood { display: block; max-width: 1160px; margin: 1.6rem auto 0; }
+.wk-sherwood > a { color: #203052; font-weight: 600; }
 .wk-voices-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 1.4rem; text-align: center; }
 .wk-voices-foot p { margin: 0; max-width: 34rem; font-size: .85rem; color: #5A6480; }
 .wk-star { color: #D5A34B; }
