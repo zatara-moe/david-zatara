@@ -5,7 +5,7 @@ import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
    doors, the chapter bar or the map instead of scrolling. Order (Dec 18): Websites, Apps, Automation,
    About me (with one design decision), Community, client reviews, questions, the lot (start). Every link is a live permalink. */
 import { PRICES_PAGE } from '../../world/pricing';
-import { SITE, PROJECTS, STORY, AUTOMATIONS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF, GITHUB } from '../../data/site';
+import { SITE, PROJECTS, STORY, AUTOMATIONS, GITHUB } from '../../data/site';
 import WalkArt from './WalkArt.astro';
 import Rae from './Rae.astro';
 import { WEBSITES, hasCase } from '../../world/walk';
@@ -43,8 +43,7 @@ const CHAPTERS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'
 // The chapter row under the hero ("What can I help you with?"): [link, painted object, label].
 // Dec 18 (David): only things a visitor can get help with, as buttons: no About me or Reviews here.
 const FOLLOW: [string, string, string, string][] = [['#exhibit', 'sites', 'Websites', 'A new site or a fix'], ['#arcade', 'apps', 'Apps', 'Built around one task'], ['#lab', 'auto', 'Automation', 'Less copying between tools'], ['#hall', 'community', 'Community', 'Sites for causes']];
-// Lead with a result (Alexa A.).
-const VOICES = [5, 1, 4].map((i) => TESTIMONIALS[i]);
+const SR_URL = 'https://sherwooddigital.org/reviews/david-zatara';
 const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
 ---
 <div class="wk" data-walk>
@@ -72,7 +71,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       </div>
       <div class="wk-trust">
         <img src="/david-zatara.jpg" width="56" height="70" alt="David Zatara" />
-        <p><a href="#voices" data-jump><span class="wk-stars" aria-hidden="true">★★★★★</span> {UPWORK_PROOF.rating} from {UPWORK_PROOF.ratings} Upwork reviews</a><span>100+ clients in 11 years</span></p>
+        <p><span class="wk-sr-line" data-sherwood-reviews="david-zatara" data-layout="line"><a href="#voices" data-jump>Client reviews</a></span><span>100+ clients in 11 years</span></p>
       </div>
     </div>
     <WalkArt id="r-studio" w={1200} h={782} lit={false} pout="0.5,0.985" cls="wk-art-hero wk-art-desk" eager alt="My drafting table by the studio window, with a brass lamp, pencils and swatches, and the Neighbor Radio website I built pinned to the board" sizes="(min-width: 900px) 58vw, 100vw">
@@ -229,13 +228,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-voices-in">
       <p class="wk-eyebrow">Reviews</p>
       <h2 id="vo-h">In clients' own words</h2>
-      <div class="wk-quotes">
-        {VOICES.map((t, i) => <figure class={i === 0 ? 'wk-q wk-q-lead' : 'wk-q'}><blockquote><p>{t.quote}</p></blockquote><figcaption><b>{t.who}</b><span>{t.role}</span></figcaption></figure>)}
-      </div>
-      <div class="wk-voices-foot">
-        <a class="w-pill wk-rating" href={UPWORK}><span class="wk-star" aria-hidden="true">★</span>{UPWORK_PROOF.rating} on Upwork · {UPWORK_PROOF.ratings} ratings<span class="w-visually-hidden"> (another website)</span></a>
-        <p>{TESTIMONIALS_NOTE}</p>
-      </div>
+      <!-- Dec 18 (David): every review now comes from Sherwood Reviews (one place for all of them). If Sherwood
+           can't be reached, the link inside stays as it is. -->
+      <div class="wk-sr" data-sherwood-reviews="david-zatara" data-heading="off" data-accent="#203052" data-radius="18"><a class="wk-link" href={SR_URL}>Read my reviews on Sherwood Reviews</a></div>
     </div>
   </section>
 

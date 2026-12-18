@@ -279,3 +279,8 @@ html.sb .wk-q-lead blockquote { margin-top: 18px !important; }
 /* Hero trust row is two short lines now: a smaller photo, centred beside them. */
 html.sb .wk-trust { align-items: center !important; }
 html.sb .wk-trust img { width: 64px !important; height: 64px !important; border-radius: 50% !important; }
+/* Sherwood Reviews (Dec 18): the floating Reviews button only where there is room for it; on phones it would cover
+   links (the same reason the floating Reading button was removed). Reviews stay in the hero line and the Reviews section. */
+@media (max-width: 899.98px) { [data-sherwood-float-host] { display: none !important; } }
+html.sb .wk-sr { margin-top: 1.4rem; text-align: left; }
+html.sb .wk-sr-line { font-weight: 700; color: #4B4A8A; }
