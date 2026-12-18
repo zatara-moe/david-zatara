@@ -722,20 +722,20 @@ export const PROJECTS: Project[] = [
  },
  {
   "slug": "sherwood-digital",
-  "shots": [{"src": "/shots/sherwood-digital.jpg", "alt": "Sherwood Digital home page: Most people have something worth sharing."}, {"src": "/shots/sherwood-digital-start.jpg", "alt": "Tell us what you have: how a project starts"}],
+  "shots": [{"src": "/shots/sherwood-digital.jpg", "alt": "Sherwood Digital home page"}],
 
-  "question": "Our church has something to share, but we can't afford to publish it.",
+  "question": "Where do I find what my neighbors make and offer?",
   "need": "learning",
-  "seo": "Free publishing for churches",
-  "short": "Sherwood Digital builds and publishes for free for congregations and community groups that can't pay for it.",
+  "seo": "Free local directory for Flagstaff",
+  "short": "Sherwood Digital is a free local directory for Flagstaff, where neighbors list what they make, grow and offer.",
   "name": "Sherwood Digital",
   "domain": "sherwooddigital.org",
   "shelf": "learn",
   "icon": "/icons/sherwood-digital.png",
-  "summary": "The free tech corner of Digital Lutheran Church. It helps congregations turn what they know into a website, a book, a podcast or a course, in their own name.",
-  "problem": "Many congregations have something worth sharing but no budget to publish it.",
-  "fix": "Volunteers turn it into a book, a podcast, a course or a shop, in the congregation's own name.",
-  "who": "Congregations, pastors and church teachers.",
+  "summary": "The tech corner of Digital Lutheran Church. A free directory of local makers, services and events, with a weekly Board and a free tool for collecting reviews.",
+  "problem": "Big directories sell attention to whoever pays, so small local makers get buried under ads and sponsored spots.",
+  "fix": "One free directory where nobody can pay for placement. Neighbors list for free, post to the Board and collect reviews with one link.",
+  "who": "Flagstaff makers, small businesses, congregations and anyone looking for something local.",
   "part": "",
   "featured": false
  }
@@ -1500,19 +1500,19 @@ export const STORY: Record<string, Story> = {
   result: "A citizen can read the document itself in a few minutes and form their own view."
  },
  "sherwood-digital": {
-  hook: "Share what you know, even with no budget to publish it.",
-  promise: "Sherwood Digital helps you turn what you know into a book, podcast, course or shop, for free. The finished work carries your name.",
-  momentsTitle: "Tell us what you have",
+  hook: "Find what your neighbors make, grow and offer.",
+  promise: "Sherwood Digital is free to browse and free to list. No ads, no sponsored spots and no lead fees, so what you see is what's near you.",
+  momentsTitle: "What you can do there",
   moments: [
-   ["book", "A story only you can tell", "We edit, design and publish it as a book."],
-   ["radio", "A voice people should hear", "We record it and release it as a podcast."],
-   ["bulb", "Something you know how to teach", "We build it into a course and host it."],
-   ["home", "Something your congregation makes", "We set up a storefront and hand it to you."]
+   ["eye", "Find something local", "Holiday fudge, a pottery class, a haircut or a free event."],
+   ["pin", "See this week's Board", "Shows, classes and new things, kept up until the day they end."],
+   ["home", "List your business free", "A listing that helps neighbors find you on Google."],
+   ["star", "Collect reviews with one link", "Share it by text, email or QR code. People tap a star, with no app or account."]
   ],
-  problem: "Congregations and community groups often have the most worth sharing and the least to spend on it. Publishing services are priced for people who already have a platform and a budget.",
-  insight: "We are just the hands. The work is always yours.",
-  built: ["Every project carries the client's name, costs them nothing and is funded by the community.","It all starts with one form that asks what you have.","Congregations get the same skills from eleven years of agency work, for free."],
-  result: "Your book, podcast or course reaches the people you made it for."
+  problem: "Big directories sell attention to whoever pays, so small local makers get buried under ads and sponsored spots.",
+  insight: "If paying can't change what neighbors see, the directory stays about the neighbors.",
+  built: ["A directory and search for what neighbors make, grow and offer.","The Board, where posts come down when the event ends.","Sherwood Reviews: one shareable link or QR code, one-tap stars, and reviews that show on your own site and listing.","A free website check that scores access, speed and search, plus reading settings for every visitor."],
+  result: "Neighbors find what Flagstaff locals make, grow and offer, and makers list and collect reviews for free."
  },
  "mama-shepherd": {
   hook: "Get plain answers in the hard hours, from pregnancy through the school years.",

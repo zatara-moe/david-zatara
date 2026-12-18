@@ -232,9 +232,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-text">
       <p class="wk-eyebrow">Community</p>
       <h2 id="hall-h">Community, faith and charity</h2>
-      <p class="wk-lede2">Free work for congregations, families and neighbors, most of it published through Sherwood Digital. Every one of these was free.</p>
+      <p class="wk-lede2">Free work for congregations, families and neighbors. Every one of these was free.</p>
       <ul class="wk-cards wk-cards-hall" role="list">
-        {TABLE.map((s) => <ValueCard slug={s} cls="wk-pl" />)}
+        {TABLE.map((s) => <ValueCard slug={s} cls={s === 'sherwood-digital' ? 'wk-pl vp-lead' : 'wk-pl'} art={s === 'sherwood-digital' ? 's-board' : undefined} />)}
       </ul>
       <p class="wk-close"><a href="/work/">See all my free work</a></p>
     </div>

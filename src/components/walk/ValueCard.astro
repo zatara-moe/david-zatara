@@ -3,14 +3,15 @@
    so there is one big target and nothing to choose between. Projects without a case study here open their live site. */
 import { PROJECTS } from '../../data/site';
 import { hasCase, valueLine } from '../../world/walk';
-interface Props { slug: string; cls?: string; on?: boolean; hov?: boolean }
-const { slug, cls = '', on = false, hov = false } = Astro.props;
+interface Props { slug: string; cls?: string; on?: boolean; hov?: boolean; art?: string }
+const { slug, cls = '', on = false, hov = false, art } = Astro.props;
 const p = PROJECTS.find((x) => x.slug === slug)!;
 const inHouse = hasCase(slug);
 const href = inHouse ? `/work/${slug}/` : `https://${p.domain}/`;
 ---
 <li class={`wk-card vp ${cls}${on ? ' is-on' : ''}`} data-app={hov ? undefined : slug} data-hov={hov ? slug : undefined}>
   <a class="vp-link" href={href} target={inHouse ? undefined : '_blank'} rel={inHouse ? undefined : 'noopener'}>
+    {art && <img class="vp-art" src={`/world/art/WALK/v3/${art}.webp`} width="337" height="480" alt="" loading="lazy" />}
     <span class="vp-name">{p.name}</span>
     <span class="vp-line">{valueLine(slug)}</span>
     <span class="vp-go">{inHouse ? 'Read the story' : `Visit ${p.domain}`}{!inHouse && <span class="w-visually-hidden"> (opens in a new tab)</span>}</span>
