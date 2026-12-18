@@ -255,6 +255,7 @@ export const FEATURED = ["churpie", "neighbortable", "integrator", "neighbor-rad
 export const ROLE_ALL = ['Strategy', 'UX', 'UI', 'Build', 'Launch'];
 export const BRAND: Record<string, { c: string; t: string; tag: string; did: string[]; role?: string[]; hard: string; private?: boolean }> = {
   "integrator": { c: "#0F6E56", t: "#ffffff", tag: "Back-office automation", did: ["Slack check-ins", "Payroll", "Reports", "SOPs"], role: ["Process design", "Tool selection", "Automation", "Documentation"], hard: "Payroll, profit and loss reports and team check-ins that ran by hand, connected so they run on schedule.", private: true },
+  "sherwood-digital": { c: "#23306B", t: "#ffffff", tag: "Local directory", did: ["Directory and search", "The Board", "Sherwood Reviews"], hard: "A directory, a weekly Board and a one-link reviews tool, where nobody can pay to be seen first." },
   "churpie": { c: "#D4266A", t: "#ffffff", tag: "Group video cards", did: ["Product design", "Video recording", "Auto-edited reels"], hard: "Turns everyone's phone clips into one group video card that plays as an edited reel, with no editing by the host." },
   "neighbortable": { c: "#2F5D8C", t: "#ffffff", tag: "Direct giving", did: ["Product design", "Giving board", "Direct gifts"], hard: "Tracks every gift through PayPal and Ko-fi, without the site ever holding the money." },
   "neighbor-radio": { c: "#FF6F4F", t: "#16193A", tag: "Know your neighbors", did: ["Audio stories", "Plain answers", "Sourced"], hard: "Editors change any page through a simple form, with checks so a slip can't break the site." },
@@ -722,7 +723,7 @@ export const PROJECTS: Project[] = [
  },
  {
   "slug": "sherwood-digital",
-  "shots": [{"src": "/shots/sherwood-digital.jpg", "alt": "Sherwood Digital home page"}],
+  "shots": [{"src": "/shots/sherwood-digital.jpg", "alt": "Sherwood Digital home page: What your neighbors are offering, with a search box and a painted Flagstaff main street"}, {"src": "/shots/sherwood-digital-browse.jpg", "alt": "Browse everything: categories on the left and local listings with pictures on the right"}, {"src": "/shots/sherwood-digital-reviews.jpg", "alt": "Sherwood Reviews: Collect reviews for anything you make or do, with five stars hanging from a string"}, {"src": "/shots/sherwood-digital-phone.jpg", "alt": "Sherwood Digital on a phone: the home page, Sherwood Reviews and the listings"}],
 
   "question": "Where do I find what my neighbors make and offer?",
   "need": "learning",
@@ -735,7 +736,7 @@ export const PROJECTS: Project[] = [
   "summary": "The tech corner of Digital Lutheran Church. A free directory of local makers, services and events, with a weekly Board and a free tool for collecting reviews.",
   "problem": "Big directories sell attention to whoever pays, so small local makers get buried under ads and sponsored spots.",
   "fix": "One free directory where nobody can pay for placement. Neighbors list for free, post to the Board and collect reviews with one link.",
-  "who": "Flagstaff makers, small businesses, congregations and anyone looking for something local.",
+  "who": "Makers, small businesses and congregations in Flagstaff, and anyone looking for something local.",
   "part": "",
   "featured": false
  }
@@ -1287,6 +1288,7 @@ export type Story = {
   decisions?: [choice: string, why: string, tradeoff: string][]; // design decisions shown on the case study
   reviews?: { quote: string; who: string }[]; // client reviews shown on the case study, word for word
   video?: { src: string; poster: string; title: string; text: string }; // a short muted loop of the product working
+  art?: { moments?: string; built?: string }; // painted objects (WALK/v3 sprite ids) shown beside these sections
   dial?: [string, string][];
   answer?: { q: string; steps: [string, string, string][]; checked: string };
   proof?: { title: string; rows: [string, number][]; note: string; source: string; url: string };
@@ -1503,6 +1505,7 @@ export const STORY: Record<string, Story> = {
   hook: "Find what your neighbors make, grow and offer.",
   promise: "Sherwood Digital is free to browse and free to list. No ads, no sponsored spots and no lead fees, so what you see is what's near you.",
   momentsTitle: "What you can do there",
+  art: { moments: "s-crate", built: "s-stars" },
   moments: [
    ["eye", "Find something local", "Holiday fudge, a pottery class, a haircut or a free event."],
    ["pin", "See this week's Board", "Shows, classes and new things, kept up until the day they end."],
