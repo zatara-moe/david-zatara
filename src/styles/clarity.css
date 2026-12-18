@@ -19,7 +19,7 @@ html.sb .wk-btn::after, html.sb .btn:not(.line):not(.ghost):not(.sm)::after {
   width: 30px; height: 30px; margin: 0 !important; opacity: 1 !important; border-radius: 50%;
   background: #FFC861 !important; color: #203052; font: 800 1rem/1 system-ui, sans-serif; padding-bottom: 2px; box-sizing: border-box;
   transition: translate .2s ease; }
-html.sb .wk-btn:hover::after, html.sb .wk-btn:focus-visible::after, html.sb .btn:not(.line):not(.ghost):hover::after { translate: 3px 0; }
+html.sb .wk-btn:hover::after, html.sb .wk-btn:focus-visible::after, html.sb .btn:not(.line):not(.ghost):hover::after { translate: none; }
 /* on the dark footer the main button is honey, so its arrow button turns ink */
 html.sb .sb-cta .wk-btn::after { background: #203052 !important; color: #FFC861; }
 /* buttons that are not links (Next, Send) keep their own words; the arrow still says "go on" */
@@ -40,7 +40,7 @@ html.sb .wk-hero-go .wk-link:hover, html.sb .wk .wk-actions .wk-link:hover, html
 html.sb .wk-hero-go .wk-link:focus-visible, html.sb .wk .wk-actions .wk-link:focus-visible, html.sb .wk .wk-close a:focus-visible {
   color: #203052 !important; background: none !important; text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px; text-decoration-color: #FFC861 !important; }
 html.sb .wk-hero-go .wk-link:hover::after, html.sb .wk .wk-actions .wk-link:hover::after, html.sb .sb-cta-link:hover::after, html.sb .rm-go:hover::after, html.sb .wk .wk-close a:hover::after,
-html.sb .go-chip:hover::after { translate: 3px 0; }
+html.sb .go-chip:hover::after { translate: none; }
 html.sb .sb-cta-link { color: #FFFFFF !important; }
 html.sb .sb-cta-link::after { color: #FFC861 !important; }
 /* the end-of-chapter link sits on its own line, left-aligned with the cards above it */
@@ -144,7 +144,7 @@ html.sb .hx-a img { grid-row: 1 / 3; width: 48px; height: 48px; object-fit: cont
 html.sb .hx-t { align-self: end; font: 600 1.12rem/1.2 'Fraunces', Georgia, serif; color: #203052; }
 html.sb .hx-s { align-self: start; font: 400 .98rem/1.35 'Source Sans 3', sans-serif; color: #4A5570; }
 html.sb .hx-t::after { content: '\00a0→'; color: #B07A16; font-family: system-ui, sans-serif; font-weight: 800; display: inline-block; transition: translate .2s ease; }
-html.sb .hx-a:hover .hx-t::after, html.sb .hx-a:focus-visible .hx-t::after { translate: 3px 0; }
+html.sb .hx-a:hover .hx-t::after, html.sb .hx-a:focus-visible .hx-t::after { translate: none; }
 html.sb .hx-a:hover img, html.sb .hx-a:focus-visible img { filter: drop-shadow(0 0 10px rgba(255,190,90,.75)); }
 html.sb .hx-a:focus-visible { outline: 3px solid #B07A16; outline-offset: 3px; }
 
@@ -176,3 +176,33 @@ html.sb .wk .wk-follow li a:hover, html.sb .wk .wk-follow li a:focus-visible { b
   html.sb .wk .wk-follow li img { max-width: 56px !important; }
   html.sb .wk .wk-follow li a { padding: 12px 10px 14px !important; }
 }
+
+/* ── Brand pass (Dec 18) ─────────────────────────────────────────────────────────────────────────
+   Rules from earlier rounds: one card (white, 1px #DCD8E8, 12px corners, Fraunces 1.2rem titles), one lit state
+   (honey line + warm bottom glow), no hover movement, honey only for light and action dots. */
+html.sb .hx-t, html.sb .wk .wk-follow .fw-t { font-size: 1.2rem !important; }
+html.sb .wk .wk-follow li a { border-radius: 12px !important; }
+/* one arrow everywhere: the same honey-brass glyph, same weight, in cards, choices and "more" links */
+html.sb .wk-card-go a:not(.wk-out)::after, html.sb .wk .vp-go::after, html.sb .wk .wk-notes li > a::after { content: '\00a0→' !important; color: #B07A16 !important; font: 800 1em/1 system-ui, sans-serif !important; }
+/* the Upwork rating reads as a link without an underline: dusk words, brass arrow */
+html.sb main .wk-trust a, html.sb main .wk-trust a:hover { text-decoration: none !important; color: #3E3D80 !important; }
+html.sb main .wk-trust a::after { content: '\00a0→' !important; color: #B07A16; font: 800 1em/1 system-ui, sans-serif; }
+html.sb main .wk-trust a:hover { color: #203052 !important; }
+/* featured project: the button plus one choice card, the same pattern as the hero */
+html.sb .hx-one { max-width: 34rem; }
+html.sb .hx-one .hx-more { grid-template-columns: minmax(0, 1fr); max-width: 17rem; }
+html.sb .hx-one .hx-a { grid-template-columns: 40px 1fr; column-gap: 12px; }
+html.sb .hx-one .hx-a img { grid-row: 1 / 3; margin: 0; }
+/* chapter ends: a full-width "more" card with the chapter's painted object, not a loose arrow link */
+html.sb .wk .wk-close a { display: flex !important; width: 100%; max-width: none; min-height: 64px; gap: 14px !important; padding: 10px 18px !important;
+  border: 1px solid #DCD8E8 !important; border-radius: 12px !important; background: #FFFFFF !important; white-space: normal;
+  color: #203052 !important; font: 600 1.2rem/1.2 'Fraunces', Georgia, serif !important; text-decoration: none !important; transition: border-color .25s, box-shadow .25s; }
+html.sb .wk .wk-close a::before { content: '' !important; flex: none; width: 44px; height: 44px; background: center / contain no-repeat var(--close-obj, url(/world/art/WALK/v3/o-sites.webp)); }
+html.sb .wk .wk-close a::after { font-family: system-ui, sans-serif !important; }
+html.sb .wk .wk-close a:hover, html.sb .wk .wk-close a:focus-visible { border-color: #F2C46B !important; box-shadow: inset 0 -40px 36px -30px rgba(255,200,97,.55) !important; text-decoration: none !important; }
+html.sb .wk #exhibit .wk-close { --close-obj: url(/world/art/WALK/v3/o-sites.webp); }
+html.sb .wk #lab .wk-close { --close-obj: url(/world/art/WALK/v3/o-auto.webp); }
+html.sb .wk #study .wk-close { --close-obj: url(/world/art/WALK/v3/o-about.webp); }
+html.sb .wk #hall .wk-close { --close-obj: url(/world/art/WALK/v3/o-community.webp); }
+html.sb .wk .wk-close { margin-top: 12px !important; }
+html.sb .wk .wk-close a::after { margin-left: auto !important; }

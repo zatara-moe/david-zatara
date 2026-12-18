@@ -59,9 +59,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <!-- Hero next steps (Dec 18, David picked the choice cards): one main button, then two small cards that say what you get. -->
       <div class="hx-cta">
         <a class="wk-btn" href="/work/">See examples</a>
-        <div class="hx-more" role="list">
-          <a class="hx-a" role="listitem" href={PRICES_URL}><img src="/world/art/WALK/v3/s-token.webp" alt="" width="48" height="48" /><span class="hx-t">See prices</span><span class="hx-s">Fixed prices, from $2,500</span></a>
-          <a class="hx-a" role="listitem" href={`${START_URL}?offer=help`}><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="48" height="58" /><span class="hx-t">Help me choose</span><span class="hx-s">Four quick questions</span></a>
+        <div class="hx-more">
+          <a class="hx-a" href={PRICES_URL}><img src="/world/art/WALK/v3/s-token.webp" alt="" width="48" height="48" /><span class="hx-t">See prices</span><span class="hx-s">Fixed prices, from $2,500</span></a>
+          <a class="hx-a" href={`${START_URL}?offer=help`}><img src="/world/art/WALK/v3/s-sign.webp" alt="" width="48" height="58" /><span class="hx-t">Help me choose</span><span class="hx-s">Four quick questions</span></a>
         </div>
       </div>
       <div class="wk-trust">
@@ -98,7 +98,10 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-eyebrow">Featured project</p>
       <h2 id="feat-h">churpie: one group video card from everyone</h2>
       <p class="wk-lede2">Churpie turns video messages from friends and family into one group video card. I gave guests one link to record a message without creating an account, and the app handles the editing.</p>
-      <p class="wk-actions"><a class="wk-btn" href="/work/churpie/">Read the churpie story</a> <a class="wk-link" href="https://churpie.me/" target="_blank" rel="noopener">Visit churpie.me<span class="w-visually-hidden"> (opens in a new tab)</span></a></p>
+      <div class="hx-cta hx-one">
+        <a class="wk-btn" href="/work/churpie/">Read the churpie story</a>
+        <div class="hx-more"><a class="hx-a" href="https://churpie.me/" target="_blank" rel="noopener"><img src="/world/art/WALK/v3/p-churpie.webp" alt="" width="48" height="48" /><span class="hx-t">Try churpie</span><span class="hx-s">The live app at churpie.me<span class="w-visually-hidden"> (opens in a new tab)</span></span></a></div>
+      </div>
     </div>
     <WalkArt id="post" w={1250} h={1024} pin="0.502,0.004" pout="0.488,0.996" alt="Rae the fox stands on the steps of a little sandstone post office, holding open a big airmail card while envelopes with hearts, stars, candles and balloons fly in from every direction">
       {[0, 1, 2].map((i) => <img class={`wk-env wk-env-${i}`} src="/world/art/WALK/v3/s-envelope.webp" width="60" height="37" alt="" aria-hidden="true" />)}
@@ -275,7 +278,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>
       <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true"><img src="/world/art/WALK/v3/s-stake.webp" alt="" width="12" height="60" /><b>{i + 1}</b></span><b>{a}</b> {b}</li>)}</ol>
-      <p class="wk-actions"><a class="wk-btn" href={START_URL} data-base={START_URL} data-start>Start a project</a> <a class="wk-link" href={PRICES_PAGE}>See prices</a></p>
+      <p class="wk-actions"><a class="wk-btn" href={START_URL} data-base={START_URL} data-start>Start a project</a></p>
       <figure class="wk-me wk-me-sm"><img src="/david-zatara.jpg" alt="" width="64" height="64" loading="lazy" /><figcaption>I read every brief myself and reply by email.</figcaption></figure>
     </div>
     <WalkArt id="lot2" w={1149} h={778} pin="0.555,0.12" way="0.6,0.24;0.76,0.38;0.87,0.5;0.84,0.63;0.74,0.72" end cls="wk-lot" alt="An empty lot at dusk with a pencil sketch of a new pavilion inside its stakes; it becomes a finished, lit building when you start a project">
