@@ -284,3 +284,11 @@ html.sb .wk-trust img { width: 64px !important; height: 64px !important; border-
 @media (max-width: 899.98px) { [data-sherwood-float-host] { display: none !important; } }
 html.sb .wk-sr { margin-top: 1.4rem; text-align: left; }
 html.sb .wk-sr-line { font-weight: 700; color: #4B4A8A; }
+/* Merge review fixes (Dec 18) */
+/* About: the sticky tab bar had no backing, so text scrolled visibly behind it; it also stuck too low under the header. */
+html.sb .ab-tabs { top: calc(var(--wk-hh, 64px) + 8px) !important; background: #FFFFFF !important; border: 1px solid #DCD8E8; box-shadow: 0 6px 16px rgba(32,48,82,.08); }
+/* Work cards: "Read the story" is a quiet arrow link like everywhere else (underline only on hover). */
+html.sb .wk-card-go a { text-decoration: none !important; }
+html.sb .wk-card-go a:hover, html.sb .wk-card-go a:focus-visible { text-decoration: underline !important; text-underline-offset: 4px; }
+/* Automation chore note: same bold brass arrow as every other link. */
+html.sb .wk .wk-chore-note a.go-chip::after { font: 800 1em/1 system-ui, sans-serif !important; color: #B07A16 !important; margin-left: .3em; content: '→' !important; }
