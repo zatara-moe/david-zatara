@@ -36,7 +36,8 @@ const STEPS = [
 // Hero doors and the chapter bar: plain names, one tap each.
 const CHAPTERS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'], ['lab', 'Automation'], ['study', 'About me'], ['hall', 'Community'], ['voices', 'Reviews']];
 // The chapter row under the hero ("What can I help you with?"): [link, painted object, label].
-const FOLLOW: [string, string, string][] = [['#exhibit', 'sites', 'Websites'], ['#arcade', 'apps', 'Apps'], ['#lab', 'auto', 'Automation'], ['#study', 'about', 'About me'], ['#hall', 'community', 'Community'], ['#voices', 'reviews', 'Reviews'], [START_URL, 'start', 'Start a project']];
+// Dec 18 (David): only things a visitor can get help with, as buttons: no About me or Reviews here.
+const FOLLOW: [string, string, string, string][] = [['#exhibit', 'sites', 'Websites', 'A new site or a fix'], ['#arcade', 'apps', 'Apps', 'Built around one task'], ['#lab', 'auto', 'Automation', 'Less copying between tools'], ['#hall', 'community', 'Community', 'Sites for causes']];
 const VOICES = [1, 2, 0].map((i) => TESTIMONIALS[i]);
 const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
 ---
@@ -55,8 +56,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       <h1>I build websites and apps that make it easier to book, give, or get in touch.</h1>
       <p class="wk-lede">I’m David, a web designer and developer. I can fix a site you already have, build something new, or help your team spend less time copying information between tools. You work with me directly and get a written price before work starts.</p>
       <p class="wk-back" data-back hidden>Welcome back. <a href="#welcome" data-back-link>Pick up where you left off</a></p>
-      <!-- Hero next steps (Dec 18): one main button, then two "choices" that say what you get. Three looks are on the
-           preview for David to pick (?look=a|b|c, see the script at the end): a = choice cards, b = painted icons, c = one menu card. -->
+      <!-- Hero next steps (Dec 18, David picked the choice cards): one main button, then two small cards that say what you get. -->
       <div class="hx-cta">
         <a class="wk-btn" href="/work/">See examples</a>
         <div class="hx-more" role="list">
@@ -81,7 +81,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-follow-row">
       <span class="wk-follow-path" aria-hidden="true"></span>
       <ol role="list">
-        {FOLLOW.map(([href, img, name]) => <li><a href={href}><img src={`/world/art/WALK/v3/o-${img}.webp`} width="120" height="120" alt="" loading="eager" /><span>{name}</span></a></li>)}
+        {FOLLOW.map(([href, img, name, line]) => <li><a href={href} data-jump><img src={`/world/art/WALK/v3/o-${img}.webp`} width="120" height="120" alt="" loading="eager" /><span class="fw-t">{name}</span><span class="fw-s">{line}</span></a></li>)}
       </ol>
     </div>
   </nav>
@@ -494,8 +494,4 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       io.observe(nav); var hero = document.querySelector('.wk-hero'); if (hero) io.observe(hero);
     }
   })();
-</script>
-<script is:inline>
-  // Preview-only look switcher for the hero choices (Dec 18): ?look=a|b|c, remembered for this tab. Remove once David picks.
-  (function () { try { var m = location.search.match(/[?&]look=([abc])/); var v = m ? m[1] : sessionStorage.getItem('dz-look') || 'a'; sessionStorage.setItem('dz-look', v); document.documentElement.classList.add('look-' + v); } catch (e) { document.documentElement.classList.add('look-a'); } })();
 </script>
