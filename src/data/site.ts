@@ -1066,14 +1066,13 @@ export const PARTS = [
   "from": 2024,
   "to": 2027,
   "color": "--era4",
-  "idea": "Build it well for paying clients. Then offer the same craft free to the people who need it most.",
+  "idea": "Build it well. Then share the same craft with the people who need it most.",
   "rows": [
    {
     "date": "2024\u2013now",
     "title": "Product designer and developer",
     "line": "I design and build web apps, AI tools and websites end to end.",
     "story": "I went back to hands-on building. I take products from idea to launch: churpie, a group video card that edits itself into one reel, and NeighborTable, a giving board that tracks PayPal and Ko-fi gifts without ever holding the money. I also build AI workflows with checks and a human review step, run accessibility audits, and repair live sites for clients.",
-    "note": "Client work pays for my time and tools, and for the free websites below.",
     "mark": true,
     "link": "/work/",
     "label": "See the work"
@@ -1166,7 +1165,7 @@ export const FAQ = [
  },
  {
   "q": "Why are some of his websites free?",
-  "a": "Because some help shouldn't come with a bill. His client work, through Upwork and directly, is paid. That is his job, and it pays for his time and tools. That leaves room for free websites in the moments when people need help most: scripture and prayer, family and mental health, local help, and the founding documents. They carry no ads, no trackers and no sign-ups, because they aren't businesses."
+  "a": "Because some help shouldn't come with a bill. He builds free websites for the moments when people need help most: scripture and prayer, family and mental health, local help, and the founding documents. They carry no ads, no trackers and no sign-ups, because they aren't businesses."
  },
  {
   "q": "Where do the facts on Neighbor Radio come from?",
@@ -1626,8 +1625,8 @@ export const SKILLS = [
 /* Press kit */
 export const BIO = {
  short: "David Zatara is a product designer and developer in Flagstaff, Arizona. He builds web apps, AI tools and websites for clients, and free websites for the questions his neighbors ask.",
- medium: "David Zatara is a product designer and developer in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites for physicians. In 2025 he handed the agency to its team. Today he builds web apps, AI tools and websites for clients, and that paid work funds free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture.",
- long: "David Zatara is a product designer and developer in Flagstaff, Arizona. He began on drill sites in Southern California as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. In 2014 he founded Sherwood Digital, a marketing agency for physicians. Over eleven years it served more than 100 clients. In 2025 he handed the agency to its team, and its name lives on separately in a free tech ministry that helps congregations publish. Along the way he worked on UNICEF's global marketing campaigns for World Water Week, climate change and clean water, and he improved how work moved between teams at a telecom company. Today he builds web apps, AI tools and websites for clients, and that paid work funds the free websites he has created since 2024 with the volunteers behind Hope for Americans. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door. Every site starts with a question a neighbor asked. He keeps them free because he watched the web turn into subscriptions, even the sites people reach for in a hard moment. He thinks anyone who needs help should be able to get it right away, without a bill."
+ medium: "David Zatara is a product designer and developer in Flagstaff, Arizona. He started as an engineer in Southern California and spent fifteen years in engineering, data and business, including eleven years running a marketing agency that built websites for physicians. In 2025 he handed the agency to its team. Today he builds web apps, AI tools and websites for clients, and he builds free websites with the volunteers behind Hope for Americans, including Neighbor Radio, MOEx and Free Scripture.",
+ long: "David Zatara is a product designer and developer in Flagstaff, Arizona. He began on drill sites in Southern California as a geotechnical engineer, where one thin tube of soil had to speak for a whole hillside. He still applies that lesson to every number he publishes. In 2014 he founded Sherwood Digital, a marketing agency for physicians. Over eleven years it served more than 100 clients. In 2025 he handed the agency to its team, and its name lives on separately in a free tech ministry that helps congregations publish. Along the way he worked on UNICEF's global marketing campaigns for World Water Week, climate change and clean water, and he improved how work moved between teams at a telecom company. Today he builds web apps, AI tools and websites for clients, and since 2024 he has also built free websites with the volunteers behind Hope for Americans. One of them is Neighbor Radio, which gives plain, sourced answers about the faiths, cultures and holidays of the people next door. Every site starts with a question a neighbor asked. He keeps them free because he watched the web turn into subscriptions, even the sites people reach for in a hard moment. He thinks anyone who needs help should be able to get it right away, without a bill."
 };
 
 /* The three disciplines the site is about, and the projects that prove each one. */
@@ -1660,7 +1659,7 @@ export const CREDENTIALS = [
 export const YES = [
  ["Products people actually use", "A web app, an AI tool or a website, built with a written plan and a fixed quote before work starts."],
  ["Sites that need fixing", "Slow pages, broken phone layouts, colors people can't read. I find the cause, fix it, and show you the before and after."],
- ["Free websites for hard moments", "Help for families, mental health, local needs and faith, with no ads, trackers or sign-ups. Client work pays for it, and churches can ask for free help through <a href=\"https://sherwooddigital.org/\">Sherwood Digital</a>."]
+ ["Free websites for hard moments", "Help for families, mental health, local needs and faith, with no ads, trackers or sign-ups."]
 ] as [string, string][];
 
 /* ---------------------------------------------------------------

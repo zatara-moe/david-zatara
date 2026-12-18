@@ -377,3 +377,18 @@ html.sb .sv-eg > span { font-size: .92rem; color: #4A5570; }
 html.sb .ev-more { margin-top: 16px; font-size: .95rem; }
 html.sb .ev-more p { margin: 0 0 6px; font-weight: 700; color: #4A5570; }
 html.sb .ev-more ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+
+/* Quieter jump links (Dec 17, David: "not too large and intrusive"). The painted chapter objects are wayfinding, not
+   the hero, so they sit smaller under the fold line; on phones the 4-up grid shrinks to about one thumb row per line.
+   The honey arrow in next-step pills drops to a smaller dot so the words lead. */
+html.sb .wk .wk-follow li img { max-width: 84px; }
+html.sb .wk .wk-follow-path { bottom: 34px; height: 12px; }
+html.sb .wk .wk-follow li a { font-size: .95rem; gap: 2px; }
+@media (max-width: 899.98px) {
+  html.sb .wk .wk-follow ol { gap: 2px 4px; }
+  html.sb .wk .wk-follow li img { max-width: 52px; }
+  html.sb .wk .wk-follow li a { font-size: .875rem; padding: 4px 2px 6px; min-height: 44px; }
+  html.sb .wk .wk-follow-h { font-size: 1.25rem !important; }
+}
+html.sb .go-chip { gap: .45em; padding: .25rem .4rem .25rem .95rem; }
+html.sb .go-chip::after { width: 22px; height: 22px; font-size: .8rem; padding-bottom: 1px; }
