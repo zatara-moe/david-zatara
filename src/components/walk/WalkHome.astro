@@ -2,15 +2,20 @@
 import { HOME, PRICES_URL, START_URL, WEBSITES_URL } from '../../world/theme';
 /* The walk (storybook home, preview). A portfolio first: every scene gives its answer in its first lines; the
    lantern, Rae and the lighting buildings are mood, never a puzzle. Rushed and returning visitors use the hero's
-   doors, the chapter bar or the map instead of scrolling. Order: question, Websites, Apps, Automation, Design,
-   About me (the Study), Community, client reviews, the lot (start). Every link is a live permalink. */
+   doors, the chapter bar or the map instead of scrolling. Order (Dec 18): Websites, Apps, Automation,
+   About me (with one design decision), Community, client reviews, questions, the lot (start). Every link is a live permalink. */
 import { PRICES_PAGE } from '../../world/pricing';
-import { SITE, PROJECTS, STORY, AUTOMATIONS, HABITS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF, GITHUB } from '../../data/site';
+import { SITE, PROJECTS, STORY, AUTOMATIONS, TESTIMONIALS, TESTIMONIALS_NOTE, UPWORK, UPWORK_PROOF, GITHUB } from '../../data/site';
 import WalkArt from './WalkArt.astro';
 import Rae from './Rae.astro';
 import { WEBSITES, hasCase } from '../../world/walk';
 import ValueCard from './ValueCard.astro';
 import { QUESTION_GROUPS } from '../../world/questions';
+// Five most asked open first; the rest fold under "more questions" (Dec 18, David: shorter home).
+const ALL_Q = QUESTION_GROUPS.flatMap(([, qs]) => qs);
+const TOP_IDX = [0, 1, 4, 9, 10];
+const TOP_Q = TOP_IDX.map((i) => ALL_Q[i]);
+const MORE_Q = ALL_Q.filter((_, i) => !TOP_IDX.includes(i));
 import { AUTOMATION_URL } from '../../world/theme';
 
 const P = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
@@ -22,7 +27,7 @@ const QUESTIONS: [string, string, string][] = [
   ['neighbortable', 'community', 'hall'], ['shepherd-flagstaff', 'community', 'hall'],
 ];
 const SCENE: Record<string, string> = { exhibit: 'websites', arcade: 'apps', lab: 'automation', hall: 'free community work' };
-const DECISIONS: [string, number][] = [['churpie', 1], ['neighbortable', 0], ['integrator', 0]];
+const DECISIONS: [string, number][] = [['integrator', 0]];
 // Featured here; every website is on the Websites page.
 const SITES = ['moex', 'neighbor-radio', 'amallana'];
 const GAMES = ['churpie', 'numbers-world', 'neighbortable'];
@@ -38,7 +43,8 @@ const CHAPTERS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'
 // The chapter row under the hero ("What can I help you with?"): [link, painted object, label].
 // Dec 18 (David): only things a visitor can get help with, as buttons: no About me or Reviews here.
 const FOLLOW: [string, string, string, string][] = [['#exhibit', 'sites', 'Websites', 'A new site or a fix'], ['#arcade', 'apps', 'Apps', 'Built around one task'], ['#lab', 'auto', 'Automation', 'Less copying between tools'], ['#hall', 'community', 'Community', 'Sites for causes']];
-const VOICES = [1, 2, 0].map((i) => TESTIMONIALS[i]);
+// Lead with a result (Alexa); Jim K. is already in the hero, so he is not repeated here.
+const VOICES = [5, 1, 4].map((i) => TESTIMONIALS[i]);
 const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
 ---
 <div class="wk" data-walk>
@@ -108,22 +114,6 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     </WalkArt>
   </section>
 
-  <!-- 1 · what brings you here: answers open in place -->
-  <section class="wk-stop wk-r" id="welcome" data-stop="welcome" style="--dusk:0" aria-labelledby="wel-h">
-    <div class="wk-text">
-      <p class="wk-eyebrow">Questions</p>
-      <h2 id="wel-h">Questions clients ask me</h2>
-      <p class="wk-lede2">The things people most often want to know before they start. Open any question for a straight answer.</p>
-      {QUESTION_GROUPS.map(([g, qs]) => (
-        <div class="wk-qgroup">
-          <h3 class="wk-qg-h">{g}</h3>
-          {qs.map((x) => <details class="wk-faq"><summary>{x.q}</summary><div class="wk-faq-a"><p>{x.a}</p><p><a class="wk-link" href={x.go[1]}>{x.go[0]}</a></p></div></details>)}
-        </div>
-      ))}
-    </div>
-    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
-  </section>
-
   <!-- 2 · websites -->
   <section class="wk-stop" id="exhibit" data-stop="exhibit" style="--dusk:.12" aria-labelledby="ex-h">
     <div class="wk-text">
@@ -175,10 +165,10 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
   <section class="wk-stop" id="lab" data-stop="lab" style="--dusk:.38" aria-labelledby="lab-h">
         <div class="wk-text">
       <p class="wk-eyebrow">Automation</p>
-      <h2 id="lab-h">Time, money and work, given back</h2>
+      <h2 id="lab-h">Let the repetitive work run on its own</h2>
       <p class="wk-lede2">Hours of copying, checking and chasing, given back to your team.</p>
       <p class="wk-price"><span><b>Automations from $1,500</b> · one workflow at a time, tested on real examples</span><a class="go-chip" href={`${PRICES_PAGE}#build`}>See prices</a></p>
-      <p>I start with the work your team does by hand, again and again, and connect the tools you already use so it runs on its own. Pick the chore that sounds most like yours.</p>
+      <p>I connect the tools you already use. Pick the chore that sounds most like yours.</p>
       <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
         {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
       </div>
@@ -203,43 +193,25 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     </WalkArt>
   </section>
 
-  <!-- 5 · design -->
-  <section class="wk-stop wk-r" id="studio" data-stop="studio" style="--dusk:.5" aria-labelledby="stu-h">
-        <div class="wk-text">
-      <p class="wk-eyebrow">Design</p>
-      <h2 id="stu-h">Design is a set of decisions</h2>
-      <p class="wk-lede2">Before anything looks good, it has to work for the people using it. Here are three decisions from real projects.</p>
-      <ul class="wk-notes" role="list">
-        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p>{hasCase(s) && <a href={`/work/${s}/`}>Read the story<span class="w-visually-hidden">: {P(s).name}</span></a>}</li>; })}
-      </ul>
-    </div>
-    <WalkArt id="studio" w={1223} h={837} pin="0.4865,0.0143" pout="0.4873,0.9677">
-      <div class="wk-in wk-sketch" style="left:28.5%;top:17.6%;width:42.7%;height:64.9%;--s:50%" data-sketch>
-        <img src={shot('churpie')} alt="The churpie home page" loading="lazy" />
-        <div class="wk-wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="wk-split" aria-hidden="true"><em>Drag</em></span>
-        <label class="w-visually-hidden" for="wk-sk">From sketch to screen</label>
-        <input id="wk-sk" class="wk-range" type="range" min="0" max="100" value="50" />
-      </div>
-      <Rae id="studio" />
-    </WalkArt>
-  </section>
-
   <!-- 6 · about me: the Study -->
-  <section class="wk-stop" id="study" data-stop="study" style="--dusk:.62" aria-labelledby="st-h">
+  <section class="wk-stop wk-r" id="study" data-stop="study" style="--dusk:.55" aria-labelledby="st-h">
     <div class="wk-text">
       <p class="wk-eyebrow">About me</p>
       <h2 id="st-h">From drill sites to web apps</h2>
-      <p class="wk-lede2">Fifteen years across engineering, an agency of my own, operations and data, and now product design and development. Four habits came with me from each job.</p>
+      <p class="wk-lede2">Fifteen years across engineering, an agency of my own, operations and data, and now product design and development.</p>
       <figure class="wk-me"><img src="/david-zatara.jpg" alt="David Zatara" width="112" height="112" loading="lazy" /><figcaption><b>David Zatara</b> Product designer and developer. You work with me directly, from the first message to launch.</figcaption></figure>
-      <ol class="wk-pages" role="list">{HABITS.map((h) => <li><p class="wk-dk">{h.from}</p><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
-      <p class="wk-close"><a href="/about/">Read my story</a></p>
+      <h3 class="wk-sub">How I work</h3>
+      <p>Before anything looks good, it has to work for the people using it. Here's one decision from a real project.</p>
+      <ul class="wk-notes" role="list">
+        {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p>{hasCase(s) && <a href={`/work/${s}/`}>Read the story<span class="w-visually-hidden">: {P(s).name}</span></a>}</li>; })}
+      </ul>
+      <p class="wk-close"><a href="/about/">Read my story and habits</a></p>
     </div>
     <WalkArt id="k-study" w={1499} h={992} alt="A round reading room with curved bookshelves, an armchair and a brass lamp; the lamp comes on at dusk"><Rae id="study" /></WalkArt>
   </section>
 
   <!-- 7 · community -->
-  <section class="wk-stop wk-r" id="hall" data-stop="hall" style="--dusk:.75" aria-labelledby="hall-h">
+  <section class="wk-stop" id="hall" data-stop="hall" style="--dusk:.72" aria-labelledby="hall-h">
         <div class="wk-text">
       <p class="wk-eyebrow">Community</p>
       <h2 id="hall-h">Community, faith and charity</h2>
@@ -269,12 +241,31 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     </div>
   </section>
 
+  <!-- 8 · questions: doubts answered right before the decision. Five most asked, the rest folded. -->
+  <section class="wk-stop" id="welcome" data-stop="welcome" style="--dusk:.88" aria-labelledby="wel-h">
+    <div class="wk-text">
+      <p class="wk-eyebrow">Questions</p>
+      <h2 id="wel-h">Questions clients ask me</h2>
+      <p class="wk-lede2">The five things people ask most before they start. Open any question for a straight answer.</p>
+      <div class="wk-qgroup">
+        {TOP_Q.map((x) => <details class="wk-faq"><summary>{x.q}</summary><div class="wk-faq-a"><p>{x.a}</p><p><a class="wk-link" href={x.go[1]}>{x.go[0]}</a></p></div></details>)}
+      </div>
+      <details class="wk-more-q">
+        <summary>{MORE_Q.length} more questions</summary>
+        <div class="wk-qgroup">
+          {MORE_Q.map((x) => <details class="wk-faq"><summary>{x.q}</summary><div class="wk-faq-a"><p>{x.a}</p><p><a class="wk-link" href={x.go[1]}>{x.go[0]}</a></p></div></details>)}
+        </div>
+      </details>
+    </div>
+    <WalkArt id="welcome" w={924} h={798} pin="0.5195,0.0288" pout="0.502,0.9837"><Rae id="welcome" /></WalkArt>
+  </section>
+
   <!-- 9 · the lot at dusk: start -->
   <section class="wk-stop wk-r wk-end" id="start" data-stop="lot" style="--dusk:1" aria-labelledby="lot-h">
     <div class="wk-sign wk-bench" aria-hidden="true"><img src="/world/art/WALK/v3/s-bench2.webp" alt="" width="280" height="189" loading="lazy" /></div>
     <div class="wk-text">
       <p class="wk-eyebrow">Start a project</p>
-      <h2 id="lot-h">Your building goes here.</h2>
+      <h2 id="lot-h">Your project starts here.</h2>
       <p class="wk-summary" data-summary hidden></p>
       <p>Tell me what you want to make or fix. Here's what happens next:</p>
       <ol class="wk-steps" role="list">{STEPS.map(([a, b], i) => <li><span class="wk-stake" aria-hidden="true"><img src="/world/art/WALK/v3/s-stake.webp" alt="" width="12" height="60" /><b>{i + 1}</b></span><b>{a}</b> {b}</li>)}</ol>
