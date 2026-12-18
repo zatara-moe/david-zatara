@@ -43,7 +43,7 @@ const CHAPTERS: [string, string][] = [['exhibit', 'Websites'], ['arcade', 'Apps'
 // The chapter row under the hero ("What can I help you with?"): [link, painted object, label].
 // Dec 18 (David): only things a visitor can get help with, as buttons: no About me or Reviews here.
 const FOLLOW: [string, string, string, string][] = [['#exhibit', 'sites', 'Websites', 'A new site or a fix'], ['#arcade', 'apps', 'Apps', 'Built around one task'], ['#lab', 'auto', 'Automation', 'Less copying between tools'], ['#hall', 'community', 'Community', 'Sites for causes']];
-// Lead with a result (Alexa); Jim K. is already in the hero, so he is not repeated here.
+// Lead with a result (Alexa A.).
 const VOICES = [5, 1, 4].map((i) => TESTIMONIALS[i]);
 const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.problem || P(s).need, built: st?.built?.[0] || P(s).short }; };
 ---
@@ -60,7 +60,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Web designer and developer · Working worldwide</p>
       <h1>I build websites and apps that make it easier to book, give, or get in touch.</h1>
-      <p class="wk-lede">I’m David, a web designer and developer. I can fix a site you already have, build something new, or help your team spend less time copying information between tools. You work with me directly and get a written price before work starts.</p>
+      <p class="wk-lede">I fix sites, build new ones, and automate busywork. You work with me directly, with a fixed price up front.</p>
       <p class="wk-back" data-back hidden>Welcome back. <a href="#welcome" data-back-link>Pick up where you left off</a></p>
       <!-- Hero next steps (Dec 18, David picked the choice cards): one main button, then two small cards that say what you get. -->
       <div class="hx-cta">
@@ -72,7 +72,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
       </div>
       <div class="wk-trust">
         <img src="/david-zatara.jpg" width="56" height="70" alt="David Zatara" />
-        <p><a href="#voices" data-jump><span class="wk-stars" aria-hidden="true">★★★★★</span> {UPWORK_PROOF.rating} from {UPWORK_PROOF.ratings} Upwork reviews</a><span>100+ clients in 11 years running a web agency</span><q>{TESTIMONIALS[0].quote}</q> <cite>{TESTIMONIALS[0].who}, {TESTIMONIALS[0].role.toLowerCase()}</cite></p>
+        <p><a href="#voices" data-jump><span class="wk-stars" aria-hidden="true">★★★★★</span> {UPWORK_PROOF.rating} from {UPWORK_PROOF.ratings} Upwork reviews</a><span>100+ clients in 11 years</span></p>
       </div>
     </div>
     <WalkArt id="r-studio" w={1200} h={782} lit={false} pout="0.5,0.985" cls="wk-art-hero wk-art-desk" eager alt="My drafting table by the studio window, with a brass lamp, pencils and swatches, and the Neighbor Radio website I built pinned to the board" sizes="(min-width: 900px) 58vw, 100vw">
@@ -103,7 +103,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Featured project</p>
       <h2 id="feat-h">churpie: one group video card from everyone</h2>
-      <p class="wk-lede2">Churpie turns video messages from friends and family into one group video card. I gave guests one link to record a message without creating an account, and the app handles the editing.</p>
+      <p class="wk-lede2">Everyone records a short video from one link, no account needed. The app edits them into one card.</p>
       <div class="hx-cta hx-one">
         <a class="wk-btn" href="/work/churpie/">Read the churpie story</a>
         <div class="hx-more"><a class="hx-a" href="https://churpie.me/" target="_blank" rel="noopener"><img src="/world/art/WALK/v3/p-churpie.webp" alt="" width="48" height="48" /><span class="hx-t">Try churpie</span><span class="hx-s">The live app at churpie.me<span class="w-visually-hidden"> (opens in a new tab)</span></span></a></div>
@@ -119,7 +119,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Websites</p>
       <h2 id="ex-h">Websites people can actually use</h2>
-      <p class="wk-lede2">Fast, easy to read, and easy for the owner to update. Here are three I've designed and built, each one live today.</p>
+      <p class="wk-lede2">Fast, easy to read and easy to update. Three live examples.</p>
       <p class="wk-price"><span><b>Custom websites from $5,000</b> · one-page sites $2,500 · repairs quoted after a free check</span><a class="go-chip" href={`${PRICES_PAGE}#sites`}>See prices</a></p>
       <ul class="wk-cards wk-sites" role="list">
         {SITES.map((s, i) => <ValueCard slug={s} cls="wk-app" on={i === 0} />)}
@@ -140,7 +140,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Apps</p>
       <h2 id="ar-h">Apps people use today</h2>
-      <p class="wk-lede2">Each one is designed, built and in use. Open a card for the full story.</p>
+      <p class="wk-lede2">Designed, built and in use today.</p>
       <p class="wk-price"><span><b>Web apps from $8,000</b> · built around one core task first</span><a class="go-chip" href={`${PRICES_PAGE}#build`}>See prices</a></p>
       <ul class="wk-cards wk-apps" role="list">
         {GAMES.map((s, i) => <ValueCard slug={s} cls="wk-app" on={i === 0} />)}
@@ -166,9 +166,8 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
         <div class="wk-text">
       <p class="wk-eyebrow">Automation</p>
       <h2 id="lab-h">Let the repetitive work run on its own</h2>
-      <p class="wk-lede2">Hours of copying, checking and chasing, given back to your team.</p>
+      <p class="wk-lede2">Pick a chore your team does by hand and see what changes.</p>
       <p class="wk-price"><span><b>Automations from $1,500</b> · one workflow at a time, tested on real examples</span><a class="go-chip" href={`${PRICES_PAGE}#build`}>See prices</a></p>
-      <p>I connect the tools you already use. Pick the chore that sounds most like yours.</p>
       <div class="wk-picker wk-chores" role="group" aria-label="Choose a chore">
         {AUTOMATIONS.map((a, i) => <button type="button" class="wk-pick" data-chore={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{CHORE[a.id] || a.title}</button>)}
       </div>
@@ -198,10 +197,9 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">About me</p>
       <h2 id="st-h">From drill sites to web apps</h2>
-      <p class="wk-lede2">Fifteen years across engineering, an agency of my own, operations and data, and now product design and development.</p>
-      <figure class="wk-me"><img src="/david-zatara.jpg" alt="David Zatara" width="112" height="112" loading="lazy" /><figcaption><b>David Zatara</b> Product designer and developer. You work with me directly, from the first message to launch.</figcaption></figure>
+      <p class="wk-lede2">Engineering, my own agency, then operations and data. Now I design and build.</p>
+      <figure class="wk-me"><img src="/david-zatara.jpg" alt="David Zatara" width="112" height="112" loading="lazy" /><figcaption><b>David Zatara</b> You work with me directly, first message to launch.</figcaption></figure>
       <h3 class="wk-sub">How I work</h3>
-      <p>Before anything looks good, it has to work for the people using it. Here's one decision from a real project.</p>
       <ul class="wk-notes" role="list">
         {DECISIONS.map(([s, i]) => { const d = STORY[s]?.decisions?.[i]; return d && <li><p class="wk-dk">{P(s).name}</p><h3>{d[0]}</h3><p>{d[1]}</p>{hasCase(s) && <a href={`/work/${s}/`}>Read the story<span class="w-visually-hidden">: {P(s).name}</span></a>}</li>; })}
       </ul>
@@ -246,7 +244,7 @@ const ans = (s: string) => { const st = STORY[s] as any; return { problem: st?.p
     <div class="wk-text">
       <p class="wk-eyebrow">Questions</p>
       <h2 id="wel-h">Questions clients ask me</h2>
-      <p class="wk-lede2">The five things people ask most before they start. Open any question for a straight answer.</p>
+      <p class="wk-lede2">Straight answers to what people ask most.</p>
       <div class="wk-qgroup">
         {TOP_Q.map((x) => <details class="wk-faq"><summary>{x.q}</summary><div class="wk-faq-a"><p>{x.a}</p><p><a class="wk-link" href={x.go[1]}>{x.go[0]}</a></p></div></details>)}
       </div>
