@@ -34,7 +34,7 @@ const person = {
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'IBM Data Science Professional Certificate', credentialCategory: 'certificate', dateCreated: '2021', recognizedBy: { '@type': 'Organization', name: 'IBM' } },
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#david` } };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, alternateName: ['davidzatara.com'], url: `${SITE.url}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#david` } };
 const graph = [person, website, ...schema];
 ---
 <!doctype html>
